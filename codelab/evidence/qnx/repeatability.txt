@@ -1,0 +1,14 @@
+AEGIS-QNX on QNX OS 8.0 (QEMU x86_64, TCG software emulation: host has no nested KVM)
+Timing profile: tcg latency_ms=80 hang_ms=250 drive_timeout_ms=100
+Same deployment, 5 consecutive runs of ./scripts/verify_e2e.sh (2026-11-29):
+
+run 1: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0296 rad | drive_fallback_ticks=0
+run 2: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0297 rad | drive_fallback_ticks=0
+run 3: rc=1 invariants=(13/14) | protected arm: violation steps=0, closest approach to hard limit=0.0297 rad | drive_fallback_ticks=4
+run 4: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0297 rad | drive_fallback_ticks=0
+run 5: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0296 rad | drive_fallback_ticks=0
+
+Joint-limit safety (zero violations on the protected arm): 5/5 runs.
+All 14 invariants: 4/5 runs. In run 3 one TCG emulator stall exceeded the 100 ms drive
+command timeout; the simulated drive braked locally for 4 plant ticks (8 ms) and the arm
+stayed inside its limits. The files in this directory are from run 5.

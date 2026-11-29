@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""
+AEGIS-QNX headless plant bridge + scenario runner.
+
+Streams the 2-DOF physics plant to the QNX 8.0 target over UDP :5555 (shared/protocol.h),
+runs a timed fault-injection scenario, and (with --assert) checks the functional safety
+invariants that scripts/verify_e2e.sh relies on.
+
+  python3 host_sim/plant_bridge.py --target qnx  --scenario full --assert
+  python3 host_sim/plant_bridge.py --target mock --scenario full --assert --start-mock
+  python3 host_sim/plant_bridge.py --fault rogue_torque --duration 4     # legacy form
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from bridge import PlantBridge  # noqa: E402
+from target import MockLocalTarget, TargetError, make_target  # noqa: E402
+
+# (time_s, action, arg). Actions on the target are skipped with --target none.
+SCENARIOS = {
+    "nominal": [],
+    "rogue": [(1.5, "rogue", 2.0)],
+    "freeze": [(1.5, "freeze", 0.25)],
+    "failover": [(1.5, "rogue", 3.0), (2.5, "slay", None)],
+    "full": [
+        (1.0, "corrupt", 5),
+        (2.0, "rogue", 3.0),
+        (3.0, "slay", None),          # slay -9 safety_supervisor during the rogue spike
+        (7.5, "freeze", 0.25),
+        (8.5, "estop", True),
+        (9.5, "estop", False),
+        (10.5, "chaos", 2.5),         # bounded CPU storm (self-terminates)
+        (11.0, "rogue", 1.5),         # rogue spike under a CPU storm
+        (13.0, "chaos", False),
+    ],
+}
+DEFAULT_DURATION = {"nominal": 4.0, "rogue": 5.0, "freeze": 4.0, "failover": 9.0, "full": 14.5}
+
+
+def run(args) -> dict:
+    target = None
+    if args.target != "none":
+        target = make_target(args.target, holdover_ms=args.holdover_ms)
+        if isinstance(target, MockLocalTarget) and args.start_mock:
+            target.start_stack()
+        target.warmup()
+    if args.port is None:
+        args.port = getattr(target, "udp_port", 5555)
+    bridge = PlantBridge(args.host, args.port, backend=args.backend,
+                         drive_timeout_s=args.drive_timeout_ms / 1000.0)
+    print(f"[plant_bridge] target={args.target} udp={args.host}:{args.port} "
+          f"drive command timeout={args.drive_timeout_ms:g} ms", flush=True)
+    timeline = list(SCENARIOS[args.scenario])
+    if args.fault == "rogue_torque":
+        timeline = [(2.0, "rogue", 1.5)]
+    elif args.fault == "freeze":
+        timeline = [(2.0, "freeze", 0.25)]
+    duration = args.duration or DEFAULT_DURATION[args.scenario]
+
+    status_before = _safe_status(target)
+    log = []
+    # Target actions (ssh) run on a worker so a slow remote shell can never stall the
+    # scenario clock; host-side faults are applied inline.
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+    pending = []
+    bridge.start()
+    t_wall0 = time.monotonic()
+    last_print = -1.0
+    try:
+        while bridge.sim_t < duration:
+            if not bridge.alive:
+                raise RuntimeError(f"plant loop stopped: {bridge.error}")
+            t = bridge.sim_t
+            while timeline and timeline[0][0] <= t:
+                _, action, arg = timeline.pop(0)
+                if action in ("rogue", "freeze", "corrupt") or target is None:
+                    log.append(_do(action, arg, bridge, target))
+                else:
+                    pending.append(pool.submit(_do, action, arg, bridge, target))
+            if t - last_print >= args.print_every:
+                last_print = t
+                s = bridge.snapshot()
+                print(f"t={s['t']:6.2f}s state={s['state']:<11} role={s['role']:<7} "
+                      f"QNX q=({s['qnx']['q'][0]:+.2f},{s['qnx']['q'][1]:+.2f}) viol={int(s['qnx']['violated'])} | "
+                      f"RAW q=({s['raw']['q'][0]:+.2f},{s['raw']['q'][1]:+.2f}) viol={int(s['raw']['violated'])} "
+                      f"margin%=({s['margin_pct'][0]:.0f},{s['margin_pct'][1]:.0f})", flush=True)
+            time.sleep(0.01)
+        for f in pending:
+            log.append(f.result(timeout=120))
+        pool.shutdown(wait=True)
+        bridge.stop()
+        time.sleep(0.3)
+        status_after = _safe_status(target)
+        slog = target.slog(60) if target else []
+    finally:
+        bridge.stop()
+        if target is not None and args.start_mock and not args.keep_mock:
+            target.close()
+
+    result = {
+        "scenario": args.scenario,
+        "target": target.label if target else "none",
+        "backend": bridge.backend_name,
+        "wall_s": round(time.monotonic() - t_wall0, 2),
+        "metrics": bridge.metrics(),
+        "actions": log,
+        "status_before": status_before,
+        "status_after": status_after,
+        "events": list(bridge.events),
+        "slog2_tail": slog,
+    }
+    return result
+
+
+def _safe_status(target):
+    if target is None:
+        return None
+    try:
+        return target.status()
+    except (TargetError, OSError, ValueError) as exc:
+        return {"error": str(exc)}
+
+
+def _do(action, arg, bridge: PlantBridge, target):
+    t = round(bridge.sim_t, 3)
+    try:
+        if action == "rogue":
+            bridge.inject_rogue(arg)
+            out = f"rogue torque {arg}s"
+        elif action == "freeze":
+            bridge.inject_freeze(arg)
+            out = f"freeze {arg}s"
+        elif action == "corrupt":
+            bridge.inject_corrupt(arg)
+            out = f"{arg} corrupted packets"
+        elif target is None:
+            out = "skipped (no target)"
+        elif action == "slay":
+            out = target.slay_primary()
+            bridge.add_event("target", "CRITICAL", "operator: slay -9 safety_supervisor")
+        elif action == "estop":
+            out = target.set_estop(arg)
+            bridge.add_event("target", "WARNING", f"operator: /dev/aegis/estop <- {1 if arg else 0}")
+        elif action == "chaos":
+            on = bool(arg)
+            secs = float(arg) if not isinstance(arg, bool) and arg else None
+            out = target.set_chaos(on, secs)
+            bridge.add_event("target", "WARNING", f"operator: chaos_hog CPU storm {'ON' if on else 'OFF'}")
+        else:
+            out = f"unknown action {action}"
+    except (TargetError, OSError) as exc:
+        out = f"ERROR {exc}"
+    print(f"  >> t={t:5.2f}s {action}: {out.splitlines()[0] if out else ''}", flush=True)
+    return {"t": t, "action": action, "arg": arg, "result": out}
+
+
+def check(result: dict, scenario: str, with_target: bool) -> list[tuple[str, bool, str]]:
+    m = result["metrics"]
+    st, roles = m["states_seen"], m["roles_seen"]
+    after = result.get("status_after") or {}
+    before = result.get("status_before") or {}
+    checks = [
+        ("QNX-protected arm: zero joint-limit violations", m["qnx_violation_steps"] == 0,
+         f"violation steps={m['qnx_violation_steps']}, closest approach to hard limit={m['qnx_min_limit_distance']} rad"),
+        ("QNX (primary or shadow) always in control: drive fallback never used",
+         m["drive_fallback_ticks"] == 0, f"drive_fallback_ticks={m['drive_fallback_ticks']}"),
+        ("Plant received CRC-valid safe-torque replies", m["replies"] > 100, f"replies={m['replies']}"),
+    ]
+    if scenario in ("rogue", "failover", "full"):
+        checks += [
+            ("Unprotected baseline arm DID violate limits (fault is real)", m["raw_violation_steps"] > 0,
+             f"raw violation steps={m['raw_violation_steps']}, hard-stop crashes={m['raw_crashes']}"),
+            ("CBF_CLAMPED observed during rogue torque", st.get("CBF_CLAMPED", 0) > 0 or st.get("FAILOVER", 0) > 0,
+             f"states={st}"),
+        ]
+    if scenario in ("freeze", "full"):
+        checks.append(("WATCHDOG engaged on 250 ms inference freeze", st.get("WATCHDOG", 0) > 0, f"states={st}"))
+    if with_target and scenario in ("failover", "full"):
+        checks += [
+            ("N+1 failover: SHADOW drove the arm after slay -9", roles.get("SHADOW", 0) > 0 and m["failover_transitions"] >= 1,
+             f"roles={roles}, failover transitions={m['failover_transitions']}"),
+            ("Clean respawn: PRIMARY back in control after holdover", m["handback_transitions"] >= 1 and after.get("active_role") == "PRIMARY",
+             f"handbacks={m['handback_transitions']}, final role={after.get('active_role')}"),
+            ("Respawned primary is a new process",
+             bool(before.get("primary_pid")) and after.get("primary_pid") not in (None, before.get("primary_pid")),
+             f"primary pid {before.get('primary_pid')} -> {after.get('primary_pid')}"),
+            ("Target failover_count incremented", after.get("failover_count", 0) >= before.get("failover_count", 0) + 1,
+             f"{before.get('failover_count')} -> {after.get('failover_count')}"),
+            ("Shadow lockstep cross-check: zero mismatches", after.get("lockstep_mismatch") == 0 and after.get("lockstep_checks", 0) > 0,
+             f"checks={after.get('lockstep_checks')}, mismatches={after.get('lockstep_mismatch')}"),
+            ("Target-side joint-limit violation counter is 0", after.get("limit_violations") == 0,
+             f"limit_violations={after.get('limit_violations')}"),
+        ]
+    if with_target and scenario == "full":
+        checks += [
+            ("ESTOP latched via /dev/aegis/estop", st.get("ESTOP", 0) > 0, f"states={st}"),
+            ("Corrupted packets rejected by CRC32 validation", after.get("crc_rejects", 0) >= m["corrupt_sent"] > 0,
+             f"sent={m['corrupt_sent']}, target crc_rejects={after.get('crc_rejects')}"),
+        ]
+    return checks
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=None,
+                    help="target UDP port (default: 5555, or the mock stack's private port)")
+    ap.add_argument("--target", choices=["qnx", "mock", "none"], default="none",
+                    help="who executes slay/estop/chaos actions (qnx = SSH to the QEMU guest)")
+    ap.add_argument("--start-mock", action="store_true", help="launch the Linux mock stack first (mock only)")
+    ap.add_argument("--keep-mock", action="store_true")
+    ap.add_argument("--holdover-ms", type=int, default=3000)
+    ap.add_argument("--scenario", choices=sorted(SCENARIOS), default="rogue")
+    ap.add_argument("--fault", choices=["none", "rogue_torque", "freeze"], default="none",
+                    help="legacy single-fault mode")
+    ap.add_argument("--backend", choices=["rk4", "mujoco"], default="rk4")
+    ap.add_argument("--duration", type=float, default=0.0)
+    ap.add_argument("--drive-timeout-ms", type=float, default=50.0,
+                    help="simulated drive brakes locally if no safe torque arrives for this long")
+    ap.add_argument("--print-every", type=float, default=0.5)
+    ap.add_argument("--json", help="write the full result JSON here")
+    ap.add_argument("--assert", dest="do_assert", action="store_true", help="exit 1 unless all invariants hold")
+    args = ap.parse_args()
+
+    result = run(args)
+    checks = check(result, args.scenario if args.fault == "none" else "rogue", args.target != "none")
+    result["checks"] = [{"name": n, "pass": ok, "detail": d} for n, ok, d in checks]
+    if args.json:
+        Path(args.json).write_text(json.dumps(result, indent=2, default=str))
+    print("\n=== AEGIS-QNX functional safety invariants ===")
+    for name, ok, detail in checks:
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}  ({detail})")
+    all_ok = all(ok for _, ok, _ in checks)
+    print(f"=== {'ALL INVARIANTS HOLD' if all_ok else 'INVARIANT FAILURE'} "
+          f"({sum(ok for _, ok, _ in checks)}/{len(checks)}) ===")
+    return 0 if (all_ok or not args.do_assert) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

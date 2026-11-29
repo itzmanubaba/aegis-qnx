@@ -1,0 +1,40 @@
+make: Entering directory '/root/aegis-qnx/qnx_target'
+mkdir -p build/linux-mock
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat linux_mock/mock_resmgr.c -o build/linux-mock/mock_resmgr -lm -lpthread
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/safety_supervisor.c -o build/linux-mock/safety_supervisor -lm -lpthread
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/shadow_controller.c -o build/linux-mock/shadow_controller -lm -lpthread
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/chaos_hog.c -o build/linux-mock/chaos_hog -lm -lpthread
+mkdir -p build/tests
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat tests/test_cbf.c -o build/tests/test_cbf -lm -lpthread
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat tests/test_dev.c -o build/tests/test_dev -lm -lpthread
+== build/tests/test_cbf
+[crc32] known-answer vectors + wire layout
+  reference plant packet CRC32 = 0xCDBDCF71
+[cbf] torque saturation
+[cbf] nominal pass-through (no intervention in the interior)
+[cbf] braking-distance margin clamping
+[cbf] barrier shape, NaN safety, determinism, feasibility
+[closed-loop] RK4 plant @500 Hz, 1-step command delay, random initial states
+  rogue +80/+60 Nm               trials=300  violations=0  closest approach to hard limit = 0.0443 rad
+  rogue -80/-60 Nm               trials=300  violations=0  closest approach to hard limit = 0.0443 rad
+  random bang-bang 120 Nm        trials=300  violations=0  closest approach to hard limit = 0.0576 rad
+  rogue + 12 ms failover hold    trials=300  violations=0  closest approach to hard limit = 0.0442 rad
+  policy freeze -> watchdog      trials=300  violations=0  closest approach to hard limit = 0.0444 rad
+  rogue + 6ms delay + hold@peak  trials=300  violations=0  closest approach to hard limit = 0.0456 rad
+[latency] latency-aware, delay-robust barrier vs stale state + held commands (rogue torque)
+  L=  5 ms | state  40 ms stale, holds <=  50 ms | violations=116166 (negative control)
+  L=  5 ms | state  20 ms stale, holds <=   0 ms | violations=0      closest approach=0.0480 rad
+  L= 30 ms | state  40 ms stale, holds <=   0 ms | violations=0      closest approach=0.0398 rad
+  L= 60 ms | state  50 ms stale, holds <=  50 ms | violations=0      closest approach=0.0318 rad
+  L= 80 ms | state  60 ms stale, holds <= 100 ms | violations=0      closest approach=0.0134 rad
+  L= 80 ms | state  80 ms stale, holds <=   0 ms | violations=0      closest approach=0.0106 rad
+
+60 checks passed, 0 failed
+== build/tests/test_dev
+[dev] estop / cmd parsing
+[dev] status JSON + audit monitor transitions
+[seqlock] 2M concurrent reads vs. a free-running (worst-case) writer
+  consistent=411596 torn=0 busy(retry-limit)=1588404
+
+36 checks passed, 0 failed
+make: Leaving directory '/root/aegis-qnx/qnx_target'

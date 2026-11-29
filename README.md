@@ -1,0 +1,169 @@
+# AEGIS-QNX: Deterministic AI Safety Shield & N+1 Microkernel Failover Supervisor
+
+**QNX Global Hackathon 2026 submission**
+- **Primary category:** Robotics & Medical
+- **Bonus prizes:** Best Use of QNX-Specific Technologies · Best Codelab / Tutorial ([`codelab/CODELAB.md`](codelab/CODELAB.md))
+- **Target:** QNX OS 8.0 (QNX SDP 8.0, `x86_64` QEMU guest) + Linux physics/dashboard host
+
+AI robot policies (VLA, diffusion, RL) are powerful and untrustworthy at the same time. Their inference
+stalls, they occasionally emit absurd torques, and the process running them can die. **AEGIS-QNX** puts a
+small, deterministic safety layer on QNX OS 8.0 between the AI and the motors. That layer
+- **clamps every command** through a latency-aware Control Barrier Function (CBF), so the arm can always stop before its joint limits;
+- **trips a 25 ms dead-man watchdog** when the policy goes silent and brings the arm to a damped safe stop;
+- **survives `slay -9` of its own control process.** A hot-standby N+1 shadow, already running the *identical*
+  safety law in lockstep, takes the arm over with zero joint-limit violations and then hands control back to a
+  freshly `posix_spawn()`ed primary.
+
+![AEGIS-QNX Mission Control during a live N+1 failover on QNX OS 8.0](codelab/img/qnx_dashboard_n1_failover.png)
+
+*Captured against the QNX OS 8.0 guest during a live `slay -9 safety_supervisor` issued from the dashboard.
+Left: the unprotected AI arm crashed through its limits. Right: the AEGIS-protected arm, now driven by the N+1
+shadow, with **0** joint-limit violations and **0** lockstep mismatches. The audit feed shows QNX's own `slog2` events.*
+
+## Architecture
+
+```
+ Linux host                                          QNX OS 8.0 guest (QEMU x86_64)
+ ┌──────────────────────────────────────┐            ┌────────────────────────────────────────────────┐
+ │ AI policy + fault injector           │            │ aegis_resmgr        prio 40, resource manager   │
+ │   rogue torque, 250 ms freeze,       │            │   /dev/aegis/{status,estop,cmd}  slog2 audit    │
+ │   bad-CRC packets                    │            │   PTHREAD_PRIO_INHERIT mutex, audit monitor     │
+ │ 2-DOF physics plant (RK4 | MuJoCo)   │  UDP 5555  │ safety_supervisor   PRIMARY, prio 60            │
+ │   protected arm  ── state + AI tau ──┼──────────► │   SCHED_SPORADIC, runmask CPU0                  │
+ │                 ◄── CRC'd safe tau ──┼─────────── │   1 kHz timer pulse -> MsgReceivePulse()        │
+ │   unprotected arm (raw AI torque)    │  hostfwd   │   CRC32 -> watchdog -> CBF -> reply             │
+ │ FastAPI + WebSocket dashboard        │            │   seqlock snapshot -> /dev/shmem/aegis_state    │
+ │   split-screen Canvas, buttons       │    SSH     │ shadow_controller   N+1 SHADOW, prio 59, CPU1    │
+ │   slay -9 / chaos_hog / estop ───────┼──────────► │   lockstep re-check of the same CBF law          │
+ └──────────────────────────────────────┘            │   failover -> bind :5555 -> same control step    │
+                                                     │   holdover -> posix_spawn clean primary         │
+                                                     │ chaos_hog           SCHED_RR prio 10 CPU storm  │
+                                                     └────────────────────────────────────────────────┘
+```
+
+```mermaid
+sequenceDiagram
+    participant Plant as Linux plant (500 Hz)
+    participant P as safety_supervisor (prio 60)
+    participant SHM as /dev/shmem/aegis_state
+    participant S as shadow_controller (prio 59)
+    Plant->>P: state + AI torque (CRC32)
+    P->>SHM: seqlock snapshot + heartbeat (1 kHz)
+    S->>SHM: lockstep: same CBF on same inputs, mismatch == 0
+    P->>Plant: CBF-safe torque
+    Note over P: slay -9 safety_supervisor
+    S->>SHM: heartbeat stale > 5 ms and pid gone
+    S->>S: adopt snapshot, bind UDP :5555 (exclusive lock)
+    S-->>Plant: same CBF law, counters continue (SLOG2_CRITICAL)
+    Note over S: holdover (3 s) or RESPAWN on /dev/aegis/cmd
+    S->>P: posix_spawn() clean safety_supervisor
+    P->>SHM: handover_req
+    S->>S: release :5555, back to STANDBY
+    P-->>Plant: PRIMARY again
+```
+
+## Evidence of QNX 8.0 usage
+
+Every row is a native QNX OS 8.0 API or tool used by the shipped code. Line numbers refer to this repository.
+All four binaries build with `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror` ([build log](codelab/evidence/qnx/qcc_build.txt)).
+
+| QNX technology | API / tool | Where | What it does in AEGIS |
+|---|---|---|---|
+| Resource manager framework | `dispatch_create`, `iofunc_func_init`, `iofunc_attr_init`, `resmgr_attach`, `dispatch_context_alloc`, `dispatch_block`, `dispatch_handler` | [`aegis_resmgr.c:203-311`](qnx_target/src/aegis_resmgr.c#L203) | Mounts `/dev/aegis/status`, `/dev/aegis/estop`, `/dev/aegis/cmd` as character devices |
+| Resource manager I/O | `iofunc_read_verify`, `iofunc_write_verify`, `SETIOV` + `_RESMGR_NPARTS`, `resmgr_msgget`, `_IO_SET_READ_NBYTES` | [`aegis_resmgr.c:93-177`](qnx_target/src/aegis_resmgr.c#L93) | JSON status reads, `ESTOP`/`RESET`/`RESPAWN`/`RESET_COUNTERS` writes, audited with the client pid |
+| Priority-inheritance mutex | `pthread_mutexattr_setprotocol(PTHREAD_PRIO_INHERIT)` | [`aegis_resmgr.c:245`](qnx_target/src/aegis_resmgr.c#L245) | Guards the audit ring shared by the dispatch thread and the prio-35 audit monitor |
+| Channels and pulses | `ChannelCreate(_NTO_CHF_PRIVATE)`, `ConnectAttach(..., _NTO_SIDE_CHANNEL, ...)`, `MsgReceivePulse` | [`safety_supervisor.c:102-163`](qnx_target/src/safety_supervisor.c#L102), [`shadow_controller.c:286`](qnx_target/src/shadow_controller.c#L286) | Both controllers block on kernel pulses: no polling, no busy-wait |
+| Kernel timers | `timer_create(CLOCK_MONOTONIC)` + `SIGEV_PULSE_INIT` + `timer_settime` (1 ms) | [`safety_supervisor.c:113-123`](qnx_target/src/safety_supervisor.c#L113) | The 1 kHz control tick is a pulse delivered at the thread's priority |
+| QNX 8.0 scheduling (no APS) | `SCHED_SPORADIC` (`sched_ss_low_priority`, `sched_ss_init_budget`, `sched_ss_repl_period`), `SCHED_FIFO`, `SCHED_RR` | [`aegis_rt.h:75-83`](qnx_target/src/aegis_rt.h#L75), [`chaos_hog.c:49`](qnx_target/src/chaos_hog.c#L49) | Primary: prio 60 sporadic (`pidin`: `60s`). Shadow: FIFO 59 (`59f`). `chaos_hog`: RR 10 |
+| CPU affinity | `ThreadCtl(_NTO_TCTL_RUNMASK, ...)` | [`aegis_rt.h:101`](qnx_target/src/aegis_rt.h#L101) | Primary pinned to CPU0, shadow to CPU1, so one saturated core can't take out both controllers |
+| Shared memory | `shm_open("/aegis_state")` + `mmap` -> `/dev/shmem/aegis_state` | [`aegis_shm.h:46`](qnx_target/src/aegis_shm.h#L46), [`protocol.h:158-181`](shared/protocol.h#L158) | Lock-free seqlock snapshot (single writer) mirrored to the shadow and the resmgr |
+| Structured logging | `slog2_register`, `slog2f`, `slog2c`, `SLOG2_CRITICAL` | [`shadow_controller.c:363`](qnx_target/src/shadow_controller.c#L363), [`aegis_resmgr.c:232`](qnx_target/src/aegis_resmgr.c#L232) | Black-box audit trail read with `slog2info` ([captured on QNX](codelab/evidence/qnx/slog2info.txt)) |
+| Process management | `posix_spawn`, `waitpid`, `kill(SIGKILL)` fencing, `slay -9` | [`shadow_controller.c:71-85`](qnx_target/src/shadow_controller.c#L71), [`:340`](qnx_target/src/shadow_controller.c#L340) | Clean primary respawn from a prio-20 worker thread; a hung primary is fenced before promotion |
+| io-sock networking | BSD sockets linked with `-lsocket`; `O_NONBLOCK`, `FD_CLOEXEC`, no `SO_REUSEADDR` | [`aegis_ctrl.h:93-131`](qnx_target/src/aegis_ctrl.h#L93) | UDP :5555 doubles as the exclusive right-to-drive lock |
+| Toolchain and target | `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror`, `mkqnximage --type=qemu`, `pidin`, `slog2info`, `slay`, `on -p` | [`qnx_target/Makefile`](qnx_target/Makefile), [`scripts/`](scripts/) | Cross-build, image build, on-target introspection and operation |
+| Removed in QNX 8.0 | Adaptive Partitioning (`<sys/sched_aps.h>`, `SCHED_APS_*`) is **not used** | enforced by [`test_no_qnx7_aps_apis`](host_sim/tests/test_protocol_sync.py) | Temporal isolation comes from priorities + sporadic budgets + runmasks |
+
+## Functional safety invariants (what `verify_e2e.sh` asserts)
+
+| Invariant | How it is checked |
+|---|---|
+| **Zero joint-limit violations** on the protected arm during rogue torque + `slay -9` failover + freeze + ESTOP + CPU storm | Host plant counts every 2 ms step. The target counts violations it observes in `/dev/aegis/status` |
+| QNX always in control: the drive's local command-timeout brake never engages | `drive_fallback_ticks == 0` |
+| N+1 failover happens, the shadow drives, the respawned primary is a new process, and control returns to PRIMARY | role transitions seen by the plant + `failover_count` + `primary_pid` |
+| Shadow lockstep: same CBF law, same inputs, same outputs | `lockstep_mismatch == 0` over 100,000 checks |
+| CRC32 validation rejects corrupted packets | `crc_rejects >= corrupted packets sent` |
+| WATCHDOG engages on a 250 ms inference freeze; ESTOP latches via `/dev/aegis/estop` | safety-state histogram |
+| The fault is real: the unprotected arm does violate its limits | raw-arm violation count > 0 |
+| Audit trail completeness | `slog2info` contains PROMOTED, posix_spawn, HANDOVER, WATCHDOG, ESTOP |
+
+## Verification status
+
+| Layer | Result | Evidence |
+|---|---|---|
+| `qcc` cross-build of all 4 binaries (QNX SDP 8.0, `-Wall -Wextra -Werror`) | ✅ clean | [`qcc_build.txt`](codelab/evidence/qnx/qcc_build.txt) |
+| **E2E on the QNX OS 8.0 QEMU guest**, 5 consecutive runs | ✅ **zero joint-limit violations in 5/5 runs** (closest approach to a hard limit ≈ 0.03 rad); **all 14 invariants in 4/5 runs** | [`evidence/qnx/`](codelab/evidence/qnx/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
+| CBF law, latency envelope, CRC32, wire layout, device semantics, seqlock (C, gcc) | ✅ 96/96 checks, including 1,800 closed-loop trials plus a stale-data envelope with a negative control | [`c_build_and_tests.txt`](codelab/evidence/host/c_build_and_tests.txt) |
+| Python: C/Python sync, static guards, plant, dashboard API, Linux-mock integration (incl. MuJoCo) | ✅ 27/27 | [`pytest.txt`](codelab/evidence/host/pytest.txt) |
+
+The one QNX run that missed 14/14 is explained in `repeatability.txt`. A single emulator stall exceeded the drive's
+100 ms command timeout, the simulated drive braked locally for 4 ticks, and the arm stayed inside its limits.
+
+**About the test host.** The development server is itself a cloud VM without nested virtualization, so QEMU runs
+the QNX guest under **TCG software emulation**. Under TCG the guest sees occasional scheduling stalls of tens of
+milliseconds, which KVM or real hardware don't produce. The scripts detect this and apply an explicit, labeled
+`tcg` timing profile:
+- a CBF latency budget of 80 ms, verified in simulation for ≤ 60 ms stale state plus ≤ 100 ms held commands;
+- a 250 ms hang fence;
+- a 100 ms drive timeout.
+
+On KVM or hardware the production defaults apply (5 ms / 50 ms / 50 ms). The codelab documents every finding from
+bringing the stack up on QNX: the TCG AVX2 crash in `sshd`, header order, the `slay` exit code, sshd starvation under
+an equal-priority storm, and why stale sensor data forced the latency-aware barrier.
+
+## Quick start
+
+### A. Live QNX OS 8.0 target (QEMU)
+```bash
+make setup                               # Python venv for the host side
+./scripts/bootstrap_qnx_qemu.sh          # finds qnxsdp-env.sh, mkqnximage, writes run_headless.sh + aegis_ports.env
+./scripts/qnx_vm.sh start                # headless boot in tmux, waits for ssh, prints uname -a
+./scripts/deploy_and_run.sh              # qcc cross-build (-Werror), deploy over ssh, start the stack
+./scripts/verify_e2e.sh                  # functional-safety E2E (exit 0 = all invariants hold)
+make qnx-demo                            # dashboard -> http://127.0.0.1:8080
+```
+Ports are configurable when another VM already uses 2222/5555, e.g.
+`QNX_SSH_PORT=2223 QNX_HOST_UDP_PORT=5575 ./scripts/bootstrap_qnx_qemu.sh`. Every other script picks them up.
+
+### B. No QNX SDP yet: Linux mock target (test only)
+The same controller sources build on Linux against a small **test-only** QNX API shim
+([`qnx_target/compat/linux_qnx_shim.h`](qnx_target/compat/linux_qnx_shim.h)). It is labeled as a mock everywhere
+and is never presented as QNX evidence.
+```bash
+make setup && make test                  # 96 C checks + 27 Python tests
+./scripts/verify_e2e.sh --mock           # the same E2E scenario against the mock stack
+make mock-demo                           # dashboard against the mock stack
+```
+
+## Repository layout
+
+```
+shared/protocol.h                56-byte packed wire structs (_Static_assert), shm layout, seqlock, CRC32
+qnx_target/src/cbf_filter.h      the one latency-aware CBF safety law (primary AND shadow)
+qnx_target/src/aegis_ctrl.h      shared zero-allocation 1 kHz control step
+qnx_target/src/aegis_resmgr.c    /dev/aegis resource manager + audit monitor
+qnx_target/src/safety_supervisor.c / shadow_controller.c / chaos_hog.c
+qnx_target/src/aegis_{rt,shm,dev,events}.h   scheduling, shared memory, device semantics, event codes
+qnx_target/compat/               QNX headers on QNX; test-only Linux shim elsewhere
+qnx_target/linux_mock/           test-only Linux stand-in for the resource manager
+qnx_target/tests/                C unit, closed-loop and latency-envelope tests (gcc)
+host_sim/                        plant (RK4/MuJoCo), policy + faults, bridge, FastAPI dashboard, tests
+scripts/                         bootstrap, VM control, deploy, E2E verification
+codelab/                         step-by-step tutorial, screenshots, captured evidence (qnx/, host/, mock/)
+```
+
+> **QNX license compliance notice:** Under the QNX non-commercial license, all documentation, dashboards
+> and demo material in this repository report functional safety outcomes only: safety state, CBF clamping,
+> zero joint-limit violations, active controller role and the `slog2` audit trail. Nothing here publishes
+> comparative OS performance benchmarks. A test
+> ([`test_no_comparative_benchmark_claims_in_user_facing_material`](host_sim/tests/test_protocol_sync.py))
+> enforces this, together with a check that audit logs report thresholds and outcomes rather than raw timing figures.

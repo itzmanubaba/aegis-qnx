@@ -1,0 +1,5 @@
+make: Entering directory '/root/aegis-qnx/qnx_target'
+ERROR: QNX SDP 8.0 environment not found (QNX_TARGET unset or qcc missing).
+       Run: source ~/qnx800/qnxsdp-env.sh   (or use 'make host' / 'make test')
+make: *** [Makefile:41: check-env] Error 1
+make: Leaving directory '/root/aegis-qnx/qnx_target'

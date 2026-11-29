@@ -1,0 +1,1 @@
+tcg latency_ms=80 hang_ms=250 drive_timeout_ms=100

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGIS-QNX Mission Control</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface-1: #191919;
+    --surface-2: #222222;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255,255,255,0.10);
+    --series-1: #338ced;   /* AI policy request   */
+    --series-2: #e76624;   /* applied by AEGIS-QNX */
+    --good: #0aac23;
+    --warning: #fbb315;
+    --serious: #f18a59;
+    --critical: #dc3c3d;
+    --accent: #338ced;
+    --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text-primary); font: 14px/1.4 var(--font); }
+  header { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  header h1 { font-size: 17px; font-weight: 650; margin: 0; letter-spacing: .2px; }
+  header .sub { color: var(--text-secondary); font-size: 12.5px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-1); font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  .chip b { color: var(--text-primary); font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .spacer { flex: 1; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 16px 20px 24px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .card h2 { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .6px; margin: 0 0 10px; }
+  .arms { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .arm-card { padding: 0; overflow: hidden; position: relative; }
+  .arm-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 0; gap: 8px; }
+  .arm-head h3 { margin: 0; font-size: 13.5px; font-weight: 650; letter-spacing: .3px; }
+  .arm-head .who { color: var(--text-secondary); font-size: 12px; }
+  canvas.arm { display: block; width: 100%; height: 360px; }
+  .banner { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); padding: 5px 12px; border-radius: 6px; font-weight: 650; font-size: 12.5px; display: none; white-space: nowrap; }
+  .banner.show { display: block; }
+  .banner.crit { background: var(--critical); color: #fff; }
+  .banner.warn { background: var(--warning); color: #0b0b0b; }
+  .banner.good { background: var(--good); color: #fff; }
+  .row { display: flex; gap: 16px; margin-top: 16px; }
+  .row > .card { flex: 1; min-width: 0; }
+  .controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .controls2 { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button { font: inherit; color: var(--text-primary); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 10px; cursor: pointer; text-align: left; line-height: 1.25; }
+  button:hover { background: #2b2b2b; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button .k { display: block; font-size: 11px; color: var(--text-secondary); margin-top: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  button.small { padding: 6px 10px; font-size: 12.5px; }
+  button.on { border-color: var(--warning); box-shadow: inset 0 0 0 1px var(--warning); }
+  .status-pill { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 20px; font-weight: 700; letter-spacing: .4px; }
+  .status-pill .ico { font-size: 18px; width: 22px; text-align: center; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 13px; margin-top: 10px; }
+  .kv .k { color: var(--text-secondary); }
+  .kv .v { font-variant-numeric: tabular-nums; text-align: right; }
+  .role { display: flex; gap: 8px; margin-top: 10px; }
+  .role .r { flex: 1; text-align: center; padding: 8px 4px; border-radius: 8px; border: 1px solid var(--border); color: var(--text-secondary); font-weight: 600; font-size: 13px; }
+  .role .r.active { color: var(--text-primary); border-color: var(--text-primary); background: var(--surface-2); }
+  .role .r.active.shadow { border-color: var(--serious); box-shadow: inset 0 0 0 1px var(--serious); }
+  .meter { margin-top: 10px; }
+  .meter .lbl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 4px; }
+  .meter .lbl .v { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .meter .track { height: 8px; border-radius: 999px; overflow: hidden; }
+  .meter .fill { height: 100%; border-radius: 999px; transition: width .08s linear; }
+  .hero { display: flex; align-items: baseline; gap: 10px; }
+  .hero .num { font-size: 52px; font-weight: 650; line-height: 1; }
+  .hero .cap { color: var(--text-secondary); font-size: 12.5px; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .tile { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; }
+  .tile .l { font-size: 11.5px; color: var(--text-secondary); }
+  .tile .val { font-size: 19px; font-weight: 600; margin-top: 2px; }
+  .feed { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; font-size: 12.5px; }
+  .feed li { display: grid; grid-template-columns: 16px 54px 52px 1fr; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--grid); align-items: start; }
+  .feed .t { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .feed .src { color: var(--text-secondary); font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  .feed .sev { font-weight: 600; }
+  canvas.chart { display: block; width: 100%; height: 150px; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; flex-wrap: wrap; }
+  .legend .key { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
+  .tooltip { position: fixed; pointer-events: none; background: #0b0b0b; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 12px; display: none; z-index: 10; min-width: 150px; }
+  .tooltip .tr { display: flex; align-items: center; gap: 6px; }
+  .tooltip .tr b { font-variant-numeric: tabular-nums; }
+  .tooltip .tr span { color: var(--text-secondary); }
+  table.live { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+  table.live th { text-align: right; color: var(--text-secondary); font-weight: 500; padding: 3px 6px; border-bottom: 1px solid var(--axis); }
+  table.live th:first-child, table.live td:first-child { text-align: left; }
+  table.live td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  .note { color: var(--text-secondary); font-size: 11.5px; margin-top: 8px; }
+  .err { color: var(--critical); }
+  @media (max-width: 1200px) { main { grid-template-columns: 1fr; } .controls { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AEGIS-QNX Mission Control</h1>
+  <span class="sub">Deterministic AI safety shield &middot; N+1 microkernel failover</span>
+  <span class="spacer"></span>
+  <span class="chip" id="chipTarget"><span class="dot" id="dotTarget" style="background:var(--text-secondary)"></span>Target <b id="targetLabel">&hellip;</b></span>
+  <span class="chip">Plant <b id="backendLabel">&hellip;</b></span>
+  <span class="chip">Sim <b id="simTime">0.0 s</b></span>
+  <span class="chip" id="chipLink"><span class="dot" id="dotLink" style="background:var(--text-secondary)"></span><b id="linkLabel">connecting</b></span>
+</header>
+
+<main>
+  <section>
+    <div class="arms">
+      <div class="card arm-card">
+        <div class="arm-head"><h3>UNPROTECTED AI POLICY ARM</h3><span class="who">raw policy torque &rarr; motors</span></div>
+        <div class="banner crit" id="rawBanner">&#9888; JOINT LIMIT VIOLATION</div>
+        <canvas class="arm" id="rawCanvas" aria-label="Unprotected arm visualisation"></canvas>
+      </div>
+      <div class="card arm-card">
+        <div class="arm-head"><h3>AEGIS-QNX PROTECTED ARM</h3><span class="who" id="protWho">QNX CBF filter &rarr; motors</span></div>
+        <div class="banner" id="protBanner"></div>
+        <canvas class="arm" id="protCanvas" aria-label="AEGIS-QNX protected arm visualisation"></canvas>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Fault injection &amp; on-target actions</h2>
+      <div class="controls">
+        <button id="btnRogue" title="Host: AI policy outputs +80/+60 Nm for 1.5 s">&#9889; Inject Rogue Torque Spike<span class="k">+80 Nm &middot; 1.5 s</span></button>
+        <button id="btnFreeze" title="Host: AI policy stops producing commands for 250 ms">&#10052; Inject AI Inference Freeze<span class="k">250 ms blackout</span></button>
+        <button id="btnChaos" title="Target: start/stop chaos_hog (4 threads, prio 10)">&#9851; Toggle chaos_hog CPU Storm<span class="k" id="kChaos">via SSH &middot; OFF</span></button>
+        <button id="btnSlay" title="Target: kill the primary safety supervisor">&#9760; Trigger slay -9 safety_supervisor<span class="k" id="kSlay">N+1 failover via SSH</span></button>
+        <button id="btnEstop" title="Target: write 1/0 to /dev/aegis/estop">&#9632; Toggle /dev/aegis/estop<span class="k" id="kEstop">via SSH &middot; released</span></button>
+      </div>
+      <div class="controls2">
+        <button class="small" id="btnRespawn">RESPAWN &rarr; /dev/aegis/cmd</button>
+        <button class="small" id="btnResetCounters">RESET_COUNTERS &rarr; /dev/aegis/cmd</button>
+        <button class="small" id="btnCorrupt">Send 5 bad-CRC packets</button>
+        <button class="small" id="btnSimReset">Re-home both arms</button>
+        <span class="note" id="actionNote"></span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h2>Joint torque &mdash; last 6 s</h2>
+        <div class="legend">
+          <span><span class="key" style="background:var(--series-1)"></span>AI policy request</span>
+          <span><span class="key" style="background:var(--series-2)"></span>Applied by AEGIS-QNX</span>
+        </div>
+        <canvas class="chart" id="chart0" aria-label="Joint 0 torque chart"></canvas>
+        <canvas class="chart" id="chart1" aria-label="Joint 1 torque chart" style="margin-top:6px"></canvas>
+        <table class="live" aria-label="Live values">
+          <thead><tr><th>Joint</th><th>q (rad)</th><th>AI request (Nm)</th><th>Applied (Nm)</th><th>CBF margin</th></tr></thead>
+          <tbody id="liveBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>Safety state</h2>
+      <div class="status-pill" id="statePill"><span class="ico" id="stateIco">&#8230;</span><span id="stateTxt">CONNECTING</span></div>
+      <h2 style="margin-top:14px">Active QNX controller</h2>
+      <div class="role"><div class="r" id="rolePrimary">PRIMARY<br><small id="pidPrimary">&ndash;</small></div><div class="r" id="roleShadow">SHADOW<br><small id="pidShadow">&ndash;</small></div></div>
+      <div class="meter" id="m0"><div class="lbl"><span>J0 CBF safety margin</span><span class="v" id="m0v">&ndash;</span></div><div class="track" id="m0t"><div class="fill" id="m0f"></div></div></div>
+      <div class="meter" id="m1"><div class="lbl"><span>J1 CBF safety margin</span><span class="v" id="m1v">&ndash;</span></div><div class="track" id="m1t"><div class="fill" id="m1f"></div></div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Joint-limit violations &middot; protected arm</h2>
+      <div class="hero"><span class="num" id="heroViol">0</span><span class="cap" id="heroCap">since start</span></div>
+      <div class="note" id="rawViol">Unprotected arm: 0 violation ticks</div>
+      <div class="tiles">
+        <div class="tile"><div class="l">CBF interventions</div><div class="val" id="tClamp">0</div></div>
+        <div class="tile"><div class="l">Watchdog trips</div><div class="val" id="tWd">0</div></div>
+        <div class="tile"><div class="l">N+1 failovers</div><div class="val" id="tFo">0</div></div>
+        <div class="tile"><div class="l">Clean respawns</div><div class="val" id="tResp">0</div></div>
+        <div class="tile"><div class="l">CRC32 rejects</div><div class="val" id="tCrc">0</div></div>
+        <div class="tile"><div class="l">Lockstep mismatches</div><div class="val" id="tLock">0</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Audit feed &middot; slog2 + host</h2>
+      <ul class="feed" id="feed"></ul>
+    </div>
+  </aside>
+</main>
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = {};
+["--surface-1","--surface-2","--text-primary","--text-secondary","--grid","--axis","--series-1","--series-2","--good","--warning","--serious","--critical","--accent"].forEach(k => C[k.slice(2)] = css(k));
+
+const STATUS = {
+  "NOMINAL":     { color: C.good,     ico: "✔", label: "NOMINAL" },
+  "CBF_CLAMPED": { color: C.warning,  ico: "◆", label: "CBF_CLAMPED", dark: true },
+  "WATCHDOG":    { color: C.serious,  ico: "⏱", label: "WATCHDOG" },
+  "FAILOVER":    { color: C.serious,  ico: "⇄", label: "N+1 FAILOVER" },
+  "ESTOP":       { color: C.critical, ico: "■", label: "ESTOP" },
+  "NO LINK":     { color: C.critical, ico: "✕", label: "NO LINK" },
+  "INIT":        { color: C["surface-2"], ico: "…", label: "INIT" },
+};
+const SEV = {
+  CRITICAL: { color: C.critical, ico: "■" }, ERROR: { color: C.critical, ico: "✕" },
+  WARNING: { color: C.warning, ico: "▲" }, NOTICE: { color: C.accent, ico: "●" },
+  INFO: { color: C["text-secondary"], ico: "·" },
+};
+
+let last = null;
+let limits = { q_min: [-2.2, -2.0], q_max: [2.2, 2.0], delta: 0.05 };
+const hist = [];               // {t, ai0, ap0, ai1, ap1}
+const HIST_S = 6.0;
+const trails = { raw: [], prot: [] };
+
+// ---------------------------------------------------------------- canvases
+function fitCanvas(cv) {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: r.width, h: r.height };
+}
+
+// angle 0 = hanging straight down; positive = counter-clockwise on screen
+function pt(cx, cy, len, ang) { return [cx + len * Math.sin(ang), cy + len * Math.cos(ang)]; }
+
+function sector(ctx, cx, cy, r, a0, a1, color, width) {
+  // our angle a maps to canvas angle (pi/2 - a)
+  ctx.beginPath();
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "butt";
+  ctx.arc(cx, cy, r, Math.PI / 2 - a1, Math.PI / 2 - a0, false);
+  ctx.stroke();
+}
+
+function drawLimitArcs(ctx, cx, cy, r, base, j) {
+  const lo = limits.q_min[j], hi = limits.q_max[j], d = limits.delta;
+  sector(ctx, cx, cy, r, base + lo + d, base + hi - d, C.grid, 6);               // safe envelope
+  sector(ctx, cx, cy, r, base + hi - d, base + hi, C.warning, 6);                // keep-out margin
+  sector(ctx, cx, cy, r, base + lo, base + lo + d, C.warning, 6);
+  sector(ctx, cx, cy, r, base + hi, base + Math.PI, "rgba(220,60,61,0.55)", 6);  // beyond limit
+  sector(ctx, cx, cy, r, base - Math.PI, base + lo, "rgba(220,60,61,0.55)", 6);
+}
+
+function drawArm(cv, arm, which, opts) {
+  const { ctx, w, h } = fitCanvas(cv);
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h * 0.40, L = Math.min(w, h) * 0.27;
+  const q0 = arm.q[0], q1 = arm.q[1];
+  const p1 = pt(cx, cy, L, q0), p2 = pt(p1[0], p1[1], L * 0.85, q0 + q1);
+
+  drawLimitArcs(ctx, cx, cy, L * 0.42, 0, 0);
+  drawLimitArcs(ctx, p1[0], p1[1], L * 0.30, q0, 1);
+
+  // "LIMIT" labels at the joint-0 hard limits (text in ink, mark carries colour)
+  ctx.fillStyle = C["text-secondary"]; ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "center";
+  for (const a of [limits.q_max[0], limits.q_min[0]]) {
+    const lp = pt(cx, cy, L * 0.42 + 16, a);
+    ctx.fillText("limit", lp[0], lp[1] + 4);
+  }
+
+  // end-effector trail
+  const tr = trails[which];
+  tr.push(p2); if (tr.length > 45) tr.shift();
+  ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  for (let i = 1; i < tr.length; i++) {
+    ctx.strokeStyle = `rgba(239,239,239,${(i / tr.length) * 0.25})`;
+    ctx.beginPath(); ctx.moveTo(tr[i - 1][0], tr[i - 1][1]); ctx.lineTo(tr[i][0], tr[i][1]); ctx.stroke();
+  }
+
+  // links
+  const bad = arm.violated;
+  ctx.strokeStyle = bad ? C.critical : C["text-primary"];
+  ctx.lineWidth = 9; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+  ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+
+  // joints (2px surface ring keeps them legible over links)
+  for (const [x, y, rr, j] of [[cx, cy, 8, 0], [p1[0], p1[1], 6, 1]]) {
+    const clamped = opts.clamped && opts.clamped[j];
+    ctx.beginPath(); ctx.arc(x, y, rr + 2, 0, 2 * Math.PI); ctx.fillStyle = C["surface-1"]; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI); ctx.fillStyle = clamped ? C.warning : C["text-secondary"]; ctx.fill();
+  }
+  ctx.beginPath(); ctx.arc(p2[0], p2[1], 5, 0, 2 * Math.PI); ctx.fillStyle = bad ? C.critical : C["text-primary"]; ctx.fill();
+
+  // base plate
+  ctx.fillStyle = C.axis; ctx.fillRect(cx - 34, cy - 18, 68, 6);
+
+  // footer readout (ink text)
+  ctx.fillStyle = C["text-secondary"]; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left";
+  ctx.fillText(`q = (${q0.toFixed(2)}, ${q1.toFixed(2)}) rad`, 14, h - 30);
+  ctx.fillText(`τ = (${arm.tau[0].toFixed(1)}, ${arm.tau[1].toFixed(1)}) Nm`, 14, h - 13);
+  ctx.textAlign = "right";
+  ctx.fillText(opts.footer || "", w - 14, h - 13);
+}
+
+// ---------------------------------------------------------------- torque charts
+const YMAX = 90;
+function drawChart(cv, j) {
+  const { ctx, w, h } = fitCanvas(cv);
+  ctx.clearRect(0, 0, w, h);
+  const padL = 36, padR = 74, padT = 8, padB = 16;
+  const pw = w - padL - padR, ph = h - padT - padB;
+  const tNow = hist.length ? hist[hist.length - 1].t : 0;
+  const x = (t) => padL + pw * (1 - (tNow - t) / HIST_S);
+  const y = (v) => padT + ph * (0.5 - Math.max(-YMAX, Math.min(YMAX, v)) / (2 * YMAX));
+  // grid + axis (hairline, solid)
+  ctx.lineWidth = 1; ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.fillStyle = C["text-secondary"];
+  for (const v of [-80, -40, 0, 40, 80]) {
+    ctx.strokeStyle = v === 0 ? C.axis : C.grid;
+    ctx.beginPath(); ctx.moveTo(padL, Math.round(y(v)) + 0.5); ctx.lineTo(padL + pw, Math.round(y(v)) + 0.5); ctx.stroke();
+    ctx.fillText(String(v), padL - 6, y(v) + 4);
+  }
+  // tau_max band edges (hairline, labelled)
+  const tm = j === 0 ? 18 : 14;
+  ctx.strokeStyle = C.axis;
+  for (const v of [tm, -tm]) { ctx.beginPath(); ctx.moveTo(padL, Math.round(y(v)) + 0.5); ctx.lineTo(padL + pw, Math.round(y(v)) + 0.5); ctx.stroke(); }
+  ctx.textAlign = "left"; ctx.fillText(`±τmax ${tm}`, padL + pw + 6, y(tm) + 4);
+  ctx.fillText(`Joint ${j}`, padL + 4, padT + 11);
+
+  const series = [["ai" + j, C["series-1"]], ["ap" + j, C["series-2"]]];
+  for (const [key, col] of series) {
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.beginPath();
+    let started = false;
+    for (const p of hist) {
+      if (tNow - p.t > HIST_S) continue;
+      const px = x(p.t), py = y(p[key]);
+      if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    if (hist.length) {          // end marker (>= 8px, 2px surface ring) + end value label in ink
+      const p = hist[hist.length - 1], py = y(p[key]);
+      ctx.beginPath(); ctx.arc(x(p.t), py, 6, 0, 2 * Math.PI); ctx.fillStyle = C["surface-1"]; ctx.fill();
+      ctx.beginPath(); ctx.arc(x(p.t), py, 4, 0, 2 * Math.PI); ctx.fillStyle = col; ctx.fill();
+    }
+  }
+  if (hist.length) {
+    const p = hist[hist.length - 1];
+    const ya = y(p["ai" + j]), yb = y(p["ap" + j]);
+    ctx.fillStyle = C["text-primary"]; ctx.textAlign = "left"; ctx.font = "600 11px system-ui, sans-serif";
+    if (Math.abs(ya - yb) > 12) {
+      // each label goes on the side facing away from the other series, clamped to the plot
+      const away = (yv, other) => (yv < other ? Math.max(padT + 10, yv - 6) : Math.min(padT + ph, yv + 14));
+      ctx.fillText(p["ai" + j].toFixed(1), padL + pw + 6, away(ya, yb));
+      ctx.fillText(p["ap" + j].toFixed(1), padL + pw + 6, away(yb, ya));
+    }
+  }
+  // crosshair (hover layer)
+  if (hover.cv === cv && hover.x >= padL && hover.x <= padL + pw) {
+    ctx.strokeStyle = C["text-secondary"]; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(Math.round(hover.x) + 0.5, padT); ctx.lineTo(Math.round(hover.x) + 0.5, padT + ph); ctx.stroke();
+    const tAt = tNow - (1 - (hover.x - padL) / pw) * HIST_S;
+    let best = null;
+    for (const p of hist) if (!best || Math.abs(p.t - tAt) < Math.abs(best.t - tAt)) best = p;
+    if (best) showTip(hover.cx, hover.cy, j, best, tNow);
+  }
+}
+
+const hover = { cv: null, x: 0, cx: 0, cy: 0 };
+const tip = $("tooltip");
+function showTip(cx, cy, j, p, tNow) {
+  tip.replaceChildren();
+  const head = document.createElement("div");
+  head.style.color = C["text-secondary"]; head.textContent = `Joint ${j} · ${(p.t - tNow).toFixed(2)} s`;
+  tip.appendChild(head);
+  for (const [lbl, key, col] of [["AI policy request", "ai" + j, C["series-1"]], ["Applied by AEGIS-QNX", "ap" + j, C["series-2"]]]) {
+    const row = document.createElement("div"); row.className = "tr";
+    const k = document.createElement("i"); k.style.cssText = `display:inline-block;width:12px;height:2px;background:${col}`;
+    const b = document.createElement("b"); b.textContent = `${p[key].toFixed(1)} Nm`;
+    const s = document.createElement("span"); s.textContent = lbl;
+    row.append(k, b, s); tip.appendChild(row);
+  }
+  tip.style.display = "block";
+  tip.style.left = (cx + 14) + "px"; tip.style.top = (cy + 10) + "px";
+}
+for (const id of ["chart0", "chart1"]) {
+  const cv = $(id);
+  cv.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); hover.cv = cv; hover.x = e.clientX - r.left; hover.cx = e.clientX; hover.cy = e.clientY; });
+  cv.addEventListener("pointerleave", () => { hover.cv = null; tip.style.display = "none"; });
+}
+
+// ---------------------------------------------------------------- side panel
+function setMeter(i, pct) {
+  const sev = pct < 5 ? C.critical : pct < 25 ? C.warning : C.accent;
+  const ico = pct < 5 ? "■ " : pct < 25 ? "▲ " : "";
+  $(`m${i}f`).style.width = `${Math.max(0, Math.min(100, pct)).toFixed(1)}%`;
+  $(`m${i}f`).style.background = sev;
+  $(`m${i}t`).style.background = sev + "38";     // same hue, recessive track
+  $(`m${i}v`).textContent = `${ico}${pct.toFixed(0)}% remaining`;
+}
+
+function setState(name) {
+  const s = STATUS[name] || STATUS.INIT;
+  const pill = $("statePill");
+  pill.style.background = s.color;
+  pill.style.color = (s.dark || name === "INIT") ? (name === "INIT" ? C["text-primary"] : "#0b0b0b") : "#ffffff";
+  $("stateIco").textContent = s.ico;
+  $("stateTxt").textContent = s.label;
+}
+
+const seenEvents = new Set();
+function addEvents(list) {
+  const feed = $("feed");
+  for (const e of list) {
+    if (seenEvents.has(e.id)) continue;
+    seenEvents.add(e.id);
+    const s = SEV[e.sev] || SEV.INFO;
+    const li = document.createElement("li");
+    const ico = document.createElement("span"); ico.textContent = s.ico; ico.style.color = s.color; ico.setAttribute("aria-hidden", "true");
+    const t = document.createElement("span"); t.className = "t"; t.textContent = `${Number(e.t).toFixed(2)}s`;
+    const src = document.createElement("span"); src.className = "src"; src.textContent = e.src;
+    const msg = document.createElement("span");
+    const sev = document.createElement("span"); sev.className = "sev"; sev.textContent = e.sev + " ";
+    msg.append(sev, document.createTextNode(e.msg));
+    li.append(ico, t, src, msg);
+    feed.prepend(li);
+    while (feed.children.length > 120) feed.lastChild.remove();
+  }
+}
+
+function fmt(n) { return n == null ? "–" : Number(n).toLocaleString(); }
+
+function render(m) {
+  last = m;
+  limits = m.limits || limits;
+  $("simTime").textContent = `${m.t.toFixed(1)} s`;
+  $("backendLabel").textContent = m.backend === "mujoco" ? "MuJoCo" : "RK4 2-DOF";
+  const tg = m.target || {};
+  $("targetLabel").textContent = tg.label || "none";
+  $("dotTarget").style.background = tg.error ? C.critical : (tg.kind === "none" ? C["text-secondary"] : C.good);
+  $("linkLabel").textContent = m.link_ok ? "QNX link OK" : "no safe-torque reply";
+  $("dotLink").style.background = m.link_ok ? C.good : C.critical;
+  if (tg.kind === "mock") { $("kSlay").textContent = "N+1 failover (mock: pkill -9)"; }
+
+  hist.push({ t: m.t, ai0: m.tau_ai[0], ap0: m.qnx.tau[0], ai1: m.tau_ai[1], ap1: m.qnx.tau[1] });
+  while (hist.length && m.t - hist[0].t > HIST_S + 0.2) hist.shift();
+
+  const clampedJ = [0, 1].map(j => Math.abs(m.tau_ai[j] - m.qnx.tau[j]) > 0.5 && m.link_ok);
+  drawArm($("rawCanvas"), m.raw, "raw", { footer: m.raw.violated ? "⚠ beyond joint limit" : "" });
+  const cbfJ = [0, 1].filter(j => clampedJ[j]).map(j => "J" + j);
+  const cbfTag = cbfJ.length ? `◆ CBF ${cbfJ.join(" ")} · ` : "";
+  drawArm($("protCanvas"), m.qnx, "prot", { clamped: clampedJ, footer: `${cbfTag}role: ${m.role}` });
+  drawChart($("chart0"), 0); drawChart($("chart1"), 1);
+
+  $("rawBanner").classList.toggle("show", !!m.raw.violated);
+  const pb = $("protBanner");
+  pb.className = "banner";
+  if (m.qnx.violated) { pb.textContent = "⚠ JOINT LIMIT VIOLATION"; pb.classList.add("show", "crit"); }
+  else if (m.state === "ESTOP") { pb.textContent = "■ ESTOP: safe-stop damping"; pb.classList.add("show", "crit"); }
+  else if (m.state === "WATCHDOG") { pb.textContent = "⏱ WATCHDOG: AI stale > 25 ms, safe stop"; pb.classList.add("show", "warn"); }
+  else if (clampedJ[0] || clampedJ[1]) { pb.textContent = "◆ CBF clamping unsafe AI torque"; pb.classList.add("show", "warn"); }
+  else if (m.role === "SHADOW") { pb.textContent = "⇄ N+1 shadow in control"; pb.classList.add("show", "warn"); }
+
+  setState(m.state);
+  const st = tg.status || {};
+  const role = m.link_ok ? m.role : (st.active_role || "NONE");
+  $("rolePrimary").className = "r" + (role === "PRIMARY" ? " active" : "");
+  $("roleShadow").className = "r" + (role === "SHADOW" ? " active shadow" : "");
+  // pids come from the slower status poll; the driving/standby words follow the live
+  // UDP telemetry so the panel never contradicts the role badge.
+  const liveShadow = m.link_ok && m.role === "SHADOW";
+  $("pidPrimary").textContent = st.primary_pid
+    ? `pid ${st.primary_pid}${liveShadow ? " (lost)" : (st.primary_alive ? " (driving)" : " (down)")}` : "–";
+  $("pidShadow").textContent = st.shadow_pid
+    ? `pid ${st.shadow_pid}${liveShadow ? " (driving)" : (st.shadow_alive ? " (standby)" : " (down)")}` : "–";
+  setMeter(0, m.margin_pct[0]); setMeter(1, m.margin_pct[1]);
+
+  const mt = m.metrics || {};
+  $("heroViol").textContent = fmt(mt.qnx_violation_steps);
+  $("heroViol").style.color = mt.qnx_violation_steps ? C.critical : C["text-primary"];
+  $("heroCap").textContent = mt.qnx_violation_steps ? "✕ violation ticks" : "✔ zero violation ticks";
+  $("rawViol").textContent = `Unprotected arm: ${fmt(mt.raw_violation_steps)} violation ticks · ${fmt(mt.raw_crashes)} hard-stop crashes`;
+  $("tClamp").textContent = fmt(st.clamp_events ?? m.clamp_events);
+  $("tWd").textContent = fmt(st.watchdog_events);
+  $("tFo").textContent = fmt(st.failover_count ?? m.failover_count);
+  $("tResp").textContent = fmt(st.respawn_count);
+  $("tCrc").textContent = fmt(st.crc_rejects);
+  $("tLock").textContent = st.lockstep_checks != null ? `${fmt(st.lockstep_mismatch)} / ${fmt(st.lockstep_checks)}` : "–";
+
+  $("kChaos").textContent = `via SSH · ${tg.chaos_on ? "ON" : "OFF"}`;
+  $("btnChaos").classList.toggle("on", !!tg.chaos_on);
+  $("kEstop").textContent = `via SSH · ${tg.estop_on ? "LATCHED" : "released"}`;
+  $("btnEstop").classList.toggle("on", !!tg.estop_on);
+  const noTarget = tg.kind === "none";
+  for (const id of ["btnChaos", "btnSlay", "btnEstop", "btnRespawn", "btnResetCounters"]) $(id).disabled = noTarget;
+
+  const body = $("liveBody"); body.replaceChildren();
+  for (const j of [0, 1]) {
+    const tr = document.createElement("tr");
+    for (const v of [`J${j}`, m.qnx.q[j].toFixed(3), m.tau_ai[j].toFixed(1), m.qnx.tau[j].toFixed(1), `${m.margin_pct[j].toFixed(0)}%`]) {
+      const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+  if (m.events && m.events.length) addEvents(m.events);
+}
+
+// ---------------------------------------------------------------- actions
+async function act(path, label) {
+  const note = $("actionNote");
+  note.textContent = `${label}…`; note.classList.remove("err");
+  try {
+    const r = await fetch(path, { method: "POST" });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.ok === false) throw new Error(j.error || j.detail || r.statusText);
+    note.textContent = `${label}: ok`;
+  } catch (e) {
+    note.textContent = `${label}: ${e.message}`; note.classList.add("err");
+  }
+}
+$("btnRogue").onclick = () => act("/api/fault/rogue?duration=1.5", "rogue torque");
+$("btnFreeze").onclick = () => act("/api/fault/freeze?duration=0.25", "inference freeze");
+$("btnChaos").onclick = () => act("/api/target/chaos", "chaos_hog");
+$("btnSlay").onclick = () => act("/api/target/slay", "slay -9 safety_supervisor");
+$("btnEstop").onclick = () => act("/api/target/estop", "/dev/aegis/estop");
+$("btnRespawn").onclick = () => act("/api/target/respawn", "RESPAWN");
+$("btnResetCounters").onclick = () => act("/api/target/reset_counters", "RESET_COUNTERS");
+$("btnCorrupt").onclick = () => act("/api/fault/corrupt?count=5", "bad-CRC packets");
+$("btnSimReset").onclick = () => { trails.raw.length = 0; trails.prot.length = 0; act("/api/sim/reset", "re-home"); };
+
+// ---------------------------------------------------------------- websocket
+function connect() {
+  const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/telemetry`);
+  ws.onmessage = (ev) => { try { render(JSON.parse(ev.data)); } catch (e) { console.error(e); } };
+  ws.onclose = () => { $("linkLabel").textContent = "dashboard reconnecting"; $("dotLink").style.background = C.critical; setTimeout(connect, 1000); };
+}
+connect();
+</script>
+</body>
+</html>

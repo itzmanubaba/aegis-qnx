@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /root/aegis-qnx/host_sim/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /root/aegis-qnx/host_sim
+plugins: anyio-4.16.0
+collecting ... collected 27 items
+
+tests/test_dashboard.py::test_index_and_config PASSED                    [  3%]
+tests/test_dashboard.py::test_fault_buttons_and_websocket_stream PASSED  [  7%]
+tests/test_dashboard.py::test_target_actions_require_a_target PASSED     [ 11%]
+tests/test_mock_target.py::test_manual_respawn_via_cmd_device[0] PASSED  [ 14%]
+tests/test_mock_target.py::test_hung_primary_is_fenced_and_replaced PASSED [ 18%]
+tests/test_mock_target.py::test_respawn_ignored_while_primary_alive_and_reset_counters PASSED [ 22%]
+tests/test_mock_target.py::test_estop_latches_until_released PASSED      [ 25%]
+tests/test_mock_target.py::test_second_instance_is_refused PASSED        [ 29%]
+tests/test_mock_target.py::test_mujoco_backend_failover_zero_violations PASSED [ 33%]
+tests/test_mock_target.py::test_respawn_retries_when_new_primary_dies_immediately PASSED [ 37%]
+tests/test_plant_policy.py::test_rk4_pendulum_conserves_energy_without_damping PASSED [ 40%]
+tests/test_plant_policy.py::test_unprotected_arm_hits_hard_stop_under_rogue_torque PASSED [ 44%]
+tests/test_plant_policy.py::test_policy_tracks_reference_nominally PASSED [ 48%]
+tests/test_plant_policy.py::test_fault_injector_semantics PASSED         [ 51%]
+tests/test_plant_policy.py::test_bridge_without_target_uses_drive_brake_and_stays_safe PASSED [ 55%]
+tests/test_plant_policy.py::test_mujoco_backend_matches_model_on_joint1 PASSED [ 59%]
+tests/test_protocol_sync.py::test_wire_formats_match_c_header PASSED     [ 62%]
+tests/test_protocol_sync.py::test_constants_match PASSED                 [ 66%]
+tests/test_protocol_sync.py::test_cbf_parameters_match_python_mirror PASSED [ 70%]
+tests/test_protocol_sync.py::test_crc_cross_language_reference_vector PASSED [ 74%]
+tests/test_protocol_sync.py::test_cmd_packet_validation_rejects_corruption PASSED [ 77%]
+tests/test_protocol_sync.py::test_zero_allocation_in_1khz_loops PASSED   [ 81%]
+tests/test_protocol_sync.py::test_both_controllers_use_the_same_cbf_law PASSED [ 85%]
+tests/test_protocol_sync.py::test_no_qnx7_aps_apis PASSED                [ 88%]
+tests/test_protocol_sync.py::test_required_qnx_apis_present PASSED       [ 92%]
+tests/test_protocol_sync.py::test_no_comparative_benchmark_claims_in_user_facing_material PASSED [ 96%]
+tests/test_protocol_sync.py::test_audit_logs_report_functional_facts_not_timing_figures PASSED [100%]
+
+============================= 27 passed in 27.27s ==============================

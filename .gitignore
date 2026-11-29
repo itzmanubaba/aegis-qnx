@@ -1,0 +1,9 @@
+qnx_target/build/
+host_sim/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+*.env
+!scripts/*.env.example
+*.log

@@ -1,0 +1,37 @@
+[1/4] Cross-compiling QNX 8.0 x86_64 binaries (qcc -Vgcc_ntox86_64, -Wall -Wextra -Werror)...
+QNX_HOST=/root/qnx800/host/linux/x86_64
+QNX_TARGET=/root/qnx800/target/qnx
+MAKEFLAGS=-I/root/qnx800/target/qnx/usr/include
+[qnx_env] sourced /root/qnx800/qnxsdp-env.sh (QNX_TARGET=/root/qnx800/target/qnx)
+make: Entering directory '/root/aegis-qnx/qnx_target'
+rm -rf build
+mkdir -p build/x86_64
+qcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/aegis_resmgr.c -o build/x86_64/aegis_resmgr -lslog2 -lsocket -lm
+qcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/safety_supervisor.c -o build/x86_64/safety_supervisor -lslog2 -lsocket -lm
+qcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/shadow_controller.c -o build/x86_64/shadow_controller -lslog2 -lsocket -lm
+qcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/chaos_hog.c -o build/x86_64/chaos_hog -lslog2 -lsocket -lm
+make: Leaving directory '/root/aegis-qnx/qnx_target'
+  /root/aegis-qnx/qnx_target/build/x86_64/aegis_resmgr:      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=7cee94d8c3d7d892acc13540a2d8a658, with debug_info, not stripped
+  /root/aegis-qnx/qnx_target/build/x86_64/chaos_hog:         ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=41eca9169a5b2911ee44981badee1016, with debug_info, not stripped
+  /root/aegis-qnx/qnx_target/build/x86_64/safety_supervisor: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=11169d9d238c07dbba5ec068364b972c, with debug_info, not stripped
+  /root/aegis-qnx/qnx_target/build/x86_64/shadow_controller: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=f1b3591bbd82fa1996b7f39404a4c752, with debug_info, not stripped
+[2/4] Stopping any previous stack on the guest...
+[3/4] Deploying to root@127.0.0.1:/data/aegis ...
+  aegis_resmgr
+  safety_supervisor
+  shadow_controller
+  chaos_hog
+[4/4] Starting the QNX safety stack (timing profile: tcg, CBF latency budget 80 ms, hang fence 250 ms)...
+--- ls -l /dev/aegis
+total 0
+crw-rw-rw-  1 root root 0,   1 2026-11-29 19:55 cmd
+crw-rw-rw-  1 root root 0,   1 2026-11-29 19:55 estop
+cr--r--r--  1 root root 0,   1 2026-11-29 19:55 status
+--- pidin (AEGIS processes: priority + policy per thread)
+  946197   1 data/aegis/aegis_resmgr       10f RECEIVE        1                           
+  946197   2 data/aegis/aegis_resmgr       35f NANOSLEEP                                  
+  958486   1 data/aegis/safety_supervisor  60s RECEIVE        1                           
+  970775   1 data/aegis/shadow_controller  59f RECEIVE        1                           
+  970775   2 data/aegis/shadow_controller  20f SEM            50181cc904                  
+--- cat /dev/aegis/status
+{"platform":"QNX OS 8.0","state":"INIT","state_code":0,"active_role":"PRIMARY","ticks":6927,"last_seq":0,"estop":0,"q":[0.0000,0.0000],"dq":[0.0000,0.0000],"tau_ai":[0.000,0.000],"tau_safe":[0.000,0.000],"cbf_margin":[0.0000,0.0000],"margin_pct":[0.0,0.0],"clamp_mask":0,"clamp_events":0,"clamp_ticks":0,"watchdog_events":0,"estop_events":0,"failover_count":0,"crc_rejects":0,"limit_violations":0,"primary_pid":958486,"primary_alive":true,"primary_heartbeat_fresh":true,"shadow_pid":970775,"shadow_alive":true,"shadow_active":false,"lockstep_checks":0,"lockstep_mismatch":0,"respawn_count":0,"events":[{"id":1,"t_ms":30339,"code":1,"sev":"INFO","msg":"aegis_resmgr online: /dev/aegis/{status,estop,cmd} (client pid 946197)"},{"id":2,"t_ms":32540,"code":250,"sev":"CRITICAL","msg":"NO ACTIVE CONTROLLER: primary heartbeat lost and shadow not active"}]}
