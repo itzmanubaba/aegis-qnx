@@ -3,6 +3,7 @@ import math
 import pytest
 
 import aegis_params as P
+import aegis_proto as proto
 from bridge import PlantBridge
 from plant import HARD_STOP_EXTRA, RK4Arm, make_arm
 from policy import FaultInjector, PolicyChannel, pd_policy, reference
@@ -81,3 +82,37 @@ def test_mujoco_backend_matches_model_on_joint1():
         g1 = P.GRAVITY[1] * math.sin(q[0] + q[1])
         # capsule geoms carry 1e-4 kg each: agreement to ~0.02 % of the gravity amplitude
         assert abs(arm.data.qfrc_bias[1] - g1) < 1e-3
+
+
+class _ReplySock:
+    """Stands in for the UDP socket: queued QNX replies, sends discarded."""
+
+    def __init__(self) -> None:
+        self.queue: list[bytes] = []
+
+    def recv(self, _n: int) -> bytes:
+        if self.queue:
+            return self.queue.pop(0)
+        raise BlockingIOError
+
+    def sendto(self, *_args) -> None:
+        pass
+
+
+def _reply(seq: int) -> bytes:
+    return proto.pack_cmd_for_test(0, seq, 1, (0.0, 0.0), (0.1, 0.1), 1, 0, 0)
+
+
+def test_rehoming_never_rewinds_the_link_sequence():
+    """A reply still in flight from before "Re-home both arms" must not shadow the fresh ones."""
+    b = PlantBridge(port=5599)
+    for _ in range(300):
+        b.step()
+    seq_before = b.seq
+    b.sock = _ReplySock()
+    b.reset()
+    b.sock.queue.append(_reply(seq_before))          # in flight across the reset
+    b.step()
+    b.sock.queue.append(_reply(b.seq + 1))           # QNX echoes the next packet's seq
+    b.step()
+    assert b.reply.seq == b.seq, "fresh replies after a re-home were dropped as stale"

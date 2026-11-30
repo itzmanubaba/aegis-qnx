@@ -4,6 +4,7 @@
 - **Primary category:** Robotics & Medical
 - **Bonus prizes:** Best Use of QNX-Specific Technologies · Best Codelab / Tutorial ([`codelab/CODELAB.md`](codelab/CODELAB.md))
 - **Target:** QNX OS 8.0 (QNX SDP 8.0, `x86_64` QEMU guest) + Linux physics/dashboard host
+- **Code:** <https://github.com/manvendersingh21/aegis-qnx> · **Codelab:** [`codelab/CODELAB.md`](codelab/CODELAB.md) · **Feature map:** [`codelab/FEATURE_MAP.md`](codelab/FEATURE_MAP.md)
 
 AI robot policies (VLA, diffusion, RL) are powerful and untrustworthy at the same time. Their inference
 stalls, they occasionally emit absurd torques, and the process running them can die. **AEGIS-QNX** puts a
@@ -101,9 +102,26 @@ All four binaries build with `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror` ([build
 | Layer | Result | Evidence |
 |---|---|---|
 | `qcc` cross-build of all 4 binaries (QNX SDP 8.0, `-Wall -Wextra -Werror`) | ✅ clean | [`qcc_build.txt`](codelab/evidence/qnx/qcc_build.txt) |
-| **E2E on the QNX OS 8.0 QEMU guest**, 5 consecutive runs | ✅ **zero joint-limit violations in 5/5 runs** (closest approach to a hard limit ≈ 0.03 rad); **all 14 invariants in 4/5 runs** | [`evidence/qnx/`](codelab/evidence/qnx/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
+| **E2E on the QNX OS 8.0 QEMU guest** | ✅ **zero joint-limit violations in every run** (closest approach to a hard limit ≈ 0.03 rad). Original build: all 14 invariants in 4/5 runs. Current build: see `repeatability.txt` | [`evidence/qnx/`](codelab/evidence/qnx/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
+| **TLA+ model of the failover protocol** (TLC, up to 3 faults per behaviour) | ✅ no split brain, no handover to a fenced process, arm never left undriven, eventual handback; both negative controls fail as they must | [`formal/`](formal/), [`tlc.txt`](codelab/evidence/formal/tlc.txt) |
+| Project lint: 8 rules, each a past defect, self-tested on known-bad samples, plus `shellcheck` | ✅ 0 findings | [`scripts/aegis_lint.py`](scripts/aegis_lint.py), [`lint.txt`](codelab/evidence/host/lint.txt) |
+| 3-minute demo take on the TCG guest (`make demo-video`), judged by the same invariants as the verifier | ⚠️ **draft**: zero joint-limit violations and zero lockstep mismatches; **rejected** by the gate because an emulator stall over 250 ms triggered a hang fence and drive fallback | [`demo_run.json`](codelab/evidence/demo/demo_run.json) |
 | CBF law, latency envelope, CRC32, wire layout, device semantics, seqlock (C, gcc) | ✅ 96/96 checks, including 1,800 closed-loop trials plus a stale-data envelope with a negative control | [`c_build_and_tests.txt`](codelab/evidence/host/c_build_and_tests.txt) |
-| Python: C/Python sync, static guards, plant, dashboard API, Linux-mock integration (incl. MuJoCo) | ✅ 27/27 | [`pytest.txt`](codelab/evidence/host/pytest.txt) |
+| Python: C/Python sync, static guards, lint gate, feature map, plant, dashboard API, Linux-mock integration (incl. MuJoCo) | ✅ 36/36, no skips | [`pytest.txt`](codelab/evidence/host/pytest.txt) |
+
+**Found by the model, not by testing.** TLC found that the shadow could hand the control port back to the primary it
+had just fenced with `SIGKILL`. Until it is reaped, that process still looks alive and its heartbeat can look fresh. That
+isn't split brain, because the exclusive bind still holds, but the arm would be undriven until the handover timeout. It's
+fixed in [`shadow_controller.c`](qnx_target/src/shadow_controller.c), and the pre-fix logic is kept as a model
+configuration that must fail. See [Codelab Step 10](codelab/CODELAB.md#step-10-turn-every-bug-into-a-check).
+
+**Demo take.** A 15 s verifier run usually fits between emulator stalls; a 3-minute take doesn't. Every take kept the
+protected arm inside its limits with zero lockstep mismatches, but each also caught at least one guest stall over the 250 ms
+hang fence. The shadow then correctly fenced and replaced the primary, and the drive braked locally for a moment. The take
+gate counts that as a failure, and the fence threshold was not loosened to get a pass. Recording on KVM or real hardware
+should give a clean take. Chasing these takes also found two host-side bugs, both fixed with regression tests: re-homing
+rewound the UDP sequence number, so fresh replies were dropped as stale, and the demo's own gate checked a hand-picked
+subset of the invariants instead of the verifier's list.
 
 The one QNX run that missed 14/14 is explained in `repeatability.txt`. A single emulator stall exceeded the drive's
 100 ms command timeout, the simulated drive braked locally for 4 ticks, and the arm stayed inside its limits.
@@ -130,6 +148,7 @@ make setup                               # Python venv for the host side
 ./scripts/deploy_and_run.sh              # qcc cross-build (-Werror), deploy over ssh, start the stack
 ./scripts/verify_e2e.sh                  # functional-safety E2E (exit 0 = all invariants hold)
 make qnx-demo                            # dashboard -> http://127.0.0.1:8080
+make demo-video                          # record the storyboard -> demo/out/aegis_qnx_demo.webm (+ verdict JSON)
 ```
 Ports are configurable when another VM already uses 2222/5555, e.g.
 `QNX_SSH_PORT=2223 QNX_HOST_UDP_PORT=5575 ./scripts/bootstrap_qnx_qemu.sh`. Every other script picks them up.
@@ -139,9 +158,10 @@ The same controller sources build on Linux against a small **test-only** QNX API
 ([`qnx_target/compat/linux_qnx_shim.h`](qnx_target/compat/linux_qnx_shim.h)). It is labeled as a mock everywhere
 and is never presented as QNX evidence.
 ```bash
-make setup && make test                  # 96 C checks + 27 Python tests
+make setup && make test                  # 96 C checks + 36 Python tests
 ./scripts/verify_e2e.sh --mock           # the same E2E scenario against the mock stack
 make mock-demo                           # dashboard against the mock stack
+make check                               # everything CI runs: lint, tests, mock E2E, TLA+ model check
 ```
 
 ## Repository layout
@@ -157,7 +177,11 @@ qnx_target/compat/               QNX headers on QNX; test-only Linux shim elsewh
 qnx_target/linux_mock/           test-only Linux stand-in for the resource manager
 qnx_target/tests/                C unit, closed-loop and latency-envelope tests (gcc)
 host_sim/                        plant (RK4/MuJoCo), policy + faults, bridge, FastAPI dashboard, tests
-scripts/                         bootstrap, VM control, deploy, E2E verification
+scripts/                         bootstrap, VM control, deploy, E2E verification, aegis_lint.py
+formal/                          TLA+ model of the failover protocol + TLC configs (check.sh)
+demo/                            demo recorder (Playwright), director page, narration script
+codelab/                         codelab, feature map, real evidence from QNX and the host
+.github/workflows/ci.yml         lint, C + Python tests, mock E2E, TLC on every push
 codelab/                         step-by-step tutorial, screenshots, captured evidence (qnx/, host/, mock/)
 ```
 

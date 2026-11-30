@@ -1,0 +1,3 @@
+PASS  shipped: all invariants and liveness properties hold (50686 distinct states found)
+PASS  reuseaddr: TLC finds the expected counterexample (Invariant NoSplitBrain is violated)
+PASS  prefix: TLC finds the expected counterexample (Invariant NeverHandOverToFenced is violated)

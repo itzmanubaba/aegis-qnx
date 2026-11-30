@@ -407,8 +407,9 @@ int main(int argc, char **argv) {
             sem_post(&g_respawn_sem);            /* async-signal-safe, no allocation */
         }
 
-        /* Handover: a fresh primary is alive, heart-beating and asking for the port. */
-        if (AEGIS_LOAD(shm->handover_req) && aegis_pid_alive(AEGIS_LOAD(shm->primary_pid))) {
+        /* Handover: a fresh primary is alive, heart-beating and asking for the port.
+         * Never to the pid we fenced: until it is reaped it still looks alive and fresh. */
+        if (AEGIS_LOAD(shm->handover_req) && cur_ppid != fenced_pid && aegis_pid_alive(cur_ppid)) {
             const uint64_t nhb = AEGIS_LOAD(shm->primary_hb_ns);
             if (nhb && now >= nhb && now - nhb <= PRIMARY_STALE_NS) {
                 aegis_ctrl_release(&ctrl);

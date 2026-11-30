@@ -36,9 +36,13 @@ QNX_BIN_DIR="${QNX_BIN_DIR:-/data/aegis}"
 export QNX_SSH_HOST QNX_SSH_PORT QNX_SSH_USER QNX_SSH_KEY QNX_VM_DIR QNX_BIN_DIR QNX_HOST_UDP_PORT
 export AEGIS_TIMING_PROFILE AEGIS_HANG_MS AEGIS_DRIVE_TIMEOUT_MS AEGIS_LATENCY_MS
 
+# One authenticated channel shared by every command (and by host_sim/target.py): each fresh
+# key exchange is slow on an emulated guest, and abandoned handshakes pile up as pre-auth
+# sshd children that starve the guest's sshd.
 AEGIS_SSH_OPTS=(-i "$QNX_SSH_KEY" -p "$QNX_SSH_PORT"
   -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR
-  -o ConnectTimeout=5 -o ServerAliveInterval=5)
+  -o ConnectTimeout=20 -o ServerAliveInterval=5
+  -o ControlMaster=auto -o "ControlPath=$HOME/.ssh/aegis-cm-$QNX_SSH_PORT" -o ControlPersist=600)
 
 aegis_find_sdp() {
   local c

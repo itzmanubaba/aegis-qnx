@@ -11,4 +11,11 @@ run 5: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest appro
 Joint-limit safety (zero violations on the protected arm): 5/5 runs.
 All 14 invariants: 4/5 runs. In run 3 one TCG emulator stall exceeded the 100 ms drive
 command timeout; the simulated drive braked locally for 4 plant ticks (8 ms) and the arm
-stayed inside its limits. The files in this directory are from run 5.
+stayed inside its limits.
+
+Current build (2026-11-29): shadow fix from the TLA+ model (never hand over to a fenced pid)
+and one shared SSH ControlMaster channel for all guest commands:
+
+run 6: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0296 rad | drive_fallback_ticks=0
+
+The other files in this directory are from run 6.

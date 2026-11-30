@@ -16,6 +16,8 @@ import subprocess
 import time
 from pathlib import Path
 
+from aegis_proto import CTRL_PORT
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -26,6 +28,7 @@ class TargetError(RuntimeError):
 class BaseTarget:
     kind = "base"
     label = "target"
+    udp_port = CTRL_PORT
 
     def __init__(self) -> None:
         self.chaos_on = False

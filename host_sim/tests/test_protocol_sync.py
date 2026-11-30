@@ -170,7 +170,9 @@ COMPARATIVE = re.compile(r"(faster|slower|quicker|better)\s+than\s+(linux|window
 
 
 def test_no_comparative_benchmark_claims_in_user_facing_material():
-    files = [ROOT / "README.md", ROOT / "codelab" / "CODELAB.md", ROOT / "host_sim" / "static" / "index.html"]
+    files = [ROOT / "README.md", ROOT / "codelab" / "CODELAB.md", ROOT / "codelab" / "FEATURE_MAP.md",
+             ROOT / "host_sim" / "static" / "index.html", ROOT / "demo" / "director.html",
+             ROOT / "demo" / "record_demo.py", ROOT / "demo" / "NARRATION.md"]
     for f in files:
         if f.exists():
             hit = COMPARATIVE.search(f.read_text())

@@ -31,6 +31,8 @@ and process kills, and watch the protected arm stay inside its limits while an u
 - A lock-free seqlock in `/dev/shmem`, zero-allocation hot paths, and `slog2` audit trails
 - Safe process failover: liveness, fencing, an exclusive "right to drive" lock, handover, and the real bugs that break naive versions
 - Why a safety filter needs an explicit **latency budget**, and how to prove one
+- Turning every bug into a deterministic check: project lint rules with self-tests, and a **TLA+ model** of the
+  failover protocol that found a real handover bug
 
 ## Prerequisites
 
@@ -79,7 +81,7 @@ Real output from `make test` on the development host, excerpted (full log: [`evi
 60 checks passed, 0 failed
 [seqlock] 2M concurrent reads vs. a free-running (worst-case) writer
 36 checks passed, 0 failed
-============================= 27 passed in 27.27s ==============================
+======================== 36 passed, 1 warning in 27.45s ========================
 ```
 
 > **How can C written for QNX run under gcc on Linux?** `qnx_target/compat/aegis_os.h` includes the real QNX headers when
@@ -348,6 +350,11 @@ priority of the client it serves. The shadow's respawn worker sits in `REPLY`, i
 6. **An equal-priority storm starves your shell.** `chaos_hog` runs at prio 10, the same as `sshd` and the console shell. On
    an emulated guest an unbounded storm made SSH unusable, which is exactly what priorities promise. Storms are now bounded
    (`chaos_hog 4 10 <seconds>`), and the escape hatch on the console is `on -p 30 slay -f chaos_hog`.
+7. **Never hand control back to the process you fenced.** Found by the TLA+ model in Step 10, not by testing. The shadow
+   `SIGKILL`s a stalled primary and promotes itself, but until the fenced process is reaped it still answers `kill(pid, 0)`,
+   its last heartbeat can still look fresh, and its old `handover_req` is still set. The handover check accepted all three
+   and released :5555 to a dying process, leaving the arm undriven until the handover timeout. The fix is one condition in
+   [`shadow_controller.c`](../qnx_target/src/shadow_controller.c): `cur_ppid != fenced_pid`.
 
 ### Try it
 
@@ -407,7 +414,7 @@ make mock-demo         # against the Linux mock target
 The scenario: 5 corrupted packets → rogue spike → **`slay -9 safety_supervisor` during the spike** → 3 s holdover and respawn →
 250 ms freeze → ESTOP → `chaos_hog` storm with a second rogue spike.
 
-Real output on the QNX OS 8.0 guest (run 5; progress lines thinned; full log:
+Real output on the QNX OS 8.0 guest (run 6, current build; progress lines thinned; full log:
 [`evidence/qnx/verify_e2e_full.txt`](evidence/qnx/verify_e2e_full.txt)):
 
 ```
@@ -418,27 +425,28 @@ Real output on the QNX OS 8.0 guest (run 5; progress lines thinned; full log:
   timing profile: tcg (CBF latency budget 80 ms, shadow hang fence 250 ms, drive timeout 100 ms)
 [5] Physics scenario: CRC faults, rogue torque + slay -9 failover, respawn, freeze, estop, chaos_hog
   >> t= 3.00s slay: slay -9 safety_supervisor: 1 process(es) signalled
-t=  4.01s state=FAILOVER    role=SHADOW  QNX q=(+2.15,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
-t=  9.02s state=ESTOP       role=PRIMARY QNX q=(+0.05,+0.75) viol=0 | RAW q=(-0.27,+0.53) viol=0 margin%=(98,62)
-  >> t=10.51s chaos: chaos_hog started: 4 threads SCHED_RR prio 10 for 2 s
-t= 12.02s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.08,+1.87) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(2,3)
+t=  4.00s state=FAILOVER    role=SHADOW  QNX q=(+2.15,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+t=  9.01s state=ESTOP       role=PRIMARY QNX q=(-0.02,+0.72) viol=0 | RAW q=(-0.25,+0.55) viol=0 margin%=(99,63)
+  >> t=10.50s chaos: chaos_hog started: 4 threads SCHED_RR prio 10 for 2 s
+t= 12.01s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.07,+1.86) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(3,3)
 === AEGIS-QNX functional safety invariants ===
   [PASS] QNX-protected arm: zero joint-limit violations  (violation steps=0, closest approach to hard limit=0.0296 rad)
   [PASS] QNX (primary or shadow) always in control: drive fallback never used  (drive_fallback_ticks=0)
-  [PASS] Unprotected baseline arm DID violate limits (fault is real)  (raw violation steps=2192, hard-stop crashes=14)
+  [PASS] Unprotected baseline arm DID violate limits (fault is real)  (raw violation steps=2193, hard-stop crashes=14)
   [PASS] N+1 failover: SHADOW drove the arm after slay -9  (... failover transitions=1)
   [PASS] Clean respawn: PRIMARY back in control after holdover  (handbacks=1, final role=PRIMARY)
-  [PASS] Respawned primary is a new process  (primary pid 3039252 -> 3608596)
-  [PASS] Shadow lockstep cross-check: zero mismatches  (checks=132593, mismatches=0)
+  [PASS] Respawned primary is a new process  (primary pid 7467030 -> 8228884)
+  [PASS] Shadow lockstep cross-check: zero mismatches  (checks=11558, mismatches=0)
   [PASS] Corrupted packets rejected by CRC32 validation  (sent=5, target crc_rejects=5)
   ...
 === ALL INVARIANTS HOLD (14/14) ===
 === AEGIS-QNX E2E VERIFICATION PASSED (qnx) -- evidence in codelab/evidence/qnx ===
 ```
 
-**Repeatability** (same deployment, 5 consecutive runs: [`evidence/qnx/repeatability.txt`](evidence/qnx/repeatability.txt)):
-zero joint-limit violations in **5/5** runs, and all 14 invariants in **4/5**. In the other run, one emulator stall exceeded
-the drive's 100 ms command timeout, the simulated drive braked locally for 4 ticks, and the arm stayed inside its limits.
+**Repeatability** ([`evidence/qnx/repeatability.txt`](evidence/qnx/repeatability.txt)): zero joint-limit violations in
+every QNX run. On the original build, all 14 invariants held in 4 of 5 consecutive runs. In the other run, one emulator stall
+exceeded the drive's 100 ms command timeout, the simulated drive braked locally for 4 ticks, and the arm stayed inside its
+limits. The current build (fenced-handover fix, shared SSH channel) is listed separately in the same file.
 
 ### Timing profiles
 
@@ -454,6 +462,88 @@ vCPUs. A one-vCPU guest avoided them but saturated the single emulated core with
 with the `tcg` profile is the configuration verified above. The drive timeout is held at or below the 100 ms of command holds
 that the 80 ms CBF budget is verified for.
 
+## Step 10: Turn every bug into a check
+
+A rule written in prose ("remember to include `iofunc.h` first") is forgotten by the next person or the next agent. Each
+defect found while building AEGIS-QNX became a deterministic check, ordered from cheapest to most expensive:
+
+| Layer | Tool | What it stops |
+|---|---|---|
+| Wire format and sync | [`test_protocol_sync.py`](../host_sim/tests/test_protocol_sync.py) | C/Python struct drift, allocation in the 1 kHz loops, APS APIs, benchmark claims |
+| Project lint | [`scripts/aegis_lint.py`](../scripts/aegis_lint.py) | 8 rules, one per past defect (below), plus `shellcheck` |
+| Feature map | [`FEATURE_MAP.md`](FEATURE_MAP.md) + [`test_feature_map.py`](../host_sim/tests/test_feature_map.py) | a dashboard control without a route, an invariant, or documentation |
+| Protocol model | [`formal/AegisFailover.tla`](../formal/AegisFailover.tla) | split brain, handover to a fenced process, a permanently undriven arm |
+| Runtime | `verify_e2e.sh` on QNX, `make demo-video` | anything the layers above can't see |
+
+```bash
+make lint      # self-test (every rule fires on a known-bad sample), then the repository
+make formal    # TLC: the shipped protocol must pass; two negative controls must fail
+make check     # everything CI runs (.github/workflows/ci.yml)
+```
+
+Each lint rule names the root cause in its message, so the fix is obvious from the error:
+
+| Rule | Past defect it prevents |
+|---|---|
+| `include-order` | `<sys/dispatch.h>` before `<sys/iofunc.h>` breaks every `io_*` handler under `qcc` only |
+| `exclusive-ctrl-port` | `SO_REUSEADDR` lets two controllers bind :5555; missing `FD_CLOEXEC` leaks it into `posix_spawn` |
+| `no-pkill-exact` | `pkill -x safety_supervisor` never matches: Linux truncates `comm` to 15 characters |
+| `tcg-cpu-model` | `-cpu max` without `-avx2` crashes `sshd` under TCG; a non-IDE disk doesn't boot the image |
+| `no-excuse-comments` | `TODO`/`HACK`/"workaround" comments instead of a root-cause fix |
+| `ctrl-port-literal` | `5555` hard-coded outside `protocol.h` / `aegis_proto.CTRL_PORT` |
+| `remote-background-redirects` | `cmd &` over SSH without `</dev/null >log 2>&1` hangs `deploy_and_run.sh` |
+| `shared-ssh-channel` | raw `ssh` calls: abandoned key exchanges pile up as pre-auth `sshd` children and starve the guest |
+
+The TLA+ model has one action per loop iteration of `safety_supervisor.c` and `shadow_controller.c`. It covers `slay -9`,
+hangs, emulator stalls, slow reaping of `SIGKILL`ed processes and failed respawns, with up to three faults per behaviour.
+Real output:
+
+```
+$ make formal
+PASS  shipped: all invariants and liveness properties hold (50686 distinct states found)
+PASS  reuseaddr: TLC finds the expected counterexample (Invariant NoSplitBrain is violated)
+PASS  prefix: TLC finds the expected counterexample (Invariant NeverHandOverToFenced is violated)
+```
+
+- **`shipped`** proves the following:
+  - `NoSplitBrain`: at most one controller drives at any instant.
+  - `DriverHoldsPort`: whoever drives holds the exclusive port.
+  - `NeverHandOverToFenced`: control never goes back to a fenced process.
+  - `AlwaysEventuallyDriven`: the arm is never left undriven for good.
+  - `EventuallyPrimaryForGood`: once faults stop, a clean primary ends up in control.
+- **`reuseaddr`** shows why bug 3 matters. With a non-exclusive bind, TLC finds a five-step trace in which the shadow and a
+  dying primary drive at once.
+- **`prefix`** is the pre-fix shadow from bug 7. It must fail, so the model is shown to catch the bug it found.
+
+One timing assumption is explicit in the model: the shadow's respawn back-off (`RESPAWN_RETRY_NS`, 1 s) outlasts `SIGKILL`
+delivery.
+
+## Step 11: Record the demo
+
+```bash
+make demo-video     # live QNX guest -> demo/out/aegis_qnx_demo.webm + demo/out/demo_run.json
+```
+
+[`demo/record_demo.py`](../demo/record_demo.py) drives [`demo/director.html`](../demo/director.html): the live dashboard,
+a terminal of real commands run on the QNX guest, and captions that follow the storyboard. Each beat waits for an observed
+state (WATCHDOG seen, role `SHADOW`, role `PRIMARY` again) instead of a fixed delay. The take ends with a verdict in
+`demo_run.json`, and the script exits non-zero if any functional-safety invariant failed. A take that shows a violation is
+rejected rather than published. [`demo/NARRATION.md`](../demo/NARRATION.md) is the voice-over script, timed to the take.
+
+The verdict uses `plant_bridge.check()`, the same invariant list `verify_e2e.sh` asserts, rather than a copy. The first
+version of the recorder checked a hand-picked subset and passed a take with drive fallbacks. A sampler also timestamps every
+drive-fallback tick, so a rejected take says *when* it failed. That is how the re-home bug below was found.
+
+What happened on the TCG development host ([`evidence/demo/demo_run.json`](evidence/demo/demo_run.json)):
+
+- **Every take passed the safety checks.** Zero joint-limit violations, zero lockstep mismatches, a clean `slay -9` failover
+  and a clean respawn.
+- **Every take was still rejected.** An emulator stall over 250 ms caused a hang fence plus a short drive fallback. The
+  threshold stays where it is; record on KVM or hardware.
+- **Bug found: re-homing rewound the link.** `Re-home both arms` reset the UDP sequence number to 0, so a reply still in
+  flight with the old, higher number made every fresh reply look stale. The fix: the sequence number belongs to the link,
+  not the simulation (`test_rehoming_never_rewinds_the_link_sequence` fails on the old code).
+
 ---
 
 ## Troubleshooting
@@ -465,6 +555,7 @@ that the 80 ms CBF budget is verified for.
 | `Could not set up host forwarding rule` | Another VM uses the port: `QNX_SSH_PORT=2223 QNX_HOST_UDP_PORT=5575 ./scripts/bootstrap_qnx_qemu.sh` |
 | `Failed to get "write" lock` | The previous QEMU is still exiting: use `./scripts/qnx_vm.sh stop` (waits on the pidfile) |
 | SSH `Connection timed out during banner exchange` | A storm at prio 10 is starving `sshd`. On the console: `on -p 30 slay -f chaos_hog` |
+| SSH `Connection closed by 127.0.0.1` and many `sshd` in `pidin` | Abandoned key exchanges piled up. Kill the pre-auth `sshd` children on the console; the shipped `qnx_ssh` reuses one ControlMaster channel so this can't recur |
 | `deploy_and_run.sh` never returns | Use the shipped script: each binary is backgrounded on its own (`cd x && cmd &` would keep the SSH channel open) |
 | `refusing to start: safety_supervisor pid N is active` | Expected: only one live primary/shadow may exist |
 | Verify step 3 sees `SHADOW` | The stack is mid-holdover after a failover; the verifier waits up to 15 s for `PRIMARY` |

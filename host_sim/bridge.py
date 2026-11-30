@@ -59,7 +59,9 @@ class PlantBridge:
             self.pol_r = PolicyChannel()
             self.faults = FaultInjector()
             self.n = 0
-            self.seq = 0
+            # The sequence number belongs to the UDP link, not the simulation: rewinding it on a
+            # re-home would make every fresh reply look older than one still in flight.
+            self.seq = getattr(self, "seq", 0)
             self.sim_t = 0.0
             self.tau_ai = (0.0, 0.0)
             self.tau_raw = (0.0, 0.0)

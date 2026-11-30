@@ -29,6 +29,7 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect  # no
 from fastapi.responses import FileResponse, JSONResponse  # noqa: E402
 
 import aegis_params as P  # noqa: E402
+from aegis_proto import CTRL_PORT  # noqa: E402
 from bridge import PlantBridge  # noqa: E402
 from target import BaseTarget, MockLocalTarget, TargetError, make_target  # noqa: E402
 
@@ -48,7 +49,7 @@ class AppState:
             self.target = make_target(target_kind, holdover_ms=holdover_ms)
         self.start_mock = start_mock and isinstance(self.target, MockLocalTarget)
         if port is None:
-            port = getattr(self.target, "udp_port", 5555)
+            port = self.target.udp_port if self.target else CTRL_PORT
         self.bridge = PlantBridge(host, port, backend=backend, drive_timeout_s=drive_timeout_ms / 1000.0)
         self.target_status: dict = {}
         self.target_error: str | None = None
@@ -257,7 +258,7 @@ def build_from_env() -> FastAPI:
         start_mock=os.environ.get("AEGIS_START_MOCK", "0") == "1",
         holdover_ms=int(os.environ.get("AEGIS_HOLDOVER_MS", "3000")),
         host=os.environ.get("AEGIS_PLANT_HOST", "127.0.0.1"),
-        port=int(os.environ.get("AEGIS_PLANT_PORT", "5555")),
+        port=int(os.environ.get("AEGIS_PLANT_PORT", CTRL_PORT)),
     ))
 
 

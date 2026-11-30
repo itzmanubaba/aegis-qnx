@@ -1,0 +1,4 @@
+python3 scripts/aegis_lint.py --self-test
+aegis_lint self-test: 8/8 rules fire on their bad sample
+python3 scripts/aegis_lint.py
+aegis_lint: 0 finding(s), 8 rules + shellcheck

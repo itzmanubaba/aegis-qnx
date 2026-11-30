@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from aegis_proto import CTRL_PORT  # noqa: E402
 from bridge import PlantBridge  # noqa: E402
 from target import MockLocalTarget, TargetError, make_target  # noqa: E402
 
@@ -53,7 +54,7 @@ def run(args) -> dict:
             target.start_stack()
         target.warmup()
     if args.port is None:
-        args.port = getattr(target, "udp_port", 5555)
+        args.port = target.udp_port if target else CTRL_PORT
     bridge = PlantBridge(args.host, args.port, backend=args.backend,
                          drive_timeout_s=args.drive_timeout_ms / 1000.0)
     print(f"[plant_bridge] target={args.target} udp={args.host}:{args.port} "

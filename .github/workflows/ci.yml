@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host:
+    name: lint, unit tests, mock E2E, TLA+ model check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install shellcheck
+        run: sudo apt-get update -q && sudo apt-get install -y -q shellcheck
+      - name: Python environment
+        run: make setup
+      - name: Project lint (scripts/aegis_lint.py --self-test, then the repository)
+        run: make lint
+      - name: C unit tests + pytest (no skips allowed)
+        run: |
+          make -C qnx_target host test
+          cd host_sim && .venv/bin/python -m pytest -q -rs tests | tee ../pytest.log
+          ! grep -q SKIPPED ../pytest.log
+      - name: Mock end-to-end verifier
+        run: make verify-mock
+      - name: TLA+ model check of the failover protocol
+        run: make formal

@@ -34,7 +34,7 @@ gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompa
 [dev] estop / cmd parsing
 [dev] status JSON + audit monitor transitions
 [seqlock] 2M concurrent reads vs. a free-running (worst-case) writer
-  consistent=411596 torn=0 busy(retry-limit)=1588404
+  consistent=634484 torn=0 busy(retry-limit)=1365516
 
 36 checks passed, 0 failed
 make: Leaving directory '/root/aegis-qnx/qnx_target'
