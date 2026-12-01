@@ -5,7 +5,7 @@
  *   primary's snapshot and re-evaluates the *same* CBF law (cbf_filter.h) on the
  *   same inputs ("lockstep" cross-check; mismatches must stay 0).
  * FAILOVER: primary heartbeat stale > 5 ms AND primary pid gone (slay -9) -- or
- *   stale > 50 ms while alive (hung: fenced with SIGKILL first) -> adopt the last
+ *   stale > hang_ms (-T, default 50) while alive (hung: fenced with SIGKILL first) -> adopt the last
  *   snapshot, bind UDP :5555 and run the full CBF control step with identical
  *   counters/peer: zero-bump. Logged as SLOG2_CRITICAL.
  * RESPAWN: after a configurable holdover (-H ms, 0 = manual only) or on
@@ -42,7 +42,6 @@ extern char **environ;
 #define SHADOW_PRIO_DEFAULT     59
 #define RESPAWN_WORKER_PRIO     20
 #define PRIMARY_STALE_NS        5000000ULL     /* 5 ms: heartbeat considered missing  */
-#define HANG_MS_DEFAULT         50u            /* alive but heartbeat stale -> fence  */
 #define HOLDOVER_MS_DEFAULT     3000u
 #define RESPAWN_RETRY_NS        1000000000ULL
 #define MAX_PRIMARY_ARGS        16
@@ -142,7 +141,7 @@ static void usage(const char *argv0) {
             "  -H ms   auto-respawn a clean primary after ms of holdover (default %u, 0 = manual)\n"
             "  -T ms   fence a live primary whose heartbeat is stale this long (default %u;\n"
             "          also the handover deadline). Raise it only for emulated targets.\n",
-            argv0, HOLDOVER_MS_DEFAULT, HANG_MS_DEFAULT);
+            argv0, HOLDOVER_MS_DEFAULT, AEGIS_HANG_MS_DEFAULT);
 }
 
 int main(int argc, char **argv) {
@@ -153,7 +152,7 @@ int main(int argc, char **argv) {
     unsigned holdover_ms = HOLDOVER_MS_DEFAULT;
     const char *primary_path = NULL;
     int opt;
-    unsigned hang_ms = HANG_MS_DEFAULT;
+    unsigned hang_ms = AEGIS_HANG_MS_DEFAULT;
     unsigned latency_ms = 0;
     while ((opt = getopt(argc, argv, "p:c:H:P:T:L:h")) != -1) {
         switch (opt) {
@@ -168,9 +167,7 @@ int main(int argc, char **argv) {
     }
 
     /* ---------------- cold path ---------------- */
-    if (hang_ms < 10u) {
-        hang_ms = 10u;
-    }
+    hang_ms = aegis_hang_ms_sane(hang_ms);
     const uint64_t hang_ns = (uint64_t)hang_ms * 1000000ULL;
     char self_dir[PATH_MAX];
     snprintf(self_dir, sizeof(self_dir), "%s", argv[0]);
@@ -306,6 +303,9 @@ int main(int argc, char **argv) {
 
         if (!active) {
             const char *reason = NULL;
+            /* The trigger that actually fired, for the PRIMARY LOST log line. */
+            const char *trigger = "heartbeat stale >";
+            unsigned trigger_ms = (unsigned)(PRIMARY_STALE_NS / 1000000ULL);
             int alive = 0;
             if (handover_ns) {
                 /* A heart-beating primary that never takes the port must not leave the arm undriven. */
@@ -318,6 +318,8 @@ int main(int argc, char **argv) {
                         fenced_pid = ppid;
                     }
                     reason = "handover timeout";
+                    trigger = "no UDP takeover within";
+                    trigger_ms = hang_ms;
                     slog2f(g_log, AEGIS_EV_FENCE_KILL, SLOG2_CRITICAL,
                            "HANDOVER TIMEOUT: primary pid=%d did not take UDP :%u within %u ms: fenced, shadow resumes",
                            (int)ppid, AEGIS_UDP_CTRL_PORT, hang_ms);
@@ -344,6 +346,9 @@ int main(int argc, char **argv) {
                            hang_ms);
                 }
                 reason = alive ? "hung" : "gone";
+                if (alive) {
+                    trigger_ms = hang_ms;       /* fenced: the hang threshold fired, not the 5 ms one */
+                }
             }
             handover_ns = 0;
 
@@ -361,9 +366,9 @@ int main(int argc, char **argv) {
             bind_logged = 0;
             g_spawn_failed = 0;
             slog2f(g_log, AEGIS_EV_FAILOVER, SLOG2_CRITICAL,
-                   "PRIMARY LOST (pid=%d %s, heartbeat stale > %u ms): N+1 shadow pid=%d PROMOTED, "
+                   "PRIMARY LOST (pid=%d %s, %s %u ms): N+1 shadow pid=%d PROMOTED, "
                    "failover #%u, CBF law unchanged, q=(%.3f,%.3f)",
-                   (int)ppid, reason, (unsigned)(PRIMARY_STALE_NS / 1000000ULL),
+                   (int)ppid, reason, trigger, trigger_ms,
                    (int)my_pid, ctrl.snap.failover_count, (double)last.q[0], (double)last.q[1]);
         }
 

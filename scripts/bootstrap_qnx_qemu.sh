@@ -45,8 +45,11 @@ else
   mkdir -p "$QNX_VM_DIR"
   pushd "$QNX_VM_DIR" >/dev/null
   # NOTE: pass an absolute key path; mkqnximage does not expand '~' after '='.
+  # --usb=no: AEGIS uses no USB. With the default (yes) io-usb-otg runs and io-sock loads
+  # -m usb, which on this QEMU machine retries "iousb0: IOUSB rw connect failed" about once
+  # a second for the life of the guest: steady background work and slog2 noise.
   # shellcheck disable=SC2086
-  mkqnximage --type=qemu --arch=x86_64 --ssh-ident="${QNX_SSH_KEY}.pub" ${MKQNXIMAGE_EXTRA:-} --build
+  mkqnximage --type=qemu --arch=x86_64 --usb=no --ssh-ident="${QNX_SSH_KEY}.pub" ${MKQNXIMAGE_EXTRA:-} --build
 
   echo "[4/6] Applying QNX 8.0 sshd-auth buildfile fix..."
   mkdir -p local/snippets

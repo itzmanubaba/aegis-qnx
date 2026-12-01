@@ -212,15 +212,24 @@ static int attach_node(dispatch_t *dpp, resmgr_attr_t *rattr, resmgr_connect_fun
 
 int main(int argc, char **argv) {
     int reset = 0;
+    unsigned hang_ms = AEGIS_HANG_MS_DEFAULT;
     int opt;
-    while ((opt = getopt(argc, argv, "rh")) != -1) {
+    while ((opt = getopt(argc, argv, "rT:h")) != -1) {
         if (opt == 'r') {
             reset = 1;
+        } else if (opt == 'T') {
+            hang_ms = (unsigned)strtoul(optarg, NULL, 10);
         } else {
-            fprintf(stderr, "usage: %s [-r]\n", argv[0]);
+            fprintf(stderr, "usage: %s [-r] [-T hang_ms]\n"
+                            "  -r          reset the shared state\n"
+                            "  -T ms       NO ACTIVE CONTROLLER after a heartbeat gap > ms (default %u;\n"
+                            "              pass the same value as shadow_controller -T)\n",
+                    argv[0], AEGIS_HANG_MS_DEFAULT);
             return EXIT_FAILURE;
         }
     }
+    hang_ms = aegis_hang_ms_sane(hang_ms);
+    aegis_audit_set_hang_ms(&g_audit, hang_ms);
 
     slog2_buffer_set_config_t slog_cfg;
     memset(&slog_cfg, 0, sizeof(slog_cfg));
@@ -294,8 +303,9 @@ int main(int argc, char **argv) {
     pthread_mutex_lock(&g_lock);
     audit_locked(AEGIS_EV_START, SLOG2_INFO, "aegis_resmgr online: /dev/aegis/{status,estop,cmd}", (int)getpid());
     pthread_mutex_unlock(&g_lock);
-    printf("[aegis_resmgr] pid=%d %s prio=%d mounted /dev/aegis/status /dev/aegis/estop /dev/aegis/cmd\n",
-           (int)getpid(), aegis_policy_name(rt.policy), rt.priority);
+    printf("[aegis_resmgr] pid=%d %s prio=%d mounted /dev/aegis/status /dev/aegis/estop /dev/aegis/cmd"
+           " (no-controller threshold %u ms)\n",
+           (int)getpid(), aegis_policy_name(rt.policy), rt.priority, hang_ms);
     fflush(stdout);
 
     dispatch_context_t *ctp = dispatch_context_alloc(dpp);

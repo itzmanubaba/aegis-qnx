@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "aegis_dev.h"
 #include "protocol.h"
@@ -129,6 +130,59 @@ static void test_status_and_audit(void) {
 }
 
 /* ---------------- seqlock stress: concurrent writer never produces torn reads ---------------- */
+/* Count NO ACTIVE CONTROLLER events in one audit poll. */
+static int no_ctrl_events(aegis_shared_state_t *shm, aegis_audit_prev_t *prev, aegis_event_ring_t *ring,
+                          uint64_t now) {
+    const aegis_event_t *fresh[AEGIS_AUDIT_MAX_NEW];
+    int n = aegis_audit_poll(shm, prev, ring, now, fresh), c = 0;
+    for (int i = 0; i < n; ++i) {
+        c += fresh[i]->code == AEGIS_EV_NO_CONTROLLER && fresh[i]->severity == SLOG2_CRITICAL;
+    }
+    return c;
+}
+
+/* One primary heartbeat gap of gap_ms, shadow in standby; returns NO ACTIVE CONTROLLER events. */
+static int gap_alarms(unsigned hang_ms, int configure, uint64_t gap_ms) {
+    static aegis_shared_state_t shm;
+    static aegis_event_ring_t ring;
+    aegis_audit_prev_t prev;
+    memset(&shm, 0, sizeof(shm));
+    memset(&ring, 0, sizeof(ring));
+    memset(&prev, 0, sizeof(prev));
+    if (configure) {
+        aegis_audit_set_hang_ms(&prev, hang_ms);
+    }
+    const uint64_t ms = 1000000ULL, hb = 1000 * ms;
+    shm.primary_pid = (int32_t)getpid();
+    shm.primary_hb_ns = hb;
+    aegis_snapshot_t s;
+    memset(&s, 0, sizeof(s));
+    s.state = AEGIS_STATE_NOMINAL;
+    s.active_role = AEGIS_ROLE_PRIMARY;
+    aegis_snapshot_publish(&shm, &s);
+    (void)no_ctrl_events(&shm, &prev, &ring, hb + 1 * ms);     /* prime */
+    return no_ctrl_events(&shm, &prev, &ring, hb + gap_ms * ms);
+}
+
+static void test_no_controller_threshold(void) {
+    printf("[dev] NO ACTIVE CONTROLLER threshold tracks the hang fence (-T)\n");
+    /* kvm profile (and the unconfigured default) = the shadow's default hang fence, 50 ms. */
+    CHECK(gap_alarms(0, 0, 50) == 0, "default: 50 ms gap is still alive (shadow tolerates <= 50 ms)");
+    CHECK(gap_alarms(0, 0, 51) == 1, "default: 51 ms gap is NO ACTIVE CONTROLLER");
+    CHECK(gap_alarms(50, 1, 51) == 1, "kvm -T 50: 51 ms gap alarms");
+    /* tcg profile: the shadow tolerates up to 250 ms, so the auditor must too. */
+    CHECK(gap_alarms(250, 1, 100) == 0, "tcg -T 250: 100 ms emulator stall is not an alarm");
+    CHECK(gap_alarms(250, 1, 250) == 0, "tcg -T 250: 250 ms gap is not an alarm");
+    CHECK(gap_alarms(250, 1, 251) == 1, "tcg -T 250: 251 ms gap alarms");
+    /* Same clamp as shadow_controller -T. */
+    aegis_audit_prev_t p;
+    memset(&p, 0, sizeof(p));
+    aegis_audit_set_hang_ms(&p, 3);
+    CHECK(aegis_audit_no_ctrl_ns(&p) == (uint64_t)AEGIS_HANG_MS_MIN * 1000000ULL, "-T below minimum clamps to %u ms",
+          AEGIS_HANG_MS_MIN);
+    CHECK(gap_alarms(3, 1, 11) == 1 && gap_alarms(3, 1, 10) == 0, "clamped threshold applies");
+}
+
 static aegis_shared_state_t g_shm;
 static volatile int g_stop;
 
@@ -185,6 +239,7 @@ static void test_seqlock(void) {
 int main(void) {
     test_parsing();
     test_status_and_audit();
+    test_no_controller_threshold();
     test_seqlock();
     printf("\n%d checks passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;

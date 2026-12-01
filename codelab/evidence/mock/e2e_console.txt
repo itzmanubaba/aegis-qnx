@@ -2,41 +2,41 @@
 t=  0.00s state=NO LINK     role=NONE    QNX q=(+0.00,+0.90) viol=0 | RAW q=(+0.00,+0.90) viol=0 margin%=(0,0)
   >> t= 1.00s corrupt: 5 corrupted packets
 t=  1.00s state=NOMINAL     role=PRIMARY QNX q=(+1.32,+0.07) viol=0 | RAW q=(+1.32,+0.07) viol=0 margin%=(39,96)
-  >> t= 2.00s rogue: rogue torque 3.0s
-t=  2.00s state=NOMINAL     role=PRIMARY QNX q=(+0.67,-0.91) viol=0 | RAW q=(+0.67,-0.91) viol=0 margin%=(69,53)
-t=  3.00s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.15,+1.96) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+  >> t= 2.01s rogue: rogue torque 3.0s
+t=  2.01s state=NOMINAL     role=PRIMARY QNX q=(+0.67,-0.91) viol=0 | RAW q=(+0.67,-0.91) viol=0 margin%=(69,53)
+t=  3.01s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.15,+1.96) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
   >> t= 3.00s slay: pkill -9 safety_supervisor rc=0 (mock stand-in for slay -9)
 t=  4.01s state=FAILOVER    role=SHADOW  QNX q=(+2.15,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
-t=  5.01s state=FAILOVER    role=SHADOW  QNX q=(+2.15,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
-t=  6.01s state=FAILOVER    role=SHADOW  QNX q=(+0.66,-0.87) viol=0 | RAW q=(+0.69,-0.84) viol=0 margin%=(64,55)
-t=  7.01s state=NOMINAL     role=PRIMARY QNX q=(+1.08,-0.43) viol=0 | RAW q=(+1.08,-0.43) viol=0 margin%=(50,78)
-  >> t= 7.50s freeze: freeze 0.25s
-t=  8.02s state=NOMINAL     role=PRIMARY QNX q=(+0.57,+0.74) viol=0 | RAW q=(+0.57,+0.78) viol=0 margin%=(73,57)
+t=  5.02s state=FAILOVER    role=SHADOW  QNX q=(+2.15,+1.95) viol=0 | RAW q=(+2.63,+2.43) viol=1 margin%=(0,0)
+t=  6.02s state=FAILOVER    role=SHADOW  QNX q=(+0.68,-0.88) viol=0 | RAW q=(+0.70,-0.84) viol=0 margin%=(63,55)
+t=  7.03s state=NOMINAL     role=PRIMARY QNX q=(+1.08,-0.42) viol=0 | RAW q=(+1.08,-0.42) viol=0 margin%=(50,78)
+  >> t= 7.51s freeze: freeze 0.25s
+t=  8.03s state=NOMINAL     role=PRIMARY QNX q=(+0.56,+0.77) viol=0 | RAW q=(+0.56,+0.79) viol=0 margin%=(74,56)
   >> t= 8.50s estop: estop <- 1
-t=  9.02s state=ESTOP       role=PRIMARY QNX q=(+0.17,+0.79) viol=0 | RAW q=(-0.26,+0.54) viol=0 margin%=(92,60)
+t=  9.04s state=ESTOP       role=PRIMARY QNX q=(+0.17,+0.78) viol=0 | RAW q=(-0.29,+0.52) viol=0 margin%=(92,60)
   >> t= 9.50s estop: estop <- 0
-t= 10.02s state=NOMINAL     role=PRIMARY QNX q=(-1.39,-0.74) viol=0 | RAW q=(-1.48,-0.71) viol=0 margin%=(29,59)
+t= 10.04s state=NOMINAL     role=PRIMARY QNX q=(-1.43,-0.76) viol=0 | RAW q=(-1.49,-0.72) viol=0 margin%=(29,59)
   >> t=10.50s chaos: chaos_hog started (4 threads)
   >> t=11.01s rogue: rogue torque 1.5s
-t= 11.02s state=CBF_CLAMPED role=PRIMARY QNX q=(-0.48,-0.63) viol=0 | RAW q=(-0.47,-0.62) viol=0 margin%=(77,67)
-t= 12.02s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.15,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
-t= 13.02s state=NOMINAL     role=PRIMARY QNX q=(+0.88,+0.67) viol=0 | RAW q=(+0.83,+0.65) viol=0 margin%=(59,65)
+t= 11.04s state=CBF_CLAMPED role=PRIMARY QNX q=(-0.42,-0.59) viol=0 | RAW q=(-0.35,-0.49) viol=0 margin%=(80,69)
+t= 12.05s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.15,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
   >> t=13.00s chaos: chaos_hog stopped
-t= 14.02s state=NOMINAL     role=PRIMARY QNX q=(+0.58,-0.52) viol=0 | RAW q=(+0.58,-0.52) viol=0 margin%=(73,71)
+t= 13.05s state=NOMINAL     role=PRIMARY QNX q=(+0.86,+0.65) viol=0 | RAW q=(+0.82,+0.64) viol=0 margin%=(60,67)
+t= 14.06s state=NOMINAL     role=PRIMARY QNX q=(+0.55,-0.56) viol=0 | RAW q=(+0.55,-0.56) viol=0 margin%=(74,69)
 
 === AEGIS-QNX functional safety invariants ===
   [PASS] QNX-protected arm: zero joint-limit violations  (violation steps=0, closest approach to hard limit=0.0444 rad)
   [PASS] QNX (primary or shadow) always in control: drive fallback never used  (drive_fallback_ticks=0)
-  [PASS] Plant received CRC-valid safe-torque replies  (replies=7239)
-  [PASS] Unprotected baseline arm DID violate limits (fault is real)  (raw violation steps=2193, hard-stop crashes=14)
-  [PASS] CBF_CLAMPED observed during rogue torque  (states={'NOMINAL': 3571, 'CBF_CLAMPED': 1566, 'FAILOVER': 1501, 'WATCHDOG': 113, 'ESTOP': 501})
-  [PASS] WATCHDOG engaged on 250 ms inference freeze  (states={'NOMINAL': 3571, 'CBF_CLAMPED': 1566, 'FAILOVER': 1501, 'WATCHDOG': 113, 'ESTOP': 501})
-  [PASS] N+1 failover: SHADOW drove the arm after slay -9  (roles={'PRIMARY': 5751, 'SHADOW': 1501}, failover transitions=1)
+  [PASS] Plant received CRC-valid safe-torque replies  (replies=7233)
+  [PASS] Unprotected baseline arm DID violate limits (fault is real)  (raw violation steps=2192, hard-stop crashes=14)
+  [PASS] CBF_CLAMPED observed during rogue torque  (states={'NOMINAL': 3573, 'CBF_CLAMPED': 1562, 'FAILOVER': 1502, 'WATCHDOG': 113, 'ESTOP': 501})
+  [PASS] WATCHDOG engaged on 250 ms inference freeze  (states={'NOMINAL': 3573, 'CBF_CLAMPED': 1562, 'FAILOVER': 1502, 'WATCHDOG': 113, 'ESTOP': 501})
+  [PASS] N+1 failover: SHADOW drove the arm after slay -9  (roles={'PRIMARY': 5749, 'SHADOW': 1502}, failover transitions=1)
   [PASS] Clean respawn: PRIMARY back in control after holdover  (handbacks=1, final role=PRIMARY)
-  [PASS] Respawned primary is a new process  (primary pid 1437048 -> 1437106)
+  [PASS] Respawned primary is a new process  (primary pid 2482143 -> 2482234)
   [PASS] Target failover_count incremented  (0 -> 1)
-  [PASS] Shadow lockstep cross-check: zero mismatches  (checks=11768, mismatches=0)
+  [PASS] Shadow lockstep cross-check: zero mismatches  (checks=11733, mismatches=0)
   [PASS] Target-side joint-limit violation counter is 0  (limit_violations=0)
-  [PASS] ESTOP latched via /dev/aegis/estop  (states={'NOMINAL': 3571, 'CBF_CLAMPED': 1566, 'FAILOVER': 1501, 'WATCHDOG': 113, 'ESTOP': 501})
+  [PASS] ESTOP latched via /dev/aegis/estop  (states={'NOMINAL': 3573, 'CBF_CLAMPED': 1562, 'FAILOVER': 1502, 'WATCHDOG': 113, 'ESTOP': 501})
   [PASS] Corrupted packets rejected by CRC32 validation  (sent=5, target crc_rejects=5)
 === ALL INVARIANTS HOLD (14/14) ===

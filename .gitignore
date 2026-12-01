@@ -8,3 +8,6 @@ __pycache__/
 !scripts/*.env.example
 *.log
 demo/out/
+# TLC counterexample traces (formal/check.sh deletes them on exit)
+*_TTrace_*.bin
+*_TTrace_*.tla

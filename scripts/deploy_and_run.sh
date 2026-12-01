@@ -2,7 +2,8 @@
 # Cross-compile the 4 AEGIS-QNX binaries with QNX SDP 8.0 and start the safety stack
 # on the QNX OS 8.0 QEMU guest.
 #
-#   aegis_resmgr -r                         /dev/aegis/{status,estop,cmd}, prio 40
+#   aegis_resmgr -r -T <hang ms>            /dev/aegis/{status,estop,cmd}, prio 40; NO ACTIVE
+#                                           CONTROLLER uses the shadow's hang threshold
 #   safety_supervisor -S -c 0x1             SCHED_SPORADIC prio 60, pinned to CPU0
 #   shadow_controller -c 0x2 -H 3000 -- -S -c 0x1
 #                                           prio 59 on CPU1, 3 s holdover, respawns the
@@ -38,7 +39,7 @@ D="$QNX_BIN_DIR"
 # Background each binary on its own (never "cd ... && cmd &": that backgrounds a subshell
 # whose stdout is still ssh's channel, so the ssh session would never end).
 qnx_ssh "cd $D; \
-  $D/aegis_resmgr -r </dev/null >$D/resmgr.log 2>&1 & \
+  $D/aegis_resmgr -r -T $AEGIS_HANG_MS </dev/null >$D/resmgr.log 2>&1 & \
   sleep 1; $D/safety_supervisor $PRIMARY_ARGS </dev/null >$D/primary.log 2>&1 & \
   sleep 1; $D/shadow_controller $SHADOW_ARGS -- $PRIMARY_ARGS </dev/null >$D/shadow.log 2>&1 & \
   sleep 1; true"

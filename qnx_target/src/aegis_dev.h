@@ -131,9 +131,19 @@ typedef struct {
     uint32_t crc_rejects;
     int32_t  primary_pid;
     int      no_controller;
+    uint64_t no_ctrl_ns;      /* heartbeat age that counts as lost; 0 = AEGIS_HANG_MS_DEFAULT */
 } aegis_audit_prev_t;
 
 #define AEGIS_AUDIT_MAX_NEW 8
+
+/* Use the shadow's hang-fence threshold (same -T value) for NO ACTIVE CONTROLLER. */
+static inline void aegis_audit_set_hang_ms(aegis_audit_prev_t *prev, unsigned hang_ms) {
+    prev->no_ctrl_ns = (uint64_t)aegis_hang_ms_sane(hang_ms) * 1000000ULL;
+}
+
+static inline uint64_t aegis_audit_no_ctrl_ns(const aegis_audit_prev_t *prev) {
+    return prev->no_ctrl_ns ? prev->no_ctrl_ns : (uint64_t)AEGIS_HANG_MS_DEFAULT * 1000000ULL;
+}
 
 /*
  * Compare the current snapshot with the previous one and push audit events.
@@ -152,8 +162,10 @@ static inline int aegis_audit_poll(const aegis_shared_state_t *shm, aegis_audit_
     uint32_t estop = AEGIS_LOAD(shm->estop_latched);
     uint64_t hb = AEGIS_LOAD(shm->primary_hb_ns);
     uint64_t shb = AEGIS_LOAD(shm->shadow_hb_ns);
-    int primary_ok = hb != 0 && (now <= hb || now - hb < 50000000ULL);
-    int shadow_ok = AEGIS_LOAD(shm->shadow_active) && shb != 0 && (now <= shb || now - shb < 50000000ULL);
+    /* Same rule as the shadow's fence: a heartbeat up to the hang threshold old is still alive. */
+    const uint64_t lost_ns = aegis_audit_no_ctrl_ns(prev);
+    int primary_ok = hb != 0 && (now <= hb || now - hb <= lost_ns);
+    int shadow_ok = AEGIS_LOAD(shm->shadow_active) && shb != 0 && (now <= shb || now - shb <= lost_ns);
     int no_ctrl = (hb != 0) && !primary_ok && !shadow_ok;
 
     if (!prev->init) {

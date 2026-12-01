@@ -5,13 +5,13 @@
 #   reuseaddr  negative control: non-exclusive bind of :5555 must produce split brain
 #   prefix     regression: the pre-fix shadow (hand over to a fenced pid) must be caught
 #
-# Env: TLA2TOOLS_JAR (default ~/.cache/aegis/tla2tools.jar, downloaded + sha256-checked)
+# Env: TLA2TOOLS_JAR (default ~/.cache/aegis/tla2tools-<version>.jar, downloaded + sha256-checked)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
-TLA_VERSION=1.8.0
-TLA_SHA256=df7cef5d37bcca879817424c001696e07fd094d68a72690449af3045fd972469
-JAR="${TLA2TOOLS_JAR:-$HOME/.cache/aegis/tla2tools.jar}"
+TLA_VERSION=1.7.4   # stable release; v1.8.0 is a rolling pre-release whose jar (and hash) changes
+TLA_SHA256=936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+JAR="${TLA2TOOLS_JAR:-$HOME/.cache/aegis/tla2tools-$TLA_VERSION.jar}"
 if [[ ! -f "$JAR" ]]; then
   mkdir -p "$(dirname "$JAR")"
   curl -fsSL -o "$JAR.tmp" \
@@ -21,7 +21,7 @@ fi
 echo "$TLA_SHA256  $JAR" | sha256sum -c --quiet - || { echo "tla2tools.jar checksum mismatch" >&2; exit 1; }
 
 META="$(mktemp -d)"
-trap 'rm -rf "$META"; rm -f AegisFailover_TTrace_*.tla' EXIT
+trap 'rm -rf "$META"; rm -f AegisFailover_TTrace_*.tla AegisFailover_TTrace_*.bin' EXIT
 
 run() {  # run <config> <expected: pass | "<property> is violated">
   local cfg="$1" expect="$2" out

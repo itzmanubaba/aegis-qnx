@@ -77,6 +77,19 @@ static inline aegis_shared_state_t *aegis_shm_create(int reset) {
 #define AEGIS_INSTANCE_STALE_NS 100000000ULL   /* 100 ms */
 
 /*
+ * Hang fence: a primary that is alive but whose heartbeat is older than this is fenced by the
+ * shadow (shadow_controller -T). The resmgr's NO ACTIVE CONTROLLER audit uses the same value
+ * (aegis_resmgr -T), so the auditor never calls a gap fatal that the shadow still tolerates.
+ * The timing profile in scripts/qnx_env.sh sets it: kvm 50 ms, tcg 250 ms.
+ */
+#define AEGIS_HANG_MS_DEFAULT   50u
+#define AEGIS_HANG_MS_MIN       10u
+
+static inline unsigned aegis_hang_ms_sane(unsigned ms) {
+    return ms < AEGIS_HANG_MS_MIN ? AEGIS_HANG_MS_MIN : ms;
+}
+
+/*
  * Liveness of a registered controller pid. A terminated-but-unreaped (zombie)
  * process still answers kill(pid, 0); on the Linux mock we read /proc to treat
  * zombies as dead. On QNX the deployed stack is reaped by procnto (orphans) or by

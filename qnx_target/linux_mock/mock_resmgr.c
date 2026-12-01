@@ -106,7 +106,20 @@ static void write_status(const char *dir) {
 }
 
 int main(int argc, char **argv) {
-    int reset = (argc > 1 && strcmp(argv[1], "-r") == 0);
+    int reset = 0;
+    unsigned hang_ms = AEGIS_HANG_MS_DEFAULT;
+    int opt;
+    while ((opt = getopt(argc, argv, "rT:")) != -1) {
+        if (opt == 'r') {
+            reset = 1;
+        } else if (opt == 'T') {
+            hang_ms = (unsigned)strtoul(optarg, NULL, 10);
+        } else {
+            fprintf(stderr, "usage: %s [-r] [-T hang_ms]\n", argv[0]);
+            return EXIT_FAILURE;
+        }
+    }
+    aegis_audit_set_hang_ms(&g_audit, hang_ms);
     char dir[400];
     const char *env = getenv("AEGIS_DEV_DIR");
     if (env && *env) {
