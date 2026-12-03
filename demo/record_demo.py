@@ -209,6 +209,7 @@ def judge(final: dict, before: dict, after: dict) -> dict:
     checks = {name: (ok, detail) for scenario in ("failover", "freeze")
               for name, ok, detail in check(result, scenario, with_target=True)}
     return {
+        "backend": final.get("backend"),
         "checks": [{"name": n, "ok": ok, "detail": d} for n, (ok, d) in checks.items()],
         "invariants_hold": all(ok for ok, _ in checks.values()),
         "final_role": final["role"],
@@ -254,6 +255,7 @@ def main() -> int:
     server_log = open(OUT / "dashboard_server.log", "w")
     server = subprocess.Popen(
         [sys.executable, str(ROOT / "host_sim" / "dashboard_server.py"), "--target", "qnx",
+         "--backend", "mujoco",
          "--plant-port", os.environ["QNX_HOST_UDP_PORT"], "--drive-timeout-ms", os.environ["AEGIS_DRIVE_TIMEOUT_MS"],
          "--port", str(args.dash_port)], stdout=server_log, stderr=subprocess.STDOUT)
     try:

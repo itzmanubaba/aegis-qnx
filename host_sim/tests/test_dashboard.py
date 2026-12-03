@@ -4,7 +4,7 @@ from dashboard_server import AppState, create_app
 
 
 def make_client():
-    state = AppState(target_kind="none", backend="rk4", start_mock=False, holdover_ms=3000,
+    state = AppState(target_kind="none", backend="mujoco", start_mock=False, holdover_ms=3000,
                      host="127.0.0.1", port=5598)
     return TestClient(create_app(state)), state
 
@@ -18,7 +18,7 @@ def test_index_and_config():
                       "Inject AI Inference Freeze", "chaos_hog", "slay -9 safety_supervisor", "/dev/aegis/estop"):
             assert label in r.text, label
         cfg = client.get("/api/config").json()
-        assert cfg["backend"] == "rk4" and cfg["limits"]["q_max"] == [2.2, 2.0]
+        assert cfg["backend"] == "mujoco" and cfg["limits"]["q_max"] == [2.2, 2.0]
 
 
 def test_fault_buttons_and_websocket_stream():

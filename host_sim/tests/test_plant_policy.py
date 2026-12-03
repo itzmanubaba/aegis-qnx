@@ -71,7 +71,6 @@ def test_bridge_without_target_uses_drive_brake_and_stays_safe():
 
 
 def test_mujoco_backend_matches_model_on_joint1():
-    pytest.importorskip("mujoco")
     import mujoco
 
     arm = make_arm("mujoco")
@@ -82,6 +81,21 @@ def test_mujoco_backend_matches_model_on_joint1():
         g1 = P.GRAVITY[1] * math.sin(q[0] + q[1])
         # capsule geoms carry 1e-4 kg each: agreement to ~0.02 % of the gravity amplitude
         assert abs(arm.data.qfrc_bias[1] - g1) < 1e-3
+
+
+def test_make_arm_mujoco_does_not_silently_fallback(monkeypatch):
+    import builtins
+
+    real_import = builtins.__import__
+
+    def no_mujoco(name, *args, **kwargs):
+        if name == "mujoco":
+            raise ImportError("simulated missing mujoco")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", no_mujoco)
+    with pytest.raises(RuntimeError, match="MuJoCo"):
+        make_arm("mujoco")
 
 
 class _ReplySock:

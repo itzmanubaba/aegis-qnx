@@ -3,7 +3,7 @@ platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/manubaba/ae
 cachedir: .pytest_cache
 rootdir: /home/manubaba/aegis-qnx/host_sim
 plugins: anyio-4.16.0
-collecting ... collected 39 items
+collecting ... collected 40 items
 
 tests/test_dashboard.py::test_index_and_config PASSED                    [  2%]
 tests/test_dashboard.py::test_fault_buttons_and_websocket_stream PASSED  [  5%]
@@ -13,35 +13,36 @@ tests/test_feature_map.py::test_every_mapped_route_exists_on_the_server PASSED [
 tests/test_feature_map.py::test_read_only_surfaces_exist PASSED          [ 15%]
 tests/test_lint.py::test_repository_is_lint_clean PASSED                 [ 17%]
 tests/test_lint.py::test_every_rule_fires_on_its_bad_sample PASSED       [ 20%]
-tests/test_lint.py::test_background_rule_reads_python_fstrings_not_bitwise_and PASSED [ 23%]
+tests/test_lint.py::test_background_rule_reads_python_fstrings_not_bitwise_and PASSED [ 22%]
 tests/test_lint.py::test_c_rules_ignore_comments_and_strings PASSED      [ 25%]
-tests/test_lint.py::test_tcg_rule_accepts_the_fixed_launcher_line PASSED [ 28%]
+tests/test_lint.py::test_tcg_rule_accepts_the_fixed_launcher_line PASSED [ 27%]
 tests/test_mock_target.py::test_manual_respawn_via_cmd_device[0] PASSED  [ 30%]
-tests/test_mock_target.py::test_hung_primary_is_fenced_and_replaced PASSED [ 33%]
+tests/test_mock_target.py::test_hung_primary_is_fenced_and_replaced PASSED [ 32%]
 tests/test_mock_target.py::test_respawn_ignored_while_primary_alive_and_reset_counters PASSED [ 35%]
-tests/test_mock_target.py::test_estop_latches_until_released PASSED      [ 38%]
-tests/test_mock_target.py::test_second_instance_is_refused PASSED        [ 41%]
-tests/test_mock_target.py::test_mujoco_backend_failover_zero_violations PASSED [ 43%]
-tests/test_mock_target.py::test_respawn_retries_when_new_primary_dies_immediately PASSED [ 46%]
-tests/test_plant_policy.py::test_rk4_pendulum_conserves_energy_without_damping PASSED [ 48%]
-tests/test_plant_policy.py::test_unprotected_arm_hits_hard_stop_under_rogue_torque PASSED [ 51%]
-tests/test_plant_policy.py::test_policy_tracks_reference_nominally PASSED [ 53%]
-tests/test_plant_policy.py::test_fault_injector_semantics PASSED         [ 56%]
-tests/test_plant_policy.py::test_bridge_without_target_uses_drive_brake_and_stays_safe PASSED [ 58%]
-tests/test_plant_policy.py::test_mujoco_backend_matches_model_on_joint1 PASSED [ 61%]
-tests/test_plant_policy.py::test_rehoming_never_rewinds_the_link_sequence PASSED [ 64%]
-tests/test_protocol_sync.py::test_wire_formats_match_c_header PASSED     [ 66%]
-tests/test_protocol_sync.py::test_constants_match PASSED                 [ 69%]
-tests/test_protocol_sync.py::test_cbf_parameters_match_python_mirror PASSED [ 71%]
-tests/test_protocol_sync.py::test_crc_cross_language_reference_vector PASSED [ 74%]
-tests/test_protocol_sync.py::test_cmd_packet_validation_rejects_corruption PASSED [ 76%]
-tests/test_protocol_sync.py::test_zero_allocation_in_1khz_loops PASSED   [ 79%]
+tests/test_mock_target.py::test_estop_latches_until_released PASSED      [ 37%]
+tests/test_mock_target.py::test_second_instance_is_refused PASSED        [ 40%]
+tests/test_mock_target.py::test_mujoco_backend_failover_zero_violations PASSED [ 42%]
+tests/test_mock_target.py::test_respawn_retries_when_new_primary_dies_immediately PASSED [ 45%]
+tests/test_plant_policy.py::test_rk4_pendulum_conserves_energy_without_damping PASSED [ 47%]
+tests/test_plant_policy.py::test_unprotected_arm_hits_hard_stop_under_rogue_torque PASSED [ 50%]
+tests/test_plant_policy.py::test_policy_tracks_reference_nominally PASSED [ 52%]
+tests/test_plant_policy.py::test_fault_injector_semantics PASSED         [ 55%]
+tests/test_plant_policy.py::test_bridge_without_target_uses_drive_brake_and_stays_safe PASSED [ 57%]
+tests/test_plant_policy.py::test_mujoco_backend_matches_model_on_joint1 PASSED [ 60%]
+tests/test_plant_policy.py::test_make_arm_mujoco_does_not_silently_fallback PASSED [ 62%]
+tests/test_plant_policy.py::test_rehoming_never_rewinds_the_link_sequence PASSED [ 65%]
+tests/test_protocol_sync.py::test_wire_formats_match_c_header PASSED     [ 67%]
+tests/test_protocol_sync.py::test_constants_match PASSED                 [ 70%]
+tests/test_protocol_sync.py::test_cbf_parameters_match_python_mirror PASSED [ 72%]
+tests/test_protocol_sync.py::test_crc_cross_language_reference_vector PASSED [ 75%]
+tests/test_protocol_sync.py::test_cmd_packet_validation_rejects_corruption PASSED [ 77%]
+tests/test_protocol_sync.py::test_zero_allocation_in_1khz_loops PASSED   [ 80%]
 tests/test_protocol_sync.py::test_both_controllers_use_the_same_cbf_law PASSED [ 82%]
-tests/test_protocol_sync.py::test_no_qnx7_aps_apis PASSED                [ 84%]
+tests/test_protocol_sync.py::test_no_qnx7_aps_apis PASSED                [ 85%]
 tests/test_protocol_sync.py::test_required_qnx_apis_present PASSED       [ 87%]
-tests/test_protocol_sync.py::test_no_comparative_benchmark_claims_in_user_facing_material PASSED [ 89%]
+tests/test_protocol_sync.py::test_no_comparative_benchmark_claims_in_user_facing_material PASSED [ 90%]
 tests/test_protocol_sync.py::test_audit_logs_report_functional_facts_not_timing_figures PASSED [ 92%]
-tests/test_timing_profile.py::test_profile_sets_hang_threshold[kvm-50] PASSED [ 94%]
+tests/test_timing_profile.py::test_profile_sets_hang_threshold[kvm-50] PASSED [ 95%]
 tests/test_timing_profile.py::test_profile_sets_hang_threshold[tcg-250] PASSED [ 97%]
 tests/test_timing_profile.py::test_resmgr_and_shadow_get_the_same_hang_threshold PASSED [100%]
 
@@ -51,4 +52,4 @@ tests/test_timing_profile.py::test_resmgr_and_shadow_get_the_same_hang_threshold
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 39 passed, 1 warning in 26.45s ========================
+======================== 40 passed, 1 warning in 26.60s ========================

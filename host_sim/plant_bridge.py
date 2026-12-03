@@ -57,7 +57,7 @@ def run(args) -> dict:
         args.port = target.udp_port if target else CTRL_PORT
     bridge = PlantBridge(args.host, args.port, backend=args.backend,
                          drive_timeout_s=args.drive_timeout_ms / 1000.0)
-    print(f"[plant_bridge] target={args.target} udp={args.host}:{args.port} "
+    print(f"[plant_bridge] target={args.target} backend={bridge.backend_name} udp={args.host}:{args.port} "
           f"drive command timeout={args.drive_timeout_ms:g} ms", flush=True)
     timeline = list(SCENARIOS[args.scenario])
     if args.fault == "rogue_torque":
@@ -222,7 +222,7 @@ def main() -> int:
     ap.add_argument("--scenario", choices=sorted(SCENARIOS), default="rogue")
     ap.add_argument("--fault", choices=["none", "rogue_torque", "freeze"], default="none",
                     help="legacy single-fault mode")
-    ap.add_argument("--backend", choices=["rk4", "mujoco"], default="rk4")
+    ap.add_argument("--backend", choices=["mujoco", "rk4"], default="mujoco")
     ap.add_argument("--duration", type=float, default=0.0)
     ap.add_argument("--drive-timeout-ms", type=float, default=50.0,
                     help="simulated drive brakes locally if no safe torque arrives for this long")

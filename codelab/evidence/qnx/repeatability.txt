@@ -31,11 +31,14 @@ run 3: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest appro
 run 4: rc=1 invariants=(12/14) | protected arm: violation steps=0, closest approach to hard limit=0.0445 rad | drive_fallback_ticks=3
 run 5: rc=1 aborted at step [2] before the physics scenario: it started while the shadow was still in its
        3 s holdover after run 4, so no safety_supervisor process existed yet (no settle gap between runs)
-run 6: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0444 rad | drive_fallback_ticks=0   <- evidence files in this directory
+run 6: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0444 rad | drive_fallback_ticks=0
 
-Joint-limit safety (zero violations on the protected arm): 5/5 completed runs.
-All 14 invariants: 4/5 completed runs. In run 4 the respawned primary was hang-fenced (heartbeat
+MuJoCo default backend (2026-12-03, --backend mujoco, no silent fallback; same boot and host scheduling):
+run 7: rc=0 invariants=(14/14) | backend=mujoco | protected arm: violation steps=0, closest approach to hard limit=0.0389 rad | drive_fallback_ticks=0   <- evidence files in this directory
+
+Joint-limit safety (zero violations on the protected arm): 6/6 completed KVM runs (5 RK4 + 1 MuJoCo).
+All 14 invariants: 5/6 completed KVM runs. In run 4 the respawned primary was hang-fenced (heartbeat
 stale > 50 ms) during the chaos_hog CPU storm. The shadow took over (3 drive-fallback ticks = 6 ms of
 local braking, arm inside its limits) and handed control back after its 3 s holdover, just after the
 scenario ended, so the 'PRIMARY back in control' and 'drive fallback never used' checks failed.
-Run 6 was started only after PRIMARY active + shadow in standby were confirmed.
+Runs 6 and 7 were started only after PRIMARY active + shadow in standby were confirmed.

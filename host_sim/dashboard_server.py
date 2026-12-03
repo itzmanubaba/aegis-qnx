@@ -254,7 +254,7 @@ def build_from_env() -> FastAPI:
     """`uvicorn dashboard_server:app` entry point (configured via AEGIS_* env vars)."""
     return create_app(AppState(
         target_kind=os.environ.get("AEGIS_TARGET", "none"),
-        backend=os.environ.get("AEGIS_BACKEND", "rk4"),
+        backend=os.environ.get("AEGIS_BACKEND", "mujoco"),
         start_mock=os.environ.get("AEGIS_START_MOCK", "0") == "1",
         holdover_ms=int(os.environ.get("AEGIS_HOLDOVER_MS", "3000")),
         host=os.environ.get("AEGIS_PLANT_HOST", "127.0.0.1"),
@@ -266,7 +266,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--target", choices=["qnx", "mock", "none"], default="qnx")
     ap.add_argument("--start-mock", action="store_true", help="launch the Linux mock stack (with --target mock)")
-    ap.add_argument("--backend", choices=["rk4", "mujoco"], default="rk4")
+    ap.add_argument("--backend", choices=["mujoco", "rk4"], default="mujoco")
     ap.add_argument("--holdover-ms", type=int, default=3000, help="mock stack: shadow holdover before respawn")
     ap.add_argument("--plant-host", default="127.0.0.1", help="QNX control endpoint (QEMU hostfwd)")
     ap.add_argument("--plant-port", type=int, default=None,

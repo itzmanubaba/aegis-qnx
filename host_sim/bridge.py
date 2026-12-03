@@ -31,7 +31,7 @@ DRIVE_TIMEOUT_S = 0.050
 
 
 class PlantBridge:
-    def __init__(self, host: str = "127.0.0.1", port: int = proto.CTRL_PORT, backend: str = "rk4",
+    def __init__(self, host: str = "127.0.0.1", port: int = proto.CTRL_PORT, backend: str = "mujoco",
                  drive_timeout_s: float = DRIVE_TIMEOUT_S) -> None:
         self.addr = (host, port)
         self.drive_timeout_s = drive_timeout_s

@@ -29,7 +29,7 @@ shadow, with **0** joint-limit violations and **0** lockstep mismatches. The aud
  │ AI policy + fault injector           │            │ aegis_resmgr        prio 40, resource manager   │
  │   rogue torque, 250 ms freeze,       │            │   /dev/aegis/{status,estop,cmd}  slog2 audit    │
  │   bad-CRC packets                    │            │   PTHREAD_PRIO_INHERIT mutex, audit monitor     │
- │ 2-DOF physics plant (RK4 | MuJoCo)   │  UDP 5555  │ safety_supervisor   PRIMARY, prio 60            │
+ │ 2-DOF physics plant (MuJoCo)         │  UDP 5555  │ safety_supervisor   PRIMARY, prio 60            │
  │   protected arm  ── state + AI tau ──┼──────────► │   SCHED_SPORADIC, runmask CPU0                  │
  │                 ◄── CRC'd safe tau ──┼─────────── │   1 kHz timer pulse -> MsgReceivePulse()        │
  │   unprotected arm (raw AI torque)    │  hostfwd   │   CRC32 -> watchdog -> CBF -> reply             │
@@ -102,12 +102,12 @@ All four binaries build with `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror` ([build
 | Layer | Result | Evidence |
 |---|---|---|
 | `qcc` cross-build of all 4 binaries (QNX SDP 8.0, `-Wall -Wextra -Werror`) | ✅ clean | [`qcc_build.txt`](codelab/evidence/qnx/qcc_build.txt) |
-| **E2E on the QNX OS 8.0 QEMU guest** | ✅ **zero joint-limit violations in every run** (closest approach to a hard limit ≈ 0.03 rad under TCG, ≈ 0.044 rad under KVM). KVM with the production thresholds (5 / 50 / 50 ms): all 14 invariants in 4/5 completed runs; the evidence files come from a 14/14 run. TCG, original build: 4/5 | [`evidence/qnx/`](codelab/evidence/qnx/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
+| **E2E on the QNX OS 8.0 QEMU guest** | ✅ **zero joint-limit violations in every run** (closest approach to a hard limit ≈ 0.03 rad under TCG, ≈ 0.039 rad under KVM + MuJoCo, ≈ 0.044 rad under KVM + RK4). KVM with production thresholds (5 / 50 / 50 ms): all 14 invariants in 5/6 completed runs; the evidence files come from the 14/14 MuJoCo run. TCG, original build: 4/5 | [`evidence/qnx/`](codelab/evidence/qnx/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
 | **TLA+ model of the failover protocol** (TLC, up to 3 faults per behaviour) | ✅ no split brain, no handover to a fenced process, arm never left undriven, eventual handback; both negative controls fail as they must | [`formal/`](formal/), [`tlc.txt`](codelab/evidence/formal/tlc.txt) |
 | Project lint: 8 rules, each a past defect, self-tested on known-bad samples, plus `shellcheck` | ✅ 0 findings | [`scripts/aegis_lint.py`](scripts/aegis_lint.py), [`lint.txt`](codelab/evidence/host/lint.txt) |
-| 3-minute demo take on the KVM guest (`make demo-video`, production `kvm` thresholds), judged by the same invariants as the verifier | ✅ **12/12**: zero joint-limit violations, `drive_fallback_ticks = 0`, zero lockstep mismatches in 117,840 checks, clean `slay -9` failover and respawn. Third of three attempts; the first two were rejected (see below) | [`demo_run.json`](codelab/evidence/demo/demo_run.json) |
+| 3-minute demo take on the KVM guest (`make demo-video`, MuJoCo plant, production `kvm` thresholds), judged by the same invariants as the verifier | ✅ **12/12**: `backend = mujoco`, zero joint-limit violations (closest approach `0.039 rad`), `drive_fallback_ticks = 0`, zero lockstep mismatches in 131,933,248 checks, clean `slay -9` failover and respawn | [`demo_run.json`](codelab/evidence/demo/demo_run.json) |
 | CBF law, latency envelope, CRC32, wire layout, device semantics, seqlock (C, gcc) | ✅ 104/104 checks, including 1,800 closed-loop trials plus a stale-data envelope with a negative control | [`c_build_and_tests.txt`](codelab/evidence/host/c_build_and_tests.txt) |
-| Python: C/Python sync, static guards, lint gate, feature map, plant, dashboard API, Linux-mock integration (incl. MuJoCo) | ✅ 39/39, no skips | [`pytest.txt`](codelab/evidence/host/pytest.txt) |
+| Python: C/Python sync, static guards, lint gate, feature map, MuJoCo/RK4 plant, dashboard API, Linux-mock integration | ✅ 40/40, no skips | [`pytest.txt`](codelab/evidence/host/pytest.txt) |
 
 **Found by the model, not by testing.** TLC found that the shadow could hand the control port back to the primary it
 had just fenced with `SIGKILL`. Until it is reaped, that process still looks alive and its heartbeat can look fresh. That
@@ -130,7 +130,8 @@ fence, 50 ms drive timeout) and passes all 12 checks of the gate. It took three 
 - **The fix is host scheduling only:** QEMU's threads on host CPUs 2-3, the recorder on CPUs 0-1. The QNX image, the
   AEGIS code and every threshold are unchanged. **Attempt 2** had no hang fences but one 18 ms fallback (9 ticks), and
   was rejected.
-- **Attempt 3**, with QEMU's threads also at nice −10, passed 12/12.
+- **Attempt 3**, with QEMU's threads also at nice −10, passed 12/12 (RK4 plant).
+- **MuJoCo take (current evidence):** After switching the default plant to MuJoCo (no silent fallback to RK4), re-recording with the same CPU pinning and nice −10 passed 12/12 on the first attempt with zero unplanned hang fences during or after finalization.
 
 What the take does not show: about four minutes after the storyboard ended, while the recorder was still finalizing the
 video, the guest logged one more hang fence (`hung, heartbeat stale > 50 ms`) and one `NO ACTIVE CONTROLLER` alarm. The
@@ -203,7 +204,7 @@ qnx_target/src/aegis_{rt,shm,dev,events}.h   scheduling, shared memory, device s
 qnx_target/compat/               QNX headers on QNX; test-only Linux shim elsewhere
 qnx_target/linux_mock/           test-only Linux stand-in for the resource manager
 qnx_target/tests/                C unit, closed-loop and latency-envelope tests (gcc)
-host_sim/                        plant (RK4/MuJoCo), policy + faults, bridge, FastAPI dashboard, tests
+host_sim/                        MuJoCo plant (+ RK4 analytical reference), policy + faults, bridge, FastAPI dashboard, tests
 scripts/                         bootstrap, VM control, deploy, E2E verification, aegis_lint.py
 formal/                          TLA+ model of the failover protocol + TLC configs (check.sh)
 demo/                            demo recorder (Playwright), director page, narration script

@@ -1,12 +1,13 @@
 """
 Physics plants for the AEGIS-QNX host simulator.
 
-RK4Arm      -- always available, dependency-free 2-DOF arm; identical equations to
-               the closed-loop C test (qnx_target/tests/test_cbf.c) and to the model
-               the QNX barrier uses (cbf_filter.h).
-MuJoCoArm   -- optional (pip install mujoco): a genuine 2-link articulated arm whose
-               geared-joint armature makes it close to, but not exactly, the barrier's
-               model -- a useful robustness check of the CBF against model mismatch.
+MuJoCoArm   -- default physics backend: a genuine 2-link articulated arm in MuJoCo
+               whose geared-joint armature and coupled inertial/Coriolis dynamics make
+               it close to, but not exactly, the barrier's model -- proving the QNX CBF
+               holds under real model mismatch.
+RK4Arm      -- analytical 2-DOF reference plant; identical equations to the closed-loop
+               C test (qnx_target/tests/test_cbf.c) and to the model the QNX barrier
+               uses (cbf_filter.h). Retained for analytical unit tests and --backend rk4.
 
 Both expose: reset(q, dq), step(tau, dt), q, dq.
 The unprotected baseline arm additionally has mechanical hard stops beyond the
@@ -149,10 +150,15 @@ class MuJoCoArm(RK4Arm):
             self.data.qvel[:] = self.dq
 
 
-def make_arm(backend: str, hard_stops: bool = False) -> RK4Arm:
+def make_arm(backend: str = "mujoco", hard_stops: bool = False) -> RK4Arm:
     if backend == "mujoco":
         try:
             return MuJoCoArm(hard_stops)
-        except Exception as exc:  # pragma: no cover - depends on host
-            print(f"[plant] MuJoCo unavailable ({exc}); falling back to RK4")
-    return RK4Arm(hard_stops)
+        except ImportError as exc:
+            raise RuntimeError(
+                "MuJoCo physics backend requested, but `mujoco` is not installed "
+                "(run `make setup` or pass `--backend rk4`)."
+            ) from exc
+    if backend == "rk4":
+        return RK4Arm(hard_stops)
+    raise ValueError(f"unknown physics backend: {backend!r} (expected 'mujoco' or 'rk4')")

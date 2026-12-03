@@ -596,6 +596,6 @@ shadow_controller [-p prio] [-c mask] [-H ms] [-T ms] [-L ms] [-P path] [-- prim
                                                -T: hang fence for a live primary (default 50)
 chaos_hog         [threads] [prio] [seconds]   default 4 threads, SCHED_RR 10, until slain (seconds = 0)
 plant_bridge.py   --target qnx|mock|none --scenario nominal|rogue|freeze|failover|full
-                  [--port N] [--drive-timeout-ms N] [--backend rk4|mujoco] [--assert]
+                  [--port N] [--drive-timeout-ms N] [--backend mujoco|rk4] [--assert]
 dashboard_server.py --target qnx|mock|none [--start-mock] [--plant-port N] [--drive-timeout-ms N] [--port 8080]
 ```

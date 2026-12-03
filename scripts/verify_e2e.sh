@@ -66,7 +66,7 @@ fi
 
 echo "[5] Physics scenario: CRC faults, rogue torque + slay -9 failover, respawn, freeze, estop, chaos_hog"
 set +e
-"$PY" "$AEGIS_ROOT/host_sim/plant_bridge.py" "${TARGET_ARGS[@]}" --scenario full --assert \
+"$PY" "$AEGIS_ROOT/host_sim/plant_bridge.py" "${TARGET_ARGS[@]}" --backend mujoco --scenario full --assert \
   --print-every 1.0 --json "$EVID/e2e_result.json" | tee "$EVID/e2e_console.txt"
 RC=${PIPESTATUS[0]}
 set -e

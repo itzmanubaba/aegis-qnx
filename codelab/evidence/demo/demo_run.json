@@ -1,9 +1,10 @@
 {
+  "backend": "mujoco",
   "checks": [
     {
       "name": "QNX-protected arm: zero joint-limit violations",
       "ok": true,
-      "detail": "violation steps=0, closest approach to hard limit=0.0445 rad"
+      "detail": "violation steps=0, closest approach to hard limit=0.039 rad"
     },
     {
       "name": "QNX (primary or shadow) always in control: drive fallback never used",
@@ -13,22 +14,22 @@
     {
       "name": "Plant received CRC-valid safe-torque replies",
       "ok": true,
-      "detail": "replies=46087"
+      "detail": "replies=38770"
     },
     {
       "name": "Unprotected baseline arm DID violate limits (fault is real)",
       "ok": true,
-      "detail": "raw violation steps=2204, hard-stop crashes=21"
+      "detail": "raw violation steps=2185, hard-stop crashes=23"
     },
     {
       "name": "CBF_CLAMPED observed during rogue torque",
       "ok": true,
-      "detail": "states={'NOMINAL': 68964, 'CBF_CLAMPED': 3516, 'WATCHDOG': 113, 'FAILOVER': 1506}"
+      "detail": "states={'NOMINAL': 68521, 'CBF_CLAMPED': 3432, 'WATCHDOG': 123, 'FAILOVER': 1496}"
     },
     {
       "name": "N+1 failover: SHADOW drove the arm after slay -9",
       "ok": true,
-      "detail": "roles={'PRIMARY': 72593, 'SHADOW': 1506}, failover transitions=1"
+      "detail": "roles={'PRIMARY': 72076, 'SHADOW': 1496}, failover transitions=1"
     },
     {
       "name": "Clean respawn: PRIMARY back in control after holdover",
@@ -38,7 +39,7 @@
     {
       "name": "Respawned primary is a new process",
       "ok": true,
-      "detail": "primary pid 778261 -> 4014099"
+      "detail": "primary pid 50765843 -> 53989395"
     },
     {
       "name": "Target failover_count incremented",
@@ -48,7 +49,7 @@
     {
       "name": "Shadow lockstep cross-check: zero mismatches",
       "ok": true,
-      "detail": "checks=117840, mismatches=0"
+      "detail": "checks=131933248, mismatches=0"
     },
     {
       "name": "Target-side joint-limit violation counter is 0",
@@ -58,88 +59,88 @@
     {
       "name": "WATCHDOG engaged on 250 ms inference freeze",
       "ok": true,
-      "detail": "states={'NOMINAL': 68964, 'CBF_CLAMPED': 3516, 'WATCHDOG': 113, 'FAILOVER': 1506}"
+      "detail": "states={'NOMINAL': 68521, 'CBF_CLAMPED': 3432, 'WATCHDOG': 123, 'FAILOVER': 1496}"
     }
   ],
   "invariants_hold": true,
   "final_role": "PRIMARY",
   "timeline": [
     {
-      "t": 0.28,
+      "t": 0.88,
       "qnx": "uname -a"
     },
     {
-      "t": 1.01,
+      "t": 1.22,
       "qnx": "pidin | grep -E 'aegis_resmgr|safety_supervisor|shadow_controller'"
     },
     {
-      "t": 25.19,
+      "t": 25.15,
       "qnx": "ls -l /dev/aegis"
     },
     {
-      "t": 33.09,
+      "t": 33.26,
       "qnx": "cat /dev/aegis/status"
     },
     {
-      "t": 50.69,
+      "t": 50.33,
       "qnx": "cat /dev/aegis/status"
     },
     {
-      "t": 67.38,
+      "t": 68.29,
       "clicked": "btnRogue",
       "ok": true
     },
     {
-      "t": 67.39,
+      "t": 68.3,
       "observed": "unprotected arm violates its limit"
     },
     {
-      "t": 67.4,
+      "t": 68.31,
       "observed": "CBF_CLAMPED on QNX"
     },
     {
-      "t": 79.85,
+      "t": 80.02,
       "clicked": "btnFreeze",
       "ok": true
     },
     {
-      "t": 79.85,
+      "t": 80.03,
       "observed": "WATCHDOG on QNX"
     },
     {
-      "t": 88.82,
+      "t": 89.29,
       "clicked": "btnChaos",
       "ok": true
     },
     {
-      "t": 95.39,
+      "t": 96.38,
       "clicked": "btnRogue",
       "ok": true
     },
     {
-      "t": 107.92,
+      "t": 107.45,
       "clicked": "btnRogue",
       "ok": true
     },
     {
-      "t": 109.51,
+      "t": 109.86,
       "clicked": "btnSlay",
       "ok": true
     },
     {
-      "t": 109.63,
+      "t": 110.05,
       "observed": "SHADOW drives the arm"
     },
     {
-      "t": 112.6,
+      "t": 112.42,
       "observed": "clean primary back in control"
     },
     {
-      "t": 112.69,
+      "t": 112.7,
       "qnx": "slog2info | grep -E 'PROMOTED|posix_spawn|HANDOVER' | tail -n 4"
     },
     {
-      "t": 135.28,
+      "t": 135.07,
       "qnx": "pidin | grep -E 'safety_supervisor|shadow_controller'"
     }
   ],

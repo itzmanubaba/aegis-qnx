@@ -560,3 +560,41 @@ Dec 02 01:26:59.704         aegis_primary.18599955                 ctrl     20  
 Dec 02 01:26:59.713            aegis_resmgr.765972                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
 Dec 02 01:27:03.225         aegis_primary.18599955                 ctrl     30  WATCHDOG #2: AI policy stale > 25 ms, safe-stop damping engaged
 Dec 02 01:27:03.241            aegis_resmgr.765972                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
+Dec 03 20:25:36.746            aegis_resmgr.765972                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 50679829)
+Dec 03 20:25:36.746         aegis_primary.18599955                 ctrl     31  WATCHDOG cleared: policy fresh again
+Dec 03 20:25:36.747         aegis_primary.18599955                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY
+Dec 03 20:25:36.754            aegis_resmgr.765972                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 50679829)
+Dec 03 20:25:36.754         aegis_primary.18599955                 ctrl     30  WATCHDOG #3: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 03 20:25:36.754         aegis_primary.18599955                 ctrl     41  ESTOP released
+Dec 03 20:25:36.773            aegis_resmgr.765972                audit     30  WATCHDOG #3: AI policy stale > 25 ms -> safe-stop damping
+Dec 03 20:25:36.782            aegis_resmgr.765972                audit    100  CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 50704405)
+Dec 03 20:25:36.783         aegis_primary.18599955                 ctrl     70  RESET_COUNTERS applied by PRIMARY
+Dec 03 20:25:37.123         aegis_primary.18599955                 ctrl     31  WATCHDOG cleared: policy fresh again
+Dec 03 20:25:38.126         aegis_primary.18599955                 ctrl     50  REJECT plant packet (len=56, bad magic/version/CRC32) total=1
+Dec 03 20:25:38.138            aegis_resmgr.765972                audit     50  CRC32/format rejects total=5
+Dec 03 20:25:39.125         aegis_primary.18599955                 ctrl     20  CBF_CLAMP #1 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)
+Dec 03 20:25:39.146            aegis_resmgr.765972                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 03 20:25:40.160            aegis_shadow.790550             failover    200  PRIMARY LOST (pid=18599955 gone, heartbeat stale > 5 ms): N+1 shadow pid=790550 PROMOTED, failover #1, CBF law unchanged, q=(2.160,1.955)
+Dec 03 20:25:40.160            aegis_shadow.790550             failover     20  CBF_CLAMP #2 by SHADOW mask=0x11 tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.2)
+Dec 03 20:25:40.175            aegis_resmgr.765972                audit    200  N+1 FAILOVER #1: shadow pid 790550 took control, primary pid 18599955 lost
+Dec 03 20:25:40.175            aegis_resmgr.765972                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.0) Nm
+Dec 03 20:25:43.162            aegis_shadow.790550             failover    210  posix_spawn: clean safety_supervisor pid=50765843 (respawn #9)
+Dec 03 20:25:43.165         aegis_primary.50765843                 ctrl*     2  sched SCHED_SPORADIC prio=60 (requested SCHED_SPORADIC 60) runmask=0x1 ok
+Dec 03 20:25:43.165         aegis_primary.50765843                 ctrl      1  safety_supervisor pid=50765843 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=QNX OS 8.0
+Dec 03 20:25:43.166            aegis_shadow.790550             failover    220  HANDOVER: control returned to clean primary pid=50765843 after holdover; shadow back to STANDBY
+Dec 03 20:25:43.167         aegis_primary.50765843                 ctrl    220  PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)
+Dec 03 20:25:43.180            aegis_resmgr.765972                audit    220  HANDOVER: clean safety_supervisor pid 50765843 is PRIMARY again
+Dec 03 20:25:43.180            aegis_resmgr.765972                audit    210  safety_supervisor respawned (pid 18599955 -> 50765843)
+Dec 03 20:25:44.647         aegis_primary.50765843                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 03 20:25:44.650            aegis_resmgr.765972                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping
+Dec 03 20:25:44.873         aegis_primary.50765843                 ctrl     31  WATCHDOG cleared: policy fresh again
+Dec 03 20:25:45.640            aegis_resmgr.765972                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 50765845)
+Dec 03 20:25:45.641         aegis_primary.50765843                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY
+Dec 03 20:25:46.632            aegis_resmgr.765972                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 50782229)
+Dec 03 20:25:46.633         aegis_primary.50765843                 ctrl     20  CBF_CLAMP #3 by PRIMARY mask=0x44 tau_ai=(-46.8,-23.0) -> tau_safe=(-18.0,-14.0)
+Dec 03 20:25:46.633         aegis_primary.50765843                 ctrl     41  ESTOP released
+Dec 03 20:25:46.646            aegis_resmgr.765972                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-45.5,-22.2) -> tau_safe=(-18.0,-14.0) Nm
+Dec 03 20:25:48.123         aegis_primary.50765843                 ctrl     20  CBF_CLAMP #4 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)
+Dec 03 20:25:48.137            aegis_resmgr.765972                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 03 20:25:51.639         aegis_primary.50765843                 ctrl     30  WATCHDOG #2: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 03 20:25:51.644            aegis_resmgr.765972                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
