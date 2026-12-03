@@ -1,51 +1,54 @@
 ============================= test session starts ==============================
-platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /root/aegis-qnx/host_sim/.venv/bin/python
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/manubaba/aegis-qnx/host_sim/.venv/bin/python
 cachedir: .pytest_cache
-rootdir: /root/aegis-qnx/host_sim
+rootdir: /home/manubaba/aegis-qnx/host_sim
 plugins: anyio-4.16.0
-collecting ... collected 36 items
+collecting ... collected 39 items
 
 tests/test_dashboard.py::test_index_and_config PASSED                    [  2%]
 tests/test_dashboard.py::test_fault_buttons_and_websocket_stream PASSED  [  5%]
-tests/test_dashboard.py::test_target_actions_require_a_target PASSED     [  8%]
-tests/test_feature_map.py::test_every_control_is_mapped_with_its_route PASSED [ 11%]
-tests/test_feature_map.py::test_every_mapped_route_exists_on_the_server PASSED [ 13%]
-tests/test_feature_map.py::test_read_only_surfaces_exist PASSED          [ 16%]
-tests/test_lint.py::test_repository_is_lint_clean PASSED                 [ 19%]
-tests/test_lint.py::test_every_rule_fires_on_its_bad_sample PASSED       [ 22%]
-tests/test_lint.py::test_background_rule_reads_python_fstrings_not_bitwise_and PASSED [ 25%]
-tests/test_lint.py::test_c_rules_ignore_comments_and_strings PASSED      [ 27%]
-tests/test_lint.py::test_tcg_rule_accepts_the_fixed_launcher_line PASSED [ 30%]
-tests/test_mock_target.py::test_manual_respawn_via_cmd_device[0] PASSED  [ 33%]
-tests/test_mock_target.py::test_hung_primary_is_fenced_and_replaced PASSED [ 36%]
-tests/test_mock_target.py::test_respawn_ignored_while_primary_alive_and_reset_counters PASSED [ 38%]
-tests/test_mock_target.py::test_estop_latches_until_released PASSED      [ 41%]
-tests/test_mock_target.py::test_second_instance_is_refused PASSED        [ 44%]
-tests/test_mock_target.py::test_mujoco_backend_failover_zero_violations PASSED [ 47%]
-tests/test_mock_target.py::test_respawn_retries_when_new_primary_dies_immediately PASSED [ 50%]
-tests/test_plant_policy.py::test_rk4_pendulum_conserves_energy_without_damping PASSED [ 52%]
-tests/test_plant_policy.py::test_unprotected_arm_hits_hard_stop_under_rogue_torque PASSED [ 55%]
-tests/test_plant_policy.py::test_policy_tracks_reference_nominally PASSED [ 58%]
-tests/test_plant_policy.py::test_fault_injector_semantics PASSED         [ 61%]
-tests/test_plant_policy.py::test_bridge_without_target_uses_drive_brake_and_stays_safe PASSED [ 63%]
-tests/test_plant_policy.py::test_mujoco_backend_matches_model_on_joint1 PASSED [ 66%]
-tests/test_plant_policy.py::test_rehoming_never_rewinds_the_link_sequence PASSED [ 69%]
-tests/test_protocol_sync.py::test_wire_formats_match_c_header PASSED     [ 72%]
-tests/test_protocol_sync.py::test_constants_match PASSED                 [ 75%]
-tests/test_protocol_sync.py::test_cbf_parameters_match_python_mirror PASSED [ 77%]
-tests/test_protocol_sync.py::test_crc_cross_language_reference_vector PASSED [ 80%]
-tests/test_protocol_sync.py::test_cmd_packet_validation_rejects_corruption PASSED [ 83%]
-tests/test_protocol_sync.py::test_zero_allocation_in_1khz_loops PASSED   [ 86%]
-tests/test_protocol_sync.py::test_both_controllers_use_the_same_cbf_law PASSED [ 88%]
-tests/test_protocol_sync.py::test_no_qnx7_aps_apis PASSED                [ 91%]
-tests/test_protocol_sync.py::test_required_qnx_apis_present PASSED       [ 94%]
-tests/test_protocol_sync.py::test_no_comparative_benchmark_claims_in_user_facing_material PASSED [ 97%]
-tests/test_protocol_sync.py::test_audit_logs_report_functional_facts_not_timing_figures PASSED [100%]
+tests/test_dashboard.py::test_target_actions_require_a_target PASSED     [  7%]
+tests/test_feature_map.py::test_every_control_is_mapped_with_its_route PASSED [ 10%]
+tests/test_feature_map.py::test_every_mapped_route_exists_on_the_server PASSED [ 12%]
+tests/test_feature_map.py::test_read_only_surfaces_exist PASSED          [ 15%]
+tests/test_lint.py::test_repository_is_lint_clean PASSED                 [ 17%]
+tests/test_lint.py::test_every_rule_fires_on_its_bad_sample PASSED       [ 20%]
+tests/test_lint.py::test_background_rule_reads_python_fstrings_not_bitwise_and PASSED [ 23%]
+tests/test_lint.py::test_c_rules_ignore_comments_and_strings PASSED      [ 25%]
+tests/test_lint.py::test_tcg_rule_accepts_the_fixed_launcher_line PASSED [ 28%]
+tests/test_mock_target.py::test_manual_respawn_via_cmd_device[0] PASSED  [ 30%]
+tests/test_mock_target.py::test_hung_primary_is_fenced_and_replaced PASSED [ 33%]
+tests/test_mock_target.py::test_respawn_ignored_while_primary_alive_and_reset_counters PASSED [ 35%]
+tests/test_mock_target.py::test_estop_latches_until_released PASSED      [ 38%]
+tests/test_mock_target.py::test_second_instance_is_refused PASSED        [ 41%]
+tests/test_mock_target.py::test_mujoco_backend_failover_zero_violations PASSED [ 43%]
+tests/test_mock_target.py::test_respawn_retries_when_new_primary_dies_immediately PASSED [ 46%]
+tests/test_plant_policy.py::test_rk4_pendulum_conserves_energy_without_damping PASSED [ 48%]
+tests/test_plant_policy.py::test_unprotected_arm_hits_hard_stop_under_rogue_torque PASSED [ 51%]
+tests/test_plant_policy.py::test_policy_tracks_reference_nominally PASSED [ 53%]
+tests/test_plant_policy.py::test_fault_injector_semantics PASSED         [ 56%]
+tests/test_plant_policy.py::test_bridge_without_target_uses_drive_brake_and_stays_safe PASSED [ 58%]
+tests/test_plant_policy.py::test_mujoco_backend_matches_model_on_joint1 PASSED [ 61%]
+tests/test_plant_policy.py::test_rehoming_never_rewinds_the_link_sequence PASSED [ 64%]
+tests/test_protocol_sync.py::test_wire_formats_match_c_header PASSED     [ 66%]
+tests/test_protocol_sync.py::test_constants_match PASSED                 [ 69%]
+tests/test_protocol_sync.py::test_cbf_parameters_match_python_mirror PASSED [ 71%]
+tests/test_protocol_sync.py::test_crc_cross_language_reference_vector PASSED [ 74%]
+tests/test_protocol_sync.py::test_cmd_packet_validation_rejects_corruption PASSED [ 76%]
+tests/test_protocol_sync.py::test_zero_allocation_in_1khz_loops PASSED   [ 79%]
+tests/test_protocol_sync.py::test_both_controllers_use_the_same_cbf_law PASSED [ 82%]
+tests/test_protocol_sync.py::test_no_qnx7_aps_apis PASSED                [ 84%]
+tests/test_protocol_sync.py::test_required_qnx_apis_present PASSED       [ 87%]
+tests/test_protocol_sync.py::test_no_comparative_benchmark_claims_in_user_facing_material PASSED [ 89%]
+tests/test_protocol_sync.py::test_audit_logs_report_functional_facts_not_timing_figures PASSED [ 92%]
+tests/test_timing_profile.py::test_profile_sets_hang_threshold[kvm-50] PASSED [ 94%]
+tests/test_timing_profile.py::test_profile_sets_hang_threshold[tcg-250] PASSED [ 97%]
+tests/test_timing_profile.py::test_resmgr_and_shadow_get_the_same_hang_threshold PASSED [100%]
 
 =============================== warnings summary ===============================
-.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
-  /root/aegis-qnx/host_sim/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/manubaba/aegis-qnx/host_sim/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 36 passed, 1 warning in 27.45s ========================
+======================== 39 passed, 1 warning in 26.45s ========================

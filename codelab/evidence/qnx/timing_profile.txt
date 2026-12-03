@@ -1,1 +1,1 @@
-tcg latency_ms=80 hang_ms=250 drive_timeout_ms=100
+kvm latency_ms=5 hang_ms=50 drive_timeout_ms=50

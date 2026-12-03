@@ -19,3 +19,23 @@ and one shared SSH ControlMaster channel for all guest commands:
 run 6: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0296 rad | drive_fallback_ticks=0
 
 The other files in this directory are from run 6.
+
+AEGIS-QNX on QNX OS 8.0 (QEMU x86_64, KVM: -enable-kvm -cpu host, 2 vCPUs, on a 4-vCPU cloud VM with nested KVM)
+Timing profile: kvm latency_ms=5 hang_ms=50 drive_timeout_ms=50 (production thresholds)
+Host scheduling: all QEMU threads pinned to host CPUs 2-3 at nice -10; verifier on host CPUs 0-1.
+Same boot and deployment as the 12/12 demo take, consecutive runs of ./scripts/verify_e2e.sh (2026-12-02):
+
+run 1: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0444 rad | drive_fallback_ticks=0
+run 2: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0444 rad | drive_fallback_ticks=0
+run 3: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0444 rad | drive_fallback_ticks=0
+run 4: rc=1 invariants=(12/14) | protected arm: violation steps=0, closest approach to hard limit=0.0445 rad | drive_fallback_ticks=3
+run 5: rc=1 aborted at step [2] before the physics scenario: it started while the shadow was still in its
+       3 s holdover after run 4, so no safety_supervisor process existed yet (no settle gap between runs)
+run 6: rc=0 invariants=(14/14) | protected arm: violation steps=0, closest approach to hard limit=0.0444 rad | drive_fallback_ticks=0   <- evidence files in this directory
+
+Joint-limit safety (zero violations on the protected arm): 5/5 completed runs.
+All 14 invariants: 4/5 completed runs. In run 4 the respawned primary was hang-fenced (heartbeat
+stale > 50 ms) during the chaos_hog CPU storm. The shadow took over (3 drive-fallback ticks = 6 ms of
+local braking, arm inside its limits) and handed control back after its 3 s holdover, just after the
+scenario ended, so the 'PRIMARY back in control' and 'drive fallback never used' checks failed.
+Run 6 was started only after PRIMARY active + shadow in standby were confirmed.

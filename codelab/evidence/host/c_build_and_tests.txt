@@ -1,4 +1,4 @@
-make: Entering directory '/root/aegis-qnx/qnx_target'
+make: Entering directory '/home/manubaba/aegis-qnx/qnx_target'
 mkdir -p build/linux-mock
 gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat linux_mock/mock_resmgr.c -o build/linux-mock/mock_resmgr -lm -lpthread
 gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/safety_supervisor.c -o build/linux-mock/safety_supervisor -lm -lpthread
@@ -33,8 +33,9 @@ gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompa
 == build/tests/test_dev
 [dev] estop / cmd parsing
 [dev] status JSON + audit monitor transitions
+[dev] NO ACTIVE CONTROLLER threshold tracks the hang fence (-T)
 [seqlock] 2M concurrent reads vs. a free-running (worst-case) writer
-  consistent=634484 torn=0 busy(retry-limit)=1365516
+  consistent=1816809 torn=0 busy(retry-limit)=183191
 
-36 checks passed, 0 failed
-make: Leaving directory '/root/aegis-qnx/qnx_target'
+44 checks passed, 0 failed
+make: Leaving directory '/home/manubaba/aegis-qnx/qnx_target'

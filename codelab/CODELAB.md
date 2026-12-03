@@ -534,7 +534,7 @@ The verdict uses `plant_bridge.check()`, the same invariant list `verify_e2e.sh`
 version of the recorder checked a hand-picked subset and passed a take with drive fallbacks. A sampler also timestamps every
 drive-fallback tick, so a rejected take says *when* it failed. That is how the re-home bug below was found.
 
-What happened on the TCG development host ([`evidence/demo/demo_run.json`](evidence/demo/demo_run.json)):
+What happened on the TCG development host:
 
 - **Every take passed the safety checks.** Zero joint-limit violations, zero lockstep mismatches, a clean `slay -9` failover
   and a clean respawn.
@@ -543,6 +543,11 @@ What happened on the TCG development host ([`evidence/demo/demo_run.json`](evide
 - **Bug found: re-homing rewound the link.** `Re-home both arms` reset the UDP sequence number to 0, so a reply still in
   flight with the old, higher number made every fresh reply look stale. The fix: the sequence number belongs to the link,
   not the simulation (`test_rehoming_never_rewinds_the_link_sequence` fails on the old code).
+
+On a KVM host with the production thresholds ([`evidence/demo/demo_run.json`](evidence/demo/demo_run.json)), the third
+of three takes passed all 12 checks. The first two were rejected: the recorder's Chromium and video encoder shared the
+host's cores with QEMU and preempted its vCPU threads long enough to trip the 50 ms hang fence. Giving QEMU its own host
+cores fixed it, with no change to the guest or any threshold. The README's *Demo take* section has the details.
 
 ---
 

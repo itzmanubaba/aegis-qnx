@@ -4,6 +4,7 @@ They exercise the real controller binaries (same C sources as the QNX build) thr
 same UDP protocol and device semantics. Skipped if `make -C qnx_target host` was not run.
 """
 import os
+import shutil
 import signal
 import subprocess
 import time
@@ -125,13 +126,17 @@ def test_mujoco_backend_failover_zero_violations():
     assert "ALL INVARIANTS HOLD" in r.stdout
 
 
-def test_respawn_retries_when_new_primary_dies_immediately(stack):
+def test_respawn_retries_when_new_primary_dies_immediately(stack, tmp_path):
     """A respawned primary that exits before taking over must not wedge the shadow:
     it keeps the arm safe and re-arms the respawn after its backoff."""
     target, bridge = stack
+    # The shadow opens <dir of -P>/primary.log for the child; /bin is not writable by
+    # non-root users, so use a copy of false in a writable directory.
+    dying_primary = tmp_path / "false"
+    shutil.copy2(shutil.which("false"), dying_primary)
     target._pkill("shadow_controller")
     time.sleep(0.25)                                   # registered shadow heartbeat goes stale
-    target._spawn("shadow_retry", ["shadow_controller", "-H", "300", "-P", "/bin/false"])
+    target._spawn("shadow_retry", ["shadow_controller", "-H", "300", "-P", str(dying_primary)])
     assert wait_for(lambda: target.status()["shadow_alive"] and
                     target.status()["shadow_pid"] > 0, timeout=3)
     time.sleep(0.2)

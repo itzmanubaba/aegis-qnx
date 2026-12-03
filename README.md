@@ -102,12 +102,12 @@ All four binaries build with `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror` ([build
 | Layer | Result | Evidence |
 |---|---|---|
 | `qcc` cross-build of all 4 binaries (QNX SDP 8.0, `-Wall -Wextra -Werror`) | ✅ clean | [`qcc_build.txt`](codelab/evidence/qnx/qcc_build.txt) |
-| **E2E on the QNX OS 8.0 QEMU guest** | ✅ **zero joint-limit violations in every run** (closest approach to a hard limit ≈ 0.03 rad). Original build: all 14 invariants in 4/5 runs. Current build: see `repeatability.txt` | [`evidence/qnx/`](codelab/evidence/qnx/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
+| **E2E on the QNX OS 8.0 QEMU guest** | ✅ **zero joint-limit violations in every run** (closest approach to a hard limit ≈ 0.03 rad under TCG, ≈ 0.044 rad under KVM). KVM with the production thresholds (5 / 50 / 50 ms): all 14 invariants in 4/5 completed runs; the evidence files come from a 14/14 run. TCG, original build: 4/5 | [`evidence/qnx/`](codelab/evidence/qnx/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
 | **TLA+ model of the failover protocol** (TLC, up to 3 faults per behaviour) | ✅ no split brain, no handover to a fenced process, arm never left undriven, eventual handback; both negative controls fail as they must | [`formal/`](formal/), [`tlc.txt`](codelab/evidence/formal/tlc.txt) |
 | Project lint: 8 rules, each a past defect, self-tested on known-bad samples, plus `shellcheck` | ✅ 0 findings | [`scripts/aegis_lint.py`](scripts/aegis_lint.py), [`lint.txt`](codelab/evidence/host/lint.txt) |
-| 3-minute demo take on the TCG guest (`make demo-video`), judged by the same invariants as the verifier | ⚠️ **draft**: zero joint-limit violations and zero lockstep mismatches; **rejected** by the gate because an emulator stall over 250 ms triggered a hang fence and drive fallback | [`demo_run.json`](codelab/evidence/demo/demo_run.json) |
-| CBF law, latency envelope, CRC32, wire layout, device semantics, seqlock (C, gcc) | ✅ 96/96 checks, including 1,800 closed-loop trials plus a stale-data envelope with a negative control | [`c_build_and_tests.txt`](codelab/evidence/host/c_build_and_tests.txt) |
-| Python: C/Python sync, static guards, lint gate, feature map, plant, dashboard API, Linux-mock integration (incl. MuJoCo) | ✅ 36/36, no skips | [`pytest.txt`](codelab/evidence/host/pytest.txt) |
+| 3-minute demo take on the KVM guest (`make demo-video`, production `kvm` thresholds), judged by the same invariants as the verifier | ✅ **12/12**: zero joint-limit violations, `drive_fallback_ticks = 0`, zero lockstep mismatches in 117,840 checks, clean `slay -9` failover and respawn. Third of three attempts; the first two were rejected (see below) | [`demo_run.json`](codelab/evidence/demo/demo_run.json) |
+| CBF law, latency envelope, CRC32, wire layout, device semantics, seqlock (C, gcc) | ✅ 104/104 checks, including 1,800 closed-loop trials plus a stale-data envelope with a negative control | [`c_build_and_tests.txt`](codelab/evidence/host/c_build_and_tests.txt) |
+| Python: C/Python sync, static guards, lint gate, feature map, plant, dashboard API, Linux-mock integration (incl. MuJoCo) | ✅ 39/39, no skips | [`pytest.txt`](codelab/evidence/host/pytest.txt) |
 
 **Found by the model, not by testing.** TLC found that the shadow could hand the control port back to the primary it
 had just fenced with `SIGKILL`. Until it is reaped, that process still looks alive and its heartbeat can look fresh. That
@@ -115,26 +115,44 @@ isn't split brain, because the exclusive bind still holds, but the arm would be 
 fixed in [`shadow_controller.c`](qnx_target/src/shadow_controller.c), and the pre-fix logic is kept as a model
 configuration that must fail. See [Codelab Step 10](codelab/CODELAB.md#step-10-turn-every-bug-into-a-check).
 
-**Demo take.** A 15 s verifier run usually fits between emulator stalls; a 3-minute take doesn't. Every take kept the
-protected arm inside its limits with zero lockstep mismatches, but each also caught at least one guest stall over the 250 ms
-hang fence. The shadow then correctly fenced and replaced the primary, and the drive braked locally for a moment. The take
-gate counts that as a failure, and the fence threshold was not loosened to get a pass. Recording on KVM or real hardware
-should give a clean take. Chasing these takes also found two host-side bugs, both fixed with regression tests: re-homing
-rewound the UDP sequence number, so fresh replies were dropped as stale, and the demo's own gate checked a hand-picked
-subset of the invariants instead of the verifier's list.
+**Demo take.** On the TCG development host every 3-minute take kept the protected arm inside its limits with zero
+lockstep mismatches, but each also caught at least one emulator stall over the 250 ms hang fence, so the gate rejected
+them all. The fence threshold was not loosened to get a pass. Chasing those takes found two host-side bugs, both fixed
+with regression tests: re-homing rewound the UDP sequence number, so fresh replies were dropped as stale, and the demo's
+own gate checked a hand-picked subset of the invariants instead of the verifier's list.
 
-The one QNX run that missed 14/14 is explained in `repeatability.txt`. A single emulator stall exceeded the drive's
-100 ms command timeout, the simulated drive braked locally for 4 ticks, and the arm stayed inside its limits.
+The verified take was recorded on a KVM host with the production `kvm` thresholds (5 ms CBF latency budget, 50 ms hang
+fence, 50 ms drive timeout) and passes all 12 checks of the gate. It took three attempts:
+- **Attempt 1, rejected** (`drive_fallback_ticks=284`). Besides the deliberate `slay -9`, the guest logged four hang
+  fences. Diagnostic runs, not takes, traced this to host CPU contention. The 4-vCPU host ran QEMU and the 1080p recorder
+  (headless Chromium plus video encoder) on the same cores, while the dashboard's SSH polling creates processes on the
+  guest. Either load alone gave no fences; together they reproduced 283 fallback ticks in 60 s.
+- **The fix is host scheduling only:** QEMU's threads on host CPUs 2-3, the recorder on CPUs 0-1. The QNX image, the
+  AEGIS code and every threshold are unchanged. **Attempt 2** had no hang fences but one 18 ms fallback (9 ticks), and
+  was rejected.
+- **Attempt 3**, with QEMU's threads also at nice −10, passed 12/12.
 
-**About the test host.** The development server is itself a cloud VM without nested virtualization, so QEMU runs
-the QNX guest under **TCG software emulation**. Under TCG the guest sees occasional scheduling stalls of tens of
-milliseconds, which KVM or real hardware don't produce. The scripts detect this and apply an explicit, labeled
+What the take does not show: about four minutes after the storyboard ended, while the recorder was still finalizing the
+video, the guest logged one more hang fence (`hung, heartbeat stale > 50 ms`) and one `NO ACTIVE CONTROLLER` alarm. The
+shadow took over and handed back as designed. Verifier run 4 on the same boot was fenced once more, during the `chaos_hog`
+storm. Both are in [`slog2info.txt`](codelab/evidence/qnx/slog2info.txt). On this nested-KVM host the 50 ms fence still
+trips occasionally under heavy host load.
+
+Runs that missed 14/14 are explained in `repeatability.txt`. Under TCG, a single emulator stall exceeded the drive's
+100 ms command timeout and the simulated drive braked locally for 4 ticks. Under KVM, run 4's hang fence during the CPU
+storm cost 3 ticks. The arm stayed inside its limits both times.
+
+**About the test hosts.** The original development server is itself a cloud VM without nested virtualization, so QEMU
+runs the QNX guest under **TCG software emulation**. Under TCG the guest sees occasional scheduling stalls of tens of
+milliseconds, which real hardware doesn't produce. The scripts detect this and apply an explicit, labeled
 `tcg` timing profile:
 - a CBF latency budget of 80 ms, verified in simulation for ≤ 60 ms stale state plus ≤ 100 ms held commands;
 - a 250 ms hang fence;
 - a 100 ms drive timeout.
 
-On KVM or hardware the production defaults apply (5 ms / 50 ms / 50 ms). The codelab documents every finding from
+On KVM or hardware the production defaults apply (5 ms / 50 ms / 50 ms). The KVM results (the demo take and
+`codelab/evidence/qnx/`) come from a second 4-vCPU cloud VM with nested KVM (`-enable-kvm -cpu host`, 2 guest vCPUs)
+and those production defaults. The codelab documents every finding from
 bringing the stack up on QNX: the TCG AVX2 crash in `sshd`, header order, the `slay` exit code, sshd starvation under
 an equal-priority storm, and why stale sensor data forced the latency-aware barrier.
 
@@ -152,6 +170,15 @@ make demo-video                          # record the storyboard -> demo/out/aeg
 ```
 Ports are configurable when another VM already uses 2222/5555, e.g.
 `QNX_SSH_PORT=2223 QNX_HOST_UDP_PORT=5575 ./scripts/bootstrap_qnx_qemu.sh`. Every other script picks them up.
+
+On a host with few CPUs, give the guest its own cores before recording, which is how the KVM take was recorded. The
+recorder's Chromium and video encoder otherwise preempt QEMU's vCPU threads long enough to trip the 50 ms hang fence:
+```bash
+QP=$(cat ~/qnxvm-x86_64/qemu.pid)
+taskset -a -p -c 2,3 "$QP"                                              # QEMU on host CPUs 2-3
+for t in /proc/"$QP"/task/*; do sudo renice -n -10 -p "${t##*/}"; done  # and ahead of anything else there
+taskset -c 0,1 make demo-video                                          # recorder on host CPUs 0-1
+```
 
 ### B. No QNX SDP yet: Linux mock target (test only)
 The same controller sources build on Linux against a small **test-only** QNX API shim
