@@ -186,7 +186,7 @@ The same controller sources build on Linux against a small **test-only** QNX API
 ([`qnx_target/compat/linux_qnx_shim.h`](qnx_target/compat/linux_qnx_shim.h)). It is labeled as a mock everywhere
 and is never presented as QNX evidence.
 ```bash
-make setup && make test                  # 96 C checks + 36 Python tests
+make setup && make test                  # 104 C checks + 40 Python tests
 ./scripts/verify_e2e.sh --mock           # the same E2E scenario against the mock stack
 make mock-demo                           # dashboard against the mock stack
 make check                               # everything CI runs: lint, tests, mock E2E, TLA+ model check

@@ -80,8 +80,8 @@ Real output from `make test` on the development host, excerpted (full log: [`evi
   L= 80 ms | state  60 ms stale, holds <= 100 ms | violations=0      closest approach=0.0134 rad
 60 checks passed, 0 failed
 [seqlock] 2M concurrent reads vs. a free-running (worst-case) writer
-36 checks passed, 0 failed
-======================== 36 passed, 1 warning in 27.45s ========================
+44 checks passed, 0 failed
+======================== 40 passed, 1 warning in 26.60s ========================
 ```
 
 > **How can C written for QNX run under gcc on Linux?** `qnx_target/compat/aegis_os.h` includes the real QNX headers when
