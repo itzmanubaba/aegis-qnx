@@ -17,7 +17,8 @@ import time
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seconds", type=float, required=True)
+    ap.add_argument("--seconds", type=float, required=True, help="sgemm load duration once the GPU is loaded")
+    ap.add_argument("--deadline-wall", type=float, default=None, help="absolute time.time() hard stop")
     ap.add_argument("--size", type=int, default=4096)
     a = ap.parse_args(argv)
     try:
@@ -30,8 +31,9 @@ def main(argv=None) -> int:
     y = torch.randn(a.size, a.size, device=dev)
     torch.cuda.synchronize()
     t0 = time.monotonic()
+    print(json.dumps({"loaded_wall_ns": time.time_ns()}), flush=True)
     it = 0
-    while time.monotonic() - t0 < a.seconds:
+    while time.monotonic() - t0 < a.seconds and (a.deadline_wall is None or time.time() < a.deadline_wall):
         torch.mm(x, y)
         torch.cuda.synchronize()
         it += 1

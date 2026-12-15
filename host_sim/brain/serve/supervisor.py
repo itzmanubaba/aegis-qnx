@@ -242,6 +242,9 @@ class Supervisor:
         if ev == "ready":
             w.ready = True
             w.info = m
+            # an ephemeral port (0) is fixed after the first bind, so a respawn in this slot reuses it exactly as
+            # the production fixed ports 5570/5571 are reused
+            self.ports[w.slot] = int(m["port"])
             w.info["ready_s"] = round(time.monotonic() - w.t_spawn, 3)
             self.event("policy_session_new", pid=w.pid, slot=w.slot, role=w.role,
                        policy_session=m["policy_session"], port=m["port"], label=m["label"], model=m["model"],
@@ -367,10 +370,13 @@ class Supervisor:
             if any(h.poll() is None for h in self.hogs):
                 return self.reply(addr, req_id, False, "gpu_contention already running", applied, None)
             self.hogs = []
+            startup = 4.0   # hogs import torch and create a CUDA context (~2-3 s measured) before loading the GPU
+            deadline = time.time() + applied["seconds"] + startup
             for i in range(applied["procs"]):
-                log = open(self.run_dir / f"gpu_hog_{i}.log", "ab")
+                log = open(self.run_dir / f"gpu_hog_{i}.log", "wb")
                 self.hogs.append(subprocess.Popen(
-                    [sys.executable, "-m", "brain.serve.gpu_hog", "--seconds", str(applied["seconds"])],
+                    [sys.executable, "-m", "brain.serve.gpu_hog", "--seconds", str(applied["seconds"]),
+                     "--deadline-wall", f"{deadline:.3f}"],
                     env=self.env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                     cwd=str(HOST_SIM)))
                 log.close()
@@ -387,9 +393,16 @@ class Supervisor:
                         h.kill()
                         killed.append(h.pid)
                     h.wait()
-                self.close_window(name, hog_pids=pids, killed_at_deadline=killed)
-            # hogs need ~2 s to import torch and create a context before they load the GPU
-            self.after(applied["seconds"] + 4.0, stop_hogs)
+                loaded = []
+                for i in range(len(hogs)):
+                    try:
+                        for line in (self.run_dir / f"gpu_hog_{i}.log").read_text().splitlines():
+                            if line.startswith("{"):
+                                loaded.append(json.loads(line))
+                    except (OSError, json.JSONDecodeError):
+                        pass
+                self.close_window(name, hog_pids=pids, killed_at_deadline=killed, hog_reports=loaded)
+            self.after(applied["seconds"] + startup + 1.0, stop_hogs)
             return self.reply(addr, req_id, True, None, applied, eid, extra={"hog_pids": pids})
         raise FaultParamError(f"unknown fault {name}")
 
