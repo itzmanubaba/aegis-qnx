@@ -8,7 +8,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <signal.h>
+#include <sys/resource.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size);
 
@@ -26,7 +29,13 @@ static int run_file(const char *path) {
     return 0;
 }
 
+/* An oracle or sanitizer abort() must not produce a core dump (apport costs ~1 s per crash). */
+static void on_abort(int sig) { (void)sig; _exit(134); }
+
 int main(int argc, char **argv) {
+    struct rlimit nocore = {0, 0};
+    setrlimit(RLIMIT_CORE, &nocore);
+    signal(SIGABRT, on_abort);
     int ran = 0;
     for (int i = 1; i < argc; ++i) {
         struct stat st;

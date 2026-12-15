@@ -15,6 +15,7 @@ Writes a run directory codelab/evidence/fuzz/.tmp_<run_id>/ -> renamed to <run_i
 with manifest.json (aegis.evidence.v2), summary.json and per-harness logs. Nothing is edited by hand.
 """
 import argparse
+import concurrent.futures as cf
 import datetime as dt
 import hashlib
 import json
@@ -31,6 +32,7 @@ FUZZ = Path(__file__).resolve().parent.parent
 ROOT = FUZZ.parent.parent
 MAXLEN = {"fuzz_v1_devparse": 300, "fuzz_v2_devparse": 300, "fuzz_v1_cbf": 128, "fuzz_v1_status": 512,
           "fuzz_v2_open": 1100, "fuzz_v1_rx": 8192}
+TRIAGE_CAP = 400
 HARNESSES = ["fuzz_v1_rx", "fuzz_v1_devparse", "fuzz_v1_status", "fuzz_v1_cbf", "fuzz_v2_open", "fuzz_v2_devparse"]
 ORACLE_RE = re.compile(r"AEGIS-ORACLE (\S+): (.*)")
 SAN_RE = re.compile(r"SUMMARY: (\w+Sanitizer: [\w-]+|libFuzzer: [\w-]+)(.*)")
@@ -51,7 +53,7 @@ def sha256(p: Path) -> str:
 
 
 def classify(replay: Path, inp: Path, mute: str):
-    env = dict(os.environ, AEGIS_FUZZ_MUTE=mute, ASAN_OPTIONS="detect_leaks=0:abort_on_error=1",
+    env = dict(os.environ, AEGIS_FUZZ_MUTE=mute, ASAN_OPTIONS="detect_leaks=0:abort_on_error=0:disable_coredump=1",
                UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1")
     r = sh([str(replay), str(inp)], env=env, timeout=60)
     if r.returncode == 0:
@@ -96,11 +98,15 @@ def run_harness(h, seconds, workers, cpus, work: Path, log_dir: Path, known: dic
         for m in STAT_RE.finditer(out):
             last_stat = m.groups()
         new_oracles = set()
-        for a in sorted(arts.iterdir()):
-            if a in seen_art:
-                continue
-            seen_art.add(a)
-            sig, msg = classify(replay, a, mute_s)
+        fresh = sorted((a for a in arts.iterdir() if a not in seen_art), key=lambda p: p.stat().st_size)
+        seen_art.update(fresh)
+        # libFuzzer fork mode saves every crash (mostly duplicates): triage the TRIAGE_CAP smallest per round
+        # in parallel; the count skipped is logged.
+        todo = fresh[:TRIAGE_CAP]
+        log.append(f"### round {rounds} triage: {len(fresh)} new artifact(s), classified {len(todo)}")
+        with cf.ThreadPoolExecutor(16) as ex:
+            classified = list(zip(todo, ex.map(lambda p: classify(replay, p, mute_s), todo)))
+        for a, (sig, msg) in classified:
             if sig is None:
                 continue          # flaky / depended on fork state; not reproducible standalone
             cur = sigs.get(sig)
