@@ -382,7 +382,7 @@ def scenario_main(tmp, fixture_path):
         s = wait_for(lambda x: x["controller"]["primary_pid"] != before, 2.0, st)
         reps = st.run(0.3)
         check(s["controller"]["primary_pid"] != before and len([r for r in reps if r]) > 100,
-              "HANDBACK moved control to pid %d, replies continue" % s["controller"]["primary_pid"])
+              "HANDBACK moved control to pid %d, replies continue (%d in 0.3 s)" % (s["controller"]["primary_pid"], len([r for r in reps if r])))
         s, _ = st.status()
         check(s["counters"]["lockstep_mismatch"] == 0, "no replica mismatch across failovers/handback")
         check(s["counters"]["limit_violations"] == 0, "no limit violations")

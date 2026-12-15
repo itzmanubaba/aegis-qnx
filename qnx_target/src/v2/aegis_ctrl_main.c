@@ -376,14 +376,18 @@ static void lockstep(void) {
     g_have_good = 1;
     if (g_ls_snap.tick == g_ls_last_tick || g_ls_snap.pid == getpid() || g_ls_snap.bypass) return;
     g_ls_last_tick = g_ls_snap.tick;
+    static char ls_hash[17];
     if (g_ls_snap.payload_kg != g_ls_payload) {
         aegis_dyn_init(&g_ls_dyn, g_rb, g_ls_snap.payload_kg);
         g_ls_payload = g_ls_snap.payload_kg;
+        static aegis_params_block_t pb;
+        aegis_params_fill(&pb, g_rb, &g_cfg, g_ls_payload);   /* our params at the active's declared payload */
+        aegis_params_hash(&pb, ls_hash);
     }
     aegis_shield_t s = g_ls_snap.shield_pre;
     aegis_shield_out_t o;
     aegis_shield_step(&s, &g_cfg, &g_ls_dyn, &g_ls_snap.in, &o);
-    int bad = strcmp(g_ls_snap.params_hash, g_params_hash) != 0;
+    int bad = strcmp(g_ls_snap.params_hash, ls_hash) != 0;
     double maxd = 0.0;
     for (int j = 0; j < g_rb->n; ++j) {
         const double d = fabs(o.tau[j] - g_ls_snap.out.tau[j]);
@@ -399,7 +403,7 @@ static void lockstep(void) {
         g_ls_bad_streak++;
         if (g_ls_bad_streak == 1)
             ev(AEGIS_LVL_WARN, EV_LOCKSTEP, "replica mismatch tick %llu max|dtau| %.3g params %s/%s",
-               (unsigned long long)g_ls_snap.tick, maxd, g_ls_snap.params_hash, g_params_hash);
+               (unsigned long long)g_ls_snap.tick, maxd, g_ls_snap.params_hash, ls_hash);
         if (g_ls_bad_streak == LOCKSTEP_ESCALATE) {
             aegis_apply_estop(g_shm, AEGIS_ESTOP_SRC_CTRL);
             ev(AEGIS_LVL_CRITICAL, EV_LOCKSTEP, "replica cross-check failed %d ticks in a row: ESTOP latched",
@@ -630,7 +634,6 @@ int main(int argc, char **argv) {
         aegis_dyn_init(&g_dyn, g_rb, g_payload);
         refresh_params();
     }
-    uint32_t seen_handback = atomic_load(&g_shm->handback_req);
     uint32_t seen_respawn = atomic_load(&g_shm->respawn_req);
     uint64_t rej_last[AEGIS_REJ_COUNT];
     memset(rej_last, 0, sizeof(rej_last));
@@ -682,7 +685,6 @@ int main(int argc, char **argv) {
             was_active = 0;
             /* commands addressed to "the active" are consumed by whoever is active when they arrive: a standby
              * keeps its view current so it does not act on an old HANDBACK/RESPAWN after it takes over */
-            seen_handback = atomic_load(&g_shm->handback_req);
             seen_respawn = atomic_load(&g_shm->respawn_req);
             atomic_store(&me->role, AEGIS_CTL_STANDBY);
             active_since = 0;
@@ -859,9 +861,11 @@ int main(int argc, char **argv) {
         /* audit: state transitions, rate-limited reject summaries */
         if (out.state != last_state) {
             ev(out.state >= AEGIS_ST_WATCHDOG && out.state != AEGIS_ST_FAILOVER && out.state != AEGIS_ST_HUMAN_SLOW ? AEGIS_LVL_WARN : AEGIS_LVL_INFO,
-               EV_STATE, "state %s -> %s (reasons 0x%x stop %s)",
+               EV_STATE, "state %s -> %s (reasons 0x%x stop %s; state age %lld us, bad streak %u, have %u)",
                last_state == 0xFF ? "-" : aegis_v2_state_name(last_state), aegis_v2_state_name(out.state),
-               out.reasons, aegis_v2_stop_name(out.stop_cat));
+               out.reasons, aegis_v2_stop_name(out.stop_cat),
+               g_rx.have_state ? (long long)((int64_t)(now - g_rx.last_valid_ns) / 1000) : -1LL,
+               (unsigned)g_rx.bad_streak, (unsigned)g_rx.have_state);
             last_state = out.state;
         }
         if (in.plant_session_changed)
@@ -902,8 +906,9 @@ int main(int argc, char **argv) {
         }
         /* HANDBACK: make-before-break to a healthy standby */
         const uint32_t hb = atomic_load(&g_shm->handback_req);
-        if (hb != seen_handback) {
-            seen_handback = hb;
+        uint32_t hb_done = atomic_load(&g_shm->handback_done);
+        /* consumed once, globally: the CAS makes sure a request is acted on by exactly one active */
+        if (hb != hb_done && atomic_compare_exchange_strong(&g_shm->handback_done, &hb_done, hb)) {
             if (!sb_ok) {
                 ev(AEGIS_LVL_WARN, EV_HANDBACK, "HANDBACK refused: no healthy standby");
             } else {

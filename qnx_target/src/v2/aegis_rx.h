@@ -285,7 +285,8 @@ static inline void aegis_rx_take(aegis_rx_t *r, uint64_t now_ns, int estop_latch
     in->state_new = r->state_new;
     in->state_bad_reason = r->bad_reason;
     in->sensor_fault_cond = r->bad_streak >= AEGIS_P2_SENSOR_BAD_STREAK ||
-                            (r->have_state && now_ns - r->last_valid_ns > AEGIS_MS_NS(AEGIS_P2_SENSOR_NOSTATE_MS));
+                            (r->have_state && now_ns > r->last_valid_ns &&
+                             now_ns - r->last_valid_ns > AEGIS_MS_NS(AEGIS_P2_SENSOR_NOSTATE_MS));
     in->estop_latched = (uint8_t)(estop_latched != 0);
     in->promoted = (uint8_t)(promoted != 0);
     in->plant_session_changed = r->session_changed;

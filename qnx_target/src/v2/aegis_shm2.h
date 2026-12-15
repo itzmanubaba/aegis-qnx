@@ -159,6 +159,7 @@ typedef struct {
     _Atomic uint64_t lockstep_checks;
     _Atomic uint64_t lockstep_mismatch;
     _Atomic uint32_t handback_req;
+    _Atomic uint32_t handback_done;   /* last handback_req value consumed (by whoever was active) */
     _Atomic uint32_t respawn_req;
     _Atomic uint32_t reset_counters_seq;
     _Atomic uint32_t log_level;
