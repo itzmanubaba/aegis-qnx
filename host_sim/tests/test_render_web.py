@@ -26,12 +26,13 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
 
 import numpy as np
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from render_web_support import GPU_ARGS, ROOT, STATIC, net_lock, serve  # noqa: E402
+from test_render_web_support import GPU_ARGS, ROOT, STATIC, net_lock, serve  # noqa: E402
 
 REPO = ROOT.parent
 SCENE3D = STATIC / "js" / "scene3d"
@@ -171,7 +172,8 @@ def _open(pw, base, query, args, blocked, logs):
         blocked.append(r.request.url)
         return r.abort()
     page.route("**/*", route)
-    page.goto(f"{base}/static/js/scene3d/dev/harness.html?fixture=/fixture.jsonl&{query}")
+    qs = urllib.parse.urlencode({"fixture": "/fixture.jsonl", **query})
+    page.goto(f"{base}/static/js/scene3d/dev/harness.html?{qs}")
     page.wait_for_function("() => window.__h || window.__mountError", timeout=90000)
     return b, page
 
@@ -189,7 +191,7 @@ def pw_server(fixture_file):
 def gpu_session(pw_server):
     pw, base, handler = pw_server
     blocked, logs = [], []
-    b, page = _open(pw, base, "quality=high&autoplay=0", GPU_ARGS, blocked, logs)
+    b, page = _open(pw, base, {"quality": "high", "autoplay": "0"}, GPU_ARGS, blocked, logs)
     s = Session(page, base, blocked, logs)
     s.http_log = handler.log
     yield s
@@ -463,7 +465,7 @@ def test_capture_evidence_screenshots(gpu_session):
 def test_scene3d_unavailable_without_webgl(pw_server):
     pw, base, _h = pw_server
     blocked, logs = [], []
-    b, page = _open(pw, base, "quality=high", ["--disable-webgl", "--disable-3d-apis"], blocked, logs)
+    b, page = _open(pw, base, {"quality": "high"}, ["--disable-webgl", "--disable-3d-apis"], blocked, logs)
     try:
         err = page.evaluate("() => window.__mountError || null")
         assert err and err.startswith("Scene3DUnavailable"), (err, logs[:5])

@@ -1,4 +1,4 @@
-"""Shared helpers for test_render_web*.py: a CSP-enforcing static server and a GPU Chromium launcher.
+"""Shared helpers for test_render_web*.py (no tests here): a CSP-enforcing static server and a GPU Chromium launcher.
 
 The server serves host_sim/static under /static/ with the dashboard CSP from docs/mega/CONTRACT.md
 (default-src 'self'; img-src 'self' blob: data:; connect-src 'self') plus a fixture file at /fixture.jsonl.
