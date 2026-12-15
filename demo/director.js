@@ -3,7 +3,8 @@
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id);
-  const MAX_LINES = 40;
+  const MAX_LINES = 120;
+  const stick = () => { const t = $("term"); t.scrollTop = t.scrollHeight; };
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -64,6 +65,7 @@
       const t = $("term");
       t.appendChild(el("span", cls, text + "\n"));
       while (t.childNodes.length > MAX_LINES) t.removeChild(t.firstChild);
+      stick();
     },
     cmd(text, prompt) {
       const t = $("term");
@@ -72,6 +74,7 @@
                  el("span", "cmd", text + "\n"));
       t.appendChild(row);
       while (t.childNodes.length > MAX_LINES) t.removeChild(t.firstChild);
+      stick();
     },
     out(text, cls) { for (const l of String(text).replace(/\s+$/, "").split("\n")) this.line(l, cls || "out"); },
     card(c) {                          // built in Python from the verdict (aegisdemo.cards.card_data)

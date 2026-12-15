@@ -60,8 +60,10 @@ class Double(BaseHTTPRequestHandler):  # TEST DOUBLE (contract §10.3)
 
 @pytest.fixture
 def server():
+    held = os.environ.get("AEGIS_NET_LOCK_HELD") == "1"   # caller already holds it (flock ... env ...)
     fd = os.open("/tmp/aegis-net.lock", os.O_RDWR | os.O_CREAT, 0o666)
-    fcntl.flock(fd, fcntl.LOCK_EX)
+    if not held:
+        fcntl.flock(fd, fcntl.LOCK_EX)
     srv = ThreadingHTTPServer(("127.0.0.1", 0), Double)
     th = threading.Thread(target=srv.serve_forever, daemon=True)
     th.start()
@@ -70,7 +72,8 @@ def server():
     finally:
         srv.shutdown()
         srv.server_close()
-        fcntl.flock(fd, fcntl.LOCK_UN)
+        if not held:
+            fcntl.flock(fd, fcntl.LOCK_UN)
         os.close(fd)
 
 

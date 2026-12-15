@@ -46,7 +46,7 @@
   .tl .b.now { background: #1f3a57; color: #fff; }
   .tl .b.done { background: #23302a; color: #cfe; }
   .tl .b.drop { background: transparent; border: 1px dashed #555; color: #666; text-decoration: line-through; }
-  .right { display: grid; grid-template-rows: 430px 1fr; min-width: 0; }
+  .right { display: grid; grid-template-rows: 380px 636px; min-width: 0; min-height: 0; overflow: hidden; }
   .live { padding: 16px 22px; border-bottom: 1px solid var(--border); display: grid;
           grid-template-columns: 1fr 1fr; gap: 10px 18px; align-content: start; }
   .live .h { grid-column: 1 / -1; font-size: 13px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
@@ -57,12 +57,12 @@
   .v.st-NOMINAL { color: var(--good); } .v.st-CBF_CLAMPED { color: var(--warning); }
   .v.st-WATCHDOG, .v.st-FAILOVER { color: var(--serious); } .v.st-ESTOP, .v.st-NO-LINK { color: var(--critical); }
   .v.role-SHADOW { color: var(--serious); } .v.bad { color: var(--critical); } .v.ok { color: var(--good); }
-  .term { display: grid; grid-template-rows: 40px 1fr; min-width: 0; min-height: 0; background: #050505; }
+  .term { display: grid; grid-template-rows: 40px 596px; min-width: 0; min-height: 0; overflow: hidden; background: #050505; }
   .term .bar { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--border);
                font: 13.5px var(--mono); color: var(--text-secondary); background: var(--surface-1); }
   .term .bar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--good); }
-  .term pre { margin: 0; padding: 10px 14px; font: 13.5px/1.42 var(--mono); white-space: pre-wrap; word-break: break-all;
-              overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
+  .term pre { margin: 0; padding: 10px 14px; font: 14px/1.42 var(--mono); white-space: pre-wrap; word-break: break-all;
+              overflow: hidden; height: 596px; }
   .term .p { color: var(--good); } .term .papi { color: #c7a4ff; }
   .term .cmd { color: #8ec7ff; } .term .out { color: #d6d6d6; } .term .crit { color: #ff8a8a; }
   .card { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;

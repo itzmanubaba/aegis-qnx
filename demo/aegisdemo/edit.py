@@ -78,11 +78,11 @@ def render_replay(take: Path, verdict: dict, work: Path, speed: float) -> tuple[
          "--width", str(W), "--height", str(H)], env=env)
     src = rd / "aegis_native_replay.mp4"
     label = work / "replay_label.txt"
-    label.write_text(f"REPLAY of run {verdict['run_id']} · {speed:g}x · same take, rendered from recorded samples")
+    label.write_text(f"REPLAY of run {verdict['run_id']} · {speed:g}x · rendered from this take's samples")
     out = work / "replay_slow.mp4"
     vf = (f"setpts={1 / speed:.4f}*PTS,fps={FPS},"
           f"drawbox=x=0:y=ih-150:w=iw:h=70:color=black@0.75:t=fill,"
-          f"drawtext=fontfile={FONT}:textfile={label}:fontcolor=0xFBB315:fontsize=38:x=40:y=h-135")
+          f"drawtext=fontfile={FONT}:textfile={label}:fontcolor=0xFBB315:fontsize=30:x=40:y=h-133")
     run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", vf, "-an", "-c:v", "libx264", "-crf", "18",
          "-pix_fmt", "yuv420p", str(out)])
     meta = json.loads((rd / "render_meta.json").read_text()) if (rd / "render_meta.json").exists() else {}
@@ -141,7 +141,8 @@ def edit(take: Path, sb: Storyboard, replay: bool = True, voice: bool = True, sp
     cs, skipped = captions.cues(verdict, sb, segs)
     (take / "captions.vtt").write_text(captions.vtt(cs))
     (take / "captions.srt").write_text(captions.srt(cs))
-    (work / "captions.ass").write_text(ass(cs))
+    # the replay clip carries its own burned-in REPLAY label; the ASS burn skips that cue
+    (work / "captions.ass").write_text(ass([c for c in cs if not c.text.startswith("REPLAY of run")]))
     info["captions"] = {"cues": len(cs), "skipped": skipped}
 
     card_png = work / "card_final.png"
@@ -180,8 +181,9 @@ def edit(take: Path, sb: Storyboard, replay: bool = True, voice: bool = True, sp
         parts.append(f"{chain}[card]overlay=0:0:enable='gte(t,{card_from + 0.6:.3f})':shortest=1[withcard]")
         chain = "[withcard]"
     sub = str(work / "captions.ass").replace(":", r"\:")
-    parts.append(f"{chain}subtitles='{sub}',drawbox=x=1240:y=1032:w=680:h=48:color=black@0.8:t=fill,"
-                 f"drawtext=fontfile={FONT}:textfile={banner}:fontcolor=white:fontsize=24:x=1256:y=1043,"
+    parts.append(f"{chain}subtitles='{sub}',"
+                 f"drawtext=fontfile={FONT}:textfile={banner}:fontcolor=white:fontsize=22:box=1:"
+                 f"boxcolor=black@0.85:boxborderw=10:x=w-text_w-22:y=h-text_h-18,"
                  f"trim=duration={total:.3f}[vout]")
     final = take / "final.mp4"
     cmd = ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(parts), "-map", "[vout]"]

@@ -13,14 +13,19 @@ SCORE_ROWS = [
      "{{verdict.measured.freeze.raw_violation_s|f2}}", "{{verdict.scoreboard.protected_freeze_s|f2}}"),
     ("Whole take: limit-violation steps",
      "{{verdict.scoreboard.unprotected_violation_steps|comma}}", "{{verdict.scoreboard.protected_violation_steps|comma}}"),
-    ("Whole take: hard-stop crashes",
-     "{{verdict.scoreboard.unprotected_crashes|comma}}", "{{verdict.scoreboard.protected_crashes}}"),
-    ("Closest approach to the hard limit (rad)",
-     "{{verdict.scoreboard.unprotected_min_distance}}", "{{verdict.scoreboard.protected_min_limit_distance_rad|f3}}"),
+    ("Whole take: hard-stop crashes (unprotected twin)",
+     "{{verdict.scoreboard.unprotected_crashes|comma}}", None),
+    ("Closest approach to the hard limit (rad, protected arm)",
+     None, "{{verdict.scoreboard.protected_min_limit_distance_rad|f3}}"),
+    ("Primary killed mid-push: shadow drove the arm for (s)",
+     None, "{{verdict.measured.failover.shadow_s|f2}}"),
 ]
+NA = "–"   # the metric does not apply to this column
 
 
-def _r(t: str, v: dict) -> str | None:
+def _r(t: str | None, v: dict) -> str | None:
+    if t is None:
+        return NA
     try:
         return render(t, {"verdict": v})
     except TemplateError:

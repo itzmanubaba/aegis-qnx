@@ -3,6 +3,8 @@
 
     # self-contained rehearsal on the Linux mock (any stream; takes the net lock itself):
     python demo/record_demo.py --dry-run --target mock
+    # several takes under one lock hold:
+    flock /tmp/aegis-net.lock env AEGIS_NET_LOCK_HELD=1 sh -c 'python demo/record_demo.py --dry-run --target mock; ...'
     # the real take against the QNX guest (integrator only; `make demo-video`):
     source scripts/qnx_env.sh && python demo/record_demo.py --target qnx
     # then the final cut:
@@ -320,6 +322,12 @@ def global_gates(ctx: dict, first: dict, last: dict, take: Take, final: bool) ->
         shown = ctx.get("mock_label_shown")
         g.append(V.gate("G-ALL-mock-label", "Mock take carries the LINUX MOCK TARGET — NOT QNX label on screen",
                         None, shown, "chip text read back from the page", ctx.get("chip_text"), "contains NOT QNX"))
+    if final and ctx.get("video_sync") is not None:
+        sy = ctx["video_sync"]
+        ok = sy["offset_s"] is not None and (sy["spread_s"] or 0) <= 0.2
+        g.append(V.gate("G-ALL-video-sync", "Take clock located in the video (beat starts agree within 0.2 s)", None,
+                        ok, "segment-label change offsets", {"offset_s": sy["offset_s"], "spread_s": sy["spread_s"]},
+                        "spread <= 0.2 s", 0.2))
     if final:
         g.append(V.gate("G-ALL-page-errors", "Director/dashboard pages raised no JavaScript errors", None,
                         None if ctx.get("page_errors") is None else not ctx["page_errors"], "pageerror events",
@@ -344,8 +352,9 @@ def record(args) -> int:
     ctx: dict = {"run_id": run_id, "git": git, "measured": {}, "beats": [], "page_errors": None}
     stack_info: dict = {}
     video_raw = None
-    with flock(lock_path) as waited:
-        print(f"[demo] {lock_path} acquired after {waited} s", flush=True)
+    held = os.environ.get("AEGIS_NET_LOCK_HELD") == "1" and args.target == "mock"
+    with (contextlib.nullcontext("held by caller") if held else flock(lock_path)) as waited:
+        print(f"[demo] {lock_path}: {waited if held else f'acquired after {waited} s'}", flush=True)
         stack = Stack(args, tmp)
         try:
             base = stack.start()
@@ -404,9 +413,19 @@ def record(args) -> int:
                         dur = json.loads(subprocess.run(
                             ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json",
                              str(video_raw)], capture_output=True, text=True).stdout)["format"]["duration"]
+                        from aegisdemo import sync
+                        starts = [(b["id"], b["t_start"]) for b in ctx["beats"] if b["status"] == "played"]
                         result["video"] = {"file": "raw.webm", "duration_s": float(dur),
-                                           "offset_est_page_s": result["t0_mono"] - t_page,
-                                           "offset_from_end_s": float(dur) - (t_close - result["t0_mono"])}
+                                           "offset_est_page_s": round(result["t0_mono"] - t_page, 3),
+                                           "offset_est_end_s": round(float(dur) - (t_close - result["t0_mono"]), 3),
+                                           "sync": sync.measure(video_raw, starts[1:])}
+            # the verdict is closed after the last recorded frame (browser closed), while the stack still runs
+            ctx["video_sync"] = (result.get("video") or {}).get("sync")
+            result["final_gates"] = global_gates(ctx, ctx["first"], result["last"], result["take"], final=True)
+            try:
+                result["events"] = client.events(0)
+            except Exception as exc:  # noqa: BLE001 - kept as the evidence file's content
+                result["events"] = {"error": str(exc)}
         except BaseException:
             (tmp / "error.txt").write_text(traceback.format_exc())
             stack_info = stack.stop()
@@ -414,7 +433,13 @@ def record(args) -> int:
             print(f"[demo] take aborted; kept as {OUT / (run_id + '_REJECTED')}", file=sys.stderr)
             raise
         stack_info = stack.stop()
-    return finalize(args, ctx, result, tmp, run_id, started, stack, stack_info, video_raw)
+    try:
+        return finalize(args, ctx, result, tmp, run_id, started, stack, stack_info, video_raw)
+    except BaseException:
+        if tmp.exists():
+            (tmp / "error.txt").write_text(traceback.format_exc())
+            tmp.rename(OUT / f"{run_id}_REJECTED")
+        raise
 
 
 def run_take(args, client, director, term, tmp, sb, SBM, stack, ctx, t_page=None) -> dict:
@@ -443,11 +468,11 @@ def run_take(args, client, director, term, tmp, sb, SBM, stack, ctx, t_page=None
 
 def finalize(args, ctx, result, tmp, run_id, started, stack, stack_info, video_raw) -> int:
     take: Take = result["take"]
-    gates = result["gates"] + global_gates(ctx, ctx["first"], result["last"], take, final=True)
+    gates = result["gates"] + result["final_gates"]
     extra = base_extra(ctx, result["last"])
     vid = result.get("video")
     extra.update({"take_end_s": result["take_end_s"], "video": vid,
-                  "video_offset_s": round(vid["offset_from_end_s"], 3) if vid else None,
+                  "video_offset_s": vid["sync"]["offset_s"] if vid else None,
                   "sampler": {"samples": take.sampler.samples, "errors": take.sampler.errors,
                               "fallback_events": take.sampler.fallback_events},
                   "dry_run": args.dry_run, "pace": args.pace, "api": ctx["api"],
@@ -461,10 +486,7 @@ def finalize(args, ctx, result, tmp, run_id, started, stack, stack_info, video_r
     (tmp / "transcript.json").write_text(json.dumps(take.transcript, indent=1) + "\n")
     (tmp / "actions.json").write_text(json.dumps(take.actions, indent=1, default=str) + "\n")
     (tmp / "sampler_edges.json").write_text(json.dumps(take.sampler.edges, indent=1) + "\n")
-    try:
-        (tmp / "events_server.json").write_text(json.dumps(take.client.events(0), indent=1) + "\n")
-    except Exception as exc:  # dashboard already gone: say so in the file
-        (tmp / "events_server.json").write_text(json.dumps({"error": str(exc)}) + "\n")
+    (tmp / "events_server.json").write_text(json.dumps(result["events"], indent=1) + "\n")
     (tmp / "gpu_apps.txt").write_text("before take:\n" + ctx.get("gpu_apps_before", "") +
                                       "\nafter take:\n" + gpu_compute_apps())
     final_dir = OUT / f"{run_id}_{status}"
