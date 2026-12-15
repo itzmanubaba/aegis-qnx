@@ -1,17 +1,38 @@
-# AEGIS-QNX demo: voice-over script
+# Demo narration and captions: how they are made
 
-These timestamps match the take produced by `make demo-video` (`demo/out/aegis_qnx_demo.webm`). Each line runs about
-as long as its segment when read at a calm pace. The on-screen captions carry the same facts, so the video still makes
-sense muted.
+The voice-over and captions are **not** written here any more. Earlier versions of this file had
+hand-typed timestamps and absolute claims that the measurements did not support (DEMO1-08,
+DEMO3-05, HONESTY1-02). They are now generated per take:
 
-Guardrail: say nothing that compares operating-system performance. Describe what the system guarantees, not how fast it is.
+| What | Source | Generator |
+|---|---|---|
+| Beat order, timing, dependencies | `demo/aegisdemo/storyboard_v1.py` (variant B: the shipped 2-DOF stack) and `storyboard_v2.py` (contract §11.3 ICU/eFAST arc) | `demo/record_demo.py` |
+| Live on-screen captions during the take | Beat `live_*` templates, filled from `verdict.facts` (values read from the running system: target label, platform, redundancy, watchdog period) | `record_demo.py` |
+| Burned-in captions, `captions.vtt` / `.srt` | Beat `subtitle` templates, filled from the take's `verdict.json` (`measured.*`, `scoreboard.*`, `summary.text`) | `aegisdemo/captions.py` |
+| Voice-over | Beat `narration` templates, filled the same way, spoken by CMU Flite (voice `slt`), labelled **SYNTHETIC VOICE** on screen | `aegisdemo/narration.py` |
+| Receipts card | The take's gates and scoreboard (✓ held, ✗ failed, ? inconclusive, – not exercised) | `aegisdemo/cards.py` |
+| YouTube title, description and chapters; Devpost text | The verdict, the cut plan and the sha256 of the master and of the final cut | `aegisdemo/publish.py` |
 
-| Time | On screen | Say |
-| --- | --- | --- |
-| 0:00 to 0:25 | `uname -a`, `pidin`: QNX OS 8.0, `safety_supervisor` at priority 60, `shadow_controller` at 59 | "AI robot policies are powerful, but they stall, they spike, and the process running them can die. AEGIS-QNX puts a small deterministic safety layer on QNX OS 8.0 between the AI and the motors. On the left, AI torque goes straight to the arm. On the right, it passes through AEGIS." |
-| 0:25 to 1:05 | `/dev/aegis`, `cat /dev/aegis/status` twice: ticks and `lockstep_checks` rising, `lockstep_mismatch` 0 | "A kernel timer delivers a pulse every millisecond. The safety supervisor wakes in MsgReceivePulse and runs a control barrier function on every command. A native resource manager publishes the live state under /dev/aegis. A hot-standby shadow mirrors each tick through shared memory and re-computes the primary's output in lockstep: no mismatches." |
-| 1:05 to 1:18 | Rogue torque spike: the left arm hits the red limit, the right arm shows `CBF_CLAMPED` | "Fault A: the policy commands eighty newton-metres into the joint limit. The unprotected arm crashes through. AEGIS clamps the torque exactly at the barrier, so the arm can always stop in time." |
-| 1:18 to 1:28 | Inference freeze: `WATCHDOG` | "Fault B: the policy goes silent for a quarter of a second. The dead-man watchdog takes over and damps the arm to a safe stop." |
-| 1:28 to 1:45 | `chaos_hog` CPU storm and a second rogue spike | "Fault C: a CPU storm saturates both cores at priority ten. The safety loop runs at priority sixty and preempts it every tick, and the second spike is still clamped." |
-| 1:45 to 2:25 | `slay -9 safety_supervisor`; role switches to `SHADOW`, then back to `PRIMARY`; `slog2info` trail; `pidin` shows a new primary pid | "Now the real test. We kill the safety supervisor with slay minus nine while the arm is being pushed into its limit. The shadow is promoted at once, with the same safety law and the same state, and the arm never crosses its limit. After the holdover it posix_spawns a clean primary and hands control back. Every step is in QNX's own slog2 audit trail." |
-| 2:25 to 2:50 | Recap card: QNX 8.0 primitives, GitHub, Codelab | "Resource manager, pulses, sporadic scheduling, priority inheritance, shared memory, posix_spawn and slog2. A failover protocol model-checked with TLA+, and zero joint-limit violations on the protected arm. The code and a step-by-step codelab are on GitHub." |
+Rules the generators enforce (tests in `demo/tests/`):
+
+* No digit appears in any template outside a `{{verdict.…}}` placeholder (`test_templating.py`).
+* Every number in captions, narration and card cells occurs in the verdict (`test_captions.py`).
+* A value that was not measured (missing or null) stops the caption or line from rendering. The
+  edit reports the cue as skipped and never fills in a guess.
+* A narration line that does not fit its beat is sped up by at most 1.25x. If it still does not
+  fit, it is dropped and reported as `too_long` in `narration.json`.
+* No "unedited" claim: the take carries `Recorded live · raw take · run <id>`, and the cut carries
+  `Recorded live · edited for length`. The one replay is labelled `REPLAY of run <id> · 0.25x`.
+* Mock takes show `LINUX MOCK TARGET — NOT QNX` as a red chip, and the gate `G-ALL-mock-label`
+  reads it back from the page.
+
+## Wording guidance for the templates
+
+* Say what this take measured, not what the design promises. For example: "the arm spends
+  {{…raw_violation_s}} seconds past its limit".
+* The arm is simulated, and so is the patient. The policy in the v1 stack is a scripted reference
+  controller, not a neural network. The labels on screen say so.
+* No comparisons with other operating systems and no performance claims about one. The QNX
+  licence for this project is non-commercial, and the claims would not be measured.
+* No guarantee or certification wording. The disclaimer is
+  `Design vocabulary only. Not certified. Not a medical device.`
