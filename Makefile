@@ -30,7 +30,7 @@ EVROOT_ARG   = $(if $(EVIDENCE_ROOT),--evidence-root $(EVIDENCE_ROOT),)
 
 .PHONY: help setup setup-gpu keys test test-gpu lint formal qnx libcore deploy verify-mock verify-qnx \
         world-demo qnx-world-demo train serve-brain assets render render-video fuzz campaign blackbox \
-        demo-video evidence-manifest third-party check clean mock-demo qnx-demo verify-v1 requirements-lock \
+        demo-video evidence-manifest third-party check ci-qnx clean mock-demo qnx-demo verify-v1 requirements-lock \
         _need-run
 
 help:
@@ -76,6 +76,13 @@ formal:
 ## qnx                cross-compile the QNX OS 8.0 binaries (qcc -Werror; needs ~/qnx800)
 qnx:
 	$(MAKE) -C qnx_target qnx
+
+## ci-qnx             SCRIPTS1-05: the QNX flavour with qcc -Werror (needs the SDP, so not on GitHub runners)
+ci-qnx:
+	@bash -c 'source scripts/qnx_env.sh && aegis_find_sdp >/dev/null' || { echo "QNX SDP 8.0 not found (~/qnx800): ci-qnx cannot run here" >&2; exit 3; }
+	rm -rf qnx_target/build/x86_64
+	bash -c 'source scripts/qnx_env.sh && aegis_source_sdp && $(MAKE) -C qnx_target qnx'
+	file qnx_target/build/x86_64/*
 
 ## libcore            host libaegis_core.so (qnx-core)
 libcore:

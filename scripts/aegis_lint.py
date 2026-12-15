@@ -364,6 +364,40 @@ def no_insecure_ssh(path: str, text: str) -> Iterator[tuple[int, str]]:
             "scripts/aegis_known_hosts.sh pin (SCRIPTS1-04).")
 
 
+FULL_LOG = re.compile(r"full log:\s*\[?`?([\w./-]+)`?\]?(?:\(([\w./-]+)\))?")
+COUNT_LINE = re.compile(r"\b\d+ (?:checks )?(?:passed|failed)\b|\bviolations=\d+")
+
+
+def quoted_output(path: str, text: str) -> Iterator[tuple[int, str]]:
+    """'Real output ... (full log: <file>)' excerpts must be lines of that file (HONESTY1-05)."""
+    if not path.startswith(("README.md", "codelab/")):
+        return
+    lines = text.splitlines()
+    base = (ROOT / path).parent
+    for i, line in enumerate(lines):
+        m = FULL_LOG.search(line)
+        if not m:
+            continue
+        cited = base / (m.group(2) or m.group(1))
+        j = i
+        while j < len(lines) and j < i + 6 and not lines[j].startswith("```"):
+            j += 1
+        if j >= len(lines) or not lines[j].startswith("```"):
+            continue
+        try:
+            log = " ".join(cited.read_text(errors="replace").split())
+        except OSError:
+            yield i + 1, f"excerpt cites {m.group(2) or m.group(1)}, which does not exist"
+            continue
+        k = j + 1
+        while k < len(lines) and not lines[k].startswith("```"):
+            q = lines[k].strip(" =")
+            if COUNT_LINE.search(q) and " ".join(q.split()) not in log:
+                yield k + 1, (f"excerpt line {q!r} is not in the log it cites ({m.group(2) or m.group(1)}): "
+                              "regenerate the excerpt from the cited file (HONESTY1-05).")
+            k += 1
+
+
 # --- cross-file rule: test doubles stay in their own stream's tests (contract §10.3)
 TEST_DOUBLE = "# TEST DOUBLE"
 
@@ -453,6 +487,9 @@ RULES: tuple[Rule, ...] = (
          ("qnx_target/src/x.h", "n = recvfrom(s, &rx, sizeof rx, 0, (struct sockaddr *)&a, &al);\n")),
     Rule("no-pkill-f", (".py", ".sh", "Makefile"), no_pkill_f,
          ("host_sim/x.py", 'subprocess.run(["pkill", "-9", "-f", name])\n')),
+    Rule("quoted-output", (".md",), quoted_output,
+         ("codelab/CODELAB.md", "Real output (full log: [`x`](evidence/host/c_build_and_tests.txt)):\n\n```\n"
+                                "999 checks passed, 0 failed\n```\n")),
     Rule("no-insecure-ssh", (".py", ".sh"), no_insecure_ssh,
          ("scripts/x.sh", "ssh -o StrictHostKeyChecking=no root@127.0.0.1 true\n")),
 )
@@ -473,6 +510,7 @@ KNOWN_DEBT: dict[tuple[str, str], str] = {
     ("no-inline-script", "host_sim/static/index.html"): "ui-front: v2 index.html (module script, no inline style)",
     ("no-overclaims", "demo/NARRATION.md"): "demo: replace 'guarantees' with measured wording [DEMO3-05]",
     ("no-overclaims", "codelab/CODELAB.md"): "integrator: replace 'prove(s)' with measured wording [HONESTY1-11]",
+    ("quoted-output", "codelab/CODELAB.md"): "integrator: regenerate the make test excerpt from its log [HONESTY1-05]",
 }
 
 

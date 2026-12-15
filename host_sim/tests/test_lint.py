@@ -264,3 +264,9 @@ def test_net_lock_is_reentrant_for_descendants(tmp_path):
                        env=env, capture_output=True, text=True, timeout=30)
     assert r.returncode == 0 and "ancestor holds it: True" in r.stdout, r.stdout + r.stderr
     assert r.stderr.count("held by an ancestor") == 2
+
+
+def test_quoted_output_accepts_lines_present_in_the_cited_log():
+    good = ("Real output (full log: [`x`](evidence/host/c_build_and_tests.txt)):\n\n```\n"
+            "60 checks passed, 0 failed\n```\n")
+    assert "quoted-output" not in rules_hit("codelab/CODELAB.md", good)
