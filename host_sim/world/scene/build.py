@@ -778,7 +778,7 @@ def sites(k: Kit, variant: str) -> None:
 # ====================================================================================== cameras
 CAMERA_POSES = {
     # name: (pos, look-at target, fovy deg)
-    "cam_hero": ((1.62, -1.12, 1.58), (-0.08, -0.22, 0.92), 50.0),        # 3/4 from foot-left (robot side)
+    "cam_hero": ((1.78, -0.78, 1.62), (-0.10, -0.18, 0.90), 50.0),        # 3/4 from foot-left (robot side)
     "cam_bedside": ((0.55, -1.75, 0.98), (-0.15, -0.05, 0.92), 55.0),     # low, robot side
     "cam_top": ((-0.05, -0.62, 2.72), (-0.05, -0.30, 0.0), 75.0),          # overhead
     "cam_door": ((2.15, -2.05, 1.70), (-0.40, 0.0, 0.85), 58.0),          # nurse entry view
