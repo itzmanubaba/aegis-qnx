@@ -464,6 +464,9 @@ def simulate(m, seconds: float):
             last["P"], last["U"] = (tP, tS, clamp, sscale, dmin), (tU,)
         mujoco.mj_step(m, P)
         mujoco.mj_step(m, U)
+        # mj_step leaves xpos/xquat at the pre-integration state; recompute so body poses match qpos exactly
+        mujoco.mj_kinematics(m, P)
+        mujoco.mj_kinematics(m, U)
         if abs(t - 4.0) < dt / 2:
             event(t, "fault_start", "warn", None, name="rogue_torque", params={"direction": "toward_face"})
         if abs(t - 7.5) < dt / 2:

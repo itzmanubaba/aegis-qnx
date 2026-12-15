@@ -33,6 +33,7 @@ async function main() {
     frames, push, stop() { stopped = true; },
   };
   let stopped = P.get('autoplay') === '0';
+  if (stopped) say('autoplay off: frames are pushed by the test driver (window.__harness)');
   function push(f) { if (f.type === 'pose') h.pushPose(f.data); else if (f.type === 'telem') h.pushTelem(f.data); else if (f.type === 'event') h.pushEvent(f.data); }
   // Real-time feeder: deliver every frame when wall time reaches its sim_t (like the dashboard WebSocket).
   // On loop the sim clock restarts: the module sees sim_t jump back and flushes its buffer (as on a sim reset).

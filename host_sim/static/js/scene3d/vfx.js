@@ -511,16 +511,22 @@ export class Vfx {
     b.orb.position.copy(b.curve.getPoint(u)); b.tube.material.opacity = b.t < 1.2 ? 0.9 : Math.max(0, 0.9 - (b.t - 1.2));
   }
 
+  resetEventState() { this.pids = { PRIMARY: null, SHADOW: null }; this.epoch = null; this.role = null; }
+
   _onEvent(e, f, ctx) {
     const d = e.detail || {};
+    const stale = ctx?.catchUp && e.sim_t != null && ctx.t != null && e.sim_t < ctx.t - 0.5;   // state only, no fx
     if (e.kind === 'role_change') {
       if (d.from_pid != null && d.from) this.pids[d.from] = d.from_pid;
       if (d.to_pid != null && d.to) this.pids[d.to] = d.to_pid;
       if (d.to === 'PRIMARY' && d.to_pid != null) this.pids.PRIMARY = d.to_pid;
       if (d.epoch != null) this.epoch = d.epoch;
       if (d.to) this.role = d.to;
+      if (stale) return;
       if (d.from && d.to && this.cardPos[d.from] && this.cardPos[d.to]) this._beam(this.cardPos[d.from].clone(), this.cardPos[d.to].clone());
       ctx?.onFailover?.(e);
+    } else if (stale) {
+      return;
     } else if (e.kind === 'contact_start') {
       const tw = e.twin === 'P' || e.twin === 'U' ? e.twin : 'U';
       const cs = f.twins?.[tw]?.contacts || [];

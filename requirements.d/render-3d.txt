@@ -1,0 +1,5 @@
+# render-3d build-time tools only (host_sim/static/assets/tools/build_assets.py, make_fixture.py) and tests.
+# The shipped page needs nothing beyond the vendored three.js.
+trimesh==4.5.3
+scipy==1.18.1
+playwright==1.66.0

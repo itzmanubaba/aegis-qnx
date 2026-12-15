@@ -227,7 +227,7 @@ export async function mountScene3D(container, opts = {}) {
   // ---------------------------------------------------------------- loop
   let raf = 0, last = performance.now(), disposed = false;
   const fpsHist = []; let frames = 0, lastSample = null, lastTelem = null;
-  let paused = false;
+  let paused = false, lastT = null;
   function applySample(s) {
     if (!s) return;
     for (const tw of ['P', 'U']) {
@@ -244,10 +244,15 @@ export async function mountScene3D(container, opts = {}) {
     applySample(s);
     if (kin && s?.f?.twins?.P) kin.learn(s.f.twins.P);
     const tel = playout.telemAt(t);
+    // Scrubbing backwards: forget fired events and replay their state (role/pids/epoch) up to t without
+    // re-triggering transient effects for events more than 0.5 s in the past.
+    let catchUp = false;
+    if (t != null && lastT != null && t < lastT - 0.1) { playout.firedEventIds.clear(); vfx?.resetEventState(); catchUp = true; }
+    if (t != null) lastT = t;
     const evs = playout.due(t);
-    for (const e of evs) if (e.kind === 'role_change' && (camMode === 'cinematic' || camMode === 'cinematic_failover')) triggerFailoverShot(now);
+    for (const e of evs) if (!catchUp && e.kind === 'role_change' && (camMode === 'cinematic' || camMode === 'cinematic_failover')) triggerFailoverShot(now);
     scene.updateMatrixWorld();
-    if (vfx) vfx.update(Math.min(0.1, dt), s, tel, evs, {});
+    if (vfx) vfx.update(Math.min(0.1, dt), s, tel, evs, { catchUp, t });
     world.mats.update(now, (s?.f?.twins?.P?.probe_force_n ?? 0) > 1);
     playout.trim(t);
     lastSample = s; lastTelem = tel;
