@@ -1,0 +1,44 @@
+[
+ {
+  "run_dir": "host_sim/runs/20261215T120618Z_51099da_b675/trials/main-00180",
+  "trial": "main-00180",
+  "blackbox_nodes": 5,
+  "blackbox_edges": 4,
+  "replay_identical": true
+ },
+ {
+  "run_dir": "host_sim/runs/20261215T120618Z_51099da_b675/trials/main-00225",
+  "trial": "main-00225",
+  "blackbox_nodes": 5,
+  "blackbox_edges": 4,
+  "replay_identical": true
+ },
+ {
+  "run_dir": "host_sim/runs/20261215T120618Z_51099da_b675/trials/main-00720",
+  "trial": "main-00720",
+  "blackbox_nodes": 4,
+  "blackbox_edges": 3,
+  "replay_identical": true
+ },
+ {
+  "run_dir": "host_sim/runs/20261215T120618Z_51099da_b675/trials/main-01260",
+  "trial": "main-01260",
+  "blackbox_nodes": 2,
+  "blackbox_edges": 1,
+  "replay_identical": true
+ },
+ {
+  "run_dir": "host_sim/runs/20261215T120618Z_51099da_b675/trials/main-01800",
+  "trial": "main-01800",
+  "blackbox_nodes": 4,
+  "blackbox_edges": 3,
+  "replay_identical": true
+ },
+ {
+  "run_dir": "host_sim/runs/20261215T120618Z_51099da_b675/trials/main-00005",
+  "trial": "main-00005",
+  "blackbox_nodes": 5,
+  "blackbox_edges": 3,
+  "replay_identical": true
+ }
+]

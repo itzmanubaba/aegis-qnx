@@ -1,0 +1,1 @@
+matplotlib>=3.8  # campaign plots (host_sim/campaign/plots.py)

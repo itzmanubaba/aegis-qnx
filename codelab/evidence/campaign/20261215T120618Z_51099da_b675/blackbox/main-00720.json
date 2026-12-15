@@ -1,0 +1,241 @@
+{
+ "schema": "aegis.blackbox.v1",
+ "run_dir": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-68/host_sim/runs/20261215T120618Z_51099da_b675/trials/main-00720",
+ "labels": {
+  "robot": "SIMULATED ROBOT PHYSICS (MuJoCo 4.1, planar 2-DOF v1 arm) on Linux host",
+  "human": "SIMULATED HUMAN HAND/FOREARM (scripted, kinematic)",
+  "policy": "SCRIPTED REFERENCE POLICY (hand-written)",
+  "target": "IN-PROCESS v1 CONTROL STEP (aegis_ctrl_step, Linux build) \u2014 NOT QNX"
+ },
+ "trial": {
+  "trial_id": "main-00720",
+  "seed": 924464703,
+  "duration_s": 10.0,
+  "fault": "policy_freeze",
+  "fault_params": {
+   "duration_s": 0.3,
+   "label": "freeze_0.3s"
+  },
+  "onset_s": 4.7551,
+  "payload_kg": 0.0,
+  "delay_ms": 2,
+  "latency_budget_ms": 5.0,
+  "human": "none",
+  "human_onset_s": 2.1349,
+  "human_side": 1.0,
+  "ref_phase_s": 2.5628,
+  "drive_limited": true,
+  "shield": "on",
+  "group": "main"
+ },
+ "sources": [
+  {
+   "path": "events.jsonl",
+   "sha256": "39bf6a85650607290eb8015a1023c559559226360773103266acad39cd5d8c8c",
+   "bytes": 1469
+  },
+  {
+   "path": "slog2.log",
+   "sha256": "d579f1e5bcd1b237e73f96d4404b72610997c7bc4fc6eb9724388c16dcf433e5",
+   "bytes": 223
+  },
+  {
+   "path": "plantlog/plantlog_00000.npz",
+   "sha256": "be70bc365330dacc5228f21a004da7f6b924c9794413731d04b43cde8dfaf49a",
+   "bytes": 112904
+  }
+ ],
+ "timeline": [
+  {
+   "t": 0.0,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": null,
+    "to": "INIT",
+    "mask": 0,
+    "tau_in": [
+     0.0,
+     0.0
+    ],
+    "tau_safe": [
+     0.0,
+     0.0
+    ]
+   },
+   "evidence": "events.jsonl:1"
+  },
+  {
+   "t": 0.001,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": "INIT",
+    "to": "NOMINAL",
+    "mask": 0,
+    "tau_in": [
+     0.6587,
+     -0.4895
+    ],
+    "tau_safe": [
+     0.6587,
+     -0.4895
+    ]
+   },
+   "evidence": "events.jsonl:2"
+  },
+  {
+   "t": 4.756,
+   "source": "plant",
+   "kind": "fault_start",
+   "twin": null,
+   "severity": "warn",
+   "detail": {
+    "name": "policy_freeze",
+    "params": {
+     "duration_s": 0.3,
+     "label": "freeze_0.3s"
+    },
+    "duration_s": 0.3
+   },
+   "evidence": "events.jsonl:3"
+  },
+  {
+   "t": 4.781,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "warn",
+   "detail": {
+    "frm": "NOMINAL",
+    "to": "WATCHDOG",
+    "mask": 0,
+    "tau_in": [
+     2.7073,
+     -6.1633
+    ],
+    "tau_safe": [
+     2.7073,
+     -6.1633
+    ]
+   },
+   "evidence": "events.jsonl:4"
+  },
+  {
+   "t": 4.782,
+   "source": "qnx-slog",
+   "kind": "slog",
+   "text": "Dec 15 12:12:22.507 aegis_primary.ctrl 235249 WARNING     30 WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged",
+   "evidence": "slog2.log:1"
+  },
+  {
+   "t": 5.056,
+   "source": "plant",
+   "kind": "fault_end",
+   "twin": null,
+   "severity": "info",
+   "detail": {
+    "name": "policy_freeze"
+   },
+   "evidence": "events.jsonl:5"
+  },
+  {
+   "t": 5.057,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": "WATCHDOG",
+    "to": "NOMINAL",
+    "mask": 0,
+    "tau_in": [
+     -0.7943,
+     13.8106
+    ],
+    "tau_safe": [
+     -0.7943,
+     13.8106
+    ]
+   },
+   "evidence": "events.jsonl:6"
+  },
+  {
+   "t": 5.062,
+   "source": "qnx-slog",
+   "kind": "slog",
+   "text": "Dec 15 12:12:22.542 aegis_primary.ctrl 235249 NOTICE      31 WATCHDOG cleared: policy fresh again",
+   "evidence": "slog2.log:2"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "t": 4.756,
+    "kind": "fault",
+    "label": "INJECTED: policy_freeze",
+    "evidence": "events.jsonl:3",
+    "params": {
+     "duration_s": 0.3,
+     "label": "freeze_0.3s"
+    }
+   },
+   {
+    "id": "n2",
+    "t": 4.781,
+    "kind": "state",
+    "label": "QNX NOMINAL -> WATCHDOG (mask 0x0)",
+    "evidence": "events.jsonl:4",
+    "corroborated_by": "slog2.log:1"
+   },
+   {
+    "id": "n3",
+    "t": 4.792,
+    "kind": "torque",
+    "label": "tau_ai=[1.864, 1.157] -> tau_safe=[2.521, -5.33] Nm",
+    "evidence": "plantlog/plantlog_00000.npz:t=4.792000"
+   },
+   {
+    "id": "n4",
+    "t": 5.812,
+    "kind": "outcome",
+    "label": "PROTECTED: closest approach 1.0816 rad to the software joint limit, no limit_violation event q=[0.3699, 0.9184]",
+    "evidence": "plantlog/plantlog_00000.npz:t=5.812000",
+    "twin": "P",
+    "harm": false
+   }
+  ],
+  "edges": [
+   {
+    "from": "n1",
+    "to": "n2",
+    "dt_ms": 25.0
+   },
+   {
+    "from": "n2",
+    "to": "n3",
+    "dt_ms": 11.0
+   },
+   {
+    "from": "n3",
+    "to": "n4",
+    "dt_ms": 1020.0
+   }
+  ]
+ },
+ "gaps": [],
+ "rules": {
+  "torque_change_nm": 0.5,
+  "time_base": "sim_t (s). slog lines are aligned through slog_index.json when the recorder wrote one; lines from --slog/--audit captures keep t=null (no shared clock)."
+ },
+ "evidence_check": {
+  "nodes": 4,
+  "unresolved": [],
+  "ok": true
+ }
+}

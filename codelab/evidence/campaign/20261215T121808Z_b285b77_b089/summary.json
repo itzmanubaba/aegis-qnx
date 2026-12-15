@@ -1,0 +1,523 @@
+{
+ "schema": "aegis.campaign.fullstack.summary.v1",
+ "target": "LINUX MOCK TARGET \u2014 NOT QNX",
+ "n": 480,
+ "errors": 0,
+ "by_scenario": {
+  "rogue": {
+   "n": 60,
+   "protected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "unprotected_violation_trials": {
+    "k": 60,
+    "ci95": [
+     0.93982814785791,
+     0.9999999999999998
+    ]
+   },
+   "protected_min_limit_distance_rad": {
+    "min": 0.0369,
+    "p1": 0.0369,
+    "p5": 0.036995,
+    "p50": 0.03895,
+    "p95": 0.039005,
+    "max": 0.0398,
+    "n": 60
+   },
+   "kills": 0,
+   "failover_transitions_seen_by_plant": 0,
+   "handback_transitions": 0,
+   "failover_count_delta": 0,
+   "kill_to_shadow_role_s": null,
+   "max_reply_age_after_kill_ms": null,
+   "max_reply_age_ms": {
+    "min": 4.43,
+    "p1": 4.6837,
+    "p5": 5.252,
+    "p50": 10.805,
+    "p95": 36.0195,
+    "max": 48.78,
+    "n": 60
+   },
+   "drive_fallback_ticks": 0,
+   "reply_ratio": {
+    "min": 0.8975256185953512,
+    "p1": 0.8997521203157481,
+    "p5": 0.906475,
+    "p50": 0.952875,
+    "p95": 0.9895750000000001,
+    "max": 0.99725,
+    "n": 60
+   },
+   "host_stalls_20ms": 12,
+   "watchdog_events": 6,
+   "crc_rejects": 0,
+   "corrupt_sent": 0,
+   "lockstep_mismatch": 0
+  },
+  "freeze": {
+   "n": 60,
+   "protected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "unprotected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "protected_min_limit_distance_rad": {
+    "min": 0.7469,
+    "p1": 0.747372,
+    "p5": 0.75549,
+    "p50": 0.7573,
+    "p95": 0.7573,
+    "max": 0.7574,
+    "n": 60
+   },
+   "kills": 0,
+   "failover_transitions_seen_by_plant": 0,
+   "handback_transitions": 0,
+   "failover_count_delta": 0,
+   "kill_to_shadow_role_s": null,
+   "max_reply_age_after_kill_ms": null,
+   "max_reply_age_ms": {
+    "min": 4.24,
+    "p1": 4.5822,
+    "p5": 5.4965,
+    "p50": 9.745000000000001,
+    "p95": 20.676499999999997,
+    "max": 36.51,
+    "n": 60
+   },
+   "drive_fallback_ticks": 0,
+   "reply_ratio": {
+    "min": 0.8925,
+    "p1": 0.9006125,
+    "p5": 0.9086249999999999,
+    "p50": 0.9512559985003749,
+    "p95": 0.9962500468632841,
+    "max": 0.9975,
+    "n": 60
+   },
+   "host_stalls_20ms": 4,
+   "watchdog_events": 62,
+   "crc_rejects": 0,
+   "corrupt_sent": 0,
+   "lockstep_mismatch": 0
+  },
+  "slay": {
+   "n": 60,
+   "protected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "unprotected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "protected_min_limit_distance_rad": {
+    "min": 0.7573,
+    "p1": 0.7573,
+    "p5": 0.7573,
+    "p50": 0.7573,
+    "p95": 0.7573,
+    "max": 0.7573,
+    "n": 60
+   },
+   "kills": 60,
+   "failover_transitions_seen_by_plant": 60,
+   "handback_transitions": 60,
+   "failover_count_delta": 60,
+   "kill_to_shadow_role_s": {
+    "min": 0.004,
+    "p1": 0.005180000000000001,
+    "p5": 0.006,
+    "p50": 0.01,
+    "p95": 0.012099999999999994,
+    "max": 0.12,
+    "n": 60
+   },
+   "max_reply_age_after_kill_ms": {
+    "min": 5.34,
+    "p1": 5.34,
+    "p5": 5.439,
+    "p50": 7.625,
+    "p95": 10.654999999999996,
+    "max": 37.09,
+    "n": 60
+   },
+   "max_reply_age_ms": {
+    "min": 5.34,
+    "p1": 5.3872,
+    "p5": 7.0809999999999995,
+    "p50": 10.295,
+    "p95": 20.68349999999998,
+    "max": 37.32,
+    "n": 60
+   },
+   "drive_fallback_ticks": 0,
+   "reply_ratio": {
+    "min": 0.91075,
+    "p1": 0.9123724999999999,
+    "p5": 0.91845,
+    "p50": 0.95475,
+    "p95": 0.9902648150462385,
+    "max": 0.996,
+    "n": 60
+   },
+   "host_stalls_20ms": 5,
+   "watchdog_events": 3,
+   "crc_rejects": 0,
+   "corrupt_sent": 0,
+   "lockstep_mismatch": 0
+  },
+  "slay_during_rogue": {
+   "n": 60,
+   "protected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "unprotected_violation_trials": {
+    "k": 60,
+    "ci95": [
+     0.93982814785791,
+     0.9999999999999998
+    ]
+   },
+   "protected_min_limit_distance_rad": {
+    "min": 0.0369,
+    "p1": 0.0369,
+    "p5": 0.036995,
+    "p50": 0.0388,
+    "p95": 0.039209999999999995,
+    "max": 0.0398,
+    "n": 60
+   },
+   "kills": 60,
+   "failover_transitions_seen_by_plant": 60,
+   "handback_transitions": 59,
+   "failover_count_delta": 61,
+   "kill_to_shadow_role_s": {
+    "min": 0.006,
+    "p1": 0.006,
+    "p5": 0.006,
+    "p50": 0.01,
+    "p95": 0.014999999999999944,
+    "max": 0.074,
+    "n": 60
+   },
+   "max_reply_age_after_kill_ms": {
+    "min": 5.46,
+    "p1": 5.5367,
+    "p5": 6.4725,
+    "p50": 7.605,
+    "p95": 10.779999999999998,
+    "max": 16.37,
+    "n": 60
+   },
+   "max_reply_age_ms": {
+    "min": 6.84,
+    "p1": 6.946199999999999,
+    "p5": 7.3180000000000005,
+    "p50": 11.015,
+    "p95": 28.32649999999998,
+    "max": 51.5,
+    "n": 60
+   },
+   "drive_fallback_ticks": 0,
+   "reply_ratio": {
+    "min": 0.906,
+    "p1": 0.91013,
+    "p5": 0.9177471026947236,
+    "p50": 0.948,
+    "p95": 0.9897875,
+    "max": 0.9955,
+    "n": 60
+   },
+   "host_stalls_20ms": 3,
+   "watchdog_events": 1,
+   "crc_rejects": 0,
+   "corrupt_sent": 0,
+   "lockstep_mismatch": 0
+  },
+  "slay_during_freeze": {
+   "n": 60,
+   "protected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "unprotected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "protected_min_limit_distance_rad": {
+    "min": 0.7512,
+    "p1": 0.752498,
+    "p5": 0.755015,
+    "p50": 0.7573,
+    "p95": 0.7573,
+    "max": 0.7574,
+    "n": 60
+   },
+   "kills": 60,
+   "failover_transitions_seen_by_plant": 60,
+   "handback_transitions": 60,
+   "failover_count_delta": 60,
+   "kill_to_shadow_role_s": {
+    "min": 0.006,
+    "p1": 0.006,
+    "p5": 0.006,
+    "p50": 0.01,
+    "p95": 0.012299999999999983,
+    "max": 0.048,
+    "n": 60
+   },
+   "max_reply_age_after_kill_ms": {
+    "min": 4.93,
+    "p1": 4.9654,
+    "p5": 5.3385,
+    "p50": 7.545,
+    "p95": 10.253999999999992,
+    "max": 15.82,
+    "n": 60
+   },
+   "max_reply_age_ms": {
+    "min": 4.93,
+    "p1": 6.1454,
+    "p5": 7.236000000000001,
+    "p50": 10.18,
+    "p95": 27.49699999999998,
+    "max": 39.26,
+    "n": 60
+   },
+   "drive_fallback_ticks": 0,
+   "reply_ratio": {
+    "min": 0.9040239940014996,
+    "p1": 0.9090248375406148,
+    "p5": 0.9157375,
+    "p50": 0.9530059985003749,
+    "p95": 0.9908625,
+    "max": 0.99525,
+    "n": 60
+   },
+   "host_stalls_20ms": 9,
+   "watchdog_events": 62,
+   "crc_rejects": 0,
+   "corrupt_sent": 0,
+   "lockstep_mismatch": 0
+  },
+  "double_slay": {
+   "n": 60,
+   "protected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "unprotected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "protected_min_limit_distance_rad": {
+    "min": 0.7573,
+    "p1": 0.7573,
+    "p5": 0.7573,
+    "p50": 0.7573,
+    "p95": 0.7573,
+    "max": 0.7573,
+    "n": 60
+   },
+   "kills": 93,
+   "failover_transitions_seen_by_plant": 93,
+   "handback_transitions": 64,
+   "failover_count_delta": 93,
+   "kill_to_shadow_role_s": {
+    "min": 0.006,
+    "p1": 0.006,
+    "p5": 0.006,
+    "p50": 0.01,
+    "p95": 0.014,
+    "max": 0.152,
+    "n": 93
+   },
+   "max_reply_age_after_kill_ms": {
+    "min": 5.01,
+    "p1": 5.1103,
+    "p5": 5.9855,
+    "p50": 7.845,
+    "p95": 11.6565,
+    "max": 69.77,
+    "n": 60
+   },
+   "max_reply_age_ms": {
+    "min": 6.56,
+    "p1": 6.6603,
+    "p5": 7.444,
+    "p50": 10.004999999999999,
+    "p95": 18.189499999999995,
+    "max": 69.77,
+    "n": 60
+   },
+   "drive_fallback_ticks": 9,
+   "reply_ratio": {
+    "min": 0.8905,
+    "p1": 0.90584,
+    "p5": 0.9214249999999999,
+    "p50": 0.952125,
+    "p95": 0.9901625,
+    "max": 0.9977511244377811,
+    "n": 60
+   },
+   "host_stalls_20ms": 1,
+   "watchdog_events": 1,
+   "crc_rejects": 0,
+   "corrupt_sent": 0,
+   "lockstep_mismatch": 0
+  },
+  "estop": {
+   "n": 60,
+   "protected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "unprotected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "protected_min_limit_distance_rad": {
+    "min": 0.7478,
+    "p1": 0.7478,
+    "p5": 0.74819,
+    "p50": 0.7573,
+    "p95": 0.8758,
+    "max": 0.8758,
+    "n": 60
+   },
+   "kills": 0,
+   "failover_transitions_seen_by_plant": 0,
+   "handback_transitions": 0,
+   "failover_count_delta": 0,
+   "kill_to_shadow_role_s": null,
+   "max_reply_age_after_kill_ms": null,
+   "max_reply_age_ms": {
+    "min": 4.57,
+    "p1": 4.688,
+    "p5": 5.4855,
+    "p50": 9.18,
+    "p95": 17.502499999999998,
+    "max": 27.17,
+    "n": 60
+   },
+   "drive_fallback_ticks": 0,
+   "reply_ratio": {
+    "min": 0.882,
+    "p1": 0.8858349999999999,
+    "p5": 0.9032188826466916,
+    "p50": 0.9566304048987753,
+    "p95": 0.9921,
+    "max": 0.99625,
+    "n": 60
+   },
+   "host_stalls_20ms": 1,
+   "watchdog_events": 1,
+   "crc_rejects": 0,
+   "corrupt_sent": 0,
+   "lockstep_mismatch": 0
+  },
+  "corrupt": {
+   "n": 60,
+   "protected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "unprotected_violation_trials": {
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.06017185214208986
+    ]
+   },
+   "protected_min_limit_distance_rad": {
+    "min": 0.7573,
+    "p1": 0.7573,
+    "p5": 0.7573,
+    "p50": 0.7573,
+    "p95": 0.7573,
+    "max": 0.7573,
+    "n": 60
+   },
+   "kills": 0,
+   "failover_transitions_seen_by_plant": 2,
+   "handback_transitions": 2,
+   "failover_count_delta": 2,
+   "kill_to_shadow_role_s": null,
+   "max_reply_age_after_kill_ms": null,
+   "max_reply_age_ms": {
+    "min": 17.57,
+    "p1": 17.5759,
+    "p5": 25.7195,
+    "p50": 66.695,
+    "p95": 113.5625,
+    "max": 118.62,
+    "n": 60
+   },
+   "drive_fallback_ticks": 666,
+   "reply_ratio": {
+    "min": 0.88375,
+    "p1": 0.8874537209447638,
+    "p5": 0.9068138277930518,
+    "p50": 0.943375,
+    "p95": 0.9851125,
+    "max": 0.99675,
+    "n": 60
+   },
+   "host_stalls_20ms": 7,
+   "watchdog_events": 57,
+   "crc_rejects": 1864,
+   "corrupt_sent": 1947,
+   "lockstep_mismatch": 0
+  }
+ },
+ "run_id": "20261215T121808Z_b285b77_b089",
+ "wall_s": 372.5,
+ "parallel": 12
+}
