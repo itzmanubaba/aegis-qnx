@@ -4,5 +4,7 @@ websockets>=13.0
 # tests
 pytest>=8.0
 httpx>=0.27
-# Default physics backend (headless; no GL needed -- the dashboard renders streamed state on HTML5 Canvas):
-mujoco>=3.2.0
+# Physics (headless). Pinned to the version every result in this repo was produced with (SCRIPTS1-06):
+# the v2 World uses the MjSpec attach API and mj_fullM(m, d, dst) of MuJoCo 4.x.
+mujoco==4.1.0
+numpy>=2.0,<3
