@@ -1,0 +1,50 @@
+2026-12-15T12:26:43Z
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/cc/work/aegis-qnx/host_sim/.venv/bin/python
+hypothesis profile 'default'
+rootdir: /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-57
+plugins: anyio-4.16.0, hypothesis-6.174.1
+collecting ... collected 40 items
+
+host_sim/world/robot/tests/test_codegen.py::test_header_compiles_and_fk_matches[gen3] PASSED [  2%]
+host_sim/world/robot/tests/test_codegen.py::test_header_compiles_and_fk_matches[planar2] PASSED [  5%]
+host_sim/world/robot/tests/test_codegen.py::test_cli PASSED              [  7%]
+host_sim/world/robot/tests/test_kin.py::test_kin_matches_mujoco_attached[gen3] PASSED [ 10%]
+host_sim/world/robot/tests/test_kin.py::test_kin_matches_mujoco_attached[planar2] PASSED [ 12%]
+host_sim/world/robot/tests/test_kin.py::test_spheres_cover_collision_geometry[gen3] PASSED [ 15%]
+host_sim/world/robot/tests/test_kin.py::test_spheres_cover_collision_geometry[planar2] PASSED [ 17%]
+host_sim/world/robot/tests/test_kin.py::test_ik_round_trip PASSED        [ 20%]
+host_sim/world/robot/tests/test_kin.py::test_base_world_round_trip PASSED [ 22%]
+host_sim/world/robot/tests/test_model.py::test_standalone_compiles[gen3] PASSED [ 25%]
+host_sim/world/robot/tests/test_model.py::test_standalone_compiles[planar2] PASSED [ 27%]
+host_sim/world/robot/tests/test_model.py::test_actuators_are_torque_motors[gen3] PASSED [ 30%]
+host_sim/world/robot/tests/test_model.py::test_actuators_are_torque_motors[planar2] PASSED [ 32%]
+host_sim/world/robot/tests/test_model.py::test_gen3_ranges_match_contract_table PASSED [ 35%]
+host_sim/world/robot/tests/test_model.py::test_composed_names_carry_prefix PASSED [ 37%]
+host_sim/world/robot/tests/test_model.py::test_probe_mass_and_ft_sensor_reads_probe_weight PASSED [ 40%]
+host_sim/world/robot/tests/test_model.py::test_hard_stop_is_a_real_contact_not_a_teleport[1] PASSED [ 42%]
+host_sim/world/robot/tests/test_model.py::test_hard_stop_is_a_real_contact_not_a_teleport[3] PASSED [ 45%]
+host_sim/world/robot/tests/test_model.py::test_hard_stop_is_a_real_contact_not_a_teleport[5] PASSED [ 47%]
+host_sim/world/robot/tests/test_model.py::test_keyframe_home_matches_params PASSED [ 50%]
+host_sim/world/robot/tests/test_params.py::test_schema_and_digest[gen3-2-7] PASSED [ 52%]
+host_sim/world/robot/tests/test_params.py::test_schema_and_digest[planar2-1-2] PASSED [ 55%]
+host_sim/world/robot/tests/test_params.py::test_verification_and_brake[gen3] PASSED [ 57%]
+host_sim/world/robot/tests/test_params.py::test_verification_and_brake[planar2] PASSED [ 60%]
+host_sim/world/robot/tests/test_params.py::test_gen3_tool PASSED         [ 62%]
+host_sim/world/robot/tests/test_params.py::test_dyn_samples_csv_matches_kin[gen3] PASSED [ 65%]
+host_sim/world/robot/tests/test_params.py::test_dyn_samples_csv_matches_kin[planar2] PASSED [ 67%]
+host_sim/world/robot/tests/test_params.py::test_reach_check_fields PASSED [ 70%]
+host_sim/world/robot/tests/test_params.py::test_contract_acceptance_head_and_nurse_reachable XFAIL [ 72%]
+host_sim/world/robot/tests/test_scan_windows.py::test_window_reachable_with_collision_free_path[RUQ] PASSED [ 75%]
+host_sim/world/robot/tests/test_scan_windows.py::test_window_reachable_with_collision_free_path[LUQ] PASSED [ 77%]
+host_sim/world/robot/tests/test_scan_windows.py::test_window_reachable_with_collision_free_path[SUBX] PASSED [ 80%]
+host_sim/world/robot/tests/test_scan_windows.py::test_window_reachable_with_collision_free_path[SUPRA] PASSED [ 82%]
+host_sim/world/robot/tests/test_vendor.py::test_commit_pinned PASSED     [ 85%]
+host_sim/world/robot/tests/test_vendor.py::test_manifest_matches_every_file PASSED [ 87%]
+host_sim/world/robot/tests/test_vendor.py::test_gen3_license_verbatim PASSED [ 90%]
+host_sim/world/robot/tests/test_vendor.py::test_vendored_equals_upstream_clone_when_available PASSED [ 92%]
+host_sim/world/robot/tests/test_vendor.py::test_ms_human_700_vendored_and_loads PASSED [ 95%]
+host_sim/world/robot/tests/test_vendor.py::test_third_party_md_is_generated_and_current PASSED [ 97%]
+host_sim/world/robot/tests/test_web_meshes.py::test_manifest_hashes_and_bounds PASSED [100%]
+
+================== 39 passed, 1 xfailed in 134.39s (0:02:14) ===================
