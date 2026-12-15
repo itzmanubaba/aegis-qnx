@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect  # module level: annotations are strings
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 STATIC = Path(__file__).resolve().parents[1] / "static"
@@ -119,6 +119,17 @@ class Ctrl:
         self.t0 = time.monotonic()
         self.event_id = 0
         self.no_token = False
+        # Integration mode (opt-in): serve render-3d's real static tree and replay its SYNTHETIC fixture frames.
+        self.scene3d_root: Path | None = None       # directory containing js/scene3d/ and assets/
+        self.replay_manifest: dict | None = None
+        self.replay_frames: list[dict] = []
+
+    def load_render_fixture(self, jsonl: Path, static_root: Path) -> None:
+        import json
+        lines = [json.loads(x) for x in jsonl.read_text().splitlines() if x.strip()]
+        self.replay_manifest = lines[0]
+        self.replay_frames = lines[1:]
+        self.scene3d_root = static_root
 
     def sim_t(self) -> float:
         return time.monotonic() - self.t0
@@ -221,11 +232,24 @@ def create_app(ctrl: Ctrl):
             html = html.replace("__AEGIS_TOKEN__", ctrl.token)
         return HTMLResponse(html, headers={"Content-Security-Policy": "default-src 'self'; img-src 'self' blob: data:; connect-src 'self'"})
 
-    @app.get("/static/js/scene3d/index.js")
-    async def scene3d():
-        if ctrl.fake_scene3d is None:
+    def _from_root(sub: str, path: str):
+        if ctrl.scene3d_root is None:
             return Response(status_code=404)
-        return Response(ctrl.fake_scene3d, media_type="text/javascript")
+        base = (ctrl.scene3d_root / sub).resolve()
+        f = (base / path).resolve()
+        if not f.is_relative_to(base) or not f.is_file():
+            return Response(status_code=404)
+        return FileResponse(f)
+
+    @app.get("/static/js/scene3d/{path:path}")
+    async def scene3d(path: str):
+        if ctrl.fake_scene3d is not None and path == "index.js":
+            return Response(ctrl.fake_scene3d, media_type="text/javascript")
+        return _from_root("js/scene3d", path)
+
+    @app.get("/static/assets/{path:path}")
+    async def assets(path: str):
+        return _from_root("assets", path)
 
     @app.get("/api/config")
     async def config():
@@ -236,6 +260,8 @@ def create_app(ctrl: Ctrl):
 
     @app.get("/api/world/manifest")
     async def manifest():
+        if ctrl.replay_manifest is not None:
+            return ctrl.replay_manifest
         return {"schema": "aegis.world.manifest.v1", "run_id": ctrl.run_id,
                 "robot": {"name": "gen3", "n": N, "joint_names": JOINTS, "q_min": Q_MIN, "q_max": Q_MAX,
                           "q_hard_min": [v - 0.3 for v in Q_MIN], "q_hard_max": [v + 0.3 for v in Q_MAX],
@@ -300,6 +326,9 @@ def create_app(ctrl: Ctrl):
         last_state = None
         try:
             await sock.send_json({"type": "hello", "boot_id": ctrl.boot_id, "run_id": ctrl.run_id, "target": "mock", "labels": LABELS})
+            if ctrl.replay_frames:
+                await _replay(sock)
+                return
             while True:
                 await asyncio.sleep(1 / 30)
                 if ctrl.stall:
@@ -326,6 +355,23 @@ def create_app(ctrl: Ctrl):
                     await sock.send_json({"type": "slog", "data": {"lines": [f"synthetic slog2 line seq={seq} (fixture)"]}})
         except (WebSocketDisconnect, RuntimeError):
             return
+
+    async def _replay(sock):
+        """Integration mode: loop render-3d's fixture frames at their own sim_t pace (sim_t made monotonic)."""
+        frames = ctrl.replay_frames
+        t_end = max((f["data"].get("sim_t") or 0.0) for f in frames) + 0.05
+        loop = 0
+        t0 = time.monotonic()
+        while True:
+            for f in frames:
+                d = dict(f["data"])
+                st = (d.get("sim_t") or 0.0) + loop * t_end
+                d["sim_t"] = st
+                delay = st - (time.monotonic() - t0)
+                if delay > 0:
+                    await asyncio.sleep(delay)
+                await sock.send_json({"type": f["type"], "data": d})
+            loop += 1
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
     return app

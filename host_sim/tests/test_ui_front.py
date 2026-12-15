@@ -465,3 +465,48 @@ def test_save_screenshots(browser, server):
         "files": {f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in files},
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+
+GPU_ARGS = ["--use-angle=vulkan", "--enable-features=Vulkan", "--ignore-gpu-blocklist"]
+
+
+@pytest.mark.skipif(not (os.environ.get("AEGIS_UI_SCENE3D_STATIC") and os.environ.get("AEGIS_UI_RENDER_FIXTURE")),
+                    reason="integration with render-3d: set AEGIS_UI_SCENE3D_STATIC=<dir with js/scene3d, assets> "
+                           "and AEGIS_UI_RENDER_FIXTURE=<render-3d fixture.jsonl>")
+def test_real_scene3d_integration():
+    """The HUD mounts render-3d's real module (not a double) and feeds it render-3d's SYNTHETIC fixture frames."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    with FixtureServer() as fs, sync_api.sync_playwright() as p:
+        fs.ctrl.load_render_fixture(Path(os.environ["AEGIS_UI_RENDER_FIXTURE"]), Path(os.environ["AEGIS_UI_SCENE3D_STATIC"]))
+        b = p.chromium.launch(args=GPU_ARGS)
+        try:
+            pg = b.new_page(viewport={"width": 1920, "height": 1080})
+            errors: list[str] = []
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            pg.goto(f"{fs.url}/")
+            pg.wait_for_function("() => /^3D|3D unavailable/.test(document.querySelector('#sceneStatus').textContent)", timeout=30000)
+            status = pg.text_content("#sceneStatus")
+            assert status.startswith("3D ·"), status
+            pg.wait_for_function("() => window.__aegis.store.hist.length > 30", timeout=20000)
+            time.sleep(6)
+            pg.click("[data-action='camera:" + fs.ctrl.replay_manifest["cameras"][1]["name"] + "']")
+            time.sleep(1.5)
+            assert errors == [], errors
+            assert pg.is_hidden("#scene2d")
+            out = os.environ.get("AEGIS_UI_EVIDENCE")
+            if out:
+                Path(out).mkdir(parents=True, exist_ok=True)
+                pg.click("[data-action='camera:" + fs.ctrl.replay_manifest["cameras"][0]["name"] + "']")
+                time.sleep(2)
+                pg.screenshot(path=str(Path(out) / "hud_with_render3d_1920x1080.png"))
+                (Path(out) / "render3d_integration.json").write_text(json.dumps({
+                    "what": "HUD + render-3d's real scene3d module, fed render-3d's SYNTHETIC fixture frames "
+                            "(toy shield, scripted states; NOT a QNX run)",
+                    "scene_status": status,
+                    "fixture_sha256": hashlib.sha256(Path(os.environ["AEGIS_UI_RENDER_FIXTURE"]).read_bytes()).hexdigest(),
+                    "fixture_run_id": fs.ctrl.replay_manifest.get("run_id"),
+                    "taken_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    "page_errors": errors,
+                }, indent=2) + "\n")
+        finally:
+            b.close()

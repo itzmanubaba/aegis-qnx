@@ -1,0 +1,11 @@
+{
+  "what": "ui-front HUD screenshots against SYNTHETIC TEST FRAMES (contract \u00a710.3); not evidence of the AEGIS system",
+  "fixture": "host_sim/tests/test_ui_fixture.py (TEST DOUBLE)",
+  "scene3d": "not mounted (404) -> 2D fallback",
+  "taken_utc": "2026-12-15T13:22:52Z",
+  "files": {
+    "hud_1920x1080.png": "2323dfa4a81bd3678e5bb05045839fb17e6a6e00bd31acf5d00b32549ef0cd55",
+    "hud_1600x1000.png": "8ab7248090cb9a66d38cebe10c0e3fa55a669ca10b2b0b90ec144b912d1492be",
+    "hud_390x844.png": "f031c71bb8f3aff51a4ab0fae913ef3f80f635965abe5904e6c06ba900b3a5e6"
+  }
+}
