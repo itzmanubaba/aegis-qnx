@@ -418,13 +418,17 @@ def main(argv=None) -> int:
         stt = whisper.load_model("base.en", device=llm.device)
     con = Console(a.mode, a.port, llm=llm, stt=stt, stack_port=a.stack_port)
     con.start()
+    if con.stack is not None:           # so a supervisor that has to SIGKILL us can still reap the shield stack
+        print(f"[moonshot] stack pgid {con.stack.pgid} (mock dir {con.stack.mock_dir})", flush=True)
     print(f"[moonshot] {llm.info()['label']}; mode {a.mode}; session log {con.log_path}", flush=True)
     print(f"[moonshot] open http://127.0.0.1:{a.port}/", flush=True)
     import uvicorn  # noqa: PLC0415
     try:
         uvicorn.run(create_app(con), host=a.host, port=a.port, log_level="warning")
     finally:
+        print("[moonshot] shutting down: stopping plant and shield stack", flush=True)
         con.stop()
+        print("[moonshot] stopped", flush=True)
     return 0
 
 

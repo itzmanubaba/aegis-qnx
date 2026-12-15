@@ -102,10 +102,23 @@ def main(argv=None) -> int:
     finally:
         try:
             os.killpg(srv.pid, signal.SIGTERM)
-            srv.wait(timeout=10)
-        except (ProcessLookupError, subprocess.TimeoutExpired):
+            srv.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            notes.append("server ignored SIGTERM for 20 s: SIGKILLed")
             os.killpg(srv.pid, signal.SIGKILL)
+            srv.wait()
+        except ProcessLookupError:
+            pass
         log.close()
+        m = re.search(r"stack pgid (\d+)", (out / "server.log").read_text())
+        if m:                               # reap the shield stack even if the server could not
+            try:
+                os.killpg(int(m.group(1)), signal.SIGKILL)
+                notes.append(f"shield stack pgid {m.group(1)} was still alive after the server exited: killed")
+            except ProcessLookupError:
+                pass
+    if checks:
+        checks["server_clean_shutdown"] = "[moonshot] stopped" in (out / "server.log").read_text()
     ok = bool(checks) and all(v for k, v in checks.items() if k != "intent_hazardous")
     result = "PASS" if ok else "FAIL"
     ev.write_json_atomic(out / "verdict.json", {"schema": "aegis.verdict.v1", "run_id": rid, "result": result,
