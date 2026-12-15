@@ -30,16 +30,16 @@ SKIN_PARAMS = {
 
 # (indentation_m, force_n). Filled from the measurement in tools/measure_skin.py; see
 # codelab/evidence/human/skin_force_curve.json for the raw run (window, arm configuration, settling).
-# Generated from 2026-12-15T12:05:44Z run (git 5e45606), configuration A, window RUQ, all points settled.
+# Generated from the 2026-12-15T12:43:36Z run (git 4ca44ef), configuration A, window RUQ, all points settled.
 SKIN_FORCE_CURVE: list[tuple[float, float]] = [
-    (0.00099, 0.975),
-    (0.00196, 1.954),
-    (0.00367, 3.913),
-    (0.00506, 5.873),
-    (0.00618, 7.828),
-    (0.0079, 11.746),
-    (0.00918, 15.689),
-    (0.01021, 19.643),
+    (0.001, 0.977),
+    (0.00197, 1.957),
+    (0.00368, 3.92),
+    (0.00506, 5.882),
+    (0.00619, 7.845),
+    (0.00791, 11.774),
+    (0.0092, 15.728),
+    (0.01024, 19.739),
 ]
 
 SKIN_CURVE_SOURCE = "codelab/evidence/human/skin_force_curve.json"
