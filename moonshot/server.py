@@ -24,6 +24,7 @@ import contextlib
 import json
 import os
 import secrets
+import signal
 import tempfile
 import threading
 import time
@@ -423,6 +424,13 @@ def main(argv=None) -> int:
     print(f"[moonshot] {llm.info()['label']}; mode {a.mode}; session log {con.log_path}", flush=True)
     print(f"[moonshot] open http://127.0.0.1:{a.port}/", flush=True)
     import uvicorn  # noqa: PLC0415
+
+    def _term(signum, frame):
+        raise SystemExit(0)
+
+    # uvicorn re-raises the SIGTERM it captured once it has shut down; with the default handler that kills the
+    # process before the `finally` below can stop the shield stack (seen in run ..._88ad_ui_FAILED)
+    signal.signal(signal.SIGTERM, _term)
     try:
         uvicorn.run(create_app(con), host=a.host, port=a.port, log_level="warning")
     finally:
