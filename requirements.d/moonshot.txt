@@ -10,3 +10,4 @@ fastapi
 uvicorn
 httpx
 pytest
+openai-whisper==20250625
