@@ -1,0 +1,218 @@
+{
+ "what": "scripted human motion audit (SIMULATED, kinematic)",
+ "scripts": {
+  "iv_reach": {
+   "top_segment_speeds": {
+    "r_shin": {
+     "max_speed_m_s": 5.418,
+     "at_s": 1.234
+    },
+    "l_foot": {
+     "max_speed_m_s": 5.273,
+     "at_s": 12.497
+    },
+    "r_foot": {
+     "max_speed_m_s": 5.266,
+     "at_s": 1.289
+    },
+    "l_shin": {
+     "max_speed_m_s": 4.75,
+     "at_s": 12.415
+    },
+    "r_forearm": {
+     "max_speed_m_s": 3.634,
+     "at_s": 9.181
+    },
+    "r_hand": {
+     "max_speed_m_s": 3.564,
+     "at_s": 0.753
+    }
+   }
+  },
+  "handover": {
+   "top_segment_speeds": {
+    "r_shin": {
+     "max_speed_m_s": 5.435,
+     "at_s": 1.23
+    },
+    "l_foot": {
+     "max_speed_m_s": 5.312,
+     "at_s": 1.785
+    },
+    "r_foot": {
+     "max_speed_m_s": 5.301,
+     "at_s": 1.291
+    },
+    "l_shin": {
+     "max_speed_m_s": 5.033,
+     "at_s": 8.627
+    },
+    "r_hand": {
+     "max_speed_m_s": 3.564,
+     "at_s": 0.753
+    },
+    "l_hand": {
+     "max_speed_m_s": 2.883,
+     "at_s": 2.262
+    }
+   }
+  },
+  "fast_lean": {
+   "top_segment_speeds": {
+    "r_forearm": {
+     "max_speed_m_s": 7.246,
+     "at_s": 6.347
+    },
+    "r_hand": {
+     "max_speed_m_s": 6.81,
+     "at_s": 7.012
+    },
+    "l_hand": {
+     "max_speed_m_s": 6.81,
+     "at_s": 7.012
+    },
+    "l_foot": {
+     "max_speed_m_s": 6.3,
+     "at_s": 6.618
+    },
+    "r_foot": {
+     "max_speed_m_s": 6.149,
+     "at_s": 6.721
+    },
+    "l_forearm": {
+     "max_speed_m_s": 5.935,
+     "at_s": 7.012
+    }
+   }
+  }
+ },
+ "patient_events_max_segment_speed_m_s": 3.926,
+ "cost": {
+  "apply_us_per_call_1khz_sweep": 207.6,
+  "spheres_us_per_call": 998.9,
+  "cpu": "x86_64"
+ },
+ "spheres": {
+  "count_patient": 116,
+  "count_nurse": 88,
+  "max_sphere_speed_iv_reach_m_s": 5.792
+ },
+ "patient_landmarks": {
+  "pelvis_hip_centre_w": [
+   0.065,
+   0.0,
+   0.79
+  ],
+  "head_centre_w": [
+   -0.6805,
+   0.0,
+   0.8172
+  ],
+  "abdomen_skin_top_w": [
+   -0.1297,
+   0.0,
+   0.9013
+  ],
+  "patient_height_m": 1.85
+ },
+ "contract_landmarks": {
+  "pelvis": [
+   0.2,
+   0.0,
+   0.8
+  ],
+  "head_centre": [
+   -0.78,
+   0.0,
+   0.82
+  ],
+  "abdomen_skin_top_z": 0.9,
+  "tolerance_m": 0.1
+ },
+ "scan_windows": {
+  "RUQ": {
+   "site": "patient_scan_RUQ",
+   "segment": "patient_abdomen",
+   "pos_w": [
+    -0.1797,
+    -0.075,
+    0.88177
+   ],
+   "normal_w": [
+    -0.237733,
+    -0.361099,
+    0.901715
+   ],
+   "axis_w": [
+    -0.971331,
+    0.088379,
+    -0.220695
+   ]
+  },
+  "LUQ": {
+   "site": "patient_scan_LUQ",
+   "segment": "patient_abdomen",
+   "pos_w": [
+    -0.1797,
+    0.075,
+    0.88177
+   ],
+   "normal_w": [
+    -0.237733,
+    0.361099,
+    0.901715
+   ],
+   "axis_w": [
+    -0.971331,
+    -0.088379,
+    -0.220695
+   ]
+  },
+  "SUBX": {
+   "site": "patient_scan_SUBX",
+   "segment": "patient_abdomen",
+   "pos_w": [
+    -0.2177,
+    0.0,
+    0.882954
+   ],
+   "normal_w": [
+    -0.416484,
+    0.0,
+    0.909143
+   ],
+   "axis_w": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "SUPRA": {
+   "site": "patient_scan_SUPRA",
+   "segment": "patient_pelvis",
+   "pos_w": [
+    -0.02,
+    0.0,
+    0.893864
+   ],
+   "normal_w": [
+    -0.359389,
+    0.0,
+    0.933188
+   ],
+   "axis_w": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ },
+ "meta": {
+  "tool": "world.human.tools.audit_motion",
+  "utc": "2026-12-15T12:38:56Z",
+  "git": "a337352",
+  "mujoco": "4.1.0",
+  "python": "3.12.3",
+  "wall_s": 48.9
+ }
+}
