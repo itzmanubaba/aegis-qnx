@@ -1,0 +1,4 @@
+# world.human runtime: numpy + mujoco only (both already required by host_sim).
+numpy>=1.26
+# tools/render_preview.py writes PNGs (optional, tooling only)
+pillow>=10.0

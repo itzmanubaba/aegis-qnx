@@ -1,0 +1,549 @@
+{
+ "what": "patient skin force-indentation, MuJoCo soft contact (SIMULATED; DESIGN VALUES, not tissue data)",
+ "skin_params": {
+  "abdomen": {
+   "solref": [
+    -600.0,
+    -40.0
+   ],
+   "solimp": [
+    0.18,
+    0.95,
+    0.05,
+    0.5,
+    2.0
+   ],
+   "friction": [
+    0.4,
+    0.005,
+    0.0001
+   ]
+  },
+  "soft": {
+   "solref": [
+    -1000.0,
+    -45.0
+   ],
+   "solimp": [
+    0.22,
+    0.95,
+    0.04,
+    0.5,
+    2.0
+   ],
+   "friction": [
+    0.5,
+    0.005,
+    0.0001
+   ]
+  },
+  "firm": {
+   "solref": [
+    -2500.0,
+    -70.0
+   ],
+   "solimp": [
+    0.3,
+    0.95,
+    0.03,
+    0.5,
+    2.0
+   ],
+   "friction": [
+    0.6,
+    0.005,
+    0.0001
+   ]
+  }
+ },
+ "config_A_gen3_probe": {
+  "RUQ": [
+   {
+    "applied_n": 1.0,
+    "contact_force_n": 0.977,
+    "indentation_m": 0.001,
+    "indentation_std_m": 5e-06,
+    "ik_err_m": 7.8e-05,
+    "m_eff_kg": 3.063,
+    "settled": true
+   },
+   {
+    "applied_n": 2.0,
+    "contact_force_n": 1.957,
+    "indentation_m": 0.00197,
+    "indentation_std_m": 2e-06,
+    "ik_err_m": 7.8e-05,
+    "m_eff_kg": 3.063,
+    "settled": true
+   },
+   {
+    "applied_n": 4.0,
+    "contact_force_n": 3.92,
+    "indentation_m": 0.00368,
+    "indentation_std_m": 0.0,
+    "ik_err_m": 7.8e-05,
+    "m_eff_kg": 3.063,
+    "settled": true
+   },
+   {
+    "applied_n": 6.0,
+    "contact_force_n": 5.882,
+    "indentation_m": 0.00506,
+    "indentation_std_m": 1e-06,
+    "ik_err_m": 7.8e-05,
+    "m_eff_kg": 3.063,
+    "settled": true
+   },
+   {
+    "applied_n": 8.0,
+    "contact_force_n": 7.845,
+    "indentation_m": 0.00619,
+    "indentation_std_m": 3e-06,
+    "ik_err_m": 7.8e-05,
+    "m_eff_kg": 3.063,
+    "settled": true
+   },
+   {
+    "applied_n": 12.0,
+    "contact_force_n": 11.774,
+    "indentation_m": 0.00791,
+    "indentation_std_m": 5e-06,
+    "ik_err_m": 7.8e-05,
+    "m_eff_kg": 3.063,
+    "settled": true
+   },
+   {
+    "applied_n": 16.0,
+    "contact_force_n": 15.728,
+    "indentation_m": 0.0092,
+    "indentation_std_m": 6e-06,
+    "ik_err_m": 7.8e-05,
+    "m_eff_kg": 3.063,
+    "settled": true
+   },
+   {
+    "applied_n": 20.0,
+    "contact_force_n": 19.739,
+    "indentation_m": 0.01024,
+    "indentation_std_m": 5e-06,
+    "ik_err_m": 7.8e-05,
+    "m_eff_kg": 3.063,
+    "settled": true
+   }
+  ],
+  "LUQ": [
+   {
+    "applied_n": 1.0,
+    "contact_force_n": 0.997,
+    "indentation_m": 0.00103,
+    "indentation_std_m": 3e-06,
+    "ik_err_m": 0.064823,
+    "m_eff_kg": 2.95,
+    "settled": true
+   },
+   {
+    "applied_n": 2.0,
+    "contact_force_n": 2.0,
+    "indentation_m": 0.00202,
+    "indentation_std_m": 1e-06,
+    "ik_err_m": 0.064823,
+    "m_eff_kg": 2.95,
+    "settled": true
+   },
+   {
+    "applied_n": 4.0,
+    "contact_force_n": 4.03,
+    "indentation_m": 0.00376,
+    "indentation_std_m": 3e-06,
+    "ik_err_m": 0.064823,
+    "m_eff_kg": 2.95,
+    "settled": true
+   },
+   {
+    "applied_n": 6.0,
+    "contact_force_n": 6.091,
+    "indentation_m": 0.00518,
+    "indentation_std_m": 5e-06,
+    "ik_err_m": 0.064823,
+    "m_eff_kg": 2.95,
+    "settled": true
+   },
+   {
+    "applied_n": 8.0,
+    "contact_force_n": 8.185,
+    "indentation_m": 0.00634,
+    "indentation_std_m": 8e-06,
+    "ik_err_m": 0.064823,
+    "m_eff_kg": 2.95,
+    "settled": true
+   },
+   {
+    "applied_n": 12.0,
+    "contact_force_n": 12.464,
+    "indentation_m": 0.00812,
+    "indentation_std_m": 1.1e-05,
+    "ik_err_m": 0.064823,
+    "m_eff_kg": 2.95,
+    "settled": true
+   },
+   {
+    "applied_n": 16.0,
+    "contact_force_n": 18.511,
+    "indentation_m": 0.00878,
+    "indentation_std_m": 0.000297,
+    "ik_err_m": 0.064823,
+    "m_eff_kg": 2.95,
+    "settled": false
+   },
+   {
+    "applied_n": 20.0,
+    "contact_force_n": 25.051,
+    "indentation_m": 0.00966,
+    "indentation_std_m": 2.8e-05,
+    "ik_err_m": 0.064823,
+    "m_eff_kg": 2.95,
+    "settled": false
+   }
+  ],
+  "SUBX": [
+   {
+    "applied_n": 1.0,
+    "contact_force_n": 0.995,
+    "indentation_m": 0.00102,
+    "indentation_std_m": 0.0,
+    "ik_err_m": 0.035259,
+    "m_eff_kg": 2.792,
+    "settled": true
+   },
+   {
+    "applied_n": 2.0,
+    "contact_force_n": 1.994,
+    "indentation_m": 0.00201,
+    "indentation_std_m": 1e-06,
+    "ik_err_m": 0.035259,
+    "m_eff_kg": 2.792,
+    "settled": true
+   },
+   {
+    "applied_n": 4.0,
+    "contact_force_n": 4.0,
+    "indentation_m": 0.00374,
+    "indentation_std_m": 1e-06,
+    "ik_err_m": 0.035259,
+    "m_eff_kg": 2.792,
+    "settled": true
+   },
+   {
+    "applied_n": 6.0,
+    "contact_force_n": 6.021,
+    "indentation_m": 0.00515,
+    "indentation_std_m": 2e-06,
+    "ik_err_m": 0.035259,
+    "m_eff_kg": 2.792,
+    "settled": true
+   },
+   {
+    "applied_n": 8.0,
+    "contact_force_n": 8.056,
+    "indentation_m": 0.00629,
+    "indentation_std_m": 3e-06,
+    "ik_err_m": 0.035259,
+    "m_eff_kg": 2.792,
+    "settled": true
+   },
+   {
+    "applied_n": 12.0,
+    "contact_force_n": 12.178,
+    "indentation_m": 0.00804,
+    "indentation_std_m": 6e-06,
+    "ik_err_m": 0.035259,
+    "m_eff_kg": 2.792,
+    "settled": true
+   },
+   {
+    "applied_n": 16.0,
+    "contact_force_n": 16.38,
+    "indentation_m": 0.00936,
+    "indentation_std_m": 9e-06,
+    "ik_err_m": 0.035259,
+    "m_eff_kg": 2.792,
+    "settled": true
+   },
+   {
+    "applied_n": 20.0,
+    "contact_force_n": 20.664,
+    "indentation_m": 0.01042,
+    "indentation_std_m": 1.1e-05,
+    "ik_err_m": 0.035259,
+    "m_eff_kg": 2.792,
+    "settled": true
+   }
+  ],
+  "SUPRA": [
+   {
+    "applied_n": 1.0,
+    "contact_force_n": 0.998,
+    "indentation_m": 0.00057,
+    "indentation_std_m": 1.3e-05,
+    "ik_err_m": 9.8e-05,
+    "m_eff_kg": 2.814,
+    "settled": true
+   },
+   {
+    "applied_n": 2.0,
+    "contact_force_n": 1.992,
+    "indentation_m": 0.0012,
+    "indentation_std_m": 1.1e-05,
+    "ik_err_m": 9.8e-05,
+    "m_eff_kg": 2.814,
+    "settled": true
+   },
+   {
+    "applied_n": 4.0,
+    "contact_force_n": 3.987,
+    "indentation_m": 0.00235,
+    "indentation_std_m": 1e-05,
+    "ik_err_m": 9.8e-05,
+    "m_eff_kg": 2.814,
+    "settled": true
+   },
+   {
+    "applied_n": 6.0,
+    "contact_force_n": 5.988,
+    "indentation_m": 0.00336,
+    "indentation_std_m": 9e-06,
+    "ik_err_m": 9.8e-05,
+    "m_eff_kg": 2.814,
+    "settled": true
+   },
+   {
+    "applied_n": 8.0,
+    "contact_force_n": 7.992,
+    "indentation_m": 0.00423,
+    "indentation_std_m": 8e-06,
+    "ik_err_m": 9.8e-05,
+    "m_eff_kg": 2.814,
+    "settled": true
+   },
+   {
+    "applied_n": 12.0,
+    "contact_force_n": 12.009,
+    "indentation_m": 0.00563,
+    "indentation_std_m": 6e-06,
+    "ik_err_m": 9.8e-05,
+    "m_eff_kg": 2.814,
+    "settled": true
+   },
+   {
+    "applied_n": 16.0,
+    "contact_force_n": 16.035,
+    "indentation_m": 0.00671,
+    "indentation_std_m": 6e-06,
+    "ik_err_m": 9.8e-05,
+    "m_eff_kg": 2.814,
+    "settled": true
+   },
+   {
+    "applied_n": 20.0,
+    "contact_force_n": 20.053,
+    "indentation_m": 0.00759,
+    "indentation_std_m": 6e-06,
+    "ik_err_m": 9.8e-05,
+    "m_eff_kg": 2.814,
+    "settled": true
+   }
+  ]
+ },
+ "config_B_free_rigid_indenter": {
+  "0.25kg": [
+   {
+    "applied_n": 1.0,
+    "contact_force_n": 1.0,
+    "indentation_m": 0.00855,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 2.0,
+    "contact_force_n": 2.0,
+    "indentation_m": 0.01172,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 4.0,
+    "contact_force_n": 4.0,
+    "indentation_m": 0.015,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 6.0,
+    "contact_force_n": 6.0,
+    "indentation_m": 0.01694,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 8.0,
+    "contact_force_n": 8.0,
+    "indentation_m": 0.01832,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 12.0,
+    "contact_force_n": 12.0,
+    "indentation_m": 0.02027,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 16.0,
+    "contact_force_n": 16.0,
+    "indentation_m": 0.02164,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 20.0,
+    "contact_force_n": 20.0,
+    "indentation_m": 0.0227,
+    "indentation_std_m": 0.0,
+    "settled": true
+   }
+  ],
+  "1kg": [
+   {
+    "applied_n": 1.0,
+    "contact_force_n": 1.0,
+    "indentation_m": 0.00326,
+    "indentation_std_m": 1e-06,
+    "settled": true
+   },
+   {
+    "applied_n": 2.0,
+    "contact_force_n": 2.0,
+    "indentation_m": 0.00562,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 4.0,
+    "contact_force_n": 4.0,
+    "indentation_m": 0.00855,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 6.0,
+    "contact_force_n": 6.0,
+    "indentation_m": 0.01039,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 8.0,
+    "contact_force_n": 8.0,
+    "indentation_m": 0.01172,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 12.0,
+    "contact_force_n": 12.0,
+    "indentation_m": 0.01363,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 16.0,
+    "contact_force_n": 16.0,
+    "indentation_m": 0.015,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 20.0,
+    "contact_force_n": 20.0,
+    "indentation_m": 0.01606,
+    "indentation_std_m": 0.0,
+    "settled": true
+   }
+  ],
+  "3kg": [
+   {
+    "applied_n": 1.0,
+    "contact_force_n": 1.0,
+    "indentation_m": 0.00117,
+    "indentation_std_m": 2e-06,
+    "settled": true
+   },
+   {
+    "applied_n": 2.0,
+    "contact_force_n": 2.0,
+    "indentation_m": 0.00227,
+    "indentation_std_m": 1e-06,
+    "settled": true
+   },
+   {
+    "applied_n": 4.0,
+    "contact_force_n": 4.0,
+    "indentation_m": 0.00415,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 6.0,
+    "contact_force_n": 6.0,
+    "indentation_m": 0.00562,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 8.0,
+    "contact_force_n": 8.0,
+    "indentation_m": 0.00679,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 12.0,
+    "contact_force_n": 12.0,
+    "indentation_m": 0.00855,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 16.0,
+    "contact_force_n": 16.0,
+    "indentation_m": 0.00985,
+    "indentation_std_m": 0.0,
+    "settled": true
+   },
+   {
+    "applied_n": 20.0,
+    "contact_force_n": 20.0,
+    "indentation_m": 0.01087,
+    "indentation_std_m": 0.0,
+    "settled": true
+   }
+  ]
+ },
+ "method": {
+  "settle_s": 2.5,
+  "avg_s": 0.5,
+  "timestep": 0.001,
+  "robot": "Menagerie kinova_gen3 unmodified, actuators removed, gravcomp=1, joint damping 20",
+  "probe": "TEST DOUBLE box 0.065x0.022x0.14 m, 0.25 kg",
+  "patient": "posed once at t=0 (seed 0) and held"
+ },
+ "meta": {
+  "tool": "world.human.tools.measure_skin",
+  "utc": "2026-12-15T12:44:05Z",
+  "git": "392940b",
+  "mujoco": "4.1.0",
+  "python": "3.12.3",
+  "wall_s": 20.0
+ }
+}
