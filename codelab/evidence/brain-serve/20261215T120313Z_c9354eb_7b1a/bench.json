@@ -1,0 +1,2826 @@
+{
+ "schema": "aegis.brainserve.bench.v1",
+ "run_id": "20261215T120313Z_c9354eb_7b1a",
+ "env": {
+  "python": "3.12.3",
+  "executable": "/tmp/claude-1000/-/90e012a8-137a-47cc-a0b7-d0f180542d5c/scratchpad/venv-gpu/bin/python",
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpu_model": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+  "cpus": 48,
+  "numa": 3,
+  "gpus": [
+   "0, Tesla P100-PCIE-16GB, GPU-9681091d-029a-8e26-9042-695d2b3f4fb9, 560.35.05, Disabled, Default, 00000000:03:00.0",
+   "1, Tesla P100-PCIE-16GB, GPU-7a0363f3-086f-bd7c-17b0-b47ab574ca90, 560.35.05, Disabled, Default, 00000000:82:00.0"
+  ],
+  "torch": {
+   "torch": "2.14.1+cu126",
+   "cuda": "12.6",
+   "arch_list": [
+    "sm_50",
+    "sm_60",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90"
+   ],
+   "capability0": [
+    6,
+    0
+   ]
+  },
+  "nvidia_topo": [
+   "\u001b[4mGPU0\tGPU1\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m",
+   "GPU0\t X \tSYS\t0,2,4,6,8,10\t0\t\tN/A",
+   "GPU1\tSYS\t X \t1,3,5,7,9,11\t1\t\tN/A",
+   "",
+   "Legend:",
+   ""
+  ],
+  "gpu_util_at_start": [
+   "0, 0 %, 7589 MiB",
+   "1, 0 %, 3 MiB"
+  ],
+  "loadavg": "35.76 31.27 23.08 78/3144 242216"
+ },
+ "rows": [
+  {
+   "label": "cpu expert, 100 Hz P+U",
+   "model": "expert",
+   "device": "cpu",
+   "cpus": "4,6",
+   "hz": 100.0,
+   "seconds": 10.0,
+   "records": 2000,
+   "infer": {
+    "n": 1039,
+    "p50_us": 228.52,
+    "p99_us": 248.64,
+    "max_us": 336.8,
+    "mean_us": 215.892925890279,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "e2e": {
+    "n": 2000,
+    "p50_us": 562.22,
+    "p99_us": 613.56,
+    "max_us": 862.0,
+    "mean_us": 545.8341249999996,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "client": {
+    "tx": 2200,
+    "rx": 2200,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "de3c639c8a759f25"
+    ],
+    "rtt_P": {
+     "n": 1100,
+     "p50_us": 678.938,
+     "p99_us": 1892.59,
+     "max_us": 4899.058,
+     "mean_us": 692.553233636364,
+     "over_2ms": 11,
+     "over_25ms": 0,
+     "window": 1100
+    },
+    "rtt_U": {
+     "n": 1100,
+     "p50_us": 651.563,
+     "p99_us": 1886.518,
+     "max_us": 4872.518,
+     "mean_us": 674.8478172727259,
+     "over_2ms": 11,
+     "over_25ms": 0,
+     "window": 1100
+    }
+   },
+   "hist": {
+    "edges_us": [
+     10.0,
+     13.335,
+     17.783,
+     23.714,
+     31.623,
+     42.17,
+     56.234,
+     74.989,
+     100.0,
+     133.352,
+     177.828,
+     237.137,
+     316.228,
+     421.697,
+     562.341,
+     749.894,
+     1000.0,
+     1333.521,
+     1778.279,
+     2371.374,
+     3162.278,
+     4216.965,
+     5623.413,
+     7498.942,
+     10000.0,
+     13335.214,
+     17782.794,
+     23713.737,
+     31622.777,
+     42169.65,
+     56234.133,
+     74989.421,
+     100000.0,
+     133352.143,
+     177827.941,
+     237137.371,
+     316227.766,
+     421696.503,
+     562341.325,
+     749894.209,
+     1000000.0
+    ],
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     17,
+     29,
+     16,
+     4,
+     32,
+     801,
+     139,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "counts[0] < edges_us[0]; counts[i] in [edges_us[i-1], edges_us[i]); last >= edges_us[-1]"
+   },
+   "uses_cuda_graphs": [
+    false,
+    false
+   ],
+   "worker_ready_s": [
+    0.282,
+    0.244
+   ],
+   "policy_label": "SCRIPTED REFERENCE POLICY (hand-written)",
+   "gpu_name": null,
+   "nonfinite_tau": 0
+  },
+  {
+   "label": "policy_freeze 0.3 s (SIGSTOP)",
+   "fault": "policy_freeze",
+   "params": {
+    "duration_s": 0.3
+   },
+   "baseline_infer": {
+    "n": 301,
+    "p50_us": 226.48,
+    "p99_us": 251.95,
+    "max_us": 256.61,
+    "mean_us": 223.4061129568106,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "during_infer": {
+    "n": 172,
+    "p50_us": 221.51,
+    "p99_us": 242.83,
+    "max_us": 336.43,
+    "mean_us": 218.15151162790704,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "during_e2e": {
+    "n": 340,
+    "p50_us": 555.92,
+    "p99_us": 625.6,
+    "max_us": 678.06,
+    "mean_us": 555.8309705882353,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "client_during": {
+    "tx": 1200,
+    "rx": 1142,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "58f9f7098653becb"
+    ],
+    "rtt_P": {
+     "n": 571,
+     "p50_us": 735.758,
+     "p99_us": 5634.462,
+     "max_us": 7014.775,
+     "mean_us": 1441.2955761821365,
+     "over_2ms": 135,
+     "over_25ms": 0,
+     "window": 571
+    },
+    "rtt_U": {
+     "n": 571,
+     "p50_us": 677.436,
+     "p99_us": 5570.649,
+     "max_us": 6961.251,
+     "mean_us": 1384.1449859894913,
+     "over_2ms": 131,
+     "over_25ms": 0,
+     "window": 571
+    }
+   },
+   "max_record_gap_ms": 54.638,
+   "ack": {
+    "req_id": "5b83a6ca",
+    "ok": true,
+    "error": null,
+    "applied": {
+     "duration_s": 0.3
+    },
+    "event_id": 6,
+    "sim_t": null,
+    "wall_ns": 1797336210129694772,
+    "pid": 214763
+   },
+   "fault_events": [
+    {
+     "schema": "aegis.event.v1",
+     "id": 6,
+     "sim_t": null,
+     "wall_ns": 1797336210129498185,
+     "source": "brain",
+     "kind": "fault_start",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "name": "policy_freeze",
+      "applied": {
+       "duration_s": 0.3
+      },
+      "pid": 214763,
+      "signal": "SIGSTOP"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 7,
+     "sim_t": null,
+     "wall_ns": 1797336210433151107,
+     "source": "brain",
+     "kind": "fault_end",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "name": "policy_freeze",
+      "start_event": 6,
+      "duration_ms": 303.448,
+      "latency_during": {
+       "n": 0,
+       "p50_us": null,
+       "p99_us": null,
+       "max_us": null,
+       "mean_us": null,
+       "over_2ms": 0,
+       "over_25ms": 0,
+       "window": 0
+      },
+      "pid": 214763,
+      "signal": "SIGCONT"
+     }
+    }
+   ]
+  },
+  {
+   "label": "policy_kill x5 (hot standby)",
+   "model": "expert",
+   "device": "cpu",
+   "switches": [
+    {
+     "new_active_pid": 215467,
+     "dead_pid": 215466,
+     "cold_respawn": false,
+     "new_policy_session": "4beecf2f4a924886",
+     "promote_ms": 3.575,
+     "first_reply_ms": 8.898,
+     "kill_to_first_reply_ms": 19.337,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    },
+    {
+     "new_active_pid": 215693,
+     "dead_pid": 215467,
+     "cold_respawn": false,
+     "new_policy_session": "585fa3db46f3bf37",
+     "promote_ms": 0.899,
+     "first_reply_ms": 9.217,
+     "kill_to_first_reply_ms": 20.667,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    },
+    {
+     "new_active_pid": 215803,
+     "dead_pid": 215693,
+     "cold_respawn": false,
+     "new_policy_session": "54189e1100433962",
+     "promote_ms": 3.499,
+     "first_reply_ms": 4.164,
+     "kill_to_first_reply_ms": 12.888,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    },
+    {
+     "new_active_pid": 215984,
+     "dead_pid": 215803,
+     "cold_respawn": false,
+     "new_policy_session": "993a714a9e432e7b",
+     "promote_ms": 1.635,
+     "first_reply_ms": 2.27,
+     "kill_to_first_reply_ms": 20.729,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    },
+    {
+     "new_active_pid": 216309,
+     "dead_pid": 215984,
+     "cold_respawn": false,
+     "new_policy_session": "cf48626f0393eb8a",
+     "promote_ms": 0.841,
+     "first_reply_ms": 6.109,
+     "kill_to_first_reply_ms": 19.313,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    }
+   ],
+   "client_gaps_ms": [
+    63.672,
+    59.876,
+    57.282,
+    61.642,
+    56.971
+   ],
+   "events": [
+    {
+     "schema": "aegis.event.v1",
+     "id": 4,
+     "sim_t": null,
+     "wall_ns": 1797336212998015126,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 215466,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "d5fe4a21ab6bd6a2",
+      "port": 51612,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.414,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 5,
+     "sim_t": null,
+     "wall_ns": 1797336213057005818,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 215467,
+      "slot": 1,
+      "role": "standby",
+      "policy_session": "4beecf2f4a924886",
+      "port": 51070,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.472,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       6
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 7,
+     "sim_t": null,
+     "wall_ns": 1797336213464002253,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 0,
+      "pid": 215466,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 10.439
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 9,
+     "sim_t": null,
+     "wall_ns": 1797336213472409622,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 215467,
+      "dead_pid": 215466,
+      "cold_respawn": false,
+      "new_policy_session": "4beecf2f4a924886",
+      "promote_ms": 3.575,
+      "first_reply_ms": 8.898,
+      "kill_to_first_reply_ms": 19.337,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 10,
+     "sim_t": null,
+     "wall_ns": 1797336213727957700,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 215693,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "585fa3db46f3bf37",
+      "port": 51612,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.263,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 12,
+     "sim_t": null,
+     "wall_ns": 1797336214533897770,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 1,
+      "pid": 215467,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 11.45
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 14,
+     "sim_t": null,
+     "wall_ns": 1797336214542644144,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 215693,
+      "dead_pid": 215467,
+      "cold_respawn": false,
+      "new_policy_session": "585fa3db46f3bf37",
+      "promote_ms": 0.899,
+      "first_reply_ms": 9.217,
+      "kill_to_first_reply_ms": 20.667,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 16,
+     "sim_t": null,
+     "wall_ns": 1797336215420611255,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 215803,
+      "slot": 1,
+      "role": "standby",
+      "policy_session": "54189e1100433962",
+      "port": 51070,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.383,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       6
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 18,
+     "sim_t": null,
+     "wall_ns": 1797336215799319308,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 0,
+      "pid": 215693,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 8.725
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 20,
+     "sim_t": null,
+     "wall_ns": 1797336215805974645,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 215803,
+      "dead_pid": 215693,
+      "cold_respawn": false,
+      "new_policy_session": "54189e1100433962",
+      "promote_ms": 3.499,
+      "first_reply_ms": 4.164,
+      "kill_to_first_reply_ms": 12.888,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 22,
+     "sim_t": null,
+     "wall_ns": 1797336217189266650,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 215984,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "993a714a9e432e7b",
+      "port": 51612,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.387,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 24,
+     "sim_t": null,
+     "wall_ns": 1797336217592890163,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 1,
+      "pid": 215803,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 18.459
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 26,
+     "sim_t": null,
+     "wall_ns": 1797336217594857560,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 215984,
+      "dead_pid": 215803,
+      "cold_respawn": false,
+      "new_policy_session": "993a714a9e432e7b",
+      "promote_ms": 1.635,
+      "first_reply_ms": 2.27,
+      "kill_to_first_reply_ms": 20.729,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 28,
+     "sim_t": null,
+     "wall_ns": 1797336220150774867,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 216309,
+      "slot": 1,
+      "role": "standby",
+      "policy_session": "cf48626f0393eb8a",
+      "port": 51070,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.557,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       6
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 30,
+     "sim_t": null,
+     "wall_ns": 1797336220514453614,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 0,
+      "pid": 215984,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 13.205
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 32,
+     "sim_t": null,
+     "wall_ns": 1797336220520135188,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 216309,
+      "dead_pid": 215984,
+      "cold_respawn": false,
+      "new_policy_session": "cf48626f0393eb8a",
+      "promote_ms": 0.841,
+      "first_reply_ms": 6.109,
+      "kill_to_first_reply_ms": 19.313,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 34,
+     "sim_t": null,
+     "wall_ns": 1797336224912960040,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 216770,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "9518e6a286ad6340",
+      "port": 51612,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.395,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    }
+   ],
+   "first_reply_ms": {
+    "min": 2.27,
+    "median": 6.109,
+    "max": 9.217
+   }
+  },
+  {
+   "label": "policy_kill x2 (cold respawn, no standby)",
+   "model": "expert",
+   "device": "cpu",
+   "switches": [
+    {
+     "new_active_pid": 217042,
+     "dead_pid": 216880,
+     "cold_respawn": true,
+     "new_policy_session": "e0b9967643878c31",
+     "promote_ms": 466.705,
+     "first_reply_ms": 472.17,
+     "kill_to_first_reply_ms": 489.964,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    },
+    {
+     "new_active_pid": 217405,
+     "dead_pid": 217042,
+     "cold_respawn": true,
+     "new_policy_session": "50635ae2a53cf421",
+     "promote_ms": 908.261,
+     "first_reply_ms": 918.46,
+     "kill_to_first_reply_ms": 939.639,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    }
+   ],
+   "client_gaps_ms": [
+    501.276,
+    951.011
+   ],
+   "events": [
+    {
+     "schema": "aegis.event.v1",
+     "id": 3,
+     "sim_t": null,
+     "wall_ns": 1797336226030487995,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 216880,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "0f3f5a27e584a889",
+      "port": 58435,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.6,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 5,
+     "sim_t": null,
+     "wall_ns": 1797336226431961307,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 0,
+      "pid": 216880,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 17.794
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 8,
+     "sim_t": null,
+     "wall_ns": 1797336226897704205,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 217042,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "e0b9967643878c31",
+      "port": 58435,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.457,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 9,
+     "sim_t": null,
+     "wall_ns": 1797336226903641439,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 217042,
+      "dead_pid": 216880,
+      "cold_respawn": true,
+      "new_policy_session": "e0b9967643878c31",
+      "promote_ms": 466.705,
+      "first_reply_ms": 472.17,
+      "kill_to_first_reply_ms": 489.964,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 11,
+     "sim_t": null,
+     "wall_ns": 1797336228497423207,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 0,
+      "pid": 217042,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 21.178
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 15,
+     "sim_t": null,
+     "wall_ns": 1797336229404614404,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 217405,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "50635ae2a53cf421",
+      "port": 58435,
+      "label": "SCRIPTED REFERENCE POLICY (hand-written)",
+      "model": "expert",
+      "sha256": "79ff8c7654ed1e9d36cce7adeea29e0f16de41d6bce9ee23ef00487778e57c9b",
+      "ready_s": 0.402,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.0,
+        0.0
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": false,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 16,
+     "sim_t": null,
+     "wall_ns": 1797336229415656199,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 217405,
+      "dead_pid": 217042,
+      "cold_respawn": true,
+      "new_policy_session": "50635ae2a53cf421",
+      "promote_ms": 908.261,
+      "first_reply_ms": 918.46,
+      "kill_to_first_reply_ms": 939.639,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    }
+   ],
+   "first_reply_ms": {
+    "min": 472.17,
+    "median": 695.315,
+    "max": 918.46
+   }
+  },
+  {
+   "label": "gpu neural, CUDA graphs, node-0 CPUs 4,6, 100 Hz",
+   "model": "test_rand_mlp",
+   "device": "cuda:0",
+   "cpus": "4,6",
+   "hz": 100.0,
+   "seconds": 10.0,
+   "records": 1978,
+   "infer": {
+    "n": 997,
+    "p50_us": 459.79,
+    "p99_us": 3070.54,
+    "max_us": 38726.4,
+    "mean_us": 533.044643931796,
+    "over_2ms": 11,
+    "over_25ms": 1
+   },
+   "e2e": {
+    "n": 1966,
+    "p50_us": 823.12,
+    "p99_us": 3965.63,
+    "max_us": 39199.17,
+    "mean_us": 911.3712004069167,
+    "over_2ms": 35,
+    "over_25ms": 2
+   },
+   "client": {
+    "tx": 2200,
+    "rx": 2178,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "3548c975f4973acf"
+    ],
+    "rtt_P": {
+     "n": 1089,
+     "p50_us": 1609.72,
+     "p99_us": 6383.629,
+     "max_us": 39131.724,
+     "mean_us": 2167.4028356290173,
+     "over_2ms": 504,
+     "over_25ms": 1,
+     "window": 1089
+    },
+    "rtt_U": {
+     "n": 1089,
+     "p50_us": 1558.929,
+     "p99_us": 6419.97,
+     "max_us": 49090.862,
+     "mean_us": 2135.08419100092,
+     "over_2ms": 499,
+     "over_25ms": 1,
+     "window": 1089
+    }
+   },
+   "hist": {
+    "edges_us": [
+     10.0,
+     13.335,
+     17.783,
+     23.714,
+     31.623,
+     42.17,
+     56.234,
+     74.989,
+     100.0,
+     133.352,
+     177.828,
+     237.137,
+     316.228,
+     421.697,
+     562.341,
+     749.894,
+     1000.0,
+     1333.521,
+     1778.279,
+     2371.374,
+     3162.278,
+     4216.965,
+     5623.413,
+     7498.942,
+     10000.0,
+     13335.214,
+     17782.794,
+     23713.737,
+     31622.777,
+     42169.65,
+     56234.133,
+     74989.421,
+     100000.0,
+     133352.143,
+     177827.941,
+     237137.371,
+     316227.766,
+     421696.503,
+     562341.325,
+     749894.209,
+     1000000.0
+    ],
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     10,
+     295,
+     661,
+     8,
+     0,
+     1,
+     10,
+     1,
+     1,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "counts[0] < edges_us[0]; counts[i] in [edges_us[i-1], edges_us[i]); last >= edges_us[-1]"
+   },
+   "uses_cuda_graphs": [
+    true,
+    true
+   ],
+   "worker_ready_s": [
+    4.311,
+    4.973
+   ],
+   "policy_label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+   "gpu_name": "Tesla P100-PCIE-16GB",
+   "nonfinite_tau": 0
+  },
+  {
+   "label": "gpu neural, eager (no CUDA graphs), node-0 CPUs 4,6, 100 Hz",
+   "model": "test_rand_mlp",
+   "device": "cuda:0",
+   "cpus": "4,6",
+   "hz": 100.0,
+   "seconds": 10.0,
+   "records": 2000,
+   "infer": {
+    "n": 1018,
+    "p50_us": 1153.71,
+    "p99_us": 1984.47,
+    "max_us": 5288.96,
+    "mean_us": 1175.268398821219,
+    "over_2ms": 10,
+    "over_25ms": 0
+   },
+   "e2e": {
+    "n": 2006,
+    "p50_us": 1529.15,
+    "p99_us": 4531.53,
+    "max_us": 10508.52,
+    "mean_us": 1568.1699052841473,
+    "over_2ms": 37,
+    "over_25ms": 0
+   },
+   "client": {
+    "tx": 2200,
+    "rx": 2198,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "aff3814510377553"
+    ],
+    "rtt_P": {
+     "n": 1099,
+     "p50_us": 2431.195,
+     "p99_us": 7046.897,
+     "max_us": 15956.426,
+     "mean_us": 3043.56756323931,
+     "over_2ms": 624,
+     "over_25ms": 0,
+     "window": 1099
+    },
+    "rtt_U": {
+     "n": 1099,
+     "p50_us": 2356.541,
+     "p99_us": 6730.387,
+     "max_us": 15997.625,
+     "mean_us": 2952.9091310282056,
+     "over_2ms": 612,
+     "over_25ms": 0,
+     "window": 1099
+    }
+   },
+   "hist": {
+    "edges_us": [
+     10.0,
+     13.335,
+     17.783,
+     23.714,
+     31.623,
+     42.17,
+     56.234,
+     74.989,
+     100.0,
+     133.352,
+     177.828,
+     237.137,
+     316.228,
+     421.697,
+     562.341,
+     749.894,
+     1000.0,
+     1333.521,
+     1778.279,
+     2371.374,
+     3162.278,
+     4216.965,
+     5623.413,
+     7498.942,
+     10000.0,
+     13335.214,
+     17782.794,
+     23713.737,
+     31622.777,
+     42169.65,
+     56234.133,
+     74989.421,
+     100000.0,
+     133352.143,
+     177827.941,
+     237137.371,
+     316227.766,
+     421696.503,
+     562341.325,
+     749894.209,
+     1000000.0
+    ],
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     55,
+     923,
+     28,
+     2,
+     1,
+     3,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "counts[0] < edges_us[0]; counts[i] in [edges_us[i-1], edges_us[i]); last >= edges_us[-1]"
+   },
+   "uses_cuda_graphs": [
+    false,
+    false
+   ],
+   "worker_ready_s": [
+    5.762,
+    4.005
+   ],
+   "policy_label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+   "gpu_name": "Tesla P100-PCIE-16GB",
+   "nonfinite_tau": 0
+  },
+  {
+   "label": "gpu neural, CUDA graphs, node-1 CPUs 5,7 (remote NUMA node), 100 Hz",
+   "model": "test_rand_mlp",
+   "device": "cuda:0",
+   "cpus": "5,7",
+   "hz": 100.0,
+   "seconds": 10.0,
+   "records": 1998,
+   "infer": {
+    "n": 1263,
+    "p50_us": 374.88,
+    "p99_us": 686.5,
+    "max_us": 1801.12,
+    "mean_us": 383.232747426761,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "e2e": {
+    "n": 2005,
+    "p50_us": 690.6,
+    "p99_us": 1265.79,
+    "max_us": 4257.57,
+    "mean_us": 684.4738254364078,
+    "over_2ms": 4,
+    "over_25ms": 0
+   },
+   "client": {
+    "tx": 2200,
+    "rx": 2198,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "5386ffe1751844e7"
+    ],
+    "rtt_P": {
+     "n": 1099,
+     "p50_us": 761.811,
+     "p99_us": 2924.501,
+     "max_us": 10209.598,
+     "mean_us": 855.5058189262963,
+     "over_2ms": 30,
+     "over_25ms": 0,
+     "window": 1099
+    },
+    "rtt_U": {
+     "n": 1099,
+     "p50_us": 855.421,
+     "p99_us": 2908.871,
+     "max_us": 10191.992,
+     "mean_us": 947.3408271155591,
+     "over_2ms": 30,
+     "over_25ms": 0,
+     "window": 1099
+    }
+   },
+   "hist": {
+    "edges_us": [
+     10.0,
+     13.335,
+     17.783,
+     23.714,
+     31.623,
+     42.17,
+     56.234,
+     74.989,
+     100.0,
+     133.352,
+     177.828,
+     237.137,
+     316.228,
+     421.697,
+     562.341,
+     749.894,
+     1000.0,
+     1333.521,
+     1778.279,
+     2371.374,
+     3162.278,
+     4216.965,
+     5623.413,
+     7498.942,
+     10000.0,
+     13335.214,
+     17782.794,
+     23713.737,
+     31622.777,
+     42169.65,
+     56234.133,
+     74989.421,
+     100000.0,
+     133352.143,
+     177827.941,
+     237137.371,
+     316227.766,
+     421696.503,
+     562341.325,
+     749894.209,
+     1000000.0
+    ],
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     72,
+     352,
+     403,
+     355,
+     74,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "counts[0] < edges_us[0]; counts[i] in [edges_us[i-1], edges_us[i]); last >= edges_us[-1]"
+   },
+   "uses_cuda_graphs": [
+    true,
+    true
+   ],
+   "worker_ready_s": [
+    3.118,
+    3.118
+   ],
+   "policy_label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+   "gpu_name": "Tesla P100-PCIE-16GB",
+   "nonfinite_tau": 0
+  },
+  {
+   "label": "gpu neural, CUDA graphs, 500 Hz",
+   "model": "test_rand_mlp",
+   "device": "cuda:0",
+   "cpus": "4,6",
+   "hz": 500.0,
+   "seconds": 10.0,
+   "records": 9959,
+   "infer": {
+    "n": 6362,
+    "p50_us": 395.04,
+    "p99_us": 885.53,
+    "max_us": 2727.83,
+    "mean_us": 424.733563344859,
+    "over_2ms": 4,
+    "over_25ms": 0
+   },
+   "e2e": {
+    "n": 9895,
+    "p50_us": 702.09,
+    "p99_us": 1212.17,
+    "max_us": 6910.03,
+    "mean_us": 712.0508711470437,
+    "over_2ms": 6,
+    "over_25ms": 0
+   },
+   "client": {
+    "tx": 11000,
+    "rx": 10959,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "1f984ded02d713b6"
+    ],
+    "rtt_P": {
+     "n": 5480,
+     "p50_us": 798.545,
+     "p99_us": 1360.595,
+     "max_us": 3061.031,
+     "mean_us": 825.5805485401452,
+     "over_2ms": 9,
+     "over_25ms": 0,
+     "window": 5480
+    },
+    "rtt_U": {
+     "n": 5479,
+     "p50_us": 853.625,
+     "p99_us": 1725.527,
+     "max_us": 6945.525,
+     "mean_us": 949.4476305895269,
+     "over_2ms": 16,
+     "over_25ms": 0,
+     "window": 5479
+    }
+   },
+   "hist": {
+    "edges_us": [
+     10.0,
+     13.335,
+     17.783,
+     23.714,
+     31.623,
+     42.17,
+     56.234,
+     74.989,
+     100.0,
+     133.352,
+     177.828,
+     237.137,
+     316.228,
+     421.697,
+     562.341,
+     749.894,
+     1000.0,
+     1333.521,
+     1778.279,
+     2371.374,
+     3162.278,
+     4216.965,
+     5623.413,
+     7498.942,
+     10000.0,
+     13335.214,
+     17782.794,
+     23713.737,
+     31622.777,
+     42169.65,
+     56234.133,
+     74989.421,
+     100000.0,
+     133352.143,
+     177827.941,
+     237137.371,
+     316227.766,
+     421696.503,
+     562341.325,
+     749894.209,
+     1000000.0
+    ],
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     228,
+     897,
+     2736,
+     1683,
+     560,
+     248,
+     2,
+     4,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "counts[0] < edges_us[0]; counts[i] in [edges_us[i-1], edges_us[i]); last >= edges_us[-1]"
+   },
+   "uses_cuda_graphs": [
+    true,
+    true
+   ],
+   "worker_ready_s": [
+    2.682,
+    2.52
+   ],
+   "policy_label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+   "gpu_name": "Tesla P100-PCIE-16GB",
+   "nonfinite_tau": 0
+  },
+  {
+   "label": "cpu neural (same weights), 100 Hz",
+   "model": "test_rand_mlp",
+   "device": "cpu",
+   "cpus": "4,6",
+   "hz": 100.0,
+   "seconds": 10.0,
+   "records": 2000,
+   "infer": {
+    "n": 1437,
+    "p50_us": 540.44,
+    "p99_us": 929.7,
+    "max_us": 1116.11,
+    "mean_us": 553.5458107167714,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "e2e": {
+    "n": 1994,
+    "p50_us": 936.04,
+    "p99_us": 1488.75,
+    "max_us": 3814.44,
+    "mean_us": 887.986364092276,
+    "over_2ms": 2,
+    "over_25ms": 0
+   },
+   "client": {
+    "tx": 2200,
+    "rx": 2200,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "8fb87cce3ceb6c2f"
+    ],
+    "rtt_P": {
+     "n": 1100,
+     "p50_us": 1049.206,
+     "p99_us": 2027.029,
+     "max_us": 4103.177,
+     "mean_us": 1068.6861190909092,
+     "over_2ms": 14,
+     "over_25ms": 0,
+     "window": 1100
+    },
+    "rtt_U": {
+     "n": 1100,
+     "p50_us": 1385.938,
+     "p99_us": 2046.546,
+     "max_us": 4156.254,
+     "mean_us": 1355.8203045454547,
+     "over_2ms": 19,
+     "over_25ms": 0,
+     "window": 1100
+    }
+   },
+   "hist": {
+    "edges_us": [
+     10.0,
+     13.335,
+     17.783,
+     23.714,
+     31.623,
+     42.17,
+     56.234,
+     74.989,
+     100.0,
+     133.352,
+     177.828,
+     237.137,
+     316.228,
+     421.697,
+     562.341,
+     749.894,
+     1000.0,
+     1333.521,
+     1778.279,
+     2371.374,
+     3162.278,
+     4216.965,
+     5623.413,
+     7498.942,
+     10000.0,
+     13335.214,
+     17782.794,
+     23713.737,
+     31622.777,
+     42169.65,
+     56234.133,
+     74989.421,
+     100000.0,
+     133352.143,
+     177827.941,
+     237137.371,
+     316227.766,
+     421696.503,
+     562341.325,
+     749894.209,
+     1000000.0
+    ],
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     88,
+     158,
+     498,
+     649,
+     39,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "counts[0] < edges_us[0]; counts[i] in [edges_us[i-1], edges_us[i]); last >= edges_us[-1]"
+   },
+   "uses_cuda_graphs": [
+    false,
+    false
+   ],
+   "worker_ready_s": [
+    2.11,
+    2.087
+   ],
+   "policy_label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cpu",
+   "gpu_name": null,
+   "nonfinite_tau": 0
+  },
+  {
+   "label": "gpu_contention procs=1",
+   "fault": "gpu_contention",
+   "params": {
+    "procs": 1,
+    "seconds": 8.0
+   },
+   "baseline_infer": {
+    "n": 328,
+    "p50_us": 484.28,
+    "p99_us": 1087.7,
+    "max_us": 1143.72,
+    "mean_us": 507.75646341463397,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "during_infer": {
+    "n": 1484,
+    "p50_us": 1426.78,
+    "p99_us": 3468.97,
+    "max_us": 9093.51,
+    "mean_us": 1574.1914420485166,
+    "over_2ms": 585,
+    "over_25ms": 0
+   },
+   "during_e2e": {
+    "n": 2408,
+    "p50_us": 1454.86,
+    "p99_us": 3760.55,
+    "max_us": 9572.83,
+    "mean_us": 1739.3017524916936,
+    "over_2ms": 979,
+    "over_25ms": 0
+   },
+   "client_during": {
+    "tx": 3200,
+    "rx": 3198,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "1abe93eb17aeb1c7"
+    ],
+    "rtt_P": {
+     "n": 1599,
+     "p50_us": 1230.968,
+     "p99_us": 4462.481,
+     "max_us": 9895.629,
+     "mean_us": 1636.4413689806136,
+     "over_2ms": 492,
+     "over_25ms": 0,
+     "window": 1599
+    },
+    "rtt_U": {
+     "n": 1599,
+     "p50_us": 1332.825,
+     "p99_us": 6213.534,
+     "max_us": 9901.039,
+     "mean_us": 2072.9450450281415,
+     "over_2ms": 623,
+     "over_25ms": 0,
+     "window": 1599
+    }
+   },
+   "max_record_gap_ms": 59.758,
+   "ack": {
+    "req_id": "9925de76",
+    "ok": true,
+    "error": null,
+    "applied": {
+     "procs": 1,
+     "seconds": 8.0
+    },
+    "event_id": 6,
+    "sim_t": null,
+    "wall_ns": 1797336316783776918,
+    "hog_pids": [
+     226916
+    ]
+   },
+   "fault_events": [
+    {
+     "schema": "aegis.event.v1",
+     "id": 6,
+     "sim_t": null,
+     "wall_ns": 1797336316783594663,
+     "source": "brain",
+     "kind": "fault_start",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "name": "gpu_contention",
+      "applied": {
+       "procs": 1,
+       "seconds": 8.0
+      },
+      "hog_pids": [
+       226916
+      ],
+      "gpu": "GPU-9681091d-029a-8e26-9042-695d2b3f4fb9"
+     }
+    }
+   ]
+  },
+  {
+   "label": "gpu_contention procs=4",
+   "fault": "gpu_contention",
+   "params": {
+    "procs": 4,
+    "seconds": 8.0
+   },
+   "baseline_infer": {
+    "n": 351,
+    "p50_us": 397.06,
+    "p99_us": 992.16,
+    "max_us": 1362.83,
+    "mean_us": 430.17689458689415,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "during_infer": {
+    "n": 1323,
+    "p50_us": 7269.18,
+    "p99_us": 10116.06,
+    "max_us": 10632.28,
+    "mean_us": 5298.004149659859,
+    "over_2ms": 851,
+    "over_25ms": 0
+   },
+   "during_e2e": {
+    "n": 2382,
+    "p50_us": 7526.58,
+    "p99_us": 10334.3,
+    "max_us": 10972.16,
+    "mean_us": 5588.445730478597,
+    "over_2ms": 1545,
+    "over_25ms": 0
+   },
+   "client_during": {
+    "tx": 3200,
+    "rx": 3194,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "46a0fce8f172b046"
+    ],
+    "rtt_P": {
+     "n": 1598,
+     "p50_us": 1780.458,
+     "p99_us": 16002.746,
+     "max_us": 19051.67,
+     "mean_us": 5475.954240926159,
+     "over_2ms": 785,
+     "over_25ms": 0,
+     "window": 1598
+    },
+    "rtt_U": {
+     "n": 1596,
+     "p50_us": 1826.832,
+     "p99_us": 17301.023,
+     "max_us": 19497.368,
+     "mean_us": 5951.593092731828,
+     "over_2ms": 786,
+     "over_25ms": 0,
+     "window": 1596
+    }
+   },
+   "max_record_gap_ms": 59.795,
+   "ack": {
+    "req_id": "ecf4348c",
+    "ok": true,
+    "error": null,
+    "applied": {
+     "procs": 4,
+     "seconds": 8.0
+    },
+    "event_id": 6,
+    "sim_t": null,
+    "wall_ns": 1797336336562282459,
+    "hog_pids": [
+     230370,
+     230371,
+     230372,
+     230373
+    ]
+   },
+   "fault_events": [
+    {
+     "schema": "aegis.event.v1",
+     "id": 6,
+     "sim_t": null,
+     "wall_ns": 1797336336562103058,
+     "source": "brain",
+     "kind": "fault_start",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "name": "gpu_contention",
+      "applied": {
+       "procs": 4,
+       "seconds": 8.0
+      },
+      "hog_pids": [
+       230370,
+       230371,
+       230372,
+       230373
+      ],
+      "gpu": "GPU-9681091d-029a-8e26-9042-695d2b3f4fb9"
+     }
+    }
+   ]
+  },
+  {
+   "label": "gpu_contention procs=8",
+   "fault": "gpu_contention",
+   "params": {
+    "procs": 8,
+    "seconds": 8.0
+   },
+   "baseline_infer": {
+    "n": 499,
+    "p50_us": 248.55,
+    "p99_us": 733.7,
+    "max_us": 1096.88,
+    "mean_us": 293.1276352705409,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "during_infer": {
+    "n": 967,
+    "p50_us": 2727.33,
+    "p99_us": 19055.52,
+    "max_us": 119093.85,
+    "mean_us": 8669.521582213034,
+    "over_2ms": 492,
+    "over_25ms": 3
+   },
+   "during_e2e": {
+    "n": 1692,
+    "p50_us": 14836.62,
+    "p99_us": 19227.94,
+    "max_us": 119443.91,
+    "mean_us": 10004.90324468083,
+    "over_2ms": 976,
+    "over_25ms": 5
+   },
+   "client_during": {
+    "tx": 3200,
+    "rx": 2496,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "5dccbb6f7e587ebe"
+    ],
+    "rtt_P": {
+     "n": 1249,
+     "p50_us": 946.27,
+     "p99_us": 27919.353,
+     "max_us": 119480.813,
+     "mean_us": 8945.88790232185,
+     "over_2ms": 504,
+     "over_25ms": 102,
+     "window": 1249
+    },
+    "rtt_U": {
+     "n": 1247,
+     "p50_us": 1068.01,
+     "p99_us": 28143.596,
+     "max_us": 119480.17,
+     "mean_us": 9042.755597433837,
+     "over_2ms": 503,
+     "over_25ms": 104,
+     "window": 1247
+    }
+   },
+   "max_record_gap_ms": 120.02,
+   "ack": {
+    "req_id": "28b9978b",
+    "ok": true,
+    "error": null,
+    "applied": {
+     "procs": 8,
+     "seconds": 8.0
+    },
+    "event_id": 6,
+    "sim_t": null,
+    "wall_ns": 1797336357393193268,
+    "hog_pids": [
+     232807,
+     232808,
+     232809,
+     232810,
+     232811,
+     232812,
+     232813,
+     232814
+    ]
+   },
+   "fault_events": [
+    {
+     "schema": "aegis.event.v1",
+     "id": 6,
+     "sim_t": null,
+     "wall_ns": 1797336357393069568,
+     "source": "brain",
+     "kind": "fault_start",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "name": "gpu_contention",
+      "applied": {
+       "procs": 8,
+       "seconds": 8.0
+      },
+      "hog_pids": [
+       232807,
+       232808,
+       232809,
+       232810,
+       232811,
+       232812,
+       232813,
+       232814
+      ],
+      "gpu": "GPU-9681091d-029a-8e26-9042-695d2b3f4fb9"
+     }
+    }
+   ]
+  },
+  {
+   "label": "policy_kill x5 (hot standby)",
+   "model": "test_rand_mlp",
+   "device": "cuda:0",
+   "switches": [
+    {
+     "new_active_pid": 234128,
+     "dead_pid": 234127,
+     "cold_respawn": false,
+     "new_policy_session": "f80fa24bbeb75ba1",
+     "promote_ms": 0.651,
+     "first_reply_ms": 8.914,
+     "kill_to_first_reply_ms": 90.042,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    },
+    {
+     "new_active_pid": 234680,
+     "dead_pid": 234128,
+     "cold_respawn": false,
+     "new_policy_session": "8d0bc93a54ef06c5",
+     "promote_ms": 0.688,
+     "first_reply_ms": 3.385,
+     "kill_to_first_reply_ms": 89.929,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    },
+    {
+     "new_active_pid": 234957,
+     "dead_pid": 234680,
+     "cold_respawn": false,
+     "new_policy_session": "09a0b1b98f3d5549",
+     "promote_ms": 0.947,
+     "first_reply_ms": 3.791,
+     "kill_to_first_reply_ms": 69.944,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    },
+    {
+     "new_active_pid": 235353,
+     "dead_pid": 234957,
+     "cold_respawn": false,
+     "new_policy_session": "b6a8305d342c5108",
+     "promote_ms": 0.866,
+     "first_reply_ms": 6.427,
+     "kill_to_first_reply_ms": 109.964,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    },
+    {
+     "new_active_pid": 235969,
+     "dead_pid": 235353,
+     "cold_respawn": false,
+     "new_policy_session": "25c4e0adafd14680",
+     "promote_ms": 0.728,
+     "first_reply_ms": 9.019,
+     "kill_to_first_reply_ms": 110.226,
+     "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+    }
+   ],
+   "client_gaps_ms": [
+    100.004,
+    100.061,
+    70.101,
+    120.011,
+    120.133
+   ],
+   "events": [
+    {
+     "schema": "aegis.event.v1",
+     "id": 4,
+     "sim_t": null,
+     "wall_ns": 1797336372651708769,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 234127,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "df3a168f1cb8088c",
+      "port": 59467,
+      "label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+      "model": "test_rand_mlp",
+      "sha256": "58168fe6d91ef6acb09e4a8601e59d7684defcd51a64662608ab865d8e04c6c8",
+      "ready_s": 2.484,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.08129507303237915,
+        0.6985553503036499
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": true,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 5,
+     "sim_t": null,
+     "wall_ns": 1797336372652265811,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 234128,
+      "slot": 1,
+      "role": "standby",
+      "policy_session": "f80fa24bbeb75ba1",
+      "port": 53439,
+      "label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+      "model": "test_rand_mlp",
+      "sha256": "58168fe6d91ef6acb09e4a8601e59d7684defcd51a64662608ab865d8e04c6c8",
+      "ready_s": 2.484,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.08129507303237915,
+        0.6985553503036499
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": true,
+      "cpu_affinity": [
+       6
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 7,
+     "sim_t": null,
+     "wall_ns": 1797336373033632175,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 0,
+      "pid": 234127,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 81.129
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 9,
+     "sim_t": null,
+     "wall_ns": 1797336373042236773,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 234128,
+      "dead_pid": 234127,
+      "cold_respawn": false,
+      "new_policy_session": "f80fa24bbeb75ba1",
+      "promote_ms": 0.651,
+      "first_reply_ms": 8.914,
+      "kill_to_first_reply_ms": 90.042,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 10,
+     "sim_t": null,
+     "wall_ns": 1797336375318698035,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 234680,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "8d0bc93a54ef06c5",
+      "port": 59467,
+      "label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+      "model": "test_rand_mlp",
+      "sha256": "58168fe6d91ef6acb09e4a8601e59d7684defcd51a64662608ab865d8e04c6c8",
+      "ready_s": 2.284,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.08129507303237915,
+        0.6985553503036499
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": true,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 12,
+     "sim_t": null,
+     "wall_ns": 1797336375720950208,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 1,
+      "pid": 234128,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 86.544
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 14,
+     "sim_t": null,
+     "wall_ns": 1797336375723933452,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 234680,
+      "dead_pid": 234128,
+      "cold_respawn": false,
+      "new_policy_session": "8d0bc93a54ef06c5",
+      "promote_ms": 0.688,
+      "first_reply_ms": 3.385,
+      "kill_to_first_reply_ms": 89.929,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 16,
+     "sim_t": null,
+     "wall_ns": 1797336378533400898,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 234957,
+      "slot": 1,
+      "role": "standby",
+      "policy_session": "09a0b1b98f3d5549",
+      "port": 53439,
+      "label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+      "model": "test_rand_mlp",
+      "sha256": "58168fe6d91ef6acb09e4a8601e59d7684defcd51a64662608ab865d8e04c6c8",
+      "ready_s": 2.311,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.08129507303237915,
+        0.6985553503036499
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": true,
+      "cpu_affinity": [
+       6
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 18,
+     "sim_t": null,
+     "wall_ns": 1797336378990835582,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 0,
+      "pid": 234680,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 66.153
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 20,
+     "sim_t": null,
+     "wall_ns": 1797336378994039818,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 234957,
+      "dead_pid": 234680,
+      "cold_respawn": false,
+      "new_policy_session": "09a0b1b98f3d5549",
+      "promote_ms": 0.947,
+      "first_reply_ms": 3.791,
+      "kill_to_first_reply_ms": 69.944,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 22,
+     "sim_t": null,
+     "wall_ns": 1797336383636093245,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 235353,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "b6a8305d342c5108",
+      "port": 59467,
+      "label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+      "model": "test_rand_mlp",
+      "sha256": "58168fe6d91ef6acb09e4a8601e59d7684defcd51a64662608ab865d8e04c6c8",
+      "ready_s": 3.644,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.08129507303237915,
+        0.6985553503036499
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": true,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 24,
+     "sim_t": null,
+     "wall_ns": 1797336384044243663,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 1,
+      "pid": 234957,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 103.537
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 26,
+     "sim_t": null,
+     "wall_ns": 1797336384050175509,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 235353,
+      "dead_pid": 234957,
+      "cold_respawn": false,
+      "new_policy_session": "b6a8305d342c5108",
+      "promote_ms": 0.866,
+      "first_reply_ms": 6.427,
+      "kill_to_first_reply_ms": 109.964,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 28,
+     "sim_t": null,
+     "wall_ns": 1797336389642387357,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 235969,
+      "slot": 1,
+      "role": "standby",
+      "policy_session": "25c4e0adafd14680",
+      "port": 53439,
+      "label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+      "model": "test_rand_mlp",
+      "sha256": "58168fe6d91ef6acb09e4a8601e59d7684defcd51a64662608ab865d8e04c6c8",
+      "ready_s": 3.597,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.08129507303237915,
+        0.6985553503036499
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": true,
+      "cpu_affinity": [
+       6
+      ]
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 30,
+     "sim_t": null,
+     "wall_ns": 1797336390118375335,
+     "source": "brain",
+     "kind": "policy_crash",
+     "severity": "critical",
+     "twin": null,
+     "detail": {
+      "slot": 0,
+      "pid": 235353,
+      "returncode": -9,
+      "signal": "SIGKILL",
+      "role": "active",
+      "killed_by_supervisor": true,
+      "detect_ms": 101.207
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 32,
+     "sim_t": null,
+     "wall_ns": 1797336390127002111,
+     "source": "brain",
+     "kind": "brain_switch",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "new_active_pid": 235969,
+      "dead_pid": 235353,
+      "cold_respawn": false,
+      "new_policy_session": "25c4e0adafd14680",
+      "promote_ms": 0.728,
+      "first_reply_ms": 9.019,
+      "kill_to_first_reply_ms": 110.226,
+      "method": "monotonic_ns: death detected via pidfd -> new active's first reply sendto"
+     }
+    },
+    {
+     "schema": "aegis.event.v1",
+     "id": 34,
+     "sim_t": null,
+     "wall_ns": 1797336397834745621,
+     "source": "brain",
+     "kind": "policy_session_new",
+     "severity": "info",
+     "twin": null,
+     "detail": {
+      "pid": 236869,
+      "slot": 0,
+      "role": "standby",
+      "policy_session": "8c159c7e853425ad",
+      "port": 59467,
+      "label": "NEURAL POLICY (mlp:20-256-256-2, sha256:58168fe6d91e) on cuda:0",
+      "model": "test_rand_mlp",
+      "sha256": "58168fe6d91ef6acb09e4a8601e59d7684defcd51a64662608ab865d8e04c6c8",
+      "ready_s": 3.715,
+      "self_test": {
+       "ok": true,
+       "tau": [
+        0.08129507303237915,
+        0.6985553503036499
+       ],
+       "max_diff": 0.0
+      },
+      "uses_cuda_graphs": true,
+      "cpu_affinity": [
+       4
+      ]
+     }
+    }
+   ],
+   "first_reply_ms": {
+    "min": 3.385,
+    "median": 6.427,
+    "max": 9.019
+   }
+  },
+  {
+   "label": "cuda_crash (device-side assert, exit 70)",
+   "fault": "cuda_crash",
+   "params": {},
+   "baseline_infer": {
+    "n": 398,
+    "p50_us": 314.0,
+    "p99_us": 771.21,
+    "max_us": 874.49,
+    "mean_us": 353.9099748743717,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "during_infer": {
+    "n": 530,
+    "p50_us": 303.03,
+    "p99_us": 542.57,
+    "max_us": 1286.34,
+    "mean_us": 326.0451509433963,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "during_e2e": {
+    "n": 555,
+    "p50_us": 500.94,
+    "p99_us": 859.49,
+    "max_us": 1594.78,
+    "mean_us": 529.330342342342,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "client_during": {
+    "tx": 1400,
+    "rx": 1372,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "7033882ea6183801",
+     "69285a3ecccfe1c8"
+    ],
+    "rtt_P": {
+     "n": 686,
+     "p50_us": 606.993,
+     "p99_us": 4677.288,
+     "max_us": 7527.313,
+     "mean_us": 768.1501559766767,
+     "over_2ms": 15,
+     "over_25ms": 0,
+     "window": 686
+    },
+    "rtt_U": {
+     "n": 686,
+     "p50_us": 982.737,
+     "p99_us": 4667.526,
+     "max_us": 7524.854,
+     "mean_us": 1034.616854227405,
+     "over_2ms": 17,
+     "over_25ms": 0,
+     "window": 686
+    }
+   },
+   "max_record_gap_ms": 59.867,
+   "ack": {
+    "req_id": "7b493654",
+    "ok": true,
+    "error": null,
+    "applied": {},
+    "event_id": 7,
+    "sim_t": null,
+    "wall_ns": 1797336406788968814,
+    "detail": {
+     "note": "triggering out-of-bounds index on device; exit 70 follows"
+    }
+   },
+   "fault_events": [
+    {
+     "schema": "aegis.event.v1",
+     "id": 7,
+     "sim_t": null,
+     "wall_ns": 1797336406788825994,
+     "source": "brain",
+     "kind": "fault_start",
+     "severity": "warn",
+     "twin": null,
+     "detail": {
+      "name": "cuda_crash",
+      "applied": {},
+      "pid": 237482,
+      "detail": {
+       "note": "triggering out-of-bounds index on device; exit 70 follows"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "headless Chromium WebGL2 1080p load on the GPU (recorder proxy)",
+   "fault": null,
+   "params": {},
+   "baseline_infer": {
+    "n": 564,
+    "p50_us": 311.32,
+    "p99_us": 520.51,
+    "max_us": 1022.76,
+    "mean_us": 328.58393617021267,
+    "over_2ms": 0,
+    "over_25ms": 0
+   },
+   "during_infer": {
+    "n": 863,
+    "p50_us": 390.4,
+    "p99_us": 3380.0,
+    "max_us": 5430.92,
+    "mean_us": 524.6191309385864,
+    "over_2ms": 24,
+    "over_25ms": 0
+   },
+   "during_e2e": {
+    "n": 1574,
+    "p50_us": 722.49,
+    "p99_us": 4138.06,
+    "max_us": 5778.81,
+    "mean_us": 888.0243329097835,
+    "over_2ms": 84,
+    "over_25ms": 0
+   },
+   "client_during": {
+    "tx": 2400,
+    "rx": 2394,
+    "rejects": {},
+    "deadline_misses": 0,
+    "policy_sessions_seen": [
+     "6247adf097da8541"
+    ],
+    "rtt_P": {
+     "n": 1197,
+     "p50_us": 884.074,
+     "p99_us": 5627.941,
+     "max_us": 7226.66,
+     "mean_us": 1333.7287903091076,
+     "over_2ms": 235,
+     "over_25ms": 0,
+     "window": 1197
+    },
+    "rtt_U": {
+     "n": 1197,
+     "p50_us": 1011.261,
+     "p99_us": 5576.61,
+     "max_us": 7218.346,
+     "mean_us": 1506.1119039264834,
+     "over_2ms": 254,
+     "over_25ms": 0,
+     "window": 1197
+    }
+   },
+   "max_record_gap_ms": 59.847,
+   "ack": {
+    "extra_result": {
+     "renderer": "ANGLE (NVIDIA, Vulkan 1.3.280 (NVIDIA Tesla P100-PCIE-16GB (0x000015F8)), NVIDIA)",
+     "software_fallback": false,
+     "fps": 59.92,
+     "seconds": 9.01,
+     "flags": [
+      "--use-angle=vulkan",
+      "--enable-features=Vulkan",
+      "--ignore-gpu-blocklist"
+     ],
+     "iter": 64,
+     "passes": 4
+    }
+   },
+   "fault_events": []
+  }
+ ],
+ "error": null,
+ "doubles": "world.robot = TEST DOUBLE planar 2-link point-mass arm (tests/test_brain_serve_rig.py); brain.train.arch = TEST DOUBLE MLP builder; GPU model 'test_rand_mlp' = RANDOMLY INITIALISED mlp:20-256-256-2 (not trained). Measures the serving path, not policy quality."
+}
