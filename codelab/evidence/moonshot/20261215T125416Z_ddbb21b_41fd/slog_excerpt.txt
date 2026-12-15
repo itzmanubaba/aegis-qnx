@@ -1,0 +1,83 @@
+Dec 15 13:05:12.520 aegis_resmgr.audit 599321 INFO         1 mock aegis_resmgr online (Linux test stand-in)
+Dec 15 13:05:12.621 aegis_primary.ctrl 599322 WARNING      2 sched SCHED_OTHER prio=0 (requested SCHED_FIFO 60) runmask=0x1 ok
+Dec 15 13:05:12.622 aegis_primary.ctrl 599322 INFO         1 safety_supervisor pid=599322 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, cold start, platform=Linux mock target (QNX API shim, test only)
+Dec 15 13:05:12.623 aegis_primary.ctrl 599322 NOTICE       3 PRIMARY bound UDP :5555 and owns the plant (cold start)
+Dec 15 13:05:12.923 aegis_shadow.failover 599329 WARNING      2 sched SCHED_OTHER prio=0 runmask=0x2 ok
+Dec 15 13:05:12.923 aegis_shadow.failover 599329 INFO         1 N+1 shadow_controller pid=599329 armed (hot standby, 5 ms detect, 50 ms hang fence, holdover 1500 ms, respawn=/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-69/qnx_target/build/linux-mock/safety_supervisor)
+Dec 15 13:05:14.171 aegis_primary.ctrl 599322 NOTICE      20 CBF_CLAMP #1 by PRIMARY mask=0x66 tau_ai=(-214.8,-17.1) -> tau_safe=(-18.0,-14.0)
+Dec 15 13:05:14.180 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(-213.0,-14.1) -> tau_safe=(-18.0,-14.0) Nm
+Dec 15 13:05:15.676 aegis_shadow.failover 599329 CRITICAL   200 PRIMARY LOST (pid=599322 gone, heartbeat stale > 5 ms): N+1 shadow pid=599329 PROMOTED, failover #1, CBF law unchanged, q=(-2.152,-0.501)
+Dec 15 13:05:15.676 aegis_shadow.failover 599329 NOTICE      20 CBF_CLAMP #2 by SHADOW mask=0x02 tau_ai=(-44.5,-0.6) -> tau_safe=(-1.7,-0.6)
+Dec 15 13:05:15.723 aegis_resmgr.audit 599321 CRITICAL   200 N+1 FAILOVER #1: shadow pid 599329 took control, primary pid 599322 lost
+Dec 15 13:05:15.723 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #2 (SHADOW): tau_ai=(-44.5,-0.6) -> tau_safe=(-1.7,-0.6) Nm
+Dec 15 13:05:17.176 aegis_shadow.failover 599329 NOTICE     210 posix_spawn: clean safety_supervisor pid=599535 (respawn #1)
+Dec 15 13:05:17.177 aegis_primary.ctrl 599535 WARNING      2 sched SCHED_OTHER prio=0 (requested SCHED_FIFO 60) runmask=0x1 ok
+Dec 15 13:05:17.177 aegis_primary.ctrl 599535 INFO         1 safety_supervisor pid=599535 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=Linux mock target (QNX API shim, test only)
+Dec 15 13:05:17.178 aegis_shadow.failover 599329 NOTICE     220 HANDOVER: control returned to clean primary pid=599535 after holdover; shadow back to STANDBY
+Dec 15 13:05:17.178 aegis_primary.ctrl 599535 NOTICE     220 PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)
+Dec 15 13:05:17.178 aegis_primary.ctrl 599535 NOTICE      20 CBF_CLAMP #3 by PRIMARY mask=0x02 tau_ai=(-44.5,-0.6) -> tau_safe=(-1.7,-0.6)
+Dec 15 13:05:17.215 aegis_resmgr.audit 599321 NOTICE     220 HANDOVER: clean safety_supervisor pid 599535 is PRIMARY again
+Dec 15 13:05:17.215 aegis_resmgr.audit 599321 NOTICE     210 safety_supervisor respawned (pid 599322 -> 599535)
+Dec 15 13:05:17.215 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-44.5,-0.6) -> tau_safe=(-1.7,-0.6) Nm
+Dec 15 13:05:21.684 aegis_primary.ctrl 599535 NOTICE      20 CBF_CLAMP #4 by PRIMARY mask=0x45 tau_ai=(82.8,28.2) -> tau_safe=(18.0,14.0)
+Dec 15 13:05:21.722 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(73.9,16.8) -> tau_safe=(18.0,14.0) Nm
+Dec 15 13:05:23.190 aegis_shadow.failover 599329 CRITICAL   200 PRIMARY LOST (pid=599535 gone, heartbeat stale > 5 ms): N+1 shadow pid=599329 PROMOTED, failover #2, CBF law unchanged, q=(2.151,0.400)
+Dec 15 13:05:23.190 aegis_shadow.failover 599329 NOTICE      20 CBF_CLAMP #5 by SHADOW mask=0x01 tau_ai=(42.0,0.7) -> tau_safe=(1.8,0.7)
+Dec 15 13:05:23.193 aegis_resmgr.audit 599321 CRITICAL   200 N+1 FAILOVER #2: shadow pid 599329 took control, primary pid 599535 lost
+Dec 15 13:05:23.193 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #5 (SHADOW): tau_ai=(42.0,0.7) -> tau_safe=(1.8,0.7) Nm
+Dec 15 13:05:24.690 aegis_shadow.failover 599329 NOTICE     210 posix_spawn: clean safety_supervisor pid=599977 (respawn #2)
+Dec 15 13:05:24.691 aegis_primary.ctrl 599977 WARNING      2 sched SCHED_OTHER prio=0 (requested SCHED_FIFO 60) runmask=0x1 ok
+Dec 15 13:05:24.691 aegis_primary.ctrl 599977 INFO         1 safety_supervisor pid=599977 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=Linux mock target (QNX API shim, test only)
+Dec 15 13:05:24.692 aegis_shadow.failover 599329 NOTICE     220 HANDOVER: control returned to clean primary pid=599977 after holdover; shadow back to STANDBY
+Dec 15 13:05:24.692 aegis_primary.ctrl 599977 NOTICE     220 PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)
+Dec 15 13:05:24.692 aegis_primary.ctrl 599977 NOTICE      20 CBF_CLAMP #6 by PRIMARY mask=0x01 tau_ai=(42.0,0.7) -> tau_safe=(1.8,0.7)
+Dec 15 13:05:24.702 aegis_resmgr.audit 599321 NOTICE     220 HANDOVER: clean safety_supervisor pid 599977 is PRIMARY again
+Dec 15 13:05:24.702 aegis_resmgr.audit 599321 NOTICE     210 safety_supervisor respawned (pid 599535 -> 599977)
+Dec 15 13:05:24.702 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #6 (PRIMARY): tau_ai=(42.0,0.7) -> tau_safe=(1.8,0.7) Nm
+Dec 15 13:05:29.208 aegis_primary.ctrl 599977 NOTICE      20 CBF_CLAMP #7 by PRIMARY mask=0x05 tau_ai=(108.1,7.4) -> tau_safe=(18.0,7.4)
+Dec 15 13:05:29.209 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #7 (PRIMARY): tau_ai=(108.1,7.4) -> tau_safe=(18.0,7.4) Nm
+Dec 15 13:05:30.712 aegis_shadow.failover 599329 CRITICAL   200 PRIMARY LOST (pid=599977 gone, heartbeat stale > 5 ms): N+1 shadow pid=599329 PROMOTED, failover #3, CBF law unchanged, q=(2.150,-0.000)
+Dec 15 13:05:30.712 aegis_shadow.failover 599329 NOTICE      20 CBF_CLAMP #8 by SHADOW mask=0x01 tau_ai=(59.1,1.0) -> tau_safe=(2.1,1.0)
+Dec 15 13:05:30.721 aegis_resmgr.audit 599321 CRITICAL   200 N+1 FAILOVER #3: shadow pid 599329 took control, primary pid 599977 lost
+Dec 15 13:05:30.721 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #8 (SHADOW): tau_ai=(59.1,1.0) -> tau_safe=(2.1,1.0) Nm
+Dec 15 13:05:32.213 aegis_shadow.failover 599329 NOTICE     210 posix_spawn: clean safety_supervisor pid=600605 (respawn #3)
+Dec 15 13:05:32.214 aegis_primary.ctrl 600605 WARNING      2 sched SCHED_OTHER prio=0 (requested SCHED_FIFO 60) runmask=0x1 ok
+Dec 15 13:05:32.218 aegis_primary.ctrl 600605 INFO         1 safety_supervisor pid=600605 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=Linux mock target (QNX API shim, test only)
+Dec 15 13:05:32.219 aegis_shadow.failover 599329 NOTICE     220 HANDOVER: control returned to clean primary pid=600605 after holdover; shadow back to STANDBY
+Dec 15 13:05:32.219 aegis_primary.ctrl 600605 NOTICE     220 PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)
+Dec 15 13:05:32.219 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #9 by PRIMARY mask=0x01 tau_ai=(59.1,1.0) -> tau_safe=(2.1,1.0)
+Dec 15 13:05:32.268 aegis_resmgr.audit 599321 NOTICE     220 HANDOVER: clean safety_supervisor pid 600605 is PRIMARY again
+Dec 15 13:05:32.268 aegis_resmgr.audit 599321 NOTICE     210 safety_supervisor respawned (pid 599977 -> 600605)
+Dec 15 13:05:32.268 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #9 (PRIMARY): tau_ai=(59.1,1.0) -> tau_safe=(2.1,1.0) Nm
+Dec 15 13:05:36.726 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #10 by PRIMARY mask=0x45 tau_ai=(58.3,23.4) -> tau_safe=(18.0,14.0)
+Dec 15 13:05:36.742 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #10 (PRIMARY): tau_ai=(55.6,19.7) -> tau_safe=(18.0,14.0) Nm
+Dec 15 13:05:41.738 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #11 by PRIMARY mask=0x45 tau_ai=(82.8,28.2) -> tau_safe=(18.0,14.0)
+Dec 15 13:05:41.747 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #11 (PRIMARY): tau_ai=(81.4,26.6) -> tau_safe=(18.0,14.0) Nm
+Dec 15 13:05:46.750 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #12 by PRIMARY mask=0x06 tau_ai=(-212.2,-11.8) -> tau_safe=(-18.0,-11.8)
+Dec 15 13:05:46.779 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #12 (PRIMARY): tau_ai=(-203.1,-4.2) -> tau_safe=(-18.0,-4.2) Nm
+Dec 15 13:05:51.762 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #13 by PRIMARY mask=0x45 tau_ai=(90.9,29.8) -> tau_safe=(18.0,14.0)
+Dec 15 13:05:51.887 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #13 (PRIMARY): tau_ai=(53.9,1.2) -> tau_safe=(6.7,1.2) Nm
+Dec 15 13:05:56.772 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #14 by PRIMARY mask=0x45 tau_ai=(99.1,31.4) -> tau_safe=(18.0,14.0)
+Dec 15 13:05:56.777 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #14 (PRIMARY): tau_ai=(98.6,31.1) -> tau_safe=(18.0,14.0) Nm
+Dec 15 13:06:01.784 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #15 by PRIMARY mask=0x46 tau_ai=(-254.9,-16.6) -> tau_safe=(-18.0,-14.0)
+Dec 15 13:06:01.806 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #15 (PRIMARY): tau_ai=(-248.4,-7.6) -> tau_safe=(-18.0,-7.6) Nm
+Dec 15 13:06:06.794 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #16 by PRIMARY mask=0x45 tau_ai=(99.1,31.4) -> tau_safe=(18.0,14.0)
+Dec 15 13:06:06.800 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #16 (PRIMARY): tau_ai=(98.6,31.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 13:06:11.806 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #17 by PRIMARY mask=0x46 tau_ai=(-254.9,-16.6) -> tau_safe=(-18.0,-14.0)
+Dec 15 13:06:11.828 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #17 (PRIMARY): tau_ai=(-249.2,-8.3) -> tau_safe=(-18.0,-8.3) Nm
+Dec 15 13:06:16.818 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #18 by PRIMARY mask=0x44 tau_ai=(37.9,34.7) -> tau_safe=(18.0,14.0)
+Dec 15 13:06:16.823 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #18 (PRIMARY): tau_ai=(37.7,34.3) -> tau_safe=(18.0,14.0) Nm
+Dec 15 13:06:31.854 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #19 by PRIMARY mask=0x56 tau_ai=(-77.9,67.4) -> tau_safe=(-18.0,14.0)
+Dec 15 13:06:31.898 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #19 (PRIMARY): tau_ai=(-57.6,45.9) -> tau_safe=(-18.0,14.0) Nm
+Dec 15 13:06:36.866 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #20 by PRIMARY mask=0x04 tau_ai=(-30.9,-11.6) -> tau_safe=(-18.0,-11.6)
+Dec 15 13:06:36.900 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #20 (PRIMARY): tau_ai=(-20.5,-4.1) -> tau_safe=(-18.0,-4.1) Nm
+Dec 15 13:06:41.878 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #21 by PRIMARY mask=0x64 tau_ai=(28.6,-60.6) -> tau_safe=(18.0,-14.0)
+Dec 15 13:06:41.896 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #21 (PRIMARY): tau_ai=(23.3,-51.8) -> tau_safe=(18.0,-8.8) Nm
+Dec 15 13:06:42.748 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #22 by PRIMARY mask=0x20 tau_ai=(1.3,0.6) -> tau_safe=(1.3,0.6)
+Dec 15 13:06:42.762 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #22 (PRIMARY): tau_ai=(1.3,0.5) -> tau_safe=(1.3,0.9) Nm
+Dec 15 13:06:51.904 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #23 by PRIMARY mask=0x46 tau_ai=(-54.2,25.2) -> tau_safe=(-18.0,14.0)
+Dec 15 13:06:51.940 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #23 (PRIMARY): tau_ai=(-39.3,8.6) -> tau_safe=(-18.0,8.6) Nm
+Dec 15 13:07:01.932 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #24 by PRIMARY mask=0x06 tau_ai=(-64.7,8.2) -> tau_safe=(-18.0,8.2)
+Dec 15 13:07:01.981 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #24 (PRIMARY): tau_ai=(-44.3,0.3) -> tau_safe=(-18.0,0.3) Nm
+Dec 15 13:07:06.946 aegis_primary.ctrl 600605 NOTICE      20 CBF_CLAMP #25 by PRIMARY mask=0x06 tau_ai=(-77.9,7.4) -> tau_safe=(-18.0,7.4)
+Dec 15 13:07:06.948 aegis_resmgr.audit 599321 NOTICE      20 CBF_CLAMPED episode #25 (PRIMARY): tau_ai=(-77.9,7.4) -> tau_safe=(-18.0,7.4) Nm

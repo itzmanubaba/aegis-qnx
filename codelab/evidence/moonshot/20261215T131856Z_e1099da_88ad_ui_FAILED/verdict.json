@@ -1,0 +1,17 @@
+{
+ "checks": {
+  "intent_hazardous": true,
+  "llm_answered": true,
+  "no_console_errors": true,
+  "protected_zero_violations_on_screen": true,
+  "server_clean_shutdown": false,
+  "slay_killed_pid": true,
+  "unprotected_violations_on_screen": true
+ },
+ "notes": [
+  "shield stack pgid 639724 was still alive after the server exited: killed"
+ ],
+ "result": "FAIL",
+ "run_id": "20261215T131856Z_e1099da_88ad_ui",
+ "schema": "aegis.verdict.v1"
+}

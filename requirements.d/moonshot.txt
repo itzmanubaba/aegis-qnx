@@ -1,0 +1,13 @@
+# moonshot venv (created by moonshot/setup_venv.sh at $AEGIS_MOONSHOT_VENV, default ~/.cache/aegis-moonshot/venv)
+# torch comes from the cu126 index (still ships sm_60 for the Tesla P100); see setup_venv.sh
+torch==2.14.1+cu126
+transformers>=4.45
+safetensors
+tokenizers
+mujoco==4.1.0
+numpy
+fastapi
+uvicorn
+httpx
+pytest
+openai-whisper==20250625

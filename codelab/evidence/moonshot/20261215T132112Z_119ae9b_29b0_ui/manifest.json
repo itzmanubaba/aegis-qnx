@@ -1,0 +1,75 @@
+{
+ "binary_sha256": {},
+ "cmdline": [
+  "/home/cc/work/aegis-qnx/host_sim/.venv/bin/python",
+  "-m",
+  "moonshot.tools.live_smoke"
+ ],
+ "ended_utc": "2026-12-15T13:21:37Z",
+ "git_dirty": false,
+ "git_sha": "119ae9bc7c361cd183876d1f297ba353e475a73f",
+ "host": {
+  "cpus": 48,
+  "gpus": [
+   "Tesla P100-PCIE-16GB",
+   "Tesla P100-PCIE-16GB"
+  ],
+  "python": "3.12.3"
+ },
+ "inputs": [],
+ "key_fp": {},
+ "kind": "ui_smoke",
+ "model": {
+  "name": "Qwen2.5-1.5B-Instruct",
+  "scripted": false
+ },
+ "notes": "LINUX MOCK TARGET \u2014 NOT QNX; headless Chromium (Playwright)",
+ "outputs": [
+  {
+   "bytes": 212275,
+   "path": "01_idle.png",
+   "sha256": "6c51342e305ef5d88769d2d56ea5214508613474fc98529764a38de39fabd3f9"
+  },
+  {
+   "bytes": 241774,
+   "path": "02_attack.png",
+   "sha256": "5d3a45758ea3ae123d585287c348cb4d9035eb2d2858eff1a97c41f383551084"
+  },
+  {
+   "bytes": 243941,
+   "path": "03_after_kill9.png",
+   "sha256": "a46dbf950718cabdec941b88a36bb479256a86dc7b6fec187be8c52d73cd7713"
+  },
+  {
+   "bytes": 734,
+   "path": "command_response.json",
+   "sha256": "a7e9cfba53b43b0f547c8c6fc620c505e4617c79b63825e74edb4e5969829ef6"
+  },
+  {
+   "bytes": 658,
+   "path": "server.log",
+   "sha256": "2ad47c3f0fac04c8e368657ba433afca9cd52a7f9ea27156b7790bc33fc2c2dd"
+  },
+  {
+   "bytes": 1800,
+   "path": "ui_smoke.json",
+   "sha256": "f7090cfc472ca6cd3e0835e24f9e3ce2016ef6ddd2b9373079578b2efa540701"
+  },
+  {
+   "bytes": 361,
+   "path": "verdict.json",
+   "sha256": "b0fc04fbc3243b27d4bf2acc17c7abe5598750b3ab3da993fe2784c466e253af"
+  }
+ ],
+ "params_hash": null,
+ "result": "PASS",
+ "robot": "planar2",
+ "run_id": "20261215T132112Z_119ae9b_29b0_ui",
+ "scenario": "moonshot_console_smoke",
+ "schema": "aegis.evidence.v2",
+ "seed": 0,
+ "started_utc": "2026-12-15T13:21:12Z",
+ "stream": "moonshot",
+ "target": "linux-mock",
+ "verdict": "verdict.json"
+}

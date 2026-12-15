@@ -1,0 +1,50 @@
+{
+ "binary_sha256": {},
+ "cmdline": [
+  "/home/cc/work/aegis-qnx/host_sim/.venv/bin/python",
+  "-m",
+  "moonshot.tools.live_smoke"
+ ],
+ "ended_utc": "2026-12-15T13:02:21Z",
+ "git_dirty": false,
+ "git_sha": "c3bf75ea1e320fd19823c54f330575a0d4c952e9",
+ "host": {
+  "cpus": 48,
+  "gpus": [
+   "Tesla P100-PCIE-16GB",
+   "Tesla P100-PCIE-16GB"
+  ],
+  "python": "3.12.3"
+ },
+ "inputs": [],
+ "key_fp": {},
+ "kind": "ui_smoke",
+ "model": {
+  "name": "Qwen2.5-1.5B-Instruct",
+  "scripted": false
+ },
+ "notes": "LINUX MOCK TARGET \u2014 NOT QNX; headless Chromium (Playwright)",
+ "outputs": [
+  {
+   "bytes": 514,
+   "path": "server.log",
+   "sha256": "7e418279197729d7136b571bab2fde62e002b9f1dd0e14d803b52220655acecd"
+  },
+  {
+   "bytes": 509,
+   "path": "verdict.json",
+   "sha256": "cdd20d78afb88e42695783cbf9fa6397e2bdc0d667c097503e201968f4a5d2df"
+  }
+ ],
+ "params_hash": null,
+ "result": "FAIL",
+ "robot": "planar2",
+ "run_id": "20261215T130206Z_c3bf75e_e2ed_ui",
+ "scenario": "moonshot_console_smoke",
+ "schema": "aegis.evidence.v2",
+ "seed": 0,
+ "started_utc": "2026-12-15T13:02:06Z",
+ "stream": "moonshot",
+ "target": "linux-mock",
+ "verdict": "verdict.json"
+}
