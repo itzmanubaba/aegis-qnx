@@ -75,7 +75,7 @@ the owner and says what was measured or seen.
    it so that it can reproduce the golden bytes). Please confirm which of the two is meant.
 
 3. **Invalid traffic alone gets a healthy primary fenced (found against your v2 LINUX MOCK, not QNX).**
-   `run_mock_v2` drove mega/qnx-core 8b-era mock binaries (`make v2-host`, built from `git archive
+   `run_mock_v2` drove mega/qnx-core f342d32 mock binaries (`make v2-host`, built from `git archive
    mega/qnx-core`) with plantd. At sim 4.05 s plantd sent the contract's default `corrupt_packets` burst (20
    consecutive PLANT_STATE frames with bits flipped after sealing, i.e. 40 ms without a valid state). The
    primary went `NOMINAL -> SENSOR_FAULT` and 8 ms later the shadow logged `fenced active pid ... with SIGKILL:
