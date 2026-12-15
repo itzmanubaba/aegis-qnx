@@ -6,7 +6,7 @@
 
 [![AEGIS-QNX live demo: same AI with and without the QNX shield, Kinova Gen3 in an ICU bay](media/aegis_live_split.gif)](media/aegis_qnx_v2_live_demo.mp4)
 
-**▶ [Watch the full 3-minute demo (MP4, plays in GitHub)](media/aegis_qnx_v2_live_demo.mp4)** · also attached to the release [`v2-submission-20261215`](https://github.com/itzmanubaba/aegis-qnx/releases/tag/v2-submission-20261215)
+**▶ [Watch the full 3-minute narrated demo (MP4 with voice-over, plays in GitHub)](media/aegis_qnx_v2_live_demo.mp4)** · [narration script](media/NARRATION.md) · also attached to the release [`v2-submission-20261215`](https://github.com/itzmanubaba/aegis-qnx/releases/tag/v2-submission-20261215)
 
 The video is one continuous, unedited take of the **live system**. A **QNX OS 8.0** guest (QEMU/KVM) runs the shield.
 A **7-DOF Kinova Gen3** arm performs a bedside **eFAST ultrasound exam** on a patient in an ICU bay, simulated in
