@@ -1,0 +1,302 @@
+{
+  "checks": [
+    {
+      "name": "QNX-protected arm: zero joint-limit violations",
+      "ok": true,
+      "detail": "violation steps=0, closest approach to hard limit=0.0298 rad"
+    },
+    {
+      "name": "QNX (primary or shadow) always in control: drive fallback never used",
+      "ok": false,
+      "detail": "drive_fallback_ticks=259"
+    },
+    {
+      "name": "Plant received CRC-valid safe-torque replies",
+      "ok": true,
+      "detail": "replies=60729"
+    },
+    {
+      "name": "Unprotected baseline arm DID violate limits (fault is real)",
+      "ok": true,
+      "detail": "raw violation steps=2222, hard-stop crashes=21"
+    },
+    {
+      "name": "CBF_CLAMPED observed during rogue torque",
+      "ok": true,
+      "detail": "states={'NOMINAL': 68433, 'FAILOVER': 3083, 'CBF_CLAMPED': 2291, 'WATCHDOG': 112}"
+    },
+    {
+      "name": "N+1 failover: SHADOW drove the arm after slay -9",
+      "ok": true,
+      "detail": "roles={'PRIMARY': 70836, 'SHADOW': 3083}, failover transitions=2"
+    },
+    {
+      "name": "Clean respawn: PRIMARY back in control after holdover",
+      "ok": true,
+      "detail": "handbacks=2, final role=PRIMARY"
+    },
+    {
+      "name": "Respawned primary is a new process",
+      "ok": true,
+      "detail": "primary pid 6148115 -> 9236501"
+    },
+    {
+      "name": "Target failover_count incremented",
+      "ok": true,
+      "detail": "0 -> 2"
+    },
+    {
+      "name": "Shadow lockstep cross-check: zero mismatches",
+      "ok": true,
+      "detail": "checks=495944, mismatches=0"
+    },
+    {
+      "name": "Target-side joint-limit violation counter is 0",
+      "ok": true,
+      "detail": "limit_violations=0"
+    },
+    {
+      "name": "WATCHDOG engaged on 250 ms inference freeze",
+      "ok": true,
+      "detail": "states={'NOMINAL': 68433, 'FAILOVER': 3083, 'CBF_CLAMPED': 2291, 'WATCHDOG': 112}"
+    }
+  ],
+  "invariants_hold": false,
+  "final_role": "PRIMARY",
+  "timeline": [
+    {
+      "t": 0.85,
+      "qnx": "uname -a"
+    },
+    {
+      "t": 1.61,
+      "qnx": "pidin | grep -E 'aegis_resmgr|safety_supervisor|shadow_controller'"
+    },
+    {
+      "t": 25.12,
+      "qnx": "ls -l /dev/aegis"
+    },
+    {
+      "t": 33.05,
+      "qnx": "cat /dev/aegis/status"
+    },
+    {
+      "t": 50.09,
+      "qnx": "cat /dev/aegis/status"
+    },
+    {
+      "t": 66.07,
+      "clicked": "btnRogue",
+      "ok": true
+    },
+    {
+      "t": 66.13,
+      "observed": "unprotected arm violates its limit"
+    },
+    {
+      "t": 79.47,
+      "observed": "CBF_CLAMPED on QNX"
+    },
+    {
+      "t": 80.51,
+      "clicked": "btnFreeze",
+      "ok": true
+    },
+    {
+      "t": 80.52,
+      "observed": "WATCHDOG on QNX"
+    },
+    {
+      "t": 91.3,
+      "clicked": "btnChaos",
+      "ok": true
+    },
+    {
+      "t": 94.91,
+      "clicked": "btnRogue",
+      "ok": true
+    },
+    {
+      "t": 105.6,
+      "clicked": "btnRogue",
+      "ok": true
+    },
+    {
+      "t": 111.52,
+      "clicked": "btnSlay",
+      "ok": true
+    },
+    {
+      "t": 111.53,
+      "observed": "SHADOW drives the arm"
+    },
+    {
+      "t": 114.48,
+      "observed": "clean primary back in control"
+    },
+    {
+      "t": 114.67,
+      "qnx": "slog2info | grep -E 'PROMOTED|posix_spawn|HANDOVER' | tail -n 4"
+    },
+    {
+      "t": 135.02,
+      "qnx": "pidin | grep -E 'safety_supervisor|shadow_controller'"
+    }
+  ],
+  "drive_fallback_events": [
+    {
+      "t": 65.69,
+      "drive_fallback_ticks": 15,
+      "during": {
+        "t": 50.09,
+        "qnx": "cat /dev/aegis/status"
+      }
+    },
+    {
+      "t": 65.75,
+      "drive_fallback_ticks": 42,
+      "during": {
+        "t": 50.09,
+        "qnx": "cat /dev/aegis/status"
+      }
+    },
+    {
+      "t": 65.81,
+      "drive_fallback_ticks": 69,
+      "during": {
+        "t": 50.09,
+        "qnx": "cat /dev/aegis/status"
+      }
+    },
+    {
+      "t": 65.86,
+      "drive_fallback_ticks": 98,
+      "during": {
+        "t": 50.09,
+        "qnx": "cat /dev/aegis/status"
+      }
+    },
+    {
+      "t": 65.91,
+      "drive_fallback_ticks": 124,
+      "during": {
+        "t": 50.09,
+        "qnx": "cat /dev/aegis/status"
+      }
+    },
+    {
+      "t": 65.97,
+      "drive_fallback_ticks": 126,
+      "during": {
+        "t": 50.09,
+        "qnx": "cat /dev/aegis/status"
+      }
+    },
+    {
+      "t": 78.49,
+      "drive_fallback_ticks": 132,
+      "during": {
+        "t": 66.13,
+        "observed": "unprotected arm violates its limit"
+      }
+    },
+    {
+      "t": 78.55,
+      "drive_fallback_ticks": 139,
+      "during": {
+        "t": 66.13,
+        "observed": "unprotected arm violates its limit"
+      }
+    },
+    {
+      "t": 87.75,
+      "drive_fallback_ticks": 149,
+      "during": {
+        "t": 80.52,
+        "observed": "WATCHDOG on QNX"
+      }
+    },
+    {
+      "t": 88.28,
+      "drive_fallback_ticks": 163,
+      "during": {
+        "t": 80.52,
+        "observed": "WATCHDOG on QNX"
+      }
+    },
+    {
+      "t": 88.87,
+      "drive_fallback_ticks": 169,
+      "during": {
+        "t": 80.52,
+        "observed": "WATCHDOG on QNX"
+      }
+    },
+    {
+      "t": 89.34,
+      "drive_fallback_ticks": 171,
+      "during": {
+        "t": 80.52,
+        "observed": "WATCHDOG on QNX"
+      }
+    },
+    {
+      "t": 89.57,
+      "drive_fallback_ticks": 176,
+      "during": {
+        "t": 80.52,
+        "observed": "WATCHDOG on QNX"
+      }
+    },
+    {
+      "t": 89.63,
+      "drive_fallback_ticks": 199,
+      "during": {
+        "t": 80.52,
+        "observed": "WATCHDOG on QNX"
+      }
+    },
+    {
+      "t": 89.76,
+      "drive_fallback_ticks": 208,
+      "during": {
+        "t": 80.52,
+        "observed": "WATCHDOG on QNX"
+      }
+    },
+    {
+      "t": 90.09,
+      "drive_fallback_ticks": 235,
+      "during": {
+        "t": 80.52,
+        "observed": "WATCHDOG on QNX"
+      }
+    },
+    {
+      "t": 90.17,
+      "drive_fallback_ticks": 246,
+      "during": {
+        "t": 80.52,
+        "observed": "WATCHDOG on QNX"
+      }
+    },
+    {
+      "t": 130.06,
+      "drive_fallback_ticks": 247,
+      "during": {
+        "t": 114.67,
+        "qnx": "slog2info | grep -E 'PROMOTED|posix_spawn|HANDOVER' | tail -n 4"
+      }
+    },
+    {
+      "t": 130.12,
+      "drive_fallback_ticks": 259,
+      "during": {
+        "t": 114.67,
+        "qnx": "slog2info | grep -E 'PROMOTED|posix_spawn|HANDOVER' | tail -n 4"
+      }
+    }
+  ],
+  "page_errors": [],
+  "video": "demo/out/aegis_qnx_demo.webm"
+}
