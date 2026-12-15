@@ -59,7 +59,7 @@ Branch `mega/fuzz` (from `mega-cook` 99b41b9). Everything here ran on the Linux 
    | fuzz_v2_open | 18,465,705 | 216 / 190 | 43 / 21,001 | none (the reference stayed self-consistent) |
    | fuzz_v2_devparse | 188,488,528 | 226 / 226 | 100 / 1,723 | V1-ESTOP-RELEASE |
 
-   Total committed corpus is about 2.5 MB on disk (well under 5 MB). The **11 minimised reproducers** are in
+   Total committed corpus is 148 KB (apparent size; `du` shows 2.5 MB of disk blocks), well under the 5 MB limit. The **11 minimised reproducers** are in
    `qnx_target/fuzz/crashes/<harness>/ORACLE_<id>.{bin,json}`. They are filed as FZ-1..FZ-11 in `docs/mega/requests/fuzz.md`
    and backed by findings NET1-04, L-11, L-02 (×2), CBF3-02/L-10, CBF3-01/CBF1-05/L-16, RESMGR1-04 (×2), RESMGR1-07, L-28, L-09/RESMGR1-02.
    No sanitizer signature appeared among the triaged artifacts. Triage covers the 400 smallest per round; the rest,
