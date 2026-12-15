@@ -53,6 +53,9 @@ def _flock_blocking(fd: int, timeout: float, path: str) -> None:
 
 @contextlib.contextmanager
 def net_lock(path: str = "/tmp/aegis-net.lock", timeout: float = 1800.0):
+    if os.environ.get("AEGIS_NET_LOCK_HELD") == "1":   # caller already runs under `flock /tmp/aegis-net.lock`
+        yield
+        return
     fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)
     try:
         _flock_blocking(fd, timeout, path)
