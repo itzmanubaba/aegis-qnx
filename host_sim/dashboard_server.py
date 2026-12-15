@@ -575,6 +575,7 @@ class DashConfig:
     fault_rate_per_s: float = 5.0
     poll_s: float = 0.5
     allow_qnx_flood: bool = False
+    qnx_udp_port: int | None = None      # --plant-port (QNX target only)
 
 
 class RateLimiter:
@@ -614,8 +615,9 @@ class Dashboard:
         self.events = EventStore(self.run_dir / "dashboard_events.jsonl")
         self.events.listeners.append(lambda ev: self.hub.publish("event", ev))
         if target is None and cfg.target_kind != "none":
+            kw = {"udp_addr": f"127.0.0.1:{cfg.qnx_udp_port}"} if cfg.qnx_udp_port else {}
             target = make_target(cfg.target_kind, holdover_ms=cfg.holdover_ms, robot=cfg.robot,
-                                 key_dir=str(cfg.key_dir) if cfg.key_dir else None)
+                                 key_dir=str(cfg.key_dir) if cfg.key_dir else None, **kw)
         self.target = target
         if target is not None:
             target.slog_tail.listeners.append(lambda item: self.hub.publish("slog", item))
@@ -1363,7 +1365,10 @@ def create_app(cfg: DashConfig, target: BaseTarget | None = None) -> FastAPI:
                 try:
                     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
                         s.sendto(frame, (dash.target.udp_host, dash.target.udp_port))
-                    legs["udp_qnx"] = {"ok": True, "ms": round((time.perf_counter() - ts) * 1e3, 3),
+                    # "ok" = datagram sent. QNX never acknowledges ESTOP_LATCH, and a v1 controller
+                    # rejects the v2 frame as malformed; the ssh/device leg is the confirmed path there.
+                    legs["udp_qnx"] = {"ok": True, "sent": True, "acknowledged": False,
+                                       "ms": round((time.perf_counter() - ts) * 1e3, 3),
                                        "to": f"{dash.target.udp_host}:{dash.target.udp_port}"}
                 except OSError as exc:
                     legs["udp_qnx"] = {"ok": False, "error": type(exc).__name__}
@@ -1804,8 +1809,9 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--target", choices=["qnx", "mock", "none"], default=os.environ.get("AEGIS_TARGET", "qnx"))
     ap.add_argument("--start-mock", action="store_true", help="launch the Linux mock stack (with --target mock)")
-    ap.add_argument("--world", choices=["rundir", "legacy-v1", "none"], default="rundir",
-                    help="rundir: attach to plantd/brain via $AEGIS_RUN_DIR; legacy-v1: in-process 2-DOF plant")
+    ap.add_argument("--world", choices=["auto", "rundir", "legacy-v1", "none"], default="auto",
+                    help="rundir: attach to plantd/brain via the run dir; legacy-v1: in-process 2-DOF plant; "
+                         "auto: rundir if --run-dir or $AEGIS_RUN_DIR is given, else legacy-v1")
     ap.add_argument("--run-dir", type=Path, default=None)
     ap.add_argument("--runs-root", type=Path, default=RUNS_ROOT)
     ap.add_argument("--key-dir", type=Path, default=os.environ.get("AEGIS_KEY_DIR"))
@@ -1813,6 +1819,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--scenario", default=None)
     ap.add_argument("--backend", choices=["mujoco", "rk4"], default="mujoco", help="legacy-v1 plant backend")
     ap.add_argument("--holdover-ms", type=int, default=3000, help="v1 mock stack: shadow holdover before respawn")
+    ap.add_argument("--plant-port", type=int, default=None,
+                    help="UDP port of the QNX control channel on this host (v1 Makefile compat; "
+                         "default from $AEGIS_QNX_ADDR or 5555 via aegis_proto)")
     ap.add_argument("--drive-timeout-ms", type=float, default=50.0, help="legacy-v1 drive command timeout")
     ap.add_argument("--host", default="127.0.0.1", help="bind address (loopback unless --allow-remote)")
     ap.add_argument("--port", type=int, default=int(os.environ.get("AEGIS_DASH_PORT", 8080)))
@@ -1823,6 +1832,11 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
     if not is_loopback(args.host) and not args.allow_remote:
         ap.error(f"refusing to bind {args.host}: non-loopback needs --allow-remote (WEB2-07)")
+    world = args.world
+    if world == "auto":
+        world = "rundir" if (args.run_dir or os.environ.get("AEGIS_RUN_DIR")) else "legacy-v1"
+    if args.plant_port is not None and not 1 <= args.plant_port <= 65535:
+        ap.error("--plant-port must be 1..65535")
     if args.allow_remote and not is_loopback(args.host):
         print(f"[dashboard] WARNING: bound to {args.host} - reachable from the network; token required",
               file=sys.stderr)
@@ -1830,13 +1844,13 @@ def main(argv: list[str] | None = None) -> None:
                      allowed_hosts=tuple(args.allowed_host), run_dir=args.run_dir, runs_root=args.runs_root,
                      key_dir=Path(args.key_dir) if args.key_dir else None, target_kind=args.target,
                      start_mock=args.start_mock, holdover_ms=args.holdover_ms, robot=args.robot,
-                     scenario=args.scenario, world=args.world, backend=args.backend,
+                     scenario=args.scenario, world=world, backend=args.backend, qnx_udp_port=args.plant_port,
                      drive_timeout_ms=args.drive_timeout_ms, allow_qnx_flood=args.allow_qnx_flood)
     import uvicorn
 
     app = create_app(cfg)
     dash: Dashboard = app.state.dash
-    print(f"[dashboard] http://{args.host}:{args.port}  target={args.target} world={args.world} "
+    print(f"[dashboard] http://{args.host}:{args.port}  target={args.target} world={world} "
           f"run={dash.run_id}  token file: {dash.run_dir / 'dashboard.token'}", flush=True)
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning", ws_max_size=64 * 1024)
 
