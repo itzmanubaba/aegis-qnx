@@ -25,6 +25,14 @@ file "$AEGIS_ROOT"/qnx_target/build/x86_64/* 2>/dev/null | sed 's/^/  /' || true
 echo "[2/4] Stopping any previous stack on the guest..."
 qnx_wait_ssh 30
 qnx_ssh "mkdir -p $QNX_BIN_DIR; for p in chaos_hog shadow_controller safety_supervisor aegis_resmgr; do slay -f \$p >/dev/null 2>&1; done; true"
+# slay only sends the signal: overwriting a binary whose process is still exiting fails with
+# "Resource busy" (ETXTBSY). Wait until none of the stack's processes is left.
+for _ in $(seq 1 50); do
+  if ! qnx_ssh "pidin -F '%N' | grep -qE 'chaos_hog|shadow_controller|safety_supervisor|aegis_resmgr'"; then
+    break
+  fi
+  sleep 0.2
+done
 
 echo "[3/4] Deploying to $QNX_SSH_USER@$QNX_SSH_HOST:$QNX_BIN_DIR ..."
 for b in "${BINS[@]}"; do

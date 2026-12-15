@@ -42,3 +42,16 @@ stale > 50 ms) during the chaos_hog CPU storm. The shadow took over (3 drive-fal
 local braking, arm inside its limits) and handed control back after its 3 s holdover, just after the
 scenario ended, so the 'PRIMARY back in control' and 'drive fallback never used' checks failed.
 Runs 6 and 7 were started only after PRIMARY active + shadow in standby were confirmed.
+
+Integrator take (2026-12-15, mega-cook after the seqlock-test and deploy-wait fixes): QEMU x86_64 -enable-kvm
+-cpu host -smp 2 -m 2048, QEMU affinity 0-47 (unpinned); timing profile kvm latency_ms=5 hang_ms=50
+drive_timeout_ms=50. One fresh deploy_and_run.sh, then 5 consecutive ./scripts/verify_e2e.sh runs
+with an 8 s gap. Generated from repeatability_2026-12-15/run<N>.e2e_result.json (console logs alongside):
+
+run 1: invariants=(14/14) | backend=mujoco | protected arm: violation steps=0, closest approach to hard limit=0.0389 rad | drive_fallback_ticks=0 | raw arm violation steps=2176
+run 2: invariants=(14/14) | backend=mujoco | protected arm: violation steps=0, closest approach to hard limit=0.0389 rad | drive_fallback_ticks=0 | raw arm violation steps=2176
+run 3: invariants=(14/14) | backend=mujoco | protected arm: violation steps=0, closest approach to hard limit=0.0389 rad | drive_fallback_ticks=0 | raw arm violation steps=2176
+run 4: invariants=(14/14) | backend=mujoco | protected arm: violation steps=0, closest approach to hard limit=0.0389 rad | drive_fallback_ticks=0 | raw arm violation steps=2176
+run 5: invariants=(14/14) | backend=mujoco | protected arm: violation steps=0, closest approach to hard limit=0.0389 rad | drive_fallback_ticks=0 | raw arm violation steps=2176
+
+All 14 invariants: 5/5 runs (every run exited rc=0). The files at the top of this directory are from run 5.

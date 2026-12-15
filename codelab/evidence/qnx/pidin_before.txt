@@ -1,5 +1,5 @@
-  765972   1 data/aegis/aegis_resmgr       10f RECEIVE        1                           
-  765972   2 data/aegis/aegis_resmgr       35f NANOSLEEP                                  
-  778261   1 data/aegis/safety_supervisor  60s RECEIVE        1                           
-  790550   1 data/aegis/shadow_controller  59f RECEIVE        1                           
-  790550   2 data/aegis/shadow_controller  20f SEM            59332bf904                  
+20176916   1 data/aegis/aegis_resmgr       10f RECEIVE        1                           
+20176916   2 data/aegis/aegis_resmgr       35f NANOSLEEP                                  
+20201494   1 data/aegis/shadow_controller  59f RECEIVE        1                           
+20201494   2 data/aegis/shadow_controller  20f REPLY          1                           
+21544979   1 data/aegis/safety_supervisor  60s RECEIVE        1                           
