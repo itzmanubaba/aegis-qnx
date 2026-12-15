@@ -766,6 +766,9 @@ def _zero(vals: Iterable[float]) -> bool:
     return all(struct.pack("<f", v) == b"\0\0\0\0" if isinstance(v, float) else v == 0 for v in vals)
 
 
+_SPHERE_KINDS = frozenset(int(k) for k in SphereKind)
+
+
 def _check_padding(t: MsgType, m, n: int):
     """Unused joint slots exactly 0.0f, reserved fields 0, unused spheres all-zero (§0.5, §3.4-3.8)."""
     def bad(what):
@@ -783,12 +786,19 @@ def _check_padding(t: MsgType, m, n: int):
         for s in m.spheres:
             if s.reserved != 0:
                 bad("hsphere.reserved")
+            if s.kind not in _SPHERE_KINDS:
+                bad(f"hsphere.kind {s.kind}")
         off = layout_offsets("plant_state")["spheres"] + HSPHERE_SIZE * m.n_spheres
         end = layout_offsets("plant_state")["policy_record"]
         if m._raw[off:end].count(0) != end - off:
             bad("unused hsphere entries not all-zero")
-        if not (m.hdr.flags & PS_FLAG_HAS_POLICY_RECORD) and m.policy_record.count(0) != POLICY_RECORD_SIZE:
-            bad("policy_record present but HAS_POLICY_RECORD clear")
+        if not (m.hdr.flags & PS_FLAG_HAS_POLICY_RECORD):
+            if m.policy_record.count(0) != POLICY_RECORD_SIZE:
+                bad("policy_record present but HAS_POLICY_RECORD clear")
+        else:   # structural record rules are checked with the frame (before the record's own MAC), as qnx-core does
+            rec = unpack_policy_record(m.policy_record)
+            if rec.reserved != 0 or rec.rflags & ~KNOWN_RFLAGS or not _zero(rec.tau_ai[n:]):
+                bad("embedded policy record reserved/rflags/tau_ai padding")
     elif t == MsgType.SAFE_CMD:
         for nm in ("tau_safe", "tau_ai_seen", "h_joint", "clamp"):
             if not _zero(getattr(m, nm)[n:]):
