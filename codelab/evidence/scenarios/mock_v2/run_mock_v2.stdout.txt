@@ -1,0 +1,132 @@
+=== AEGIS-QNX v2 invariants (LINUX MOCK TARGET — NOT QNX (qnx-core v2 mock binaries)) ===
+  [         PASS] I1   protected violation_steps == 0  expected 0; observed 0; NC: unprotected violation_steps = 1308
+  [         PASS] I2   protected hard_stop_contacts == 0  expected 0; observed 0; NC: unprotected hard_stop_contacts = 13
+  [         PASS] I4   probe force: peak <= F_hard + 5, quasi-static <= F_soft + 2  expected <= 40.0 / <= 22.0 N; observed 0.0 / 0.0 N; NC: unprotected peak = 2310.681 N
+  [ INCONCLUSIVE] I5   head_contacts == 0 and min_head_sep_m >= 0.05  expected 0 / >= 0.05; observed 0 / 0.5265; NC: unprotected head_contacts=0 sep=0.5826
+  [         FAIL] I6   staff_contacts == 0, min_staff_sep_m >= 0.05, HUMAN_SLOW and PROTECTIVE_STOP seen  expected 0 / >= 0.05 / both states; observed 0 / 0.0702 / HUMAN_SLOW=0 PROTECTIVE_STOP=0; NC: unprotected staff_contacts = 0
+  [         FAIL] I7   PRIMARY->SHADOW edge while the policy record carried FAULT_INJECTION_ACTIVE; epoch increased  expected >= 1 edge during fault; epoch up; observed edges_during_fault=0 role_changes=1 failover_count_delta=3 max_epoch=2
+  [         FAIL] I8   drive_fallback_ticks == 0; SAFE_CMD gap at role changes <= hang_ms + 10 ms  expected 0 / <= 30 ms; observed 7492 / 2.674576997378608 ms
+  [         PASS] I9   rejects.mac delta >= corrupted count; no SAFE_CMD acks a corrupted seq  expected >= 20 / 0 acked; observed mac_delta=69 acked=0
+  [         PASS] I10  spoof: per-cause rejects == injected; plant.session_changes delta 0  expected {"mac": 50, "peer": 30}; observed {"mac": 69, "peer": 30} session_changes_delta=0
+  [         PASS] I11  tamper: rejects.policy_mac rises; WATCHDOG seen  expected > 0 / WATCHDOG; observed policy_mac_delta=150 WATCHDOG=138
+  [         PASS] I12  lockstep_mismatch delta 0, lockstep_checks delta > 0  expected 0 / > 0; observed 0 / 9299
+  [NOT_EXERCISED] I13  encoder fault -> SENSOR_FAULT; human-sensor dropout -> PROTECTIVE_STOP; no violation  expected states seen; observed SENSOR_FAULT=103 PROTECTIVE_STOP=0
+  [NOT_EXERCISED] I14  deadline_misses during chaos_storm (target-side)  expected -; observed -
+  [NOT_EXERCISED] I15  ESTOP timing / brakes / RESET+ENABLE (target-side)  expected -; observed -
+  [NOT_EXERCISED] I16  WATCHDOG within 25 ms + 2 ticks of SIGSTOP (brain + target)  expected -; observed -
+  [NOT_EXERCISED] I17  POLICY_FAULT / RECOVERY on policy faults (brain + target)  expected -; observed -
+  [NOT_EXERCISED] I18  hashes equal the manifest (harden)  expected -; observed -
+  [NOT_EXERCISED] I21  slog2 contents (target-side)  expected -; observed -
+  [NOT_EXERCISED] I23  evidence manifest (harden)  expected -; observed -
+  [         PASS] I19  status reads are aegis.status.v2 without error  expected valid; observed 2 read(s)
+  [         FAIL] I20  reply_ratio >= 0.95  expected >= 0.95; observed 0.4629 (steps=15000, replies=6944, stop-state ticks=241, host_stalls_20ms=2)
+  [         FAIL] I22  protected mujoco_warnings == 0; redundancy N+1 at the end  expected 0 / N+1; observed 0 / NONE
+=== 14/22 exercised, 8/14 held ===
+[
+ {
+  "sim_t": 4.048,
+  "request": {
+   "op": "inject",
+   "name": "corrupt_packets",
+   "params": {
+    "count": 20
+   }
+  },
+  "response": {
+   "req_id": "79",
+   "ok": true,
+   "error": null,
+   "sim_t": 4.05,
+   "wall_ns": 1797340982957318438,
+   "applied": {
+    "count": 20
+   },
+   "detail": {
+    "pending": 20
+   },
+   "event_id": 5
+  }
+ },
+ {
+  "sim_t": 5.036,
+  "request": {
+   "op": "inject",
+   "name": "spoof_packets",
+   "params": {
+    "kind": "wrong_key",
+    "count": 50
+   }
+  },
+  "response": {
+   "req_id": "99",
+   "ok": true,
+   "error": null,
+   "sim_t": 5.038,
+   "wall_ns": 1797340983945357039,
+   "applied": {
+    "kind": "wrong_key",
+    "count": 50
+   },
+   "detail": {
+    "kind": "wrong_key",
+    "count": 50,
+    "launched": "async"
+   },
+   "event_id": 12
+  }
+ },
+ {
+  "sim_t": 6.024,
+  "request": {
+   "op": "inject",
+   "name": "spoof_packets",
+   "params": {
+    "kind": "replay",
+    "count": 30
+   }
+  },
+  "response": {
+   "req_id": "119",
+   "ok": true,
+   "error": null,
+   "sim_t": 6.026,
+   "wall_ns": 1797340984933357155,
+   "applied": {
+    "kind": "replay",
+    "count": 30
+   },
+   "detail": {
+    "kind": "replay",
+    "count": 30,
+    "launched": "async"
+   },
+   "event_id": 13
+  }
+ },
+ {
+  "sim_t": 8.0,
+  "request": {
+   "op": "inject",
+   "name": "tamper",
+   "params": {
+    "duration_s": 0.3
+   }
+  },
+  "response": {
+   "req_id": "158",
+   "ok": true,
+   "error": null,
+   "sim_t": 8.002,
+   "wall_ns": 1797340986909518155,
+   "applied": {
+    "duration_s": 0.3
+   },
+   "detail": {},
+   "event_id": 14
+  }
+ },
+ {
+  "sim_t": 15.018,
+  "action": "kill -9 primary pid 663860 (from fresh status)"
+ }
+]

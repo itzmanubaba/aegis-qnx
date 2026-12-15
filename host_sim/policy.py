@@ -1,11 +1,19 @@
 """
-Untrusted "AI policy" + fault injector.
+SCRIPTED REFERENCE POLICY (hand-written) + scripted fault injector -- the v1 / variant-B path.
 
-The policy tracks a smooth pick-and-place reference with PD + learned gravity
-compensation. The fault injector reproduces the two failure modes AEGIS-QNX
-defends against:
-  * Rogue torque spike: the policy outputs +80 / +60 Nm into the joint limits.
-  * Inference freeze:   the policy stops producing commands (stale output held).
+This is NOT a learned or neural policy (L-21): `pd_policy` is fixed-gain PD plus the
+barrier's own gravity constants. It stands in for an untrusted controller. The neural
+policy of the v2 world lives in host_sim/brain (labelled separately).
+
+The scripted faults reproduce two failure modes AEGIS-QNX defends against:
+  * Rogue torque: the policy requests +80 / +60 Nm into the joint limits (the simulated
+    drives saturate this at their 18 / 14 Nm rating).
+  * Output freeze: the policy stops producing commands (stale output held, flag cleared).
+
+Reference governor (AI2-01): `reference()` is indexed by clock time, so after any hold the
+PD law commands a large catch-up torque. `PhaseReference` advances its phase only while the
+caller says the shield is driving normally and ramps back in after a hold; it is used by the
+v2 world and by tests. The v1 bridge keeps the clock-indexed reference (unchanged behaviour).
 """
 from __future__ import annotations
 
@@ -15,6 +23,7 @@ from dataclasses import dataclass, field
 import aegis_params as P
 
 ROGUE_TAU = (80.0, 60.0)
+LABEL = "SCRIPTED REFERENCE POLICY (hand-written)"
 
 
 def reference(t: float) -> tuple[tuple[float, float], tuple[float, float]]:
@@ -71,3 +80,34 @@ class PolicyChannel:
             return self.last, True, True
         self.last = pd_policy(t, q, dq)
         return self.last, True, False
+
+
+class PhaseReference:
+    """Reference governor: the reference phase advances only while `advance` is True.
+
+    After a hold, the phase rate ramps 0 -> 1 over `ramp_s` (default 0.5 s) so the tracking
+    error, and therefore the commanded torque, stays bounded (AI2-01). `governor=False`
+    reproduces the genuine clock-indexed behaviour (phase == time) for the `governor_off` fault.
+    """
+
+    def __init__(self, ramp_s: float = 0.5) -> None:
+        self.ramp_s = ramp_s
+        self.phase = 0.0
+        self.rate = 1.0
+        self.governor = True
+
+    def update(self, dt: float, advance: bool) -> float:
+        if not self.governor:
+            self.phase += dt
+            self.rate = 1.0
+            return self.phase
+        if advance:
+            self.rate = min(1.0, self.rate + dt / self.ramp_s)
+            self.phase += self.rate * dt
+        else:
+            self.rate = 0.0
+        return self.phase
+
+    def sample(self):
+        (r0, r1), (v0, v1) = reference(self.phase)
+        return (r0, r1), (v0 * self.rate, v1 * self.rate)

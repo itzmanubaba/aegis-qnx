@@ -3,10 +3,12 @@ Integration tests against the Linux mock target (qnx_target/build/linux-mock, TE
 They exercise the real controller binaries (same C sources as the QNX build) through the
 same UDP protocol and device semantics. Skipped if `make -C qnx_target host` was not run.
 """
+import json
 import os
 import shutil
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -119,7 +121,7 @@ def test_second_instance_is_refused(stack):
 
 def test_mujoco_backend_failover_zero_violations():
     pytest.importorskip("mujoco")
-    r = subprocess.run([str(ROOT / "host_sim" / ".venv" / "bin" / "python"), str(ROOT / "host_sim" / "plant_bridge.py"),
+    r = subprocess.run([sys.executable, str(ROOT / "host_sim" / "plant_bridge.py"),
                         "--target", "mock", "--start-mock", "--scenario", "failover", "--backend", "mujoco", "--assert"],
                        capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-2000:]
@@ -147,3 +149,25 @@ def test_respawn_retries_when_new_primary_dies_immediately(stack, tmp_path):
     assert st["active_role"] == "SHADOW"                 # still safely driving
     assert bridge.metrics()["qnx_violation_steps"] == 0
     assert bridge.metrics()["drive_fallback_ticks"] == 0
+
+
+# ---------------------------------------------------------------------------------------------- protocol v2
+V2_BIN = Path(os.environ.get("AEGIS_MOCK_V2_BIN", str(ROOT / "qnx_target" / "build" / "v2" / "linux-mock")))
+HAVE_V2 = all((V2_BIN / b).exists() for b in ("mock_resmgr2", "aegis_primary", "aegis_shadow"))
+
+
+@pytest.mark.skipif(not HAVE_V2, reason="qnx-core v2 LINUX MOCK binaries not built (make -C qnx_target v2-host)")
+def test_plantd_v2_against_qnx_core_mock(tmp_path):
+    """plantd + the TEST-DOUBLE policy server against qnx-core's real v2 mock binaries (NOT QNX): corrupt, spoof,
+    tamper and a kill -9 of the primary inside the rogue window, checked by plant_bridge.check_v2."""
+    pytest.importorskip("world.scenarios.testing.doubles").menagerie_dir()
+    out = tmp_path / "mockv2"
+    r = subprocess.run([sys.executable, "-W", "ignore", "-m", "world.scenarios.testing.run_mock_v2", "--mock-bin",
+                        str(V2_BIN), "--out", str(out), "--duration", "24", "--port", "8175"],
+                       cwd=ROOT / "host_sim", capture_output=True, text=True, timeout=600)
+    print(r.stdout[-6000:])
+    assert r.returncode == 0, r.stderr[-3000:]
+    v = json.loads((out / "verdict.json").read_text())
+    rows = {x["id"]: x["result"] for x in v["rows"]}
+    for rid in ("I2", "I9", "I10", "I11", "I19"):
+        assert rows[rid] in ("PASS", "INCONCLUSIVE"), (rid, rows[rid])
