@@ -1,17 +1,23 @@
 """
 Physics plants for the AEGIS-QNX host simulator.
 
-MuJoCoArm   -- default physics backend: a genuine 2-link articulated arm in MuJoCo
-               whose geared-joint armature and coupled inertial/Coriolis dynamics make
-               it close to, but not exactly, the barrier's model -- proving the QNX CBF
-               holds under real model mismatch.
+MuJoCoArm   -- default physics backend: a genuine 2-link articulated arm in MuJoCo.
+               Its masses and armature are SOLVED from the barrier constants so that it
+               nearly equals the barrier's model (REALISM1-03, measured on a 45x41 grid:
+               joint-1 gravity and inertia match exactly; joint-0 gravity differs by up to
+               2.02 Nm and M00 by up to 23 %; |M01| <= 0.073 kg m^2). It therefore exercises
+               only a small, engineered model mismatch -- not "real" mismatch.
 RK4Arm      -- analytical 2-DOF reference plant; identical equations to the closed-loop
                C test (qnx_target/tests/test_cbf.c) and to the model the QNX barrier
                uses (cbf_filter.h). Retained for analytical unit tests and --backend rk4.
 
 Both expose: reset(q, dq), step(tau, dt), q, dq.
-The unprotected baseline arm additionally has mechanical hard stops beyond the
-software joint limits so the crash is visible and bounded.
+The unprotected baseline arm additionally has hard stops beyond the software joint
+limits so the crash is visible and bounded. These v1 hard stops are a position clamp
+with an inelastic velocity flip, not MuJoCo contact (L-24); the v2 world
+(host_sim/world/scenarios) uses real MuJoCo joint limits and contacts instead.
+Actuators are torque motors saturated at aegis_params.TAU_MAX (REALISM1-02): a real
+drive cannot deliver more than its rating.
 """
 from __future__ import annotations
 
@@ -94,8 +100,8 @@ MJCF = """
     </body>
   </worldbody>
   <actuator>
-    <motor joint="j0" gear="1" ctrllimited="false"/>
-    <motor joint="j1" gear="1" ctrllimited="false"/>
+    <motor joint="j0" gear="1" ctrllimited="true" ctrlrange="-{t0} {t0}"/>
+    <motor joint="j1" gear="1" ctrllimited="true" ctrlrange="-{t1} {t1}"/>
   </actuator>
 </mujoco>
 """
@@ -124,7 +130,8 @@ class MuJoCoArm(RK4Arm):
         # M11(q1) = arm0 + m1 c1^2 + m2 (l1^2 + c2^2 + 2 l1 c2 cos q1): match the model at q1 = 0.
         arm0 = max(0.0, P.INERTIA[0] - m1 * c1 * c1 - m2 * (l1 * l1 + c2 * c2 + 2 * l1 * c2))
         xml = MJCF.format(d0=P.DAMPING[0], d1=P.DAMPING[1], arm0=arm0, arm1=arm1,
-                          l1=l1, l2=0.6, c1=c1, c2=c2, m1=m1, m2=m2)
+                          l1=l1, l2=0.6, c1=c1, c2=c2, m1=m1, m2=m2,
+                          t0=P.TAU_MAX[0], t1=P.TAU_MAX[1])
         self.model = mujoco.MjModel.from_xml_string(xml)
         self.data = mujoco.MjData(self.model)
 

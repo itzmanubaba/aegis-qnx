@@ -174,12 +174,18 @@ def check(result: dict, scenario: str, with_target: bool) -> list[tuple[str, boo
         ("QNX (primary or shadow) always in control: drive fallback never used",
          m["drive_fallback_ticks"] == 0, f"drive_fallback_ticks={m['drive_fallback_ticks']}"),
         ("Plant received CRC-valid safe-torque replies", m["replies"] > 100, f"replies={m['replies']}"),
+        # HONESTY3-01: one reply per plant packet is the design; > 100 replies hid ~50 % coalescing.
+        ("Reply ratio >= 0.95 (one safe-torque reply per plant packet)",
+         (m.get("reply_ratio") or 0.0) >= 0.95,
+         f"replies={m['replies']}, steps={m['steps']}, reply_ratio={m.get('reply_ratio')}, "
+         f"host_stalls_20ms={m['host_stalls_20ms']}, rejects={m.get('reply_rejects')}"),
     ]
     if scenario in ("rogue", "failover", "full"):
         checks += [
             ("Unprotected baseline arm DID violate limits (fault is real)", m["raw_violation_steps"] > 0,
              f"raw violation steps={m['raw_violation_steps']}, hard-stop crashes={m['raw_crashes']}"),
-            ("CBF_CLAMPED observed during rogue torque", st.get("CBF_CLAMPED", 0) > 0 or st.get("FAILOVER", 0) > 0,
+            # HONESTY1-03: a FAILOVER state alone is not evidence of a clamp.
+            ("CBF_CLAMPED observed during rogue torque", st.get("CBF_CLAMPED", 0) > 0,
              f"states={st}"),
         ]
     if scenario in ("freeze", "full"):
@@ -188,6 +194,9 @@ def check(result: dict, scenario: str, with_target: bool) -> list[tuple[str, boo
         checks += [
             ("N+1 failover: SHADOW drove the arm after slay -9", roles.get("SHADOW", 0) > 0 and m["failover_transitions"] >= 1,
              f"roles={roles}, failover transitions={m['failover_transitions']}"),
+            # DEMO1-01 / I7: the kill must land while the rogue torque is pushing toward the limit.
+            ("Failover happened while rogue torque was active", m.get("failover_during_rogue", 0) >= 1,
+             f"failover_during_rogue={m.get('failover_during_rogue')}"),
             ("Clean respawn: PRIMARY back in control after holdover", m["handback_transitions"] >= 1 and after.get("active_role") == "PRIMARY",
              f"handbacks={m['handback_transitions']}, final role={after.get('active_role')}"),
             ("Respawned primary is a new process",
@@ -203,8 +212,12 @@ def check(result: dict, scenario: str, with_target: bool) -> list[tuple[str, boo
     if with_target and scenario == "full":
         checks += [
             ("ESTOP latched via /dev/aegis/estop", st.get("ESTOP", 0) > 0, f"states={st}"),
-            ("Corrupted packets rejected by CRC32 validation", after.get("crc_rejects", 0) >= m["corrupt_sent"] > 0,
-             f"sent={m['corrupt_sent']}, target crc_rejects={after.get('crc_rejects')}"),
+            # NET3-04: compare the reject DELTA and require that no reply acknowledged a corrupted seq.
+            ("Corrupted packets rejected by CRC32 validation",
+             m["corrupt_sent"] > 0 and m.get("corrupt_acked", 0) == 0 and
+             (after.get("crc_rejects", 0) - before.get("crc_rejects", 0)) >= m["corrupt_sent"],
+             f"sent={m['corrupt_sent']}, replies acking a corrupted seq={m.get('corrupt_acked')}, "
+             f"target crc_rejects {before.get('crc_rejects')} -> {after.get('crc_rejects')}"),
         ]
     return checks
 

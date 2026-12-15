@@ -7,6 +7,7 @@ import os
 import shutil
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -119,7 +120,7 @@ def test_second_instance_is_refused(stack):
 
 def test_mujoco_backend_failover_zero_violations():
     pytest.importorskip("mujoco")
-    r = subprocess.run([str(ROOT / "host_sim" / ".venv" / "bin" / "python"), str(ROOT / "host_sim" / "plant_bridge.py"),
+    r = subprocess.run([sys.executable, str(ROOT / "host_sim" / "plant_bridge.py"),
                         "--target", "mock", "--start-mock", "--scenario", "failover", "--backend", "mujoco", "--assert"],
                        capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-2000:]
