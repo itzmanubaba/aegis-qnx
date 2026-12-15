@@ -1,0 +1,449 @@
+{
+ "schema": "aegis.evidence.v2",
+ "run_id": "20261215T123409Z_6b818dc_cb85",
+ "stream": "qnx-formal",
+ "kind": "verify",
+ "started_utc": "2026-12-15T12:30:18Z",
+ "ended_utc": "2026-12-15T12:34:09Z",
+ "git_sha": "6b818dcf59455382ba37f103c241e98fb24bcc65",
+ "git_dirty": false,
+ "cmdline": [
+  "formal/check.sh",
+  "--evidence",
+  "--sweep",
+  "--only",
+  "*"
+ ],
+ "host": {
+  "cpus": 48,
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "tlc_workers": 16
+ },
+ "target": "none",
+ "tool": {
+  "name": "tla2tools.jar",
+  "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+ },
+ "inputs": [
+  {
+   "path": "formal/AegisFailover.tla",
+   "sha256": "8b4cdfd5f84943342f425bd6b7ab7e2d9a77dfa2ba6a23b3ab3ed6c329d4b170"
+  },
+  {
+   "path": "formal/AegisFailover_prefix.cfg",
+   "sha256": "74e4510799985819d73c2fef16fef3155f0f27d2bd2ee94e676a17e61f9e3bb1"
+  },
+  {
+   "path": "formal/AegisFailover_reuseaddr_NC.cfg",
+   "sha256": "6ccd75716270e0e83fd1d94a370ed723a34ffedc5eb9c886c6b40f0138a061c0"
+  },
+  {
+   "path": "formal/AegisFailover_shipped.cfg",
+   "sha256": "3bc51e9810bcc4d8b40aae0a917bf563be53000a5849875d9ad3ae49f2955093"
+  },
+  {
+   "path": "formal/AegisModes.tla",
+   "sha256": "8d7a3650b894ff26052c003ccd1684eb6b941e1680a5be780873715b2c8813f7"
+  },
+  {
+   "path": "formal/AegisModes_estop1step_NC.cfg",
+   "sha256": "fc173ff3def86c428374ca00c93e8e99a870fe5a32cb3c35159d8ea294f00d4c"
+  },
+  {
+   "path": "formal/AegisModes_live.cfg",
+   "sha256": "47d042bfc59ad99f7c69de12865acad8ca0516a70df05f5876a5da943b7f3560"
+  },
+  {
+   "path": "formal/AegisModes_nohyst_NC.cfg",
+   "sha256": "3c55297fe4bae79b6f74302012f4728b6e423aa7423543f6a838e0478606f94d"
+  },
+  {
+   "path": "formal/AegisModes_onefresh_NC.cfg",
+   "sha256": "d5cead5b26bc0e898df51bf5fb0b5923e274ef1714256024823060698bc760db"
+  },
+  {
+   "path": "formal/AegisModes_shipped.cfg",
+   "sha256": "18d3fcd40add950db70dcf69ae1ef12dcb93bb0dac29fa13bfeae4143b711525"
+  },
+  {
+   "path": "formal/AegisModes_vacuity.cfg",
+   "sha256": "3bfc00476bd78a2ec4f2a054653b6aba7274e5be0ad9b75bf7c3f1c47acebd89"
+  },
+  {
+   "path": "formal/AegisSession.tla",
+   "sha256": "b45d0d0864735865da53a852e95d79d7031de8ebade9d196e174a9eb9ebcf12e"
+  },
+  {
+   "path": "formal/AegisSession_nochallenge.cfg",
+   "sha256": "c900efcdc2f40beca0e42049a2655fc68dfbada6ca9c9239e0da773c9d2709a7"
+  },
+  {
+   "path": "formal/AegisSession_nopin_NC.cfg",
+   "sha256": "eadd2763271542f0f91b0d19cb6d592648dfff1afbea2ab64ad9371a1625b325"
+  },
+  {
+   "path": "formal/AegisSession_noreplay_NC.cfg",
+   "sha256": "ec546f15de3214d286cd4145caa8acb6713b6d556df5d4897f8b34d935ef5402"
+  },
+  {
+   "path": "formal/AegisSession_shipped.cfg",
+   "sha256": "ca065b93bde08cf1731d1f5586e41e6d8df877e57c059c594f830ecd219120c4"
+  },
+  {
+   "path": "formal/AegisSession_switch_sanity.cfg",
+   "sha256": "7152412c9659feb284e276614578dacba7cea35afafbbf51421b3b8278f3d6a8"
+  },
+  {
+   "path": "formal/AegisSession_v2text_hijack.cfg",
+   "sha256": "21675a647c62b6eaae8d267c3f6a597ec80169a6edb239b2d5004b28ae83c4fd"
+  },
+  {
+   "path": "formal/AegisSession_v2text_rollback.cfg",
+   "sha256": "e25bd36d3b553c2f1468032c74c8703d156133e5eb82b6bbffbc3081f2e04f63"
+  },
+  {
+   "path": "formal/AegisSession_v2text_rollback_silence.cfg",
+   "sha256": "ca6f1194a8ea63b0369ea1513237e2c3ff8043f96443ea38d032d6ebfc17239a"
+  },
+  {
+   "path": "formal/AegisSnapshot.tla",
+   "sha256": "d11b80492e44cae80afdc6cdd5ed6095e24198799eb41c32f4cd2a1c0e9e5a23"
+  },
+  {
+   "path": "formal/AegisSnapshot_shipped.cfg",
+   "sha256": "7629afcf01412257d8cbac6dd9ba439958d04b7924e6f01d95686a56676d8aa8"
+  },
+  {
+   "path": "formal/AegisSnapshot_singleslot_NC.cfg",
+   "sha256": "0192175c14a665ec3d8eb544acd449b076ba2092f1ac30077eef9a6e59c7dfff"
+  },
+  {
+   "path": "formal/AegisSnapshot_zombie_NC.cfg",
+   "sha256": "ae77365015ecaf910f486fbfb561ca23a62cf3d4e4b1f1d3110a86861ead3630"
+  },
+  {
+   "path": "formal/AegisV2Failover.tla",
+   "sha256": "f4c862b5ae976e55d4e68925d5963070f65073f4ebb1a8979a3c69d7eba6ea6e"
+  },
+  {
+   "path": "formal/AegisV2Failover_1fault.cfg",
+   "sha256": "35088159f97e23820ae8cd6fc9be483fc769afe05c5c3754d59950a0ea9cb528"
+  },
+  {
+   "path": "formal/AegisV2Failover_1fault_tight.cfg",
+   "sha256": "d618cd577339aa9ea9c3b96f0b9253fda39e58c197a7cc13599fa5015b68e6fa"
+  },
+  {
+   "path": "formal/AegisV2Failover_exclbind.cfg",
+   "sha256": "32524eb64d115d6cd33feb54b611584bd446baad2f1eaf6b06fa5eb6578bf160"
+  },
+  {
+   "path": "formal/AegisV2Failover_exclbind_1fault.cfg",
+   "sha256": "f04080a3896cce49deaf1b460edb375f059e09a58438e455cf673f95c25e9480"
+  },
+  {
+   "path": "formal/AegisV2Failover_exclbind_1fault_tight.cfg",
+   "sha256": "b5c4f9b241e466db994db629253b172f03fd36938a4139e29effff9455472a2f"
+  },
+  {
+   "path": "formal/AegisV2Failover_exclbind_tight.cfg",
+   "sha256": "f4c39dc65bba10e84506277589d990158dc1750a58d907e041f2d7c7d02b2b3b"
+  },
+  {
+   "path": "formal/AegisV2Failover_hbliveness_NC.cfg",
+   "sha256": "079f4e345c0db7b39bae5956f8a21b2cd0c281f9885d0ff275f5b6e2e330b1e5"
+  },
+  {
+   "path": "formal/AegisV2Failover_nofencing_NC.cfg",
+   "sha256": "9dbee054301509a152adfbf64767a5f9e37b94c2050c84684dbd600f5cbbcb17"
+  },
+  {
+   "path": "formal/AegisV2Failover_shipped.cfg",
+   "sha256": "602d27fe9acde3440bd2119dc471a6ee166c6539abac3071a4b31c72975f6bed"
+  },
+  {
+   "path": "formal/AegisV2Failover_supervise.cfg",
+   "sha256": "905810826c485058e3d8d0a91a481cb227d85cba8fdbd7cf45a2666a650187b0"
+  },
+  {
+   "path": "formal/AegisV2Failover_tight.cfg",
+   "sha256": "163d6cc1539ddbf456c37b5193f368d6323428c77fb76a0aef9eca8e481951a6"
+  },
+  {
+   "path": "formal/anchors.py",
+   "sha256": "84d330822ee57451be52b871e7b8b4d5cd6d585895f0b0fac658a7829012cabc"
+  },
+  {
+   "path": "formal/anchors.tsv",
+   "sha256": "eba35785042ac657d43bce415fa43d4de95d5dd01deabb32606e34848f2dadd0"
+  },
+  {
+   "path": "formal/check.sh",
+   "sha256": "59c8cc9187857dd81aafd446ceadfb10e795c8faf6757bd65b2ae63046515ed1"
+  },
+  {
+   "path": "formal/evidence.py",
+   "sha256": "f6a8d90211f4910c32d206c5fdf45cfc1fd4d772bac0d9d3242170ce7a1a4e4f"
+  },
+  {
+   "path": "formal/sweep.sh",
+   "sha256": "f19f8361ae5ece84ed54fdfaab4d1fb541475b8123e95e466e2acfac91e43f86"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "anchors.txt",
+   "sha256": "be152edc4cb4011beea2367863142d000c0f01c07f4e8bc9db8706289450f5af",
+   "bytes": 1869
+  },
+  {
+   "path": "summary.json",
+   "sha256": "ae9db4e0ceaa014164fbca4df82455919654cc3f4c01399fd98a7df12f47972e",
+   "bytes": 33925
+  },
+  {
+   "path": "sweep/f1_xFALSE_h2_e3_b3.log",
+   "sha256": "5761a53f1794f7ad48b97a23c19de0440b3a06b89a705124fad9613776b834b1",
+   "bytes": 8105
+  },
+  {
+   "path": "sweep/f1_xFALSE_h2_e3_b4.log",
+   "sha256": "ad5d555f07a7898851d132adac4d35cb0ac6c4b8b0cfdfefe34c6b1d65c5dbb5",
+   "bytes": 1647
+  },
+  {
+   "path": "sweep/f1_xFALSE_h3_e3_b4.log",
+   "sha256": "87de8e8bd4b9801f839524414325c049869cce54c7b67905944c0af7602240dc",
+   "bytes": 8750
+  },
+  {
+   "path": "sweep/f1_xFALSE_h3_e3_b5.log",
+   "sha256": "57d0b7143516f25b047623618d9e3690e5a78f7e80559995c1eea2832afa2cd9",
+   "bytes": 1648
+  },
+  {
+   "path": "sweep/f1_xTRUE_h2_e3_b4.log",
+   "sha256": "d189b32ea5745349c54c1657eb404a9dfe63665c1a5031621c067372cbf5e075",
+   "bytes": 11296
+  },
+  {
+   "path": "sweep/f1_xTRUE_h2_e3_b5.log",
+   "sha256": "dd4c00aafc9cdfaaf19a94ffbda0a4c8449e3d817248563f7fab5caac5243811",
+   "bytes": 1646
+  },
+  {
+   "path": "sweep/f1_xTRUE_h3_e4_b5.log",
+   "sha256": "5a5d5f83501f6d082b9fcfd99adc26a0d8612d3c19d35c65fe3adbe9493306c2",
+   "bytes": 12571
+  },
+  {
+   "path": "sweep/f1_xTRUE_h3_e4_b6.log",
+   "sha256": "0d0d786cd9dd851115a78a1fa5a6598f53bd689dedc83b61f23d7f842ad78266",
+   "bytes": 1647
+  },
+  {
+   "path": "sweep/f3_xFALSE_h2_e3_b5.log",
+   "sha256": "e124a9aa7604a7b03d36f4cd8e9eec86c441be1abde4d5b4cde69c9aec927000",
+   "bytes": 21207
+  },
+  {
+   "path": "sweep/f3_xFALSE_h2_e3_b6.log",
+   "sha256": "46e7a190920a4eff63e29d79dce33d81d04fc819368de715fad9fc0e2caa93ad",
+   "bytes": 2047
+  },
+  {
+   "path": "sweep/f3_xFALSE_h3_e3_b7.log",
+   "sha256": "937b71d320ef60ecd4e562b35403f23fcbdda1bf0b76d5bf8693673e7d94b5e2",
+   "bytes": 25014
+  },
+  {
+   "path": "sweep/f3_xFALSE_h3_e3_b8.log",
+   "sha256": "ffa52720b3948c5c0cfd8640aa6712e463fd384e652cba413ed5ff7401098438",
+   "bytes": 2044
+  },
+  {
+   "path": "sweep/f3_xTRUE_h2_e3_b6.log",
+   "sha256": "a766e17182f61d3cc35d82153842af24f88e80b5fb8386c391926fbc397918b6",
+   "bytes": 14463
+  },
+  {
+   "path": "sweep/f3_xTRUE_h2_e3_b7.log",
+   "sha256": "89ab161d29f464450e52b19bfac84066bcb14353eb6f831b351bf381924a49c4",
+   "bytes": 2042
+  },
+  {
+   "path": "sweep/f3_xTRUE_h3_e4_b8.log",
+   "sha256": "bb3138498e417d85db06d908a0f77415ed1c603d9f3a8bb81ecb1a92cafdbc9a",
+   "bytes": 17330
+  },
+  {
+   "path": "sweep/f3_xTRUE_h3_e4_b9.log",
+   "sha256": "2cbb1bdd9136c4e8a7cd4da9e4fbd7b417fb826a103ed0f28e65d23f3585b9ae",
+   "bytes": 2041
+  },
+  {
+   "path": "sweep.txt",
+   "sha256": "374f45be6cf3d60e87c231a1874b8fef126b9b37d60878bdbc650da9416c59f5",
+   "bytes": 475
+  },
+  {
+   "path": "tlc/AegisFailover_prefix.log",
+   "sha256": "8fe88030f162804af6fac5e18fc358f8e2110d7a6dc58d93b709d29c122d4a11",
+   "bytes": 9563
+  },
+  {
+   "path": "tlc/AegisFailover_reuseaddr_NC.log",
+   "sha256": "24976132c4d4c5d42f5260b73149e5231f4b273fe7b3010b8c7fa03a6b61acaa",
+   "bytes": 4202
+  },
+  {
+   "path": "tlc/AegisFailover_shipped.log",
+   "sha256": "8bcc67b965c4dceeac2ab0c37a2741c6d275fd3bd521191fa3c425b26de38f5c",
+   "bytes": 1742
+  },
+  {
+   "path": "tlc/AegisModes_estop1step_NC.log",
+   "sha256": "fed2f254b0dbd298b343e04ebb55738c68e69f9a90ee786424ead9dc8dd14db6",
+   "bytes": 2561
+  },
+  {
+   "path": "tlc/AegisModes_live.log",
+   "sha256": "b3fa315aaaebcefab8fcbefe96179a50d4e599f2b80e9bfa84c43be116383a97",
+   "bytes": 1924
+  },
+  {
+   "path": "tlc/AegisModes_nohyst_NC.log",
+   "sha256": "51b556c4792df51216437a854153f6b2392e047f00d419f59fe323447042f793",
+   "bytes": 3661
+  },
+  {
+   "path": "tlc/AegisModes_onefresh_NC.log",
+   "sha256": "e81df7b21b7fc1bb5d9ae2b261c72afe4ff2ee247683505f84b12ed3f6215fab",
+   "bytes": 2253
+  },
+  {
+   "path": "tlc/AegisModes_shipped.log",
+   "sha256": "937cba64090598760b79a232dd064af4459486764fcfa1aa28bfa9863346391f",
+   "bytes": 1382
+  },
+  {
+   "path": "tlc/AegisModes_vacuity.log",
+   "sha256": "db904d11b847ea33f50adb2113a1bd417970e1d1402f6a1024cf3847c4aeadf2",
+   "bytes": 7579
+  },
+  {
+   "path": "tlc/AegisSession_nochallenge.log",
+   "sha256": "6d32f5fcc46641ccc4472ba92ec42b7693f231d34897b1a8f0b954d15f0d3214",
+   "bytes": 2194
+  },
+  {
+   "path": "tlc/AegisSession_nopin_NC.log",
+   "sha256": "f34e5e8633b15daaed7cfb62e1b5374ec2a9f4d8f17e3aa3fdfc88224558294c",
+   "bytes": 3064
+  },
+  {
+   "path": "tlc/AegisSession_noreplay_NC.log",
+   "sha256": "45c073763f21466707727e48931e0a175a703957d91924d88731e7b6fd5b2828",
+   "bytes": 2938
+  },
+  {
+   "path": "tlc/AegisSession_shipped.log",
+   "sha256": "3efc6804a1b10780376a1e341651e2a697d7deb1cae5966450072dbd0d65ac4e",
+   "bytes": 1373
+  },
+  {
+   "path": "tlc/AegisSession_switch_sanity.log",
+   "sha256": "5ca84f7597aa5b3fcc4c28234717c2b36010f96eae2cc30f771e91b9ff76eb29",
+   "bytes": 5308
+  },
+  {
+   "path": "tlc/AegisSession_v2text_hijack.log",
+   "sha256": "9b6cd2bceeaca3081c2c6c9869c63cad41e45bd0a41c0de1f2355de3b048d3a8",
+   "bytes": 2570
+  },
+  {
+   "path": "tlc/AegisSession_v2text_rollback.log",
+   "sha256": "9dbe20afdf2133059122368223b66b6ccf485d8121fba508ac054cfeb4a38f77",
+   "bytes": 3852
+  },
+  {
+   "path": "tlc/AegisSession_v2text_rollback_silence.log",
+   "sha256": "4817e3ec67d26592be554fee532b45966de6bcc4b6ec8d9a1ecebb3fd7b4dcc4",
+   "bytes": 4906
+  },
+  {
+   "path": "tlc/AegisSnapshot_shipped.log",
+   "sha256": "a953efd37903a3929eaede9ec0631eb2c88e5545caf6b4a7c44a0ff8330c4c1b",
+   "bytes": 1543
+  },
+  {
+   "path": "tlc/AegisSnapshot_singleslot_NC.log",
+   "sha256": "7017183c65d55be15adc8c5e6997fdabe01c16f069df3aa4c2b77e85489d6e08",
+   "bytes": 5911
+  },
+  {
+   "path": "tlc/AegisSnapshot_zombie_NC.log",
+   "sha256": "531cb1368a0d72db103c75fc54b48fc2b1eebe6a3f8cccc5bd6a128c4de5797e",
+   "bytes": 7148
+  },
+  {
+   "path": "tlc/AegisV2Failover_1fault.log",
+   "sha256": "8e220d7aa39ee9219bb905179e99ee3de70cd1d89c34776c9401539283f07f0d",
+   "bytes": 1688
+  },
+  {
+   "path": "tlc/AegisV2Failover_1fault_tight.log",
+   "sha256": "7b68e06156c1b10329e60ab210d432df1a8e2918a7074069ad315df46e61b3cb",
+   "bytes": 7524
+  },
+  {
+   "path": "tlc/AegisV2Failover_exclbind.log",
+   "sha256": "c2bbd41bcf430e47e9adc61af4721c604b07d0bd617d8296fc6e8be42229c221",
+   "bytes": 2087
+  },
+  {
+   "path": "tlc/AegisV2Failover_exclbind_1fault.log",
+   "sha256": "53d6c53723adc525747fdbae701be1bd7d38c3bf35770678fdb32afef4057d86",
+   "bytes": 1690
+  },
+  {
+   "path": "tlc/AegisV2Failover_exclbind_1fault_tight.log",
+   "sha256": "3ff7fdecc084818255fd42f9f52a2c167b95df4b6c80045acc3b929971b29f2b",
+   "bytes": 11343
+  },
+  {
+   "path": "tlc/AegisV2Failover_exclbind_tight.log",
+   "sha256": "3a635db5c438ca4226cba7b2227b90b68d4c29e0c15096f4558c37fdff028c0f",
+   "bytes": 14507
+  },
+  {
+   "path": "tlc/AegisV2Failover_hbliveness_NC.log",
+   "sha256": "303e5c8e3078c6c0f2c5c7a19d842338f5863676a153671f56faa455d210d7d0",
+   "bytes": 12591
+  },
+  {
+   "path": "tlc/AegisV2Failover_nofencing_NC.log",
+   "sha256": "8398c3527c62f0cad682b1b7bab7e386f14a4479161614befd00d611d40e2e19",
+   "bytes": 12000
+  },
+  {
+   "path": "tlc/AegisV2Failover_shipped.log",
+   "sha256": "5777a41e95b897ed5e811156aa96f3aa2c648d434e6fef4b055ae77d8e994b5d",
+   "bytes": 2087
+  },
+  {
+   "path": "tlc/AegisV2Failover_supervise.log",
+   "sha256": "a40de3146afd3b1099b6edc1bdc44a8cd35d8f004f6589cb698e7d420d7dd8f6",
+   "bytes": 25780
+  },
+  {
+   "path": "tlc/AegisV2Failover_tight.log",
+   "sha256": "385a66ea664d2658ac84110646f3a72de6ecdade39d9aa94156a57a4472d0e13",
+   "bytes": 21250
+  }
+ ],
+ "result": "PASS",
+ "verdict": "summary.json",
+ "notes": "TLC model checking of formal/*.tla; bounded instances, see summary.json configs[].config_text"
+}
