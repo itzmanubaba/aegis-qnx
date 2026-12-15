@@ -133,9 +133,10 @@ def run_storm_failover(take, ctx) -> list:
         if "N+1 FAILOVER" in e.get("msg", "") and e.get("t") is not None and \
                 r.server_sim_t is not None and e["t"] >= r.server_sim_t:
             fo_ev = e
+    take.wait_for("clean primary back in control", lambda c: c.get("role") == "PRIMARY", 45)
+    take.idle(0.3)   # the sampler thread logs edges asynchronously; look them up after it has caught up
     edge = next((e for e in take.sampler.edges if e["key"] == "role" and e["to"] == "SHADOW"
                  and e["take_t"] >= s.t_dispatch - 0.5), None) if take.sampler else None
-    take.wait_for("clean primary back in control", lambda c: c.get("role") == "PRIMARY", 45)
     take.wait_for("target reports PRIMARY", lambda c: c.get("t_active_role") == "PRIMARY", 10)
     wait_rogue_over(take, ROGUE_SLAY_S + 10)
     take.idle(1.0)

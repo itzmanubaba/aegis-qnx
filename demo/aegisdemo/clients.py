@@ -293,6 +293,12 @@ class V2Client:
 def detect(base: str, clock: Callable[[], float] = time.monotonic):
     """v2 if /api/config carries the contract's `labels`+`features`, else v1."""
     code, cfg = _http("GET", base.rstrip("/") + "/api/config", timeout=10)
+    if code in (401, 403):
+        # contract §5.12 needs the token only for POST/WS, but a stricter server may want it on GET too
+        c = V2Client(base, clock=clock)
+        cfg, code = c.config(), 200
+        if "features" in cfg and "labels" in cfg:
+            return c
     if code == 200 and isinstance(cfg, dict) and "features" in cfg and "labels" in cfg:
         return V2Client(base, clock=clock)
     if code == 200:

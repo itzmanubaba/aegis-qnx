@@ -333,10 +333,10 @@ def global_gates(ctx: dict, first: dict, last: dict, take: Take, final: bool) ->
                         None if ctx.get("page_errors") is None else not ctx["page_errors"], "pageerror events",
                         ctx.get("page_errors"), "none"))
         g.append(V.gate("G-ALL-sampler", "Telemetry sampler covered the take", None,
-                        take.sampler is not None and take.sampler.samples > 20 * take.t() * 0.5,
+                        take.sampler is not None and take.sampler.samples >= 10 * ctx["take_end_s"],
                         "samples / errors", {"samples": take.sampler.samples if take.sampler else 0,
                                              "errors": take.sampler.errors if take.sampler else None,
-                                             "take_s": round(take.t(), 1)}, ">= 10 Hz average"))
+                                             "take_s": ctx["take_end_s"]}, ">= 10 Hz average"))
     return g
 
 
@@ -451,6 +451,9 @@ def run_take(args, client, director, term, tmp, sb, SBM, stack, ctx, t_page=None
     director("disclaimer", labels.get("disclaimer"))
     ctx["chip_text"] = director.query("document.getElementById('chips').textContent")
     ctx["mock_label_shown"] = None if ctx["chip_text"] is None else "NOT QNX" in ctx["chip_text"]
+    # pre-roll: the screencast lags the DOM by a few frames; without this the first frame of the cut
+    # (take t = 0) can still lack the labels set just above
+    director.wait(1.0)
     take.t0 = time.monotonic()
     take.sampler = Sampler(client.__class__(client.base), take.t, tmp)
     take.sampler.start()
@@ -463,6 +466,7 @@ def run_take(args, client, director, term, tmp, sb, SBM, stack, ctx, t_page=None
     take.at(sb.total)
     last = take.counters()
     take.sampler.stop()
+    ctx["take_end_s"] = round(take.t(), 3)
     return {"take": take, "gates": gates, "last": last, "t0_mono": take.t0, "take_end_s": round(take.t(), 3)}
 
 
