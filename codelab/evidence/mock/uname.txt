@@ -1,1 +1,1 @@
-Linux kvm-host-vm 7.0.0-1018-gcp #20~24.04.1-Ubuntu SMP PREEMPT Fri Nov 13 17:31:51 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Linux ca 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
