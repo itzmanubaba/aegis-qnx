@@ -6,7 +6,7 @@ Safety-envelope parameters shared by the host and the QNX shield.
 * **v2** (contract §2.4, §3.9, §4): `load_robot_params()` reads and validates `robot_params.json`
   (schema `aegis.robot.v1`); the shield/receive/stop constants of §4 are defined once here (`V2_FLOATS`,
   `V2_COUNTS`, design values listed in `DESIGN_VALUES`); `params_block()` serialises everything into the canonical
-  little-endian block whose layout (`PARAMS_V2_LAYOUT`) the C header `aegis_params_v2.h` mirrors, and
+  little-endian block `aegis_params_block_t` (qnx-core's `aegis_params_v2.h`; Python mirror `PARAMS_V2_LAYOUT`), and
   `params_hash()` = first 16 hex of sha256(block), the value `/dev/aegis/status` reports.
 
 host_sim/tests/test_protocol_sync.py fails if the C and Python sides ever diverge.
@@ -197,8 +197,8 @@ def load_robot_params(robot: str | None = None, path: str | Path | None = None, 
 
 
 # ---------------------------------------------------------------- §3.9 / §4 constants (single source; C mirrors)
-# Floats are SI (s, m, N, rad). Every name here appears in the C header as AEGIS_PV2_<NAME> and as a field of
-# aegis_params_v2_t (lower case). Order is the canonical block order and must never be reshuffled (append only).
+# Floats are SI (s, m, N, rad). The C header names them AEGIS_P2_<NAME>[_<UNIT>] (ms/us/ints where it chose so);
+# the name/unit map is C_PARAM_DEFINES in tests/test_protocol_sync.py, which fails on any value drift.
 V2_FLOATS: dict[str, float] = {
     "DT": 0.002,                    # control period (500 Hz plant control)
     "LATENCY": 0.008,               # latency budget L (DV; campaign measures the envelope)
@@ -219,6 +219,11 @@ V2_FLOATS: dict[str, float] = {
     "HANG": 0.020, "BIND_FAIL_EXIT": 0.050, "DEADLINE_MISS": 0.0005, "LOCKSTEP_TOL": 1e-4,
     "W_HEAD": 1e4, "W_STAFF": 1e3, "W_BODY": 1e2,             # Tier-B QP slack weights
     "PAYLOAD_CMD_MAX": 2.0,
+    # qnx-core implementation constants (not in the contract text; mirrored from aegis_params_v2.h, DV)
+    "SS1_DONE_DQ": 0.05,            # SS1 -> SS2 when max|dq| below this ...
+    "SS1_MAX": 0.500,               # ... or after this long
+    "SENSOR_CLEAR": 0.100,          # good states needed before SENSOR_FAULT can clear
+    "ROW_HORIZON": 1.0,             # task rows only for pairs closer than this (m)
 }
 V2_COUNTS: dict[str, int] = {
     "DRAIN_MAX": 64, "SEQ_JUMP_MAX": 100000, "POLICY_STALE_MAX": 15, "RECOVERY_FRESH": 5,
@@ -228,7 +233,8 @@ V2_COUNTS: dict[str, int] = {
 # Marked *DV* in the contract: must be labelled "design value" wherever shown.
 DESIGN_VALUES = frozenset({"LATENCY", "T_EFF", "T_T", "D_MIN_HEAD", "D_MIN_BODY", "D_MIN_CONTACT_OK",
                            "D_MIN_PROBE_CONTACT_OK", "D_STOP", "D_SLOW", "T_STOP", "F_SOFT", "F_HARD", "K_F",
-                           "WATCHDOG", "BRAKE_VISCOUS", "BRAKE_COULOMB_FRAC", "HANG", "KP_HOLD", "KD_HOLD"})
+                           "WATCHDOG", "BRAKE_VISCOUS", "BRAKE_COULOMB_FRAC", "HANG", "KP_HOLD", "KD_HOLD",
+                           "SS1_DONE_DQ", "SS1_MAX", "SENSOR_CLEAR", "ROW_HORIZON"})
 # §4.6 SS2 hold gains (DV). Contract gives 7 values (gen3); planar2 uses the first n (documented choice).
 KP_HOLD = (60.0, 60.0, 60.0, 60.0, 20.0, 20.0, 20.0)
 KD_HOLD = (8.0, 8.0, 8.0, 8.0, 2.0, 2.0, 2.0)
@@ -282,21 +288,31 @@ def h_joint(rp: RobotParams, q: Sequence[float]) -> list[float]:
 
 
 # ---------------------------------------------------------------- canonical params block + params_hash
-PARAMS_V2_MAGIC = 0xAE615041
-PARAMS_V2_LAYOUT_VERSION = 1
-PER_JOINT_BLOCK = ("q_min", "q_max", "q_hard_min", "q_hard_max", "dq_max", "tau_max", "tau_cont", "a_brake",
-                   "e_tau", "kp_hold", "kd_hold")
-# (field, struct code, count) -- C: typedef struct __attribute__((packed)) {...} aegis_params_v2_t;
+# Canonical params block = the bytes of qnx-core's `aegis_params_block_t` (shared/aegis_params_v2.h; qnx-core owns
+# the layout, this is its mirror and test_protocol_sync parses the C struct and fails on any drift).
+# Packed little-endian, doubles IEEE-754, joint slots >= n are 0.0. Mirrored from the qnx-core header snapshot
+# sha256 1f039c6b0e09fac0... (2026-12-15); see docs/mega/requests/proto-py.md.
+PARAMS_V2_SCHEMA = 2
+LATENCY_RANGE = (0.001, 0.080)            # -L outside [1, 80] ms is refused (CBF1-05; AEGIS_P2_LATENCY_MS_MIN/MAX)
+WATCHDOG_RANGE = (0.005, 0.200)           # AEGIS_P2_WATCHDOG_MS_MIN/MAX
+LIE_FF = 1                                # CBF2-01: include dv_bound/dt in the box (AEGIS_P2_LIE_FF)
+PER_JOINT_BLOCK = ("q_min", "q_max", "dq_max", "tau_max", "a_brake", "e_tau", "kp", "kd")
+# block field -> V2_FLOATS key, for the 12 scalar tail fields
+BLOCK_TAIL = (("t_t_s", "T_T"), ("d_min_head_m", "D_MIN_HEAD"), ("d_min_body_m", "D_MIN_BODY"),
+              ("d_min_probe_ok_m", "D_MIN_PROBE_CONTACT_OK"), ("d_stop_m", "D_STOP"), ("d_slow_m", "D_SLOW"),
+              ("t_stop_s", "T_STOP"), ("f_soft_n", "F_SOFT"), ("f_hard_n", "F_HARD"), ("k_f", "K_F"),
+              ("t_s_s", "T_S"), ("recovery_ramp_s", "RECOVERY_RAMP"))
+# (field, struct code, count) -- C: typedef struct __attribute__((packed)) {...} aegis_params_block_t;
 PARAMS_V2_LAYOUT: list[tuple[str, str, int]] = (
-    [("magic", "I", 1), ("layout_version", "H", 1), ("robot_id", "B", 1), ("n_joints", "B", 1),
-     ("robot_digest", "B", 8)]
-    + [(k, "f", MAX_JOINTS) for k in PER_JOINT_BLOCK]
-    + [("delta", "f", 1), ("payload_max_kg", "f", 1)]
-    + [(k.lower(), "f", 1) for k in V2_FLOATS]
-    + [(k.lower(), "I", 1) for k in V2_COUNTS]
+    [("schema", "I", 1), ("robot_id", "B", 1), ("n", "B", 1), ("lie_ff", "B", 1), ("reserved", "B", 1),
+     ("dt_s", "d", 1), ("latency_s", "d", 1), ("t_eff_s", "d", 1), ("watchdog_s", "d", 1), ("delta", "d", 1),
+     ("payload_declared_kg", "d", 1)]
+    + [(k, "d", MAX_JOINTS) for k in PER_JOINT_BLOCK]
+    + [(f, "d", 1) for f, _k in BLOCK_TAIL]
 )
 PARAMS_V2_FMT = "<" + "".join(f"{c}{code}" if c > 1 else code for _n, code, c in PARAMS_V2_LAYOUT)
 PARAMS_V2_SIZE = struct.calcsize(PARAMS_V2_FMT)
+assert PARAMS_V2_SIZE == 664, PARAMS_V2_SIZE
 
 
 def _pad8(vals: Sequence[float]) -> list[float]:
@@ -304,44 +320,52 @@ def _pad8(vals: Sequence[float]) -> list[float]:
     return vals + [0.0] * (MAX_JOINTS - len(vals))
 
 
-def params_block(rp: RobotParams, *, latency: float | None = None) -> bytes:
-    """Canonical little-endian params block (C struct bytes of aegis_params_v2_t). A runtime latency override
-    (-L) changes LATENCY and T_EFF, so primary and shadow with different -L get different hashes."""
-    floats = dict(V2_FLOATS)
-    if latency is not None:
-        if not (math.isfinite(latency) and 0 <= latency <= 0.1):
-            raise ValueError("latency must be finite in [0, 0.1] s")
-        floats["LATENCY"] = latency
-        floats["T_EFF"] = t_eff(floats["DT"], latency)
-    pj = {k: getattr(rp, k) for k in PER_JOINT_BLOCK if k not in ("kp_hold", "kd_hold")}
-    pj["kp_hold"], pj["kd_hold"] = KP_HOLD[:rp.n], KD_HOLD[:rp.n]
-    digest = bytes.fromhex(rp.digest) if len(rp.digest) == 16 else bytes(8)
-    args: list = [PARAMS_V2_MAGIC, PARAMS_V2_LAYOUT_VERSION, rp.robot_id, rp.n, *digest]
+def _runtime(latency: float | None, watchdog: float | None) -> tuple[float, float]:
+    lat = V2_FLOATS["LATENCY"] if latency is None else latency
+    wd = V2_FLOATS["WATCHDOG"] if watchdog is None else watchdog
+    for name, v, (lo, hi) in (("latency", lat, LATENCY_RANGE), ("watchdog", wd, WATCHDOG_RANGE)):
+        if not (isinstance(v, (int, float)) and math.isfinite(v) and lo <= v <= hi):
+            raise ValueError(f"{name} must be finite in [{lo}, {hi}] s, got {v!r}")
+    return float(lat), float(wd)
+
+
+def params_block(rp: RobotParams, *, latency: float | None = None, watchdog: float | None = None,
+                 payload_kg: float | None = None) -> bytes:
+    """Canonical params block (bytes of aegis_params_block_t). Runtime -L / watchdog / declared payload are part
+    of the law, so a primary and a shadow that differ in any of them report different params_hash
+    (FAILOVER2-05, CBF2-04). `payload_kg` is the operator-declared payload (`PAYLOAD <kg>`), 0 when none."""
+    lat, wd = _runtime(latency, watchdog)
+    pay = 0.0 if payload_kg is None else float(payload_kg)
+    if not (math.isfinite(pay) and 0.0 <= pay <= rp.payload_max_kg):
+        raise ValueError(f"payload_kg must be in [0, {rp.payload_max_kg}] kg, got {payload_kg!r}")
+    args: list = [PARAMS_V2_SCHEMA, rp.robot_id, rp.n, LIE_FF, 0,
+                  V2_FLOATS["DT"], lat, t_eff(V2_FLOATS["DT"], lat), wd, rp.delta, pay]
+    per = {"q_min": rp.q_min, "q_max": rp.q_max, "dq_max": rp.dq_max, "tau_max": rp.tau_max,
+           "a_brake": rp.a_brake, "e_tau": rp.e_tau, "kp": KP_HOLD[:rp.n], "kd": KD_HOLD[:rp.n]}
     for k in PER_JOINT_BLOCK:
-        args += _pad8(pj[k])
-    args += [rp.delta, rp.payload_max_kg]
-    args += [floats[k] for k in V2_FLOATS]
-    args += [V2_COUNTS[k] for k in V2_COUNTS]
+        args += _pad8(per[k])
+    args += [V2_FLOATS[k] for _f, k in BLOCK_TAIL]
     return struct.pack(PARAMS_V2_FMT, *args)
 
 
-def params_hash(rp: RobotParams, *, latency: float | None = None) -> str:
+def params_hash(rp: RobotParams, *, latency: float | None = None, watchdog: float | None = None,
+                payload_kg: float | None = None) -> str:
     """First 16 hex of sha256(params_block) -- the `params_hash` in /dev/aegis/status and the manifest."""
-    return hashlib.sha256(params_block(rp, latency=latency)).hexdigest()[:16]
+    return hashlib.sha256(params_block(rp, latency=latency, watchdog=watchdog,
+                                       payload_kg=payload_kg)).hexdigest()[:16]
 
 
-def params_json(rp: RobotParams, *, latency: float | None = None) -> dict:
-    """The content of /dev/aegis/params as Python sees it (names lower case, + params_hash), JSON-safe."""
-    floats = dict(V2_FLOATS)
-    if latency is not None:
-        floats["LATENCY"], floats["T_EFF"] = latency, t_eff(floats["DT"], latency)
-    out = {"schema": "aegis.params.v2", "robot": rp.robot, "n": rp.n, "robot_digest": rp.digest}
-    for k in PER_JOINT_BLOCK:
-        out[k] = list(getattr(rp, k)) if k not in ("kp_hold", "kd_hold") else list(
-            (KP_HOLD if k == "kp_hold" else KD_HOLD)[:rp.n])
-    out.update(delta=rp.delta, payload_max_kg=rp.payload_max_kg)
-    out.update({k.lower(): v for k, v in floats.items()})
-    out.update({k.lower(): v for k, v in V2_COUNTS.items()})
+def params_json(rp: RobotParams, *, latency: float | None = None, watchdog: float | None = None,
+                payload_kg: float | None = None) -> dict:
+    """The hashed block as named JSON (what /dev/aegis/params should show) + params_hash + the robot digest and
+    the design-value list. JSON-safe (no NaN: every value is validated finite)."""
+    vals = struct.unpack(PARAMS_V2_FMT, params_block(rp, latency=latency, watchdog=watchdog, payload_kg=payload_kg))
+    out: dict = {"schema": "aegis.params.v2", "robot": rp.robot, "robot_digest": rp.digest}
+    i = 0
+    for name, _code, cnt in PARAMS_V2_LAYOUT:
+        chunk = list(vals[i:i + cnt])
+        i += cnt
+        out["block_schema" if name == "schema" else name] = chunk[:rp.n] if cnt == MAX_JOINTS else chunk[0]
     out["design_values"] = sorted(k.lower() for k in DESIGN_VALUES)
-    out["params_hash"] = params_hash(rp, latency=latency)
+    out["params_hash"] = params_hash(rp, latency=latency, watchdog=watchdog, payload_kg=payload_kg)
     return out

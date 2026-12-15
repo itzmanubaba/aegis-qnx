@@ -149,15 +149,17 @@ def test_box_bounds_and_h_joint(tmp_path):
 def test_params_block_layout(tmp_path):
     rp = P.load_robot_params(path=write(tmp_path, planar2_fixture()))
     blk = P.params_block(rp)
-    assert len(blk) == P.PARAMS_V2_SIZE == struct.calcsize(P.PARAMS_V2_FMT)
-    fields = struct.unpack(P.PARAMS_V2_FMT, blk)
-    assert fields[0] == P.PARAMS_V2_MAGIC and fields[1] == 1 and fields[2:4] == (1, 2)
-    assert bytes(fields[4:12]).hex() == rp.digest
-    qmin = fields[12:20]
+    assert len(blk) == P.PARAMS_V2_SIZE == struct.calcsize(P.PARAMS_V2_FMT) == 664
+    f = struct.unpack(P.PARAMS_V2_FMT, blk)
+    assert f[:5] == (2, 1, 2, 1, 0)                                 # schema, robot_id, n, lie_ff, reserved
+    assert f[5:11] == pytest.approx((0.002, 0.008, 0.012, 0.025, P.DELTA, 0.0))
+    qmin = f[11:19]
     assert qmin[:2] == pytest.approx(P.Q_MIN) and qmin[2:] == (0.0,) * 6
+    kp = f[11 + 6 * 8: 11 + 7 * 8]
+    assert kp == (60.0, 60.0) + (0.0,) * 6                          # joint slots >= n are 0.0
+    assert f[-12:] == tuple(P.V2_FLOATS[k] for _f, k in P.BLOCK_TAIL)
     names = [n for n, _c, _k in P.PARAMS_V2_LAYOUT]
     assert len(names) == len(set(names))
-    assert names[-len(P.V2_COUNTS):] == [k.lower() for k in P.V2_COUNTS]
 
 
 def test_params_hash_deterministic_and_sensitive(tmp_path):
@@ -180,6 +182,12 @@ def test_params_hash_deterministic_and_sensitive(tmp_path):
         P.params_hash(rp, latency=math.nan)
     with pytest.raises(ValueError):
         P.params_hash(rp, latency=-0.001)
+    with pytest.raises(ValueError):                                  # -L outside [1, 80] ms refused (CBF1-05)
+        P.params_hash(rp, latency=1000.0)
+    assert P.params_hash(rp, watchdog=0.030) != h                    # watchdog is part of the law
+    assert P.params_hash(rp, payload_kg=0.5) != h                    # declared payload too
+    with pytest.raises(ValueError):
+        P.params_hash(rp, payload_kg=1.5)                            # above payload_max_kg
 
 
 def test_params_json_is_json_safe(tmp_path):
@@ -187,7 +195,8 @@ def test_params_json_is_json_safe(tmp_path):
     doc = P.params_json(rp)
     text = json.dumps(doc, allow_nan=False)
     assert json.loads(text)["params_hash"] == P.params_hash(rp)
-    assert doc["kp_hold"] == [60.0, 60.0] and doc["t_eff"] == pytest.approx(0.012)
+    assert doc["kp"] == [60.0, 60.0] and doc["t_eff_s"] == pytest.approx(0.012) and doc["f_hard_n"] == 35.0
+    assert doc["q_max"] == pytest.approx(list(P.Q_MAX)) and doc["schema"] == "aegis.params.v2"
     assert "f_hard" in doc["design_values"]
 
 
