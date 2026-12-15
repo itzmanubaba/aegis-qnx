@@ -1,0 +1,2 @@
+# robot stream (optional): only for python -m world.robot.web_meshes (decimated GLBs). MIT.
+fast_simplification==0.2.0

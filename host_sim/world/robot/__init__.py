@@ -9,6 +9,7 @@ Copyright (c) 2018, Kinova inc.) converted to torque actuation, plus project-aut
 """
 from world.robot.spec import ROBOTS, RobotSpec, load_robot, set_payload  # noqa: F401
 from world.robot.kin import Kin  # noqa: F401
-from world.robot import codegen  # noqa: F401
+# `codegen` is a submodule: `from world.robot import codegen` imports it on demand (keeps
+# `python -m world.robot.codegen` free of the double-import warning).
 
 __all__ = ["ROBOTS", "RobotSpec", "load_robot", "set_payload", "Kin", "codegen"]

@@ -1,0 +1,96 @@
+{
+ "robot": "gen3",
+ "frame": "MuJoCo body frame, Z-up, metres",
+ "quat_order": "[w,x,y,z] (MuJoCo)",
+ "source": {
+  "repo": "google-deepmind/mujoco_menagerie",
+  "commit": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+  "license": "BSD-3-Clause",
+  "copyright": "Copyright (c) 2018, Kinova inc.",
+  "path": "third_party/menagerie/kinova_gen3"
+ },
+ "digest": "1d3f73c7151b9ba5",
+ "bodies": {
+  "base_link": {
+   "file": "base_link.glb",
+   "faces_src": 3676,
+   "faces": 3676,
+   "max_dev_m": 0.0,
+   "p99_dev_m": 0.0,
+   "bytes": 75004,
+   "sha256": "254d4f375465aa955b09058670a33fadc38000f58e4f4001426950105bdd1173"
+  },
+  "shoulder_link": {
+   "file": "shoulder_link.glb",
+   "faces_src": 9538,
+   "faces": 4000,
+   "max_dev_m": 0.0024205404552259573,
+   "p99_dev_m": 0.0016626042473758954,
+   "bytes": 81092,
+   "sha256": "cac9b6a36d427394789adb02843264286c342b649c9426272727c290ecbe0bc1"
+  },
+  "half_arm_1_link": {
+   "file": "half_arm_1_link.glb",
+   "faces_src": 10282,
+   "faces": 4000,
+   "max_dev_m": 0.0025954001744439878,
+   "p99_dev_m": 0.001799137190292812,
+   "bytes": 81092,
+   "sha256": "d1763cbeab6c7f2a090666d7ae40321606ef7c8773fe6cce67e435b1b6eab99a"
+  },
+  "half_arm_2_link": {
+   "file": "half_arm_2_link.glb",
+   "faces_src": 9782,
+   "faces": 4000,
+   "max_dev_m": 0.0026067883428937295,
+   "p99_dev_m": 0.0018777543019822048,
+   "bytes": 81096,
+   "sha256": "07a91c6e180e44e3d95624c473d421b333aa7d66d8c8efe9cd66710ff36d3040"
+  },
+  "forearm_link": {
+   "file": "forearm_link.glb",
+   "faces_src": 9124,
+   "faces": 3998,
+   "max_dev_m": 0.002611661447132244,
+   "p99_dev_m": 0.0016668562623950362,
+   "bytes": 81044,
+   "sha256": "57a25fa40fbc47cb992c4060a90b74b00827c8bb76c80e6f98cbbff3ada10b64"
+  },
+  "spherical_wrist_1_link": {
+   "file": "spherical_wrist_1_link.glb",
+   "faces_src": 10928,
+   "faces": 4000,
+   "max_dev_m": 0.0019386200077277163,
+   "p99_dev_m": 0.001450530841106108,
+   "bytes": 81112,
+   "sha256": "5c4dacb7e8d9e9cd048100b6bf3602baa2387b2202703a66844e2375c01085b9"
+  },
+  "spherical_wrist_2_link": {
+   "file": "spherical_wrist_2_link.glb",
+   "faces_src": 10338,
+   "faces": 4000,
+   "max_dev_m": 0.001857559988340223,
+   "p99_dev_m": 0.0014649835326858182,
+   "bytes": 81112,
+   "sha256": "2f251e3f676e23326cf68d10a36e49488c9553f2e98734195e9fac01fd23e96f"
+  },
+  "bracelet_link": {
+   "file": "bracelet_link.glb",
+   "faces_src": 23280,
+   "faces": 4000,
+   "max_dev_m": 0.004803252104718117,
+   "p99_dev_m": 0.0022881249881794422,
+   "bytes": 80788,
+   "sha256": "6be1b0fbabd2da386511b3f8840f9d2c95027c4cb453905e7a9e3ebc206af3de"
+  },
+  "probe": {
+   "file": "probe.glb",
+   "faces_src": 264,
+   "faces": 264,
+   "max_dev_m": 0.0,
+   "p99_dev_m": 0.0,
+   "bytes": 6292,
+   "sha256": "51ed0997840a5b89bb426035d368dcae28d4003c9fe02e3eb9f03e3e42f86d5a"
+  }
+ }
+}

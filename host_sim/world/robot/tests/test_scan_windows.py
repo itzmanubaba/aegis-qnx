@@ -102,4 +102,10 @@ def test_window_reachable_with_collision_free_path(win):
     assert found is not None, f"no collision-free IK solution for {win}"
     q_tip, err = found
     assert err < 1e-3
+    # cross-check in MuJoCo (independent of Kin's world/base transform): tip on the window, normal inward
+    d.qpos[:] = q_tip
+    mujoco.mj_forward(m, d)
+    sid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, "r_probe_tip")
+    assert np.linalg.norm(d.site_xpos[sid] - WINDOWS[win]) < 1e-3
+    assert d.site_xmat[sid].reshape(3, 3)[:, 2] @ np.array([0, 0, -1.0]) > np.cos(MAX_TILT) - 1e-6
     assert np.all(q_tip >= lo) and np.all(q_tip <= hi)
