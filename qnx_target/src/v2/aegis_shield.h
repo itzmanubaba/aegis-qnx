@@ -439,6 +439,103 @@ static inline void aegis_hold_tau(const aegis_shield_cfg_t *c, const aegis_tick_
     for (int j = 0; j < t->n; ++j) tau[j] = t->g[j] - c->kd[j] * dq[j] - c->kp[j] * (q[j] - q_hold[j]);
 }
 
+
+/*
+ * Saturation-aware torque (deviation D4, measured need: closed_loop_mujoco 1 kg / 4 ms / random rogue).
+ * tau = M*ddq + b (+/- e_tau on active bounds) is exact only if no joint saturates: clipping one joint's torque
+ * changes EVERY joint's realised acceleration through the off-diagonal inertia, which pushed a non-clamped wrist
+ * joint at 250 rad/s^2 into its limit. Here saturated joints keep their limit torque and the remaining joints'
+ * torques are re-solved so their accelerations stay exactly at the boxed values:
+ *   ddq_S = M_SS^-1 (tau_S - b_S - M_SF ddq_F),  tau_F = M_FF ddq_F + M_FS ddq_S + b_F (+/- e_tau)
+ * repeated while new joints saturate (at most n rounds). Returns 1 if a saturated joint's realised acceleration
+ * leaves its box on the side of an active bound or of its braking-curve bound (INFEASIBLE).
+ */
+static inline int aegis_sat_torque(const aegis_robot_t *rb, const aegis_tick_t *t, const double *ddq, const int *hi,
+                                   const int *lo, double *tau, int *satj) {
+    const int n = t->n;
+    double s0[AEGIS_MAX_N], dd[AEGIS_MAX_N];
+    for (int j = 0; j < n; ++j) {
+        double s = t->b[j];
+        for (int k = 0; k < n; ++k) s += t->M[j][k] * ddq[k];
+        if (hi[j]) s -= rb->e_tau[j];
+        if (lo[j]) s += rb->e_tau[j];
+        s0[j] = s;
+        satj[j] = 0;
+        dd[j] = ddq[j];
+    }
+    for (int round = 0; round <= n; ++round) {
+        int ns = 0, idx[AEGIS_MAX_N];
+        for (int j = 0; j < n; ++j)
+            if (satj[j]) idx[ns++] = j;
+        for (int j = 0; j < n; ++j) dd[j] = ddq[j];
+        if (ns > 0) {
+            /* solve M_SS x = tau_S - b_S - M_SF ddq_F by Gaussian elimination with partial pivoting */
+            double A[AEGIS_MAX_N][AEGIS_MAX_N + 1];
+            for (int a = 0; a < ns; ++a) {
+                const int ja = idx[a];
+                double r = tau[ja] - t->b[ja];
+                for (int k = 0; k < n; ++k)
+                    if (!satj[k]) r -= t->M[ja][k] * ddq[k];
+                for (int c = 0; c < ns; ++c) A[a][c] = t->M[ja][idx[c]];
+                A[a][ns] = r;
+            }
+            int ok = 1;
+            for (int c = 0; c < ns && ok; ++c) {
+                int pv = c;
+                for (int r = c + 1; r < ns; ++r)
+                    if (fabs(A[r][c]) > fabs(A[pv][c])) pv = r;
+                if (!(fabs(A[pv][c]) > 1e-12)) {
+                    ok = 0;
+                    break;
+                }
+                if (pv != c)
+                    for (int k = 0; k <= ns; ++k) {
+                        const double tmp = A[c][k];
+                        A[c][k] = A[pv][k];
+                        A[pv][k] = tmp;
+                    }
+                for (int r = c + 1; r < ns; ++r) {
+                    const double f = A[r][c] / A[c][c];
+                    for (int k = c; k <= ns; ++k) A[r][k] -= f * A[c][k];
+                }
+            }
+            if (ok) {
+                double x[AEGIS_MAX_N];
+                for (int c = ns - 1; c >= 0; --c) {
+                    double r = A[c][ns];
+                    for (int k = c + 1; k < ns; ++k) r -= A[c][k] * x[k];
+                    x[c] = r / A[c][c];
+                }
+                for (int a = 0; a < ns; ++a) dd[idx[a]] = x[a];
+            }
+        }
+        int newsat = 0;
+        for (int j = 0; j < n; ++j) {
+            if (satj[j]) continue;
+            double s = t->b[j];
+            for (int k = 0; k < n; ++k) s += t->M[j][k] * dd[k];
+            if (hi[j]) s -= rb->e_tau[j];
+            if (lo[j]) s += rb->e_tau[j];
+            if (round == 0) s = s0[j];
+            if (s > rb->tau_max[j] || s < -rb->tau_max[j]) {
+                satj[j] = 1;
+                tau[j] = s > 0 ? rb->tau_max[j] : -rb->tau_max[j];
+                newsat = 1;
+            } else {
+                tau[j] = s;
+            }
+        }
+        if (!newsat) break;
+    }
+    int infeasible = 0;
+    for (int j = 0; j < n; ++j) {
+        if (!satj[j]) continue;
+        if (dd[j] > t->a_hi[j] + 1e-6 && (hi[j] || !t->vel_bound_hi[j])) infeasible = 1;
+        if (dd[j] < t->a_lo[j] - 1e-6 && (lo[j] || !t->vel_bound_lo[j])) infeasible = 1;
+    }
+    return infeasible;
+}
+
 /* torque -> box (accel space) -> torque with the safe-side margin and saturation. returns infeasible */
 static inline int aegis_box_torque(const aegis_robot_t *rb, const aegis_tick_t *t, const double *tau_in,
                                    double *tau_out, uint8_t *clamp, uint32_t *reasons, int report) {
@@ -446,20 +543,17 @@ static inline int aegis_box_torque(const aegis_robot_t *rb, const aegis_tick_t *
     double rhs[AEGIS_MAX_N], ddq[AEGIS_MAX_N];
     for (int j = 0; j < n; ++j) rhs[j] = tau_in[j] - t->b[j];
     aegis_chol_solve(&t->ch, rhs, ddq);
-    int hi[AEGIS_MAX_N], lo[AEGIS_MAX_N], infeasible = 0;
+    int hi[AEGIS_MAX_N] = { 0 }, lo[AEGIS_MAX_N] = { 0 }, infeasible = 0;
     for (int j = 0; j < n; ++j) {
         hi[j] = ddq[j] > t->a_hi[j] + 1e-9;
         lo[j] = ddq[j] < t->a_lo[j] - 1e-9;
         ddq[j] = aegis_clampd(ddq[j], t->a_lo[j], t->a_hi[j]);
     }
+    int satj[AEGIS_MAX_N];
+    double tq[AEGIS_MAX_N];
+    infeasible = aegis_sat_torque(rb, t, ddq, hi, lo, tq, satj);
     for (int j = 0; j < n; ++j) {
-        double s = t->b[j];
-        for (int k = 0; k < n; ++k) s += t->M[j][k] * ddq[k];
-        if (hi[j]) s -= rb->e_tau[j];
-        if (lo[j]) s += rb->e_tau[j];
-        double sat = aegis_clampd(s, -rb->tau_max[j], rb->tau_max[j]);
-        if ((hi[j] && sat > s) || (lo[j] && sat < s)) infeasible = 1;
-        if (report && sat != s) {
+        if (report && satj[j]) {
             clamp[j] |= AEGIS_V2_CLAMP_TORQUE_SAT;
             *reasons |= AEGIS_RB(TORQUE_SAT);
         }
@@ -471,7 +565,7 @@ static inline int aegis_box_torque(const aegis_robot_t *rb, const aegis_tick_t *
             clamp[j] |= AEGIS_V2_CLAMP_LOWER;
             *reasons |= t->vel_bound_lo[j] ? AEGIS_RB(CLAMP_JOINT_VEL) : AEGIS_RB(CLAMP_JOINT_POS);
         }
-        tau_out[j] = sat;
+        tau_out[j] = tq[j];
     }
     return infeasible;
 }
@@ -485,7 +579,7 @@ static inline int aegis_filter_core(const aegis_robot_t *rb, const aegis_tick_t 
     double rhs[AEGIS_MAX_N], ddq_ai[AEGIS_MAX_N], ddq[AEGIS_MAX_N];
     for (int j = 0; j < n; ++j) rhs[j] = in->tau_ai[j] - t->b[j];
     aegis_chol_solve(&t->ch, rhs, ddq_ai);
-    int hi[AEGIS_MAX_N], lo[AEGIS_MAX_N];
+    int hi[AEGIS_MAX_N] = { 0 }, lo[AEGIS_MAX_N] = { 0 };
     for (int j = 0; j < n; ++j) {
         hi[j] = ddq_ai[j] > t->a_hi[j] + 1e-9;
         lo[j] = ddq_ai[j] < t->a_lo[j] - 1e-9;
@@ -505,15 +599,11 @@ static inline int aegis_filter_core(const aegis_robot_t *rb, const aegis_tick_t 
     if (ti->head_active) o->reasons |= AEGIS_RB(HEAD_NOGO);
     if (ti->body_active) o->reasons |= AEGIS_RB(PATIENT_BODY);
     if (ti->force_soft) o->reasons |= AEGIS_RB(FORCE_SOFT);
-    int infeasible = 0;
+    int satj[AEGIS_MAX_N];
+    double tq[AEGIS_MAX_N];
+    const int infeasible = aegis_sat_torque(rb, t, ddq, hi, lo, tq, satj);
     for (int j = 0; j < n; ++j) {
-        double s = t->b[j];
-        for (int k = 0; k < n; ++k) s += t->M[j][k] * ddq[k];
-        if (hi[j]) s -= rb->e_tau[j];
-        if (lo[j]) s += rb->e_tau[j];
-        const double sat = aegis_clampd(s, -rb->tau_max[j], rb->tau_max[j]);
-        if ((hi[j] && sat > s) || (lo[j] && sat < s)) infeasible = 1;
-        if (sat != s) {
+        if (satj[j]) {
             o->clamp[j] |= AEGIS_V2_CLAMP_TORQUE_SAT;
             o->reasons |= AEGIS_RB(TORQUE_SAT);
         }
@@ -525,7 +615,7 @@ static inline int aegis_filter_core(const aegis_robot_t *rb, const aegis_tick_t 
             o->clamp[j] |= AEGIS_V2_CLAMP_LOWER;
             o->reasons |= t->vel_bound_lo[j] ? AEGIS_RB(CLAMP_JOINT_VEL) : AEGIS_RB(CLAMP_JOINT_POS);
         }
-        tau[j] = sat;
+        tau[j] = tq[j];
     }
     /* infeasible: the saturated torque on a joint whose bound saturation undid is already the hardest
      * deceleration toward the safe side; other joints keep their exact box torque (overriding them to full

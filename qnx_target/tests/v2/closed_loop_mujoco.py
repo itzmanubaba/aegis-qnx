@@ -163,10 +163,17 @@ def run(lib, payload, lat_ms, lie_ff, pattern, seconds, seed, nominal=False):
     return r
 
 
+def _job(j):
+    p, l, lf, pat, secs, seed = j
+    return run(load(), p, l, lf, pat, secs, seed=seed)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out")
+    ap.add_argument("--seeds", type=int, default=1, help="extra random seeds per (payload, latency) for lie_ff on")
+    ap.add_argument("--workers", type=int, default=1)
     a = ap.parse_args()
     lib = load()
     t0 = time.time()
@@ -179,8 +186,18 @@ def main():
                 for pat in ("flip", "random")]
         secs = 9.0
     fails = 0
-    for i, (p, l, lf, pat) in enumerate(grid):
-        r = run(lib, p, l, lf, pat, secs, seed=100 + i)
+    jobs = [(p, l, lf, pat, secs, 100 + i) for i, (p, l, lf, pat) in enumerate(grid)]
+    if a.seeds > 1:
+        jobs += [(p, l, 1, pat, secs, 1000 + sd * 97 + l) for sd in range(1, a.seeds) for p in (0.0, 0.5, 1.0)
+                 for l in (2, 4, 6, 8) for pat in ("flip", "random")]
+    if a.workers > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(a.workers) as ex:
+            results = list(ex.map(_job, jobs))
+    else:
+        results = [_job(j) for j in jobs]
+    for (p, l, lf, pat, _s, seed), r in zip(jobs, results):
+        r["seed"] = seed
         rows.append(r)
         ok = r["violation_steps"] == 0
         if lf and not ok:
@@ -190,7 +207,7 @@ def main():
     print("nominal", json.dumps(nom), flush=True)
     res = dict(schema="aegis.qnxcore.closed_loop.v1", simulated=True, plant="MuJoCo %s, gen3_private.xml" % mujoco.__version__,
                shield="libaegis_core.so (C, same headers as the QNX controllers)", shield_latency_param_ms=8,
-               rogue=rows, nominal=nom, wall_s=round(time.time() - t0, 1),
+               rogue=rows, nominal=nom, min_margin_lie_ff_rad=min(r["min_margin_to_limit_rad"] for r in rows if r["lie_ff"]), wall_s=round(time.time() - t0, 1),
                fails_with_lie_ff=fails)
     if a.out:
         with open(a.out, "w") as fo:
