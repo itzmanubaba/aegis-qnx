@@ -115,10 +115,17 @@ def two_bone_ik(root, target, l1: float, l2: float, pole):
     d = float(np.linalg.norm(v))
     u = unit(v, (0.0, 0.0, -1.0))
     reached = True
-    dmax = (l1 + l2) * 0.9995
+    L = l1 + l2
+    # soft IK: near full extension the knee/elbow position is infinitely sensitive to the distance
+    # (the classic IK "snap"); past d_soft the reach approaches L asymptotically instead (end falls
+    # a few mm short of the target, the joint never pops).
+    d_soft = 0.96 * L
+    if d > d_soft:
+        span = 0.9995 * L - d_soft
+        d_new = d_soft + span * (1.0 - math.exp(-(d - d_soft) / span))
+        reached = (d - d_new) < 2e-3
+        d = d_new
     dmin = abs(l1 - l2) * 1.0005 + 1e-6
-    if d > dmax:
-        d, reached = dmax, False
     if d < dmin:
         d, reached = dmin, False
     cos_a = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)

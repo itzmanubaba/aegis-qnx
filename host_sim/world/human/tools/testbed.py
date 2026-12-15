@@ -32,6 +32,7 @@ def have_gen3() -> bool:
 def build_testbed(with_robot: bool = True, cast=("patient", "nurse"), light: bool = True):
     s = mujoco.MjSpec()
     s.option.timestep = 0.001
+    s.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST  # matches the Menagerie Gen3 model
     s.visual.global_.offwidth = 1920
     s.visual.global_.offheight = 1080
     s.visual.quality.shadowsize = 4096

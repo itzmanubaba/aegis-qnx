@@ -55,6 +55,7 @@ ARM_LIFT_S = 1.2
 
 WALK_SPEED = 1.1  # m/s
 FAST_WALK_SPEED = 1.1
+OUT_BLEND_S = 0.4  # blend from the standing pose into the walk-out gait (s)
 STRIDE = 1.12  # m per gait cycle (two steps) at full speed (DV, ~0.66 H)
 
 
@@ -160,11 +161,16 @@ def plan_footsteps(length: float, stride: float = STRIDE) -> list[Footstep]:
         s = target
     steps: list[Footstep] = []
     for side, pl in plants.items():
+        prev_land = 0.0
         for a, b in zip(pl[:-1], pl[1:]):
             s_land = max(b - h, a + 0.05)
             s_lift = max(min(s_land - swing, s_land - 0.15), 0.0)
             if b >= length - 1e-6:  # closing step: land just as the pelvis arrives
                 s_land = max(min(length - 0.02, s_land + h * 0.5), s_lift + 0.15)
+            # a foot cannot lift before its previous step has landed (short closing steps)
+            s_lift = max(s_lift, prev_land + 0.02)
+            s_land = max(s_land, s_lift + 0.10)
+            prev_land = s_land
             steps.append(Footstep(side, a, b, s_lift, s_land))
     return steps
 
@@ -178,6 +184,30 @@ def _leg_ik(poses, person, side, ankle_target, forward, pelvis_R):
     R_th = frame_from_z_x(hip - knee, forward)
     R_sh = frame_from_z_x(knee - ankle, forward)
     return R_th, R_sh, ok
+
+
+def _slerp_dir(a, b, w: float) -> np.ndarray:
+    """Great-circle interpolation of two directions (a lerp can pass through ~0 and flip the elbow)."""
+    a, b = unit(a), unit(b)
+    c = max(-1.0, min(1.0, float(a @ b)))
+    th = math.acos(c)
+    if th < 1e-6:
+        return a
+    return (math.sin((1 - w) * th) * a + math.sin(w * th) * b) / math.sin(th)
+
+
+def _pose_blend(A: dict, B: dict, w: float) -> dict:
+    if w >= 1.0:
+        return B
+    return {k: (lerp(A[k][0], B[k][0], w), slerp_mat(A[k][1], B[k][1], w)) for k in B if k != "_state"}
+
+
+def _ik_blend(poses, ik: dict, w: float) -> dict:
+    """Blend IK segment rotations in from the FK pose (w = 0 is exactly the FK pose: no pop when an IK
+    target switches on or off)."""
+    if w >= 1.0:
+        return ik
+    return {k: slerp_mat(poses[k][1], R, w) for k, R in ik.items()}
 
 
 def _arm_ik(poses, person, side, hand_target, pole, palm_hint=None):
@@ -229,8 +259,9 @@ def patient_pose(t: float, seed_params: dict, coughs: list[float], arm_lifts: li
                 target = lerp(lift_mid, ruq_w + n_w * 0.045, smoothstep((a - 0.5) / 0.5))
             pole = np.array([0.0, -1.0, 0.25])
             R_ua, R_fa, _ = _arm_ik(poses, PATIENT, "r", target, pole)
-            poses = fk(PATIENT, PATIENT_ROOT, PATIENT_R, jR, world_R={"r_upper_arm": R_ua, "r_forearm": R_fa,
-                                                                      "r_hand": R_fa @ rz(-0.6)})
+            wR = _ik_blend(poses, {"r_upper_arm": R_ua, "r_forearm": R_fa, "r_hand": R_fa @ rz(-0.6)},
+                           smoothstep(min(1.0, a * 4.0)))
+            poses = fk(PATIENT, PATIENT_ROOT, PATIENT_R, jR, world_R=wR)
             break
     # breathing and coughs: translate trunk segments along world +Z (anterior for the supine patient)
     ph = 2 * math.pi * BREATH_HZ * t + seed_params["breath_phase"]
@@ -359,11 +390,34 @@ class NurseScript:
         if tau < tm.walk_in:
             return walk_pose(self.path_in, self.prof_in, self.steps_in, tau, self.sp)
         if tau < tm.t_out_start:
-            return self._reach_phase(tau - tm.walk_in)
+            u = tau - tm.walk_in
+            p = self._reach_phase(u)
+            if u < tm.settle:  # settle: from the last walking frame into the standing/turning pose
+                p = _pose_blend(self._walk_in_end(), p, smoothstep(u / tm.settle))
+            return p
         u = tau - tm.t_out_start
         if u < tm.walk_out:
-            return walk_pose(self.path_out, self.prof_out, self.steps_out, u, self.sp)
+            p = walk_pose(self.path_out, self.prof_out, self.steps_out, u, self.sp)
+            if u < OUT_BLEND_S:
+                p = _pose_blend(self._reach_end(), p, smoothstep(u / OUT_BLEND_S))
+            return p
         p = walk_pose(self.path_out, self.prof_out, self.steps_out, tm.walk_out, self.sp)
+        return p
+
+    def _walk_in_end(self) -> dict:
+        p = self.__dict__.get("_wie")
+        if p is None:
+            p = walk_pose(self.path_in, self.prof_in, self.steps_in, self.tm.walk_in, self.sp)
+            p.pop("_state", None)
+            self._wie = p
+        return p
+
+    def _reach_end(self) -> dict:
+        p = self.__dict__.get("_re")
+        if p is None:
+            p = self._reach_phase(self.tm.t_out_start - self.tm.walk_in)
+            p.pop("_state", None)
+            self._re = p
         return p
 
     def _reach_phase(self, u: float) -> dict:
@@ -406,7 +460,7 @@ class NurseScript:
         fiddle = np.zeros(3)
         if holding:
             w = u2 - tm.lean
-            fiddle = 0.012 * np.array([math.sin(2 * math.pi * 1.1 * w), math.sin(2 * math.pi * 0.7 * w + 1.0),
+            fiddle = 0.012 * math.sin(math.pi * w / tm.hold) * np.array([math.sin(2 * math.pi * 1.1 * w), math.sin(2 * math.pi * 0.7 * w + 1.0),
                                        0.5 * math.sin(2 * math.pi * 1.6 * w)])
         return reach_pose(st, yaw, self.reach_yaw, lean_a, hand_a, self.hand_peak + fiddle, self.hand_over,
                           self.name, self.sp)
@@ -436,13 +490,20 @@ def _standing_joint_R(sway: float = 0.0) -> dict:
     }
 
 
+_IDLE_CACHE: dict = {}
+
+
 def idle_outside_pose(tau: float, sp: dict) -> dict:
-    yaw = math.pi / 2  # facing into the room (+Y)
-    R = _yaw_R(yaw)
-    root = np.array([NURSE_OUTSIDE[0], NURSE_OUTSIDE[1], NURSE.dims["hip_h"] - 0.012])
-    jR = _standing_joint_R()
-    poses = fk(NURSE, root, R, jR)
-    return _plant_feet_standing(poses, root, yaw)
+    """Standing just outside the door, facing into the room: exactly the first frame of the entry walk,
+    so a script starting from idle has no pose jump."""
+    key = (sp["stride_scale"], sp["swing_scale"])
+    p = _IDLE_CACHE.get(key)
+    if p is None:
+        steps = plan_footsteps(_ENTRY.length, STRIDE * sp["stride_scale"])
+        p = walk_pose(_ENTRY, SpeedProfile(_ENTRY.length, WALK_SPEED), steps, 0.0, sp)
+        p.pop("_state", None)
+        _IDLE_CACHE[key] = p
+    return dict(p)
 
 
 def _plant_feet_standing(poses, root, yaw, feet_xy=None, foot_yaws=None):
@@ -539,7 +600,7 @@ def _foot_state(path: Path2D, steps: list[Footstep], side: str, s: float, d: dic
             clr = min(0.075, 0.12 * stride_len + 0.01)
             lift = clr * math.sin(math.pi * u)
             # toe-off plantarflexion -> heel-strike dorsiflexion
-            pitch = 0.35 * (1 - u) ** 2 * (u < 0.5) - 0.25 * smoothstep((u - 0.5) / 0.5) * (u >= 0.5)
+            pitch = 0.35 * max(0.0, 1.0 - 2.0 * u) ** 2 - 0.25 * math.sin(math.pi * max(0.0, u - 0.5) * 2.0) * (u >= 0.5)
             return xy, lift, pitch, _ang_lerp(y0, y1, a)
         cur = st.s_to
     p, y = plant(cur)
@@ -550,11 +611,11 @@ def _foot_state(path: Path2D, steps: list[Footstep], side: str, s: float, d: dic
 # by tools/measure_proximity.py): pelvis xy, and the feet relative to it (forward, left) in metres.
 REACH_STANCE = {
     "iv_reach": dict(root=(-0.62, -0.63), feet={"l": (-0.17, 0.09), "r": (-0.34, -0.11)}, drop=0.07,
-                     flex=(0.32, 0.34, 0.34), twist=0.10, head=-0.55, arm_delay=0.45,
-                     elbow_pole=(0.0, -0.2, 1.0), bow=(-0.05, -0.14)),
+                     flex=(0.32, 0.34, 0.34), twist=0.10, head=-0.55, arm_delay=0.30,
+                     swivel=2.8, bow=(-0.05, -0.14), front=(0.22, 0.06, 0.06)),
     "handover": dict(root=(0.36, -1.20), feet={"l": (0.04, 0.10), "r": (-0.12, -0.10)}, drop=0.03,
                      flex=(0.15, 0.15, 0.12), twist=0.0, head=-0.30, arm_delay=0.2,
-                     elbow_pole=(0.0, -0.8, -0.6)),
+                     swivel=0.3, front=(0.22, 0.0, -0.32)),
 }
 REACH_STANCE["fast_lean"] = REACH_STANCE["iv_reach"]
 
@@ -624,22 +685,43 @@ def reach_pose(st: dict, yaw: float, reach_yaw: float, lean_a: float, hand_a: fl
     if hand_a > 0.0:
         rest = poses["r_hand"][0]
         sh = poses["r_upper_arm"][0]
-        front = sh + 0.22 * fwd + np.array([0.0, 0.0, 0.06]) + 0.06 * left
+        fo = cfg["front"]
+        front = sh + fo[0] * fwd + fo[1] * left + np.array([0.0, 0.0, fo[2]])
         pts = [rest, front] + ([np.asarray(hand_over)] if hand_over is not None else []) + [np.asarray(hand_peak)]
-        target = _polyline_bezier(pts, hand_a)
-        # elbow up and out over the obstacle (iv_reach), down for the low handover
-        pole_hang = -fwd + np.array([0.0, 0.0, -0.2])  # natural hanging elbow points backwards
-        pole_reach = cfg["elbow_pole"][0] * fwd + cfg["elbow_pole"][1] * left + np.array([0.0, 0.0, cfg["elbow_pole"][2]])
-        pole = lerp(pole_hang, pole_reach, smoothstep(min(1.0, hand_a * 2.5)))
+        target = _polyline_arclen(pts, hand_a)
+        # elbow swivel: the pole is built from the arm axis itself, e0 = u x right (elbow back for a
+        # hanging arm, down for a forward reach), then rotated about the arm axis by a swivel angle that
+        # eases from 0 to cfg["swivel"] (iv_reach: elbow swings out and up over the robot's forearm).
+        # The pole is always perpendicular to the arm, so the analytic IK cannot flip; it is singular
+        # only if the right arm points straight sideways, which these scripts never do.
+        u_arm = unit(target - sh)
+        e0 = unit(np.cross(u_arm, -left))
+        psi = cfg["swivel"] * smoothstep(min(1.0, hand_a * 1.4))
+        pole = e0 * math.cos(psi) + np.cross(u_arm, e0) * math.sin(psi)
         R_ua, R_fa, ok = _arm_ik(poses, NURSE, "r", target, pole, palm_hint=-left)
-        world_R.update({"r_upper_arm": R_ua, "r_forearm": R_fa, "r_hand": R_fa @ rz(-1.2)})
+        world_R.update(_ik_blend(poses, {"r_upper_arm": R_ua, "r_forearm": R_fa, "r_hand": R_fa @ rz(-1.2)},
+                                 smoothstep(min(1.0, hand_a * 4.0))))
     if script in ("iv_reach", "fast_lean") and flex_a > 0.0:
         brace = np.array([cfg["root"][0] - 0.10, -0.47, 0.745])
         hang = poses["l_hand"][0]
         tgt_l = lerp(hang, brace, smoothstep(min(1.0, flex_a * 1.3)))
         R_ua, R_fa, _ = _arm_ik(poses, NURSE, "l", tgt_l, left * 0.8 + np.array([0, 0, -0.5]))
-        world_R.update({"l_upper_arm": R_ua, "l_forearm": R_fa, "l_hand": R_fa @ ry(-0.9)})
+        world_R.update(_ik_blend(poses, {"l_upper_arm": R_ua, "l_forearm": R_fa, "l_hand": R_fa @ ry(-0.9)},
+                                 smoothstep(min(1.0, flex_a * 4.0))))
     return fk(NURSE, root, pel_R, jR, world_R=world_R)
+
+
+def _polyline_arclen(pts, a: float, n: int = 48) -> np.ndarray:
+    """Point at fraction a of the *arc length* of the Catmull-Rom curve through pts (constant speed in a)."""
+    a = min(max(a, 0.0), 1.0)
+    us = np.linspace(0.0, 1.0, n + 1)
+    P = np.array([_polyline_bezier(pts, u) for u in us])
+    seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
+    cum = np.concatenate([[0.0], np.cumsum(seg)])
+    if cum[-1] < 1e-9:
+        return P[0]
+    u = float(np.interp(a * cum[-1], cum, us))
+    return _polyline_bezier(pts, u)
 
 
 def _polyline_bezier(pts, a: float) -> np.ndarray:

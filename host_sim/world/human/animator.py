@@ -17,13 +17,14 @@ import mujoco
 import numpy as np
 
 from .body import HUMAN_IDS, PEOPLE
-from .kin import mat_to_quat
+from .kin import lerp, mat_to_quat, slerp_mat, smoothstep
 from .scripts import ARM_LIFT_S, COUGH_S, NurseScript, idle_outside_pose, patient_pose, seed_params
 from .spheres import Sphere, sphere_table
 
 NURSE_SCRIPTS = ("iv_reach", "handover", "fast_lean", "idle_outside")
 PATIENT_EVENTS = ("cough", "arm_lift")
 KEY_DT = 0.005
+BLEND_S = 0.6  # pose blend at the start of a nurse script (s)
 _CACHE_MAX = 2048
 
 
@@ -40,6 +41,12 @@ def _quats_to_mats(q: np.ndarray) -> np.ndarray:
     R[:, 2, 1] = 2 * (y * z + x * w)
     R[:, 2, 2] = 1 - 2 * (x * x + y * y)
     return R
+
+
+def _blend_poses(A: dict, B: dict, a: float) -> dict:
+    if a >= 1.0:
+        return B
+    return {k: (lerp(A[k][0], B[k][0], a), slerp_mat(A[k][1], B[k][1], a)) for k in B if k != "_state"}
 
 
 class HumanAnimator:
@@ -153,10 +160,26 @@ class HumanAnimator:
             out["patient"] = patient_pose(t, self.sp, self._coughs, self._arm_lifts)
         if "nurse" in self._cast:
             t0, run = self._nurse_run_at(t)
-            p = idle_outside_pose(t, self.sp) if run is None else run.pose(t - t0)
+            if run is None:
+                p = self._rest_pose_before(t)
+            else:
+                p = run.pose(t - t0)
+                if t - t0 < BLEND_S:
+                    # continuity: blend from wherever the nurse was (idle, or the previous script's end)
+                    p = _blend_poses(self._rest_pose_before(t0), p, smoothstep((t - t0) / BLEND_S))
             p.pop("_state", None)
             out["nurse"] = p
         return out
+
+    def _rest_pose_before(self, t: float) -> dict:
+        """Pose held while no script runs: the last finished script's final pose, else idle outside."""
+        last = None
+        for t0, run in self._nurse_runs:
+            if t0 + run.duration <= t:
+                last = run
+        p = idle_outside_pose(t, self.sp) if last is None else last.pose(last.duration)
+        p.pop("_state", None)
+        return p
 
     def _key(self, k: int) -> dict:
         kf = self._keys.get(k)

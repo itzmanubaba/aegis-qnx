@@ -39,29 +39,54 @@ def _capsule_spheres(a, b, r, pad=0.004):
     return [(a + (b - a) * i / (n - 1), r + pad) for i in range(n)]
 
 
-def _ellipsoid_cover(centre, size, R_local=np.eye(3), pad=0.004, max_n=6):
-    """Conservative cover: spheres of the smallest semi-axis radius on the mid-plane of the two larger axes."""
+def _fib_dirs(n: int = 600) -> np.ndarray:
+    k = np.arange(n) + 0.5
+    phi = np.arccos(1 - 2 * k / n)
+    th = math.pi * (1 + 5 ** 0.5) * k
+    return np.column_stack([np.cos(th) * np.sin(phi), np.sin(th) * np.sin(phi), np.cos(phi)])
+
+
+_FIB = _fib_dirs()
+
+
+def _ellipsoid_cover(centre, size, R_local=np.eye(3), pad=0.006, max_n=3, keep=None, shift=(0.0, 0.0, 0.0)):
+    """Cover an ellipsoid surface with spheres: centres on the inner ellipse spanned by the two larger
+    semi-axes, each radius = farthest surface sample assigned to it (nearest-centre assignment) + pad.
+    ``keep(points) -> bool mask`` restricts which surface samples must be covered."""
     size = np.asarray(size, float)
-    order = np.argsort(size)  # smallest first
+    order = np.argsort(size)
     m = size[order[0]]
     A, B = size[order[2]], size[order[1]]
-    out = []
-    # inner ellipse for centres
     ia, ib = max(A - m, 0.0), max(B - m, 0.0)
-    na = max(1, int(math.ceil(2 * ia / (1.2 * m))) + 1) if ia > 1e-6 else 1
-    nb = max(1, int(math.ceil(2 * ib / (1.2 * m))) + 1) if ib > 1e-6 else 1
-    na, nb = min(na, max_n), min(nb, max_n)
+    na = min(max_n, max(1, int(math.ceil(2 * ia / (1.3 * m))) + 1)) if ia > 1e-6 else 1
+    nb = min(max_n, max(1, int(math.ceil(2 * ib / (1.3 * m))) + 1)) if ib > 1e-6 else 1
+    cs = []
     for i in range(na):
         for j in range(nb):
             u = -ia + 2 * ia * i / (na - 1) if na > 1 else 0.0
             w = -ib + 2 * ib * j / (nb - 1) if nb > 1 else 0.0
             if ia > 0 and ib > 0 and (u / ia) ** 2 + (w / ib) ** 2 > 1.0001:
-                continue
+                # pull corner centres onto the inner ellipse
+                k = 1.0 / math.sqrt((u / ia) ** 2 + (w / ib) ** 2)
+                u, w = u * k, w * k
             p = np.zeros(3)
             p[order[2]] = u
             p[order[1]] = w
-            # radius grows a little toward the centre so the thickness there is still covered
-            out.append((np.asarray(centre) + R_local @ p, m + pad))
+            cs.append(p)
+    cs = np.unique(np.round(np.array(cs), 9), axis=0) + np.asarray(shift, float)
+    pts = _FIB * size
+    if keep is not None:
+        pts = pts[keep(pts)]
+    if len(pts) == 0:
+        return []
+    dist = np.linalg.norm(pts[:, None, :] - cs[None], axis=2)
+    who = np.argmin(dist, axis=1)
+    out = []
+    for c in range(len(cs)):
+        sel = who == c
+        if not np.any(sel):
+            continue
+        out.append((np.asarray(centre) + R_local @ cs[c], float(dist[sel, c].max()) + pad))
     return out
 
 
@@ -99,17 +124,29 @@ def _person_spheres(person: PersonModel, patient: bool) -> dict:
                 for c, r in _capsule_spheres(f[:3], f[3:], g.size[0]):
                     lst.append((c, r, kind))
             elif g.type == "ellipsoid":
-                if patient and name == "abdomen":
-                    # CONTACT_OK: inscribed patch over the scanned front + a conservative core for the rest
-                    a, b, c = g.size
-                    for cc, r in _inscribed_patch(g.pos, g.size, ys=(-0.095, 0.0, 0.095), zs=(-0.02, 0.065), r=0.085):
+                if patient and name in ("abdomen", "pelvis"):
+                    # CONTACT_OK: spheres inscribed under the scanned front; PATIENT_BODY covers the rest
+                    # (flanks/back against the mattress) from posteriorly shifted centres, so no BODY
+                    # sphere reaches over the scan windows.
+                    if name == "abdomen":
+                        patch = _inscribed_patch(g.pos, g.size, ys=(-0.12, -0.06, 0.0, 0.06, 0.12),
+                                                 zs=(-0.11, -0.04, 0.03, 0.10), r=0.085)
+                    else:
+                        patch = _inscribed_patch(g.pos, g.size, ys=(-0.12, -0.06, 0.0, 0.06, 0.12),
+                                                 zs=(-0.03, 0.04), r=0.085)
+                    for cc, r in patch:
                         lst.append((cc, r, KIND_PATIENT_CONTACT_OK))
-                    continue
-                if patient and name == "pelvis":
-                    for cc, r in _inscribed_patch(g.pos, g.size, ys=(0.0,), zs=(0.040,), r=0.085):
-                        lst.append((cc, r, KIND_PATIENT_CONTACT_OK))
-                    for cc, r in _ellipsoid_cover(g.pos, np.asarray(g.size) * np.array([0.82, 1.0, 1.0]), max_n=3):
-                        lst.append((cc - np.array([0.02, 0, 0]), r, kind))
+                    pc = np.array([c for c, _ in patch]) - np.asarray(g.pos)
+                    pr = np.array([r for _, r in patch])
+
+                    def _outside_patch(pts, pc=pc, pr=pr):
+                        d = np.linalg.norm(pts[:, None, :] - pc[None], axis=2) - pr[None]
+                        return (d.min(axis=1) > 0.003) & (pts[:, 0] < 0.25 * g.size[0])
+
+                    sz = np.asarray(g.size)
+                    for cc, r in _ellipsoid_cover(np.asarray(g.pos), sz, max_n=3, keep=_outside_patch,
+                                                  shift=(-0.6 * sz[0], 0.0, 0.0)):
+                        lst.append((cc, r, kind))
                     continue
                 if name == "head":
                     # one sphere around the skull (face, nose and ears inside it)
