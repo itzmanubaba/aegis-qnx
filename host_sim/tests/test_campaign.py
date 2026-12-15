@@ -91,3 +91,13 @@ def test_results_are_strict_json():
     txt = json.dumps(r, allow_nan=False)
     assert "NaN" not in txt and not any(isinstance(v, float) and not math.isfinite(v) for v in r["P"].values()
                                          if v is not None)
+
+
+def test_fullstack_specs_deterministic_and_cover_all_scenarios():
+    from campaign import fullstack
+    a = fullstack.make_specs(16, 3, 8.0)
+    assert a == fullstack.make_specs(16, 3, 8.0)
+    assert {s["scenario"] for s in a} == set(fullstack.SCENARIOS)
+    for s in a:
+        assert all(0.0 < t < 8.0 for t, _, _ in s["actions"])
+        assert [x[0] for x in s["actions"]] == sorted(x[0] for x in s["actions"])

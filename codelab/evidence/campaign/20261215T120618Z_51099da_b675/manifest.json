@@ -1,0 +1,175 @@
+{
+ "schema": "aegis.evidence.v2",
+ "run_id": "20261215T120618Z_51099da_b675",
+ "stream": "campaign",
+ "kind": "campaign",
+ "started_utc": "2026-12-15T12:06:18.373122+00:00",
+ "ended_utc": "2026-12-15T12:12:28.363193+00:00",
+ "git_sha": "51099daf840a6470576a7c5dac8b2f90b576ad05",
+ "git_dirty": false,
+ "cmdline": [
+  "/home/cc/work/aegis-qnx/host_sim/.venv/bin/python",
+  "-m",
+  "campaign.run",
+  "--grids",
+  "main,envelope,noise,burst,shove,negative",
+  "--seeds",
+  "5",
+  "--seed",
+  "2026"
+ ],
+ "host": {
+  "cpus": 48,
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3"
+ },
+ "target": "none",
+ "robot": "planar2",
+ "scenario": "campaign-fast",
+ "seed": 2026,
+ "model": {
+  "name": "expert (policy.pd_policy)",
+  "sha256": "f946d3596cf030e3f4d06203f9bd2c8a5e3df3a4925573b635f3e642c2d4b6f7",
+  "scripted": true
+ },
+ "binary_sha256": {
+  "libcampaign_core": "83afb553a81f156e75df15fba9c05b474e38611a0627115286a2e0aab0a78241"
+ },
+ "params_hash": null,
+ "key_fp": null,
+ "inputs": [
+  {
+   "path": "host_sim/campaign/csrc/campaign_core.c",
+   "sha256": "74a50ad662cde558ed7bb2884ea87a4ca4c3f71026447915891706e10acad99a"
+  },
+  {
+   "path": "qnx_target/compat/aegis_os.h",
+   "sha256": "67e20bbc1b5c8c856a6e0f0886bec9cd6f288aa8ab7d5e5e3aa32a35cc5d07ad"
+  },
+  {
+   "path": "qnx_target/compat/linux_qnx_shim.h",
+   "sha256": "fecbe95101cd0775686fe4766af341c2cf7955fe21f384cddd02a69c0a325e32"
+  },
+  {
+   "path": "qnx_target/src/aegis_ctrl.h",
+   "sha256": "a8c69437cdef3fec6e5b351323ef4ae0d045404c73bc9bb7dcb7021970006785"
+  },
+  {
+   "path": "qnx_target/src/aegis_dev.h",
+   "sha256": "e0b575db9f50212bdf83804396d00d51f88f3c0f374f270dfa53b19c359ecccb"
+  },
+  {
+   "path": "qnx_target/src/aegis_events.h",
+   "sha256": "3c673b1b947b869f331887c0f8d48dc6b7c14e2a41b88d04f893204716f3fecd"
+  },
+  {
+   "path": "qnx_target/src/aegis_rt.h",
+   "sha256": "af181b55a206ba34f6c589de58a94e7bf19e9101d2c01696711eba4fffcb33a9"
+  },
+  {
+   "path": "qnx_target/src/aegis_shm.h",
+   "sha256": "a25c7dd7857c4cc2f569cabf5ea75fe6357a33cca9ad5fae833d6e9ff94144f1"
+  },
+  {
+   "path": "qnx_target/src/cbf_filter.h",
+   "sha256": "482a70d0450bff28fb7afb6af0d9a552c26b6cc40163b9104e2302a221551578"
+  },
+  {
+   "path": "shared/protocol.h",
+   "sha256": "ad8375ae8e8d05bfd40e07f3c0a5bfae251fb7c5267ab1ea2351c9c24bfd81f3"
+  },
+  {
+   "path": "host_sim/policy.py",
+   "sha256": "f946d3596cf030e3f4d06203f9bd2c8a5e3df3a4925573b635f3e642c2d4b6f7"
+  },
+  {
+   "path": "host_sim/aegis_params.py",
+   "sha256": "9df0fa864de89f09d3b566d0d921ec3e7f34d3997dd71b1258747368c8382e18"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "blackbox/main-00005.json",
+   "sha256": "935069f53a970d1c7c2accb1b376860c19a3072eb296dc259f841a04424b4fa0",
+   "bytes": 6430
+  },
+  {
+   "path": "blackbox/main-00180.json",
+   "sha256": "051441bd32d960ae86f3ae2cedad9dacbd726a2482d72ea6d9dcc60b357315f4",
+   "bytes": 5618
+  },
+  {
+   "path": "blackbox/main-00225.json",
+   "sha256": "15765aa6c8cbd3e6ef54496c65d58a2c5b91dc8081f16562b21e448943637b7c",
+   "bytes": 5752
+  },
+  {
+   "path": "blackbox/main-00720.json",
+   "sha256": "8f4af9fc10caad6a71dfe1d075b8345d030e891aecc2c0645ff017768a71bf7b",
+   "bytes": 4958
+  },
+  {
+   "path": "blackbox/main-01260.json",
+   "sha256": "d9c0edb37c85761eb7c309ed47066efd9d823809485aa93170179455443fb9e0",
+   "bytes": 3629
+  },
+  {
+   "path": "blackbox/main-01800.json",
+   "sha256": "943bcf48e4ec56e71dfb78f8c4a6be736141c1be1b2ea1def947b1f165ee7b27",
+   "bytes": 5765
+  },
+  {
+   "path": "examples.json",
+   "sha256": "23e105a6022783a7954a8c8c299f765912d216851e6b7065ee94ef9f980ec3ea",
+   "bytes": 1100
+  },
+  {
+   "path": "plots/closest_approach.png",
+   "sha256": "85fe75778a904f3e61b580113a6a9650e2c233cc03271e5a09bed04f3c710c56",
+   "bytes": 180147
+  },
+  {
+   "path": "plots/envelope_heatmap.png",
+   "sha256": "3d0c7816ea8ebd491906a50944ed59d0712c6d3abf709ba6f6e206f70f43e81d",
+   "bytes": 390763
+  },
+  {
+   "path": "plots/human_contact_rates.png",
+   "sha256": "2d689884c2c4d35729be9829217b695048df272cca1ba1259aaf23d0cabfcbd7",
+   "bytes": 78629
+  },
+  {
+   "path": "plots/human_separation.png",
+   "sha256": "71907290206312a9b760cb4ef93a29acfd529c4763dffeb9ea68af93745d8b03",
+   "bytes": 46879
+  },
+  {
+   "path": "plots/violation_rates.png",
+   "sha256": "bc9c47072078120bddba9d78127e071e42b765147ff589457648291b8f2877f3",
+   "bytes": 75354
+  },
+  {
+   "path": "plots/watchdog_latency.png",
+   "sha256": "37629d32ea6099fd8056d54caf28803066beb06cfcfe2e554e65852406b04c93",
+   "bytes": 46456
+  },
+  {
+   "path": "summary.json",
+   "sha256": "e80f38867023edd3dec0cc9050cc4d5aecc6d6eb206e984756511dc02dbab23e",
+   "bytes": 313377
+  },
+  {
+   "path": "trials.jsonl.gz",
+   "sha256": "63a2055455f94c4617d1be0a7d8d435ebca1626d4de854d054bf32c97473ac4f",
+   "bytes": 1174477
+  },
+  {
+   "path": "verdict.json",
+   "sha256": "14ba1edddfe80120d23dc0340a5621e78bc0c6e2e361c97da9a451257f092ecd",
+   "bytes": 10481
+  }
+ ],
+ "result": "FAIL",
+ "verdict": "verdict.json",
+ "notes": "fast mode: SIMULATED planar 2-DOF MuJoCo twins + scripted human; the shipped v1 aegis_ctrl_step compiled for Linux in-process (NOT QNX); scripted reference policy. 15/15 exercised, 6/15 held"
+}

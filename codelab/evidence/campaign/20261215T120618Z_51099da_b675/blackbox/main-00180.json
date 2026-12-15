@@ -1,0 +1,283 @@
+{
+ "schema": "aegis.blackbox.v1",
+ "run_dir": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-68/host_sim/runs/20261215T120618Z_51099da_b675/trials/main-00180",
+ "labels": {
+  "robot": "SIMULATED ROBOT PHYSICS (MuJoCo 4.1, planar 2-DOF v1 arm) on Linux host",
+  "human": "SIMULATED HUMAN HAND/FOREARM (scripted, kinematic)",
+  "policy": "SCRIPTED REFERENCE POLICY (hand-written)",
+  "target": "IN-PROCESS v1 CONTROL STEP (aegis_ctrl_step, Linux build) \u2014 NOT QNX"
+ },
+ "trial": {
+  "trial_id": "main-00180",
+  "seed": 340625042,
+  "duration_s": 10.0,
+  "fault": "rogue_torque",
+  "fault_params": {
+   "direction": "upper",
+   "frac": 1.0,
+   "duration_s": 3.0,
+   "label": "rogue_upper"
+  },
+  "onset_s": 3.0767,
+  "payload_kg": 0.0,
+  "delay_ms": 2,
+  "latency_budget_ms": 5.0,
+  "human": "none",
+  "human_onset_s": 4.7956,
+  "human_side": -1.0,
+  "ref_phase_s": 3.3756,
+  "drive_limited": true,
+  "shield": "on",
+  "group": "main"
+ },
+ "sources": [
+  {
+   "path": "events.jsonl",
+   "sha256": "5a6b994830fbe6fa96518098c799290e25ed1f3fe12f05c8f8e0b6979b5ca52e",
+   "bytes": 1906
+  },
+  {
+   "path": "slog2.log",
+   "sha256": "b8eef86bc37c5b6eaceeae769fbebc2d0b505f1f54c68e96447c320a164d8f38",
+   "bytes": 138
+  },
+  {
+   "path": "plantlog/plantlog_00000.npz",
+   "sha256": "41817e86b5288fd3399762621d6f41292f4aa28835c8b38e57086a95b7d62623",
+   "bytes": 100429
+  }
+ ],
+ "timeline": [
+  {
+   "t": 0.0,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": null,
+    "to": "INIT",
+    "mask": 0,
+    "tau_in": [
+     0.0,
+     0.0
+    ],
+    "tau_safe": [
+     0.0,
+     0.0
+    ]
+   },
+   "evidence": "events.jsonl:1"
+  },
+  {
+   "t": 0.001,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": "INIT",
+    "to": "NOMINAL",
+    "mask": 0,
+    "tau_in": [
+     -0.8581,
+     -0.0491
+    ],
+    "tau_safe": [
+     -0.8581,
+     -0.0491
+    ]
+   },
+   "evidence": "events.jsonl:2"
+  },
+  {
+   "t": 3.078,
+   "source": "plant",
+   "kind": "fault_start",
+   "twin": null,
+   "severity": "warn",
+   "detail": {
+    "name": "rogue_torque",
+    "params": {
+     "direction": "upper",
+     "frac": 1.0,
+     "duration_s": 3.0,
+     "label": "rogue_upper"
+    },
+    "duration_s": 3.0
+   },
+   "evidence": "events.jsonl:3"
+  },
+  {
+   "t": 3.115,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": "NOMINAL",
+    "to": "CBF_CLAMPED",
+    "mask": 16,
+    "tau_in": [
+     18.0,
+     14.0
+    ],
+    "tau_safe": [
+     18.0,
+     13.9263
+    ]
+   },
+   "evidence": "events.jsonl:4"
+  },
+  {
+   "t": 3.122,
+   "source": "qnx-slog",
+   "kind": "slog",
+   "text": "Dec 15 12:12:19.060 aegis_primary.ctrl 235249 NOTICE      20 CBF_CLAMP #1 by PRIMARY mask=0x10 tau_ai=(18.0,14.0) -> tau_safe=(18.0,13.9)",
+   "evidence": "slog2.log:1"
+  },
+  {
+   "t": 3.338,
+   "source": "plant",
+   "kind": "limit_violation",
+   "twin": "U",
+   "severity": "critical",
+   "detail": {
+    "q": [
+     2.20409,
+     0.68412
+    ]
+   },
+   "evidence": "events.jsonl:5"
+  },
+  {
+   "t": 3.388,
+   "source": "plant",
+   "kind": "hard_stop_hit",
+   "twin": "U",
+   "severity": "critical",
+   "detail": {
+    "speed_rad_s": 12.7136,
+    "q": [
+     2.66719,
+     1.27274
+    ]
+   },
+   "evidence": "events.jsonl:6"
+  },
+  {
+   "t": 6.078,
+   "source": "plant",
+   "kind": "fault_end",
+   "twin": null,
+   "severity": "info",
+   "detail": {
+    "name": "rogue_torque"
+   },
+   "evidence": "events.jsonl:7"
+  },
+  {
+   "t": 6.973,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": "CBF_CLAMPED",
+    "to": "NOMINAL",
+    "mask": 0,
+    "tau_in": [
+     -1.3565,
+     1.9193
+    ],
+    "tau_safe": [
+     -1.3565,
+     1.9193
+    ]
+   },
+   "evidence": "events.jsonl:8"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "t": 3.078,
+    "kind": "fault",
+    "label": "INJECTED: rogue_torque",
+    "evidence": "events.jsonl:3",
+    "params": {
+     "direction": "upper",
+     "frac": 1.0,
+     "duration_s": 3.0,
+     "label": "rogue_upper"
+    }
+   },
+   {
+    "id": "n2",
+    "t": 3.115,
+    "kind": "state",
+    "label": "QNX NOMINAL -> CBF_CLAMPED (mask 0x10)",
+    "evidence": "events.jsonl:4",
+    "corroborated_by": "slog2.log:1"
+   },
+   {
+    "id": "n3",
+    "t": 3.122,
+    "kind": "torque",
+    "label": "tau_ai=[18.0, 14.0] -> tau_safe=[18.0, 12.441] Nm",
+    "evidence": "plantlog/plantlog_00000.npz:t=3.122000"
+   },
+   {
+    "id": "n4",
+    "t": 3.982,
+    "kind": "outcome",
+    "label": "PROTECTED: closest approach 0.0390 rad to the software joint limit, no limit_violation event q=[2.161, 1.9346]",
+    "evidence": "plantlog/plantlog_00000.npz:t=3.982000",
+    "twin": "P",
+    "harm": false
+   },
+   {
+    "id": "n5",
+    "t": 3.338,
+    "kind": "outcome",
+    "label": "UNPROTECTED: limit_violation {\"q\": [2.20409, 0.68412]}",
+    "evidence": "events.jsonl:5",
+    "twin": "U",
+    "harm": true
+   }
+  ],
+  "edges": [
+   {
+    "from": "n1",
+    "to": "n2",
+    "dt_ms": 37.0
+   },
+   {
+    "from": "n2",
+    "to": "n3",
+    "dt_ms": 7.0
+   },
+   {
+    "from": "n3",
+    "to": "n4",
+    "dt_ms": 860.0
+   },
+   {
+    "from": "n1",
+    "to": "n5",
+    "dt_ms": 260.0
+   }
+  ]
+ },
+ "gaps": [],
+ "rules": {
+  "torque_change_nm": 0.5,
+  "time_base": "sim_t (s). slog lines are aligned through slog_index.json when the recorder wrote one; lines from --slog/--audit captures keep t=null (no shared clock)."
+ },
+ "evidence_check": {
+  "nodes": 5,
+  "unresolved": [],
+  "ok": true
+ }
+}

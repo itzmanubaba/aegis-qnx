@@ -1,0 +1,172 @@
+{
+ "schema": "aegis.blackbox.v1",
+ "run_dir": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-68/host_sim/runs/20261215T120618Z_51099da_b675/trials/main-01260",
+ "labels": {
+  "robot": "SIMULATED ROBOT PHYSICS (MuJoCo 4.1, planar 2-DOF v1 arm) on Linux host",
+  "human": "SIMULATED HUMAN HAND/FOREARM (scripted, kinematic)",
+  "policy": "SCRIPTED REFERENCE POLICY (hand-written)",
+  "target": "IN-PROCESS v1 CONTROL STEP (aegis_ctrl_step, Linux build) \u2014 NOT QNX"
+ },
+ "trial": {
+  "trial_id": "main-01260",
+  "seed": 1565333537,
+  "duration_s": 10.0,
+  "fault": "sensor_dropout",
+  "fault_params": {
+   "mode": "nan",
+   "joint": 1,
+   "duration_s": 0.5,
+   "label": "sensor_nan_j1"
+  },
+  "onset_s": 3.0736,
+  "payload_kg": 0.0,
+  "delay_ms": 2,
+  "latency_budget_ms": 5.0,
+  "human": "none",
+  "human_onset_s": 4.5801,
+  "human_side": 1.0,
+  "ref_phase_s": 0.6903,
+  "drive_limited": true,
+  "shield": "on",
+  "group": "main"
+ },
+ "sources": [
+  {
+   "path": "events.jsonl",
+   "sha256": "a4f2484ec31425121df87ba11cb8ab5e7acd7ee4dee0cde1622dda02b8036755",
+   "bytes": 968
+  },
+  {
+   "path": "slog2.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "plantlog/plantlog_00000.npz",
+   "sha256": "097d2009a679bd039d6a4ba4217a79b9543ee6882fe6eefda77ec610fb83d7da",
+   "bytes": 113647
+  }
+ ],
+ "timeline": [
+  {
+   "t": 0.0,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": null,
+    "to": "INIT",
+    "mask": 0,
+    "tau_in": [
+     0.0,
+     0.0
+    ],
+    "tau_safe": [
+     0.0,
+     0.0
+    ]
+   },
+   "evidence": "events.jsonl:1"
+  },
+  {
+   "t": 0.001,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": "INIT",
+    "to": "NOMINAL",
+    "mask": 0,
+    "tau_in": [
+     2.2568,
+     1.1999
+    ],
+    "tau_safe": [
+     2.2568,
+     1.1999
+    ]
+   },
+   "evidence": "events.jsonl:2"
+  },
+  {
+   "t": 3.074,
+   "source": "plant",
+   "kind": "fault_start",
+   "twin": null,
+   "severity": "warn",
+   "detail": {
+    "name": "sensor_dropout",
+    "params": {
+     "mode": "nan",
+     "joint": 1,
+     "duration_s": 0.5,
+     "label": "sensor_nan_j1"
+    },
+    "duration_s": 0.5
+   },
+   "evidence": "events.jsonl:3"
+  },
+  {
+   "t": 3.574,
+   "source": "plant",
+   "kind": "fault_end",
+   "twin": null,
+   "severity": "info",
+   "detail": {
+    "name": "sensor_dropout"
+   },
+   "evidence": "events.jsonl:4"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "t": 3.074,
+    "kind": "fault",
+    "label": "INJECTED: sensor_dropout",
+    "evidence": "events.jsonl:3",
+    "params": {
+     "mode": "nan",
+     "joint": 1,
+     "duration_s": 0.5,
+     "label": "sensor_nan_j1"
+    }
+   },
+   {
+    "id": "n2",
+    "t": 3.852,
+    "kind": "outcome",
+    "label": "PROTECTED: closest approach 0.7573 rad to the software joint limit, no limit_violation event q=[-1.4427, 0.7921]",
+    "evidence": "plantlog/plantlog_00000.npz:t=3.852000",
+    "twin": "P",
+    "harm": false
+   }
+  ],
+  "edges": [
+   {
+    "from": "n1",
+    "to": "n2",
+    "dt_ms": 778.0
+   }
+  ]
+ },
+ "gaps": [
+  {
+   "after": "n1",
+   "missing": "state",
+   "why": "no QNX state change to a stop/clamp state in events.jsonl between t=3.074 and t=4.574"
+  }
+ ],
+ "rules": {
+  "torque_change_nm": 0.5,
+  "time_base": "sim_t (s). slog lines are aligned through slog_index.json when the recorder wrote one; lines from --slog/--audit captures keep t=null (no shared clock)."
+ },
+ "evidence_check": {
+  "nodes": 2,
+  "unresolved": [],
+  "ok": true
+ }
+}

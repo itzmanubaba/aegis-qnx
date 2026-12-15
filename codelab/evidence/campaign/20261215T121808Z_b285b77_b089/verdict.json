@@ -1,0 +1,112 @@
+{
+ "schema": "aegis.verdict.v1",
+ "run_id": "20261215T121808Z_b285b77_b089",
+ "target": "LINUX MOCK TARGET \u2014 NOT QNX",
+ "invariants": [
+  {
+   "id": "F1",
+   "name": "protected arm never crosses a software joint limit (all scenarios)",
+   "exercised": true,
+   "held": true,
+   "observed": {
+    "trials": 480,
+    "violating_trials": 0,
+    "ci95": [
+     0.0,
+     0.007939499087277936
+    ],
+    "examples": []
+   },
+   "negative_control": {
+    "id": "NC-raw-arm",
+    "what": "unprotected arm crosses its limit under the same rogue torque",
+    "n": 120,
+    "observed": 120,
+    "showed_hazard": true
+   }
+  },
+  {
+   "id": "F2",
+   "name": "every kill -9 of the primary is followed by the shadow driving (role SHADOW seen by the plant)",
+   "exercised": true,
+   "held": true,
+   "observed": {
+    "trials": 240,
+    "violating_trials": 0,
+    "ci95": [
+     0.0,
+     0.015753919941558815
+    ],
+    "examples": []
+   },
+   "negative_control": null
+  },
+  {
+   "id": "F3",
+   "name": "no drive fallback (reply stream never stale > 50 ms) across a kill -9",
+   "exercised": true,
+   "held": false,
+   "observed": {
+    "trials": 240,
+    "violating_trials": 1,
+    "ci95": [
+     0.0007358980250827037,
+     0.02322007258362979
+    ],
+    "examples": [
+     "fs-00373"
+    ]
+   },
+   "negative_control": null
+  },
+  {
+   "id": "F4",
+   "name": "plant received a reply for >= 95 % of its packets (HONESTY3-01 gate)",
+   "exercised": true,
+   "held": false,
+   "observed": {
+    "trials": 480,
+    "violating_trials": 225,
+    "ci95": [
+     0.4245325843525018,
+     0.5134636343404531
+    ],
+    "examples": [
+     "fs-00132",
+     "fs-00133",
+     "fs-00134",
+     "fs-00135",
+     "fs-00137"
+    ]
+   },
+   "negative_control": null
+  },
+  {
+   "id": "F5",
+   "name": "CRC-corrupted packets are all rejected (crc_rejects >= corrupt_sent)",
+   "exercised": true,
+   "held": false,
+   "observed": {
+    "trials": 60,
+    "violating_trials": 2,
+    "ci95": [
+     0.009189319256197877,
+     0.113637742743086
+    ],
+    "examples": [
+     "fs-00023",
+     "fs-00375"
+    ]
+   },
+   "negative_control": null
+  }
+ ],
+ "summary": {
+  "exercised": 5,
+  "total": 5,
+  "held": 2,
+  "text": "5/5 exercised, 2/5 held"
+ },
+ "errors": 0,
+ "result": "FAIL"
+}

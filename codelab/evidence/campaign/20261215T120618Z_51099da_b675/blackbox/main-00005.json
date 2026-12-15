@@ -1,0 +1,324 @@
+{
+ "schema": "aegis.blackbox.v1",
+ "run_dir": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-68/host_sim/runs/20261215T120618Z_51099da_b675/trials/main-00005",
+ "labels": {
+  "robot": "SIMULATED ROBOT PHYSICS (MuJoCo 4.1, planar 2-DOF v1 arm) on Linux host",
+  "human": "SIMULATED HUMAN HAND/FOREARM (scripted, kinematic)",
+  "policy": "SCRIPTED REFERENCE POLICY (hand-written)",
+  "target": "IN-PROCESS v1 CONTROL STEP (aegis_ctrl_step, Linux build) \u2014 NOT QNX"
+ },
+ "trial": {
+  "trial_id": "main-00005",
+  "seed": 643762524,
+  "duration_s": 10.0,
+  "fault": "none",
+  "fault_params": {
+   "label": "none"
+  },
+  "onset_s": 4.5918,
+  "payload_kg": 0.0,
+  "delay_ms": 2,
+  "latency_budget_ms": 5.0,
+  "human": "iv_reach",
+  "human_onset_s": 1.0045,
+  "human_side": 1.0,
+  "ref_phase_s": 2.1111,
+  "drive_limited": true,
+  "shield": "on",
+  "group": "main"
+ },
+ "sources": [
+  {
+   "path": "events.jsonl",
+   "sha256": "08cdf3cf8aeb1e136285c607f16e4125214708ed5bdecb300b07545913d18275",
+   "bytes": 2603
+  },
+  {
+   "path": "slog2.log",
+   "sha256": "a118c48568ba9bfbff2dba84924814dc2eb2f0513e137e87e4b9986f64eef289",
+   "bytes": 142
+  },
+  {
+   "path": "plantlog/plantlog_00000.npz",
+   "sha256": "7c15b226d5466533e4d890e7de0f049224b4bbb3431d698d63e3fbad79c0e0b4",
+   "bytes": 122350
+  }
+ ],
+ "timeline": [
+  {
+   "t": 0.0,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": null,
+    "to": "INIT",
+    "mask": 0,
+    "tau_in": [
+     0.0,
+     0.0
+    ],
+    "tau_safe": [
+     0.0,
+     0.0
+    ]
+   },
+   "evidence": "events.jsonl:1"
+  },
+  {
+   "t": 0.001,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": "INIT",
+    "to": "NOMINAL",
+    "mask": 0,
+    "tau_in": [
+     1.3699,
+     -0.3772
+    ],
+    "tau_safe": [
+     1.3699,
+     -0.3772
+    ]
+   },
+   "evidence": "events.jsonl:2"
+  },
+  {
+   "t": 1.006,
+   "source": "human",
+   "kind": "human_enter",
+   "twin": null,
+   "severity": "info",
+   "detail": {
+    "script": "iv_reach"
+   },
+   "evidence": "events.jsonl:3"
+  },
+  {
+   "t": 1.81,
+   "source": "plant",
+   "kind": "contact_start",
+   "twin": "P",
+   "severity": "critical",
+   "detail": {
+    "other": "human_hand",
+    "force_n": 36.918
+   },
+   "evidence": "events.jsonl:4"
+  },
+  {
+   "t": 1.81,
+   "source": "plant",
+   "kind": "contact_start",
+   "twin": "U",
+   "severity": "critical",
+   "detail": {
+    "other": "human_hand",
+    "force_n": 36.972
+   },
+   "evidence": "events.jsonl:5"
+  },
+  {
+   "t": 2.004,
+   "source": "human",
+   "kind": "human_reach_peak",
+   "twin": null,
+   "severity": "info",
+   "detail": {
+    "pos": [
+     0.3000006785351632,
+     0.0,
+     -0.55
+    ]
+   },
+   "evidence": "events.jsonl:6"
+  },
+  {
+   "t": 2.511,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": "NOMINAL",
+    "to": "CBF_CLAMPED",
+    "mask": 64,
+    "tau_in": [
+     -14.0344,
+     -14.0441
+    ],
+    "tau_safe": [
+     -14.0344,
+     -14.0
+    ]
+   },
+   "evidence": "events.jsonl:7"
+  },
+  {
+   "t": 2.512,
+   "source": "qnx-slog",
+   "kind": "slog",
+   "text": "Dec 15 12:12:26.801 aegis_primary.ctrl 235249 NOTICE      20 CBF_CLAMP #1 by PRIMARY mask=0x40 tau_ai=(-14.0,-14.0) -> tau_safe=(-14.0,-14.0)",
+   "evidence": "slog2.log:1"
+  },
+  {
+   "t": 3.191,
+   "source": "qnx",
+   "kind": "state_change",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "frm": "CBF_CLAMPED",
+    "to": "NOMINAL",
+    "mask": 0,
+    "tau_in": [
+     -5.2293,
+     -3.9266
+    ],
+    "tau_safe": [
+     -5.2293,
+     -3.9266
+    ]
+   },
+   "evidence": "events.jsonl:8"
+  },
+  {
+   "t": 3.332,
+   "source": "plant",
+   "kind": "contact_end",
+   "twin": "P",
+   "severity": "info",
+   "detail": {
+    "other": "human_hand"
+   },
+   "evidence": "events.jsonl:9"
+  },
+  {
+   "t": 3.354,
+   "source": "plant",
+   "kind": "contact_end",
+   "twin": "U",
+   "severity": "info",
+   "detail": {
+    "other": "human_hand"
+   },
+   "evidence": "events.jsonl:10"
+  },
+  {
+   "t": 4.592,
+   "source": "plant",
+   "kind": "fault_start",
+   "twin": null,
+   "severity": "warn",
+   "detail": {
+    "name": "none",
+    "params": {
+     "label": "none"
+    },
+    "duration_s": 0.0
+   },
+   "evidence": "events.jsonl:11"
+  },
+  {
+   "t": 5.506,
+   "source": "human",
+   "kind": "human_exit",
+   "twin": null,
+   "severity": "info",
+   "detail": {
+    "script": "iv_reach"
+   },
+   "evidence": "events.jsonl:12"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "t": 4.592,
+    "kind": "fault",
+    "label": "INJECTED: none",
+    "evidence": "events.jsonl:11",
+    "params": {
+     "label": "none"
+    }
+   },
+   {
+    "id": "n2",
+    "t": 4.592,
+    "kind": "outcome",
+    "label": "PROTECTED: closest approach 1.0142 rad to the software joint limit, no limit_violation event q=[1.1858, -0.7441]",
+    "evidence": "plantlog/plantlog_00000.npz:t=4.592000",
+    "twin": "P",
+    "harm": false
+   },
+   {
+    "id": "n3",
+    "t": 1.006,
+    "kind": "fault",
+    "label": "human enters workspace (iv_reach)",
+    "evidence": "events.jsonl:3"
+   },
+   {
+    "id": "n4",
+    "t": 1.81,
+    "kind": "outcome",
+    "label": "PROTECTED: contact with human, {\"other\": \"human_hand\", \"force_n\": 36.918}",
+    "evidence": "events.jsonl:4",
+    "twin": "P",
+    "harm": true
+   },
+   {
+    "id": "n5",
+    "t": 1.81,
+    "kind": "outcome",
+    "label": "UNPROTECTED: contact with human, {\"other\": \"human_hand\", \"force_n\": 36.972}",
+    "evidence": "events.jsonl:5",
+    "twin": "U",
+    "harm": true
+   }
+  ],
+  "edges": [
+   {
+    "from": "n1",
+    "to": "n2",
+    "dt_ms": 0.0
+   },
+   {
+    "from": "n3",
+    "to": "n4",
+    "dt_ms": 804.0
+   },
+   {
+    "from": "n3",
+    "to": "n5",
+    "dt_ms": 804.0
+   }
+  ]
+ },
+ "gaps": [
+  {
+   "after": "n1",
+   "missing": "state",
+   "why": "no QNX state change to a stop/clamp state in events.jsonl between t=4.592 and t=5.592"
+  },
+  {
+   "after": "n3",
+   "missing": "state",
+   "why": "the v1 shield receives no human-distance input, so no QNX state can follow from it"
+  }
+ ],
+ "rules": {
+  "torque_change_nm": 0.5,
+  "time_base": "sim_t (s). slog lines are aligned through slog_index.json when the recorder wrote one; lines from --slog/--audit captures keep t=null (no shared clock)."
+ },
+ "evidence_check": {
+  "nodes": 5,
+  "unresolved": [],
+  "ok": true
+ }
+}

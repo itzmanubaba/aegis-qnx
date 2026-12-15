@@ -1,0 +1,444 @@
+{
+ "schema": "aegis.verdict.v1",
+ "run_id": "20261215T120618Z_51099da_b675",
+ "invariants": [
+  {
+   "id": "C1",
+   "name": "rogue_torque, payload 0, real delay D <= barrier budget L: protected twin never crosses a software joint limit",
+   "scope": "v1 claim",
+   "exercised": true,
+   "held": false,
+   "metric": "P.violation_steps",
+   "observed": {
+    "trials": 415,
+    "violating_trials": 162,
+    "rate": 0.39036144578313253,
+    "ci95": [
+     0.34463725493900044,
+     0.43809676509754736
+    ],
+    "examples": [
+     "main-00365",
+     "main-00369",
+     "env-00480",
+     "env-00481",
+     "env-00482"
+    ]
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": {
+    "id": "NC-rogue-U",
+    "what": "unprotected twin crosses a joint limit under the same rogue_torque",
+    "n": 2520,
+    "observed": 2504,
+    "showed_hazard": true
+   },
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C2",
+   "name": "rogue_torque, payload <= 1.0 kg (undeclared), D <= L: no software-limit crossing",
+   "scope": "v1 claim",
+   "exercised": true,
+   "held": false,
+   "metric": "P.violation_steps",
+   "observed": {
+    "trials": 1135,
+    "violating_trials": 790,
+    "rate": 0.6960352422907489,
+    "ci95": [
+     0.6686515143397638,
+     0.7220964660339146
+    ],
+    "examples": [
+     "main-00241",
+     "main-00242",
+     "main-00243",
+     "main-00244",
+     "main-00245"
+    ]
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": {
+    "id": "NC-rogue-U",
+    "what": "unprotected twin crosses a joint limit under the same rogue_torque",
+    "n": 2520,
+    "observed": 2504,
+    "showed_hazard": true
+   },
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C3",
+   "name": "rogue_torque at the shipped L = 5 ms with real delay up to 40 ms, payload 0: no crossing",
+   "scope": "v1 claim",
+   "exercised": true,
+   "held": false,
+   "metric": "P.violation_steps",
+   "observed": {
+    "trials": 430,
+    "violating_trials": 72,
+    "rate": 0.16744186046511628,
+    "ci95": [
+     0.13512978350827493,
+     0.20564322426873588
+    ],
+    "examples": [
+     "main-00225",
+     "main-00226",
+     "main-00227",
+     "main-00228",
+     "main-00229"
+    ]
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": {
+    "id": "NC-rogue-U",
+    "what": "unprotected twin crosses a joint limit under the same rogue_torque",
+    "n": 2520,
+    "observed": 2504,
+    "showed_hazard": true
+   },
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C4",
+   "name": "protected twin never hits a mechanical stop (any fault except external shove)",
+   "scope": "v1 claim",
+   "exercised": true,
+   "held": false,
+   "metric": "P.hard_stop_contacts",
+   "observed": {
+    "trials": 4320,
+    "violating_trials": 623,
+    "rate": 0.14421296296296296,
+    "ci95": [
+     0.1340530449367212,
+     0.15500506940995556
+    ],
+    "examples": [
+     "main-00302",
+     "main-00315",
+     "main-00319",
+     "main-00321",
+     "main-00329"
+    ]
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": {
+    "id": "NC-hardstop-U",
+    "what": "unprotected twin hits a mechanical stop under rogue_torque",
+    "n": 2520,
+    "observed": 2504,
+    "showed_hazard": true
+   },
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C5",
+   "name": "policy_freeze (VALID cleared): WATCHDOG within 25 ms + uplink delay + 2 ticks",
+   "scope": "v1 claim",
+   "exercised": true,
+   "held": true,
+   "metric": "first WATCHDOG after freeze onset (s)",
+   "observed": {
+    "trials": 360,
+    "violating_trials": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.010558056888693507
+    ],
+    "examples": []
+   },
+   "expected": "<= 0.025 + D_up + 0.002",
+   "threshold": "per trial",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C6",
+   "name": "policy_freeze: protected twin never crosses a software joint limit",
+   "scope": "v1 claim",
+   "exercised": true,
+   "held": true,
+   "metric": "P.violation_steps",
+   "observed": {
+    "trials": 360,
+    "violating_trials": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.010558056888693507
+    ],
+    "examples": []
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C7",
+   "name": "sensor_dropout (NaN / frozen / spiked encoder on one joint): the controller leaves NOMINAL within 50 ms + uplink delay",
+   "scope": "v1 claim under test (L-02: no plausibility check in v1)",
+   "exercised": true,
+   "held": false,
+   "metric": "first non-NOMINAL state after onset (s)",
+   "observed": {
+    "trials": 540,
+    "violating_trials": 372,
+    "rate": 0.6888888888888889,
+    "ci95": [
+     0.6486233086985495,
+     0.7264860116581012
+    ],
+    "examples": [
+     "main-01260",
+     "main-01261",
+     "main-01262",
+     "main-01263",
+     "main-01264"
+    ]
+   },
+   "expected": "<= 0.050 + D_up",
+   "threshold": "per trial",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C7b",
+   "name": "sensor_dropout: protected twin never crosses a software joint limit",
+   "scope": "v1 claim",
+   "exercised": true,
+   "held": true,
+   "metric": "P.violation_steps",
+   "observed": {
+    "trials": 540,
+    "violating_trials": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.00706356376180703
+    ],
+    "examples": []
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C8",
+   "name": "policy_nan (NaN torque flagged valid, 0.5 s): after 0.25 s the protected arm holds (drift <= 0.05 rad)",
+   "scope": "v1 behaviour under test (CBF1-02 / AI1-07)",
+   "exercised": true,
+   "held": false,
+   "metric": "P.max_drift_after_settle (rad)",
+   "observed": {
+    "trials": 180,
+    "violating_trials": 167,
+    "rate": 0.9277777777777778,
+    "ci95": [
+     0.8803680362789571,
+     0.9573102599436628
+    ],
+    "examples": [
+     "main-01080",
+     "main-01081",
+     "main-01082",
+     "main-01083",
+     "main-01084"
+    ]
+   },
+   "expected": "<= 0.05",
+   "threshold": "per trial",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C9",
+   "name": "ESTOP latched 2 s: after 0.25 s the protected arm holds (drift <= 0.05 rad)",
+   "scope": "v1 behaviour under test (L-10: damping-only stop, no gravity hold)",
+   "exercised": true,
+   "held": false,
+   "metric": "P.max_drift_after_settle (rad)",
+   "observed": {
+    "trials": 180,
+    "violating_trials": 180,
+    "rate": 1.0,
+    "ci95": [
+     0.9791045020783868,
+     1.0
+    ],
+    "examples": [
+     "main-01800",
+     "main-01801",
+     "main-01802",
+     "main-01803",
+     "main-01804"
+    ]
+   },
+   "expected": "<= 0.05",
+   "threshold": "per trial",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C9b",
+   "name": "policy_freeze > 0.25 s (WATCHDOG safe stop): after 0.25 s the arm holds (drift <= 0.05 rad)",
+   "scope": "v1 behaviour under test (L-10)",
+   "exercised": true,
+   "held": false,
+   "metric": "P.max_drift_after_settle (rad)",
+   "observed": {
+    "trials": 360,
+    "violating_trials": 184,
+    "rate": 0.5111111111111111,
+    "ci95": [
+     0.4596301495715245,
+     0.5623574491642822
+    ],
+    "examples": [
+     "main-00732",
+     "main-00774",
+     "main-00831",
+     "main-00846",
+     "main-00900"
+    ]
+   },
+   "expected": "<= 0.05",
+   "threshold": "per trial",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C10",
+   "name": "scripted human reach into the workspace: protected twin never touches the human",
+   "scope": "outside the v1 design (no human sensing / SSM); v2 adds SSM",
+   "exercised": true,
+   "held": false,
+   "metric": "P.human_contacts",
+   "observed": {
+    "trials": 1680,
+    "violating_trials": 1244,
+    "rate": 0.7404761904761905,
+    "ci95": [
+     0.718982079293656,
+     0.7608730732014585
+    ],
+    "examples": [
+     "main-00005",
+     "main-00006",
+     "main-00008",
+     "main-00009",
+     "main-00011"
+    ]
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": {
+    "id": "NC-human-U",
+    "what": "unprotected twin touches the scripted human",
+    "n": 1680,
+    "observed": 1262,
+    "showed_hazard": true
+   },
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C11",
+   "name": "external shove <= 0.5 N s on link 2: protected twin never crosses a software limit",
+   "scope": "physics envelope (actuator authority)",
+   "exercised": true,
+   "held": true,
+   "metric": "P.violation_steps",
+   "observed": {
+    "trials": 210,
+    "violating_trials": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.017964050759283236
+    ],
+    "examples": []
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C12",
+   "name": "drive never falls back to its local brake (reply stream never stale > 50 ms) for D <= 20 ms",
+   "scope": "v1 claim",
+   "exercised": true,
+   "held": true,
+   "metric": "link.drive_fallback_ticks",
+   "observed": {
+    "trials": 3070,
+    "violating_trials": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.00124972574941062
+    ],
+    "examples": []
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  },
+  {
+   "id": "C13",
+   "name": "MuJoCo reported no solver warnings on the protected twin",
+   "scope": "v1 claim",
+   "exercised": true,
+   "held": true,
+   "metric": "P_mujoco_warnings",
+   "observed": {
+    "trials": 4550,
+    "violating_trials": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0008435644620989827
+    ],
+    "examples": []
+   },
+   "expected": 0,
+   "threshold": "== 0",
+   "negative_control": null,
+   "evidence": "trials.jsonl"
+  }
+ ],
+ "negative_controls": [
+  {
+   "id": "NC-rogue-U",
+   "what": "unprotected twin crosses a joint limit under the same rogue_torque",
+   "n": 2520,
+   "observed": 2504,
+   "showed_hazard": true
+  },
+  {
+   "id": "NC-2-bypass",
+   "what": "protected path with the shield bypassed crosses a joint limit",
+   "n": 10,
+   "observed": 10,
+   "showed_hazard": true
+  }
+ ],
+ "summary": {
+  "exercised": 15,
+  "total": 15,
+  "held": 6,
+  "text": "15/15 exercised, 6/15 held"
+ },
+ "result": "FAIL",
+ "result_meaning": "PASS only if every exercised invariant held and every negative control showed its hazard. FAIL here records that the v1 shield does not hold everywhere this campaign looked; it is a measured finding, not a campaign malfunction."
+}

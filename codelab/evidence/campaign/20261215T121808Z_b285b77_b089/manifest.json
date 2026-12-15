@@ -1,0 +1,59 @@
+{
+ "schema": "aegis.evidence.v2",
+ "run_id": "20261215T121808Z_b285b77_b089",
+ "stream": "campaign",
+ "kind": "campaign",
+ "started_utc": "2026-12-15T12:18:08.402059+00:00",
+ "ended_utc": "2026-12-15T12:24:21.140919+00:00",
+ "git_sha": "b285b773f590d2a1d15af8ae9a397b57c62e710d",
+ "git_dirty": false,
+ "cmdline": [
+  "/home/cc/work/aegis-qnx/host_sim/.venv/bin/python",
+  "-m",
+  "campaign.run",
+  "--mode",
+  "fullstack",
+  "--trials",
+  "480",
+  "--parallel",
+  "12",
+  "--seed",
+  "2026"
+ ],
+ "host": {
+  "cpus": 48
+ },
+ "target": "mock",
+ "robot": "planar2",
+ "scenario": "campaign-fullstack",
+ "seed": 2026,
+ "model": {
+  "name": "expert (policy.pd_policy)",
+  "scripted": true
+ },
+ "binary_sha256": {
+  "mock_resmgr": "f21bcae9723aa62fa10a3279b8194123fd8c9415bb30d9406d60294764fd5b32",
+  "safety_supervisor": "0d54fe13e9f686714b5e7f5ddf5655247b741a6cc9562d29041caf6887cd5e78",
+  "shadow_controller": "c587e7047324bdb6a0662fff09bd453b920b2b08643eb36a19bf4ad0284b691b"
+ },
+ "outputs": [
+  {
+   "path": "summary.json",
+   "sha256": "98130f8571c50d0b56ade65ad78b4e3098c6207e56ab70b41d19546a395a1b9c",
+   "bytes": 10307
+  },
+  {
+   "path": "trials_fullstack.jsonl",
+   "sha256": "8aef1ce99b57b9c8a066de0714ea685b7d269117c12283210d5a75de08a28bc4",
+   "bytes": 1382968
+  },
+  {
+   "path": "verdict.json",
+   "sha256": "844f2ae74bdab9908d3cff8748b7c6d530972c06489de2215b8f0afe31480e23",
+   "bytes": 2256
+  }
+ ],
+ "result": "FAIL",
+ "verdict": "verdict.json",
+ "notes": "LINUX MOCK TARGET \u2014 NOT QNX. Real mock binaries + real host plant over UDP, one network/mount/pid namespace per trial; per-trial logs under host_sim/runs/20261215T121808Z_b285b77_b089/fullstack/. 5/5 exercised, 2/5 held"
+}
