@@ -20,17 +20,18 @@ DOUBLE_C = r"""
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-int aegis_v2_seal(int type, const uint8_t *key, uint8_t *buf, size_t len) {
+int aegis_v2_seal(unsigned type, const uint8_t *key, uint8_t *buf, size_t len) {
     if (len < 16) return -1;
     for (int i = 0; i < 16; i++) buf[len - 16 + i] = (uint8_t)(key[i] ^ (uint8_t)type ^ buf[i]);
     return 0;
 }
-int aegis_v2_open(int type, const uint8_t *key, const uint8_t *buf, size_t len, void *out) {
-    if (len != 216) return 1;                                   /* 1 + index of "len"  */
+int aegis_v2_check(unsigned type, const uint8_t *key, const uint8_t *buf, size_t len, unsigned n, unsigned r) {
+    if (len != 216) return 0;                                   /* AEGIS_REJ_LEN (0-based)  */
+    if (n && buf[6] != n) return 4;                             /* AEGIS_REJ_NJOINTS        */
+    if (r && buf[7] != r) return 5;                             /* AEGIS_REJ_ROBOT          */
     for (int i = 0; i < 16; i++)
-        if (buf[len - 16 + i] != (uint8_t)(key[i] ^ (uint8_t)type ^ buf[i])) return 8;   /* "mac" */
-    memcpy(out, buf, len);
-    return 0;
+        if (buf[len - 16 + i] != (uint8_t)(key[i] ^ (uint8_t)type ^ buf[i])) return 7;   /* AEGIS_REJ_MAC */
+    return -1;                                                  /* AEGIS_REJ_OK             */
 }
 typedef struct { int robot; int ticks; } h_t;
 static int g_freed;
@@ -108,7 +109,14 @@ def test_ctypes_plumbing_against_test_double(double_lib, monkeypatch):
     assert e.value.reason == "len"
     with pytest.raises(ValueError):
         C.seal(P.MsgType.SAFE_CMD, key[:31], body)
-    assert C.reject_name(99) == "unknown(99)"
+    with pytest.raises(P.ProtoError) as e:
+        C.open_(P.MsgType.SAFE_CMD, key, frame, expect_n=2)
+    assert e.value.reason == "njoints"
+    with pytest.raises(P.ProtoError) as e:
+        C.open_(P.MsgType.SAFE_CMD, key, frame, expect_robot=1)
+    assert e.value.reason == "robot"
+    assert C.reject_name(-1) == "ok" and C.reject_name(0) == "len" and C.reject_name(19) == "estop_mac"
+    assert C.reject_name(20) == "unknown(20)"
 
 
 def test_filter_handle_lifecycle_against_test_double(double_lib, monkeypatch):

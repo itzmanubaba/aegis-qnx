@@ -3,17 +3,19 @@ ctypes wrapper of the host build of the QNX shield core, `libaegis_core.so` (con
 built by `make libcore`). It lets Python run the *same C code* that runs on the QNX guest: the v2 seal/open
 (HMAC-SHA256) path and the shield filter, for differential tests, the campaign and the counterfactual Black Box.
 
-Assumed C ABI (contract §9 qnx-core lists the names; argument types below are proto-py's reading of the contract
-and are filed in docs/mega/requests/proto-py.md for qnx-core to confirm):
+C ABI. The seal/check signatures and return codes are those of qnx-core's qnx_target/src/v2/aegis_wire.h
+(where they are `static inline`; libaegis_core must export them as plain symbols). The filter entry points are
+proto-py's reading of contract §9 (names only there) and are filed in docs/mega/requests/proto-py.md:
 
+    int   aegis_v2_seal(unsigned msg_type, const uint8_t key[32], void *buf, size_t len);    /* 0 ok, -1 len */
+    int   aegis_v2_check(unsigned msg_type, const uint8_t key[32], const void *frame, size_t len,
+                         unsigned expect_n, unsigned expect_robot);    /* 0 = don't check */
+          /* AEGIS_REJ_OK (-1) or the 0-based index into aegis_proto.REJECT_KEYS (status `rejects` order) */
     void *aegis_filter_new(int robot_id);
-    int   aegis_filter_step(void *h, const aegis_plant_state_t *st,          /* 832-byte wire struct   */
-                            const aegis_policy_record_t *rec,                /* 112-byte record / NULL */
-                            aegis_safe_cmd_t *out);                          /* 216-byte wire struct   */
+    int   aegis_filter_step(void *h, const aegis_v2_plant_state_t *st,       /* 832-byte wire struct   */
+                            const aegis_v2_policy_record_t *rec,             /* 112-byte record / NULL */
+                            aegis_v2_safe_cmd_t *out);                       /* 216-byte wire struct   */
     void  aegis_filter_free(void *h);                                        /* optional               */
-    int   aegis_v2_seal(int msg_type, const uint8_t key[32], uint8_t *buf, size_t len);   /* 0 = ok   */
-    int   aegis_v2_open(int msg_type, const uint8_t key[32], const uint8_t *buf, size_t len, void *out);
-          /* 0 = ok, else 1 + index into aegis_proto.REJECT_KEYS (status `rejects` order) */
 
 There is no Python fallback: if the library is missing every entry point raises CoreLibMissing with the build
 command (contract §0.1 rule 4, no silent fallback).
@@ -71,15 +73,16 @@ def load(path: str | os.PathLike | None = None) -> ctypes.CDLL:
         lib = ctypes.CDLL(str(p))
     except OSError as e:
         raise CoreLibMissing(f"cannot load {p}: {e}") from None
-    missing = [s for s in ("aegis_v2_seal", "aegis_v2_open", "aegis_filter_new", "aegis_filter_step")
+    missing = [s for s in ("aegis_v2_seal", "aegis_v2_check", "aegis_filter_new", "aegis_filter_step")
                if not hasattr(lib, s)]
     if missing:
         raise CoreError(f"{p} lacks symbols {missing}")
     vp, cp, sz = ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t
-    lib.aegis_v2_seal.argtypes = [ctypes.c_int, cp, vp, sz]
+    u = ctypes.c_uint
+    lib.aegis_v2_seal.argtypes = [u, cp, vp, sz]
     lib.aegis_v2_seal.restype = ctypes.c_int
-    lib.aegis_v2_open.argtypes = [ctypes.c_int, cp, vp, sz, vp]
-    lib.aegis_v2_open.restype = ctypes.c_int
+    lib.aegis_v2_check.argtypes = [u, cp, vp, sz, u, u]
+    lib.aegis_v2_check.restype = ctypes.c_int
     lib.aegis_filter_new.argtypes = [ctypes.c_int]
     lib.aegis_filter_new.restype = vp
     lib.aegis_filter_step.argtypes = [vp, vp, vp, vp]
@@ -97,9 +100,15 @@ def _key(key: bytes) -> bytes:
     return bytes(key)
 
 
+REJ_OK = -1
+
+
 def reject_name(code: int) -> str:
-    if 1 <= code <= len(proto.REJECT_KEYS):
-        return proto.REJECT_KEYS[code - 1]
+    """AEGIS_REJ_* code -> status `rejects` key ("ok" for AEGIS_REJ_OK)."""
+    if code == REJ_OK:
+        return "ok"
+    if 0 <= code < len(proto.REJECT_KEYS):
+        return proto.REJECT_KEYS[code]
     return f"unknown({code})"
 
 
@@ -116,15 +125,14 @@ def seal(msg_type: int, key: bytes, body: bytes) -> bytes:
     return buf.raw
 
 
-def open_(msg_type: int, key: bytes, frame: bytes):
-    """C open of a frame. Returns the parsed message (via aegis_proto.unpack_*) or raises ProtoError with the
-    reason the C code reported, so C and Python verdicts can be compared one to one."""
+def open_(msg_type: int, key: bytes, frame: bytes, *, expect_n: int = 0, expect_robot: int = 0):
+    """C structural + MAC check of a frame (aegis_v2_check). Returns the parsed message (aegis_proto.unpack_*)
+    or raises ProtoError with the reason the C code reported, so C and Python verdicts compare one to one."""
     t = proto.MsgType(msg_type)
     frame = bytes(frame)
     inbuf = ctypes.create_string_buffer(frame, len(frame))
-    out = ctypes.create_string_buffer(max(proto.MSG_SIZE.values()))
-    rc = load().aegis_v2_open(int(t), _key(key), inbuf, len(frame), out)
-    if rc != 0:
+    rc = load().aegis_v2_check(int(t), _key(key), inbuf, len(frame), expect_n, expect_robot)
+    if rc != REJ_OK:
         raise proto.ProtoError(reject_name(rc), "libaegis_core")
     return proto.UNPACK[t](frame)
 
