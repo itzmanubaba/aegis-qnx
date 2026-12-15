@@ -97,6 +97,30 @@ All four binaries build with `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror` ([build
 | The fault is real: the unprotected arm does violate its limits | raw-arm violation count > 0 |
 | Audit trail completeness | `slog2info` contains PROMOTED, posix_spawn, HANDOVER, WATCHDOG, ESTOP |
 
+## MEGA integration (branch `mega-cook`, 2026-12-15)
+
+All 18 MEGA stream branches (7-DOF Kinova Gen3 from MuJoCo Menagerie, ICU bay scene, scripted patient and nurse, eFAST
+scenarios, a neural policy trained and served on GPU 0, protocol v2 with HMAC, resource manager v2, SCHED_SPORADIC
+controllers, TLA+ models, fuzzing, 3D web view, native MuJoCo renders, red-team console, demo recorder) are merged.
+Full status, commands and every failed run: [`docs/mega/reports/integrator.md`](docs/mega/reports/integrator.md).
+Short version, all from runs on this host:
+
+| What | Result | Evidence |
+|---|---|---|
+| Live QNX guest, shipped v1 path (`verify_e2e.sh --scenario v1-full`) | **PASS 16/16 in 3/3 runs**; protected arm 0 violation steps (closest 0.0389 rad), slay -9 failover + respawn, chaos_hog seen at 10r | [`3d90`](codelab/evidence/verify/20261215T171134Z_a81308a-dirty_3d90/), [`c44b`](codelab/evidence/verify/20261215T171150Z_a81308a-dirty_c44b/), [`b033`](codelab/evidence/verify/20261215T171206Z_a81308a-dirty_b033/) |
+| Live QNX guest, v2 ICU scenario (Gen3, patient, nurse; scripted and neural policy) | **FAIL in all 5 completed runs.** Held every time: protected arm 0 violation steps, 0 hard-stop contacts, probe force in limits, forged/corrupted frames rejected, 0 lockstep mismatches. Not held: human-slow behaviour, WATCHDOG on tamper, drive fallback = 0. Cause: the Python plant runs at ~0.6x real time, so the shield sits in SENSOR_FAULT/RECOVERY | [`bb38`](codelab/evidence/verify/20261215T181112Z_c6395cb-dirty_bb38_FAILED/) and the list in the report |
+| Linux mock, v2 + `kill -9` during rogue torque | protected joint 6 reached its mechanical stop through inertial coupling in 3 of 4 runs (known `e_tau` model gap). **Open, safety-relevant** | report section 2.3 |
+| Host test gates | lint 0 findings; C tests all pass; v2 process test 43/43 x3; TLA+ 31/31 configs as declared; host pytest 458 passed, 0 failed | report section 2.4 |
+| Dashboard against the live guest, every control clicked headlessly (neural policy on GPU 0, WebGL on the P100) | 17 captures; 7 visual/wiring defects found by looking and fixed; remaining ones listed | [`codelab/img/mega/v2_live_qnx_2026-12-15/`](codelab/img/mega/v2_live_qnx_2026-12-15/) |
+| Native MuJoCo replay of the live neural run (EGL, GPU 1) | 64 s, 1920 frames, labelled REPLAY | [`render_native_live_qnx_bb38/`](codelab/evidence/integrator/render_native_live_qnx_bb38/) |
+
+![Live QNX v2 run, dashboard: the promoted shadow drives while a rogue torque is injected](codelab/img/mega/v2_live_qnx_2026-12-15/10_fault_rogue_torque.png)
+
+*Dashboard against the QNX OS 8.0 guest with the neural policy on GPU 0, just after a rogue-torque injection: the
+promoted shadow drives (epoch 2) and ramps back from RECOVERY; 0 limit violations on the target. Patient, nurse, robot
+physics and sensors are simulated (labelled on screen). In this session the dashboard's own `slay -9` was refused as
+"busy" because the preceding chaos_hog action had not returned over ssh (see the report).*
+
 ## Verification status
 
 | Layer | Result | Evidence |
@@ -114,11 +138,11 @@ All four binaries build with `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror` ([build
 | Every dashboard control driven headlessly against the live QNX guest (Playwright + Chromium, pointer clicks, each screenshot taken only after its state was observed) | ✅ 10 screenshots (polish-r2 take), protected arm 0 violation steps, 0 browser console errors, `drive_fallback_ticks = 0` in the committed session. **Not always clean:** the polish-r2 take ran two capture sessions; the first (before the feed fix) had 1 drive-brake tick (2 ms) right after the `slay -9` issued while `chaos_hog` runs, the committed one had 0. Polish-r1's three sessions had 0, 1 and 0; the earlier take's four had 1, 20, 2 and 1 (see below) | [`codelab/img/mega/`](codelab/img/mega/), [`capture_log.json`](codelab/img/mega/capture_log.json), [session consoles](codelab/evidence/dashboard_capture_2026-12-15_r3/) |
 | Native MuJoCo replay video of a recorded live `full` scenario run (offscreen EGL on GPU 1) | ✅ run passed 14/14; 871 frames at 60 fps, labelled REPLAY in every frame | [`aegis_native_replay.mp4`](codelab/evidence/render/live_full_run_r3/aegis_native_replay.mp4), [`result.json`](codelab/evidence/render/live_full_run_r3/result.json), [`render_meta.json`](codelab/evidence/render/live_full_run_r3/render_meta.json) (polish-r2 recording; earlier ones are in [`live_full_run_r2/`](codelab/evidence/render/live_full_run_r2/) and [`live_full_run/`](codelab/evidence/render/live_full_run/)) |
 
-### Integrator take, 2026-12-15 (branch `mega-cook`)
+### Earlier integrator takes, 2026-12-15 (before the MEGA merge, 2-DOF v1 only)
 
 The MEGA contract ([`docs/mega/CONTRACT.md`](docs/mega/CONTRACT.md)) planned parallel streams (7-DOF Kinova Gen3,
-ICU scenario, neural policy, protocol v2). **No stream branch was delivered for integration**, so none of those features
-exist in this tree and none are claimed. This take re-verified the shipped 2-DOF system on the KVM guest and fixed what
+ICU scenario, neural policy, protocol v2). **At the time of these takes no stream branch had been delivered**, so
+these takes cover the 2-DOF v1 system only. The later MEGA merge is described above. This take re-verified the shipped 2-DOF system on the KVM guest and fixed what
 broke along the way:
 
 - `make check` failed on this host: the seqlock test required more than 100,000 of 2M reads to succeed against a

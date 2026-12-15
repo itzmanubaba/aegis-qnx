@@ -72,6 +72,25 @@ property-tested in `test_fuzz_dashboard.py`.
 
 ## Screenshots
 
-The v1 captures (2026-12-15) are kept in `codelab/img/mega/` and listed in the README history. v2 dashboard
-captures are listed here only once they come from a real run of this dashboard; see the integrator report in
-`docs/mega/reports/integrator.md` for their status.
+The v1 captures (2026-12-15) are kept in `codelab/img/mega/` and listed in the README history.
+
+v2 dashboard against the **live QNX OS 8.0 guest** (integrator, 2026-12-15, run `20261215T182349Z_c6395cb-dirty_d0cf`,
+neural policy `gen3_efast_v1` on GPU 0, WebGL through ANGLE/Vulkan on a Tesla P100), every control clicked by
+Playwright; click log `actions.jsonl` and `browser_console.txt` next to the images in
+[`img/mega/v2_live_qnx_2026-12-15/`](img/mega/v2_live_qnx_2026-12-15/). Status and known defects:
+[`docs/mega/reports/integrator.md`](../docs/mega/reports/integrator.md) section 2.5.
+
+| File | Control(s) driven just before the capture |
+| --- | --- |
+| `00_boot_estop_latched.png` | none: fresh v2 stack, ESTOP latched with source BOOT |
+| `01_overview.png` | `estop-reset` (held 1.9 s) + `estop-enable` |
+| `02_overlays_toggled.png` | every `overlay:*` toggle |
+| `03_split.png` | `quality:low/medium/high`, `split-toggle` |
+| `10_fault_rogue_torque.png`, `10_fault_policy_freeze.png`, `10_fault_corrupt_packets.png`, `10_fault_slay_primary.png` | each `fault:*` button in the catalogue (screenshots after these four) |
+| `20_chaos.png` | `mark`, `reset-counters`, `chaos` |
+| `21_after_slay.png`, `22_after_respawn_window.png` | `slay` (refused as busy in this session, see the report) |
+| `30_estop_latched.png` | `respawn`, `handback`, `estop` |
+| `31_estop_released.png` | `estop-reset` + `estop-enable` |
+| `40_replay.png` | `record-start`, `record-stop`, `replay-start` |
+| `50_final.png` | `replay-stop`, `scenario-select`, `scenario-reset` |
+| `60_1280x800.png`, `61_1280x800_after_css.png` | viewport 1280x800 before / after the narrow-layout CSS fix |

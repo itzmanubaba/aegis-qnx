@@ -124,6 +124,9 @@ looked at every capture; defects found and fixed in this pass:
 7. 8-digit QNX pids pushed the role pill over the phase strip; at 1280 px the phase strip squeezed into the clocks;
    the in-view label stack covered the whole 3D view at 1280 px.
 
+In the committed (last) session the dashboard's `slay -9` and `kill -9 primary` were refused with "conflict: busy:
+another target action is in progress" because the preceding chaos_hog action took more than 8 s over ssh to the
+stormed guest ("outcome unknown"); the session's 2 failovers came from other events in the session (cause not traced), not from the slay buttons.
 Still visible in the committed captures: the 3D view is brighter than it should be; at 1280x800 the header icons
 still overlap the link chip (`61_1280x800_after_css.png`); "TELEMETRY STALLED" shows for ~3 s when a replay starts
 (`40_replay.png`); the policy selector still reads "expert (SCRIPTED)" while the neural model drives; several captures

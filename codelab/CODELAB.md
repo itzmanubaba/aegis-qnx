@@ -412,9 +412,20 @@ make mock-demo         # against the Linux mock target
 ## Step 9: End-to-end verification on QNX
 
 ```bash
-./scripts/deploy_and_run.sh      # qcc cross-build (-Wall -Wextra -Werror), deploy over ssh, start the stack
-./scripts/verify_e2e.sh          # exit 0 only if every invariant holds; evidence -> codelab/evidence/qnx/
+# shipped v1 path (2-DOF arm, CRC protocol): the run shown below
+./scripts/deploy_and_run.sh --proto v1                    # qcc cross-build (-Wall -Wextra -Werror), deploy, start
+./scripts/verify_e2e.sh --target qnx --scenario v1-full   # exit 0 only if every invariant holds
+# v2 (Kinova Gen3, ICU bay, HMAC protocol, SCHED_SPORADIC controllers) after the MEGA merge
+./scripts/deploy_and_run.sh                               # v2 stack; ESTOP is latched at boot (source BOOT)
+./scripts/verify_e2e.sh --target qnx --scenario bedside_efast --reset-boot-latch [--model gen3_efast_v1]
 ```
+
+> **Status after the MEGA merge (2026-12-15).** `v1-full` passed 16/16 in 3 of 3 runs on the guest
+> ([`3d90`](evidence/verify/20261215T171134Z_a81308a-dirty_3d90/), [`c44b`](evidence/verify/20261215T171150Z_a81308a-dirty_c44b/),
+> [`b033`](evidence/verify/20261215T171206Z_a81308a-dirty_b033/)). The v2 `bedside_efast` runs **fail**: the protected
+> arm held its limits in every run, but the Python plant does not keep real time, so the human-aware and watchdog
+> rows do not hold. Every run, including the failures, is listed in
+> [`docs/mega/reports/integrator.md`](../docs/mega/reports/integrator.md).
 
 The scenario: 5 corrupted packets → rogue spike → **`slay -9 safety_supervisor` during the spike** → 3 s holdover and respawn →
 250 ms freeze → ESTOP → `chaos_hog` storm with a second rogue spike.
