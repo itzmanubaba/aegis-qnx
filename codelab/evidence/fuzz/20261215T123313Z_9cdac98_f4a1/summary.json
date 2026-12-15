@@ -1,0 +1,270 @@
+{
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "results": [
+    {
+      "corpus_bytes": 100990,
+      "corpus_files": 185,
+      "cpu_minutes": 72.0,
+      "final_fork_stats": {
+        "corp": 184,
+        "cov": 1234,
+        "crash": 0,
+        "exec_per_s": 7207,
+        "execs_last_job_counter": 5144813,
+        "ft": 1154,
+        "oom": 0,
+        "time_s": 58,
+        "timeout": 0
+      },
+      "harness": "fuzz_v1_rx",
+      "muted_after": [
+        "RX-LEN",
+        "RX-NONFINITE",
+        "RX-REPLAY"
+      ],
+      "rounds": 3,
+      "seconds": 180,
+      "signatures": [
+        {
+          "bytes": 98,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v1_rx",
+          "message": "58-byte datagram passes the v1 validator after truncation to 56 bytes",
+          "mute": "",
+          "sha256": "d6efbd801d922e43677d2eeea577fad282297688e02e22b47e8c583e91ecf7c3",
+          "signature": "ORACLE:RX-LEN"
+        },
+        {
+          "bytes": 144,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v1_rx",
+          "message": "non-finite plant state q=(-nan,-nan) dq=(3.00922,8.44425e+14) accepted; state=NOMINAL tau_safe=(0,0)",
+          "mute": "",
+          "sha256": "b2608d13666a698cf4438978a51c325c62478c840a8b41538ad5f2c36799dfc1",
+          "signature": "ORACLE:RX-NONFINITE"
+        },
+        {
+          "bytes": 157,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v1_rx",
+          "message": "packet seq=0 accepted after seq=1",
+          "mute": "",
+          "sha256": "07a8e30f52d6de2614dd9f1e3ed8903bb72306815b2b17436cc6b60e319817eb",
+          "signature": "ORACLE:RX-REPLAY"
+        }
+      ],
+      "workers": 24
+    },
+    {
+      "corpus_bytes": 6279,
+      "corpus_files": 164,
+      "cpu_minutes": 72.0,
+      "final_fork_stats": {
+        "corp": 164,
+        "cov": 408,
+        "crash": 0,
+        "exec_per_s": 85764,
+        "execs_last_job_counter": 88667084,
+        "ft": 379,
+        "oom": 0,
+        "time_s": 58,
+        "timeout": 0
+      },
+      "harness": "fuzz_v1_devparse",
+      "muted_after": [
+        "DEV-MOCKDIFF",
+        "DEV-NUL",
+        "DEV-TRUNC"
+      ],
+      "rounds": 3,
+      "seconds": 180,
+      "signatures": [
+        {
+          "bytes": 4,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v1_devparse",
+          "message": "estop write: QNX applies nothing/EINVAL -1, Linux mock applies 1 action(s) (first 0)",
+          "mute": "",
+          "sha256": "978dfa0cd2131471768ad5d8c6ce0c0b6f5573c02dbb4a640927fa7ae85e6eb2",
+          "signature": "ORACLE:DEV-MOCKDIFF"
+        },
+        {
+          "bytes": 3,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v1_devparse",
+          "message": "estop write of 2 bytes containing NUL accepted as 1",
+          "mute": "",
+          "sha256": "8c20251e5c5f1fe77cd44013932d7fa76d7f32c9cfd3711ad9dd87c974270467",
+          "signature": "ORACLE:DEV-NUL"
+        },
+        {
+          "bytes": 65,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 2,
+          "harness": "fuzz_v1_devparse",
+          "message": "cmd write of 64 bytes accepted as 2 after parsing only 63 bytes",
+          "mute": "DEV-MOCKDIFF,DEV-NUL",
+          "sha256": "e0dd39674466e6d20b087ed1be20e552c5ebc995d2ba6af29c4f0a2518f134f7",
+          "signature": "ORACLE:DEV-TRUNC"
+        }
+      ],
+      "workers": 24
+    },
+    {
+      "corpus_bytes": 18850,
+      "corpus_files": 71,
+      "cpu_minutes": 72.0,
+      "final_fork_stats": {
+        "corp": 71,
+        "cov": 532,
+        "crash": 0,
+        "exec_per_s": 5916,
+        "execs_last_job_counter": 6286615,
+        "ft": 430,
+        "oom": 0,
+        "time_s": 58,
+        "timeout": 0
+      },
+      "harness": "fuzz_v1_status",
+      "muted_after": [
+        "STATUS-JSON"
+      ],
+      "rounds": 3,
+      "seconds": 180,
+      "signatures": [
+        {
+          "bytes": 187,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v1_status",
+          "message": "invalid JSON (not a number (NaN/Infinity/garbage?)) at byte 180 near \"\"estop\":0,\"q\":[-nan,-3.0000],\"dq\":[-10.0000,-10\"",
+          "mute": "",
+          "sha256": "8f861f5797d3e2be96276c1038a4521c7cc7015c6f2fe8db1e4ca3fccf07863e",
+          "signature": "ORACLE:STATUS-JSON"
+        }
+      ],
+      "workers": 24
+    },
+    {
+      "corpus_bytes": 1821,
+      "corpus_files": 56,
+      "cpu_minutes": 72.0,
+      "final_fork_stats": {
+        "corp": 58,
+        "cov": 307,
+        "crash": 0,
+        "exec_per_s": 164605,
+        "execs_last_job_counter": 96333601,
+        "ft": 256,
+        "oom": 0,
+        "time_s": 58,
+        "timeout": 0
+      },
+      "harness": "fuzz_v1_cbf",
+      "muted_after": [
+        "CBF-FEASIBLE",
+        "CBF-NONFINITE",
+        "CBF-STOPDRIVE"
+      ],
+      "rounds": 3,
+      "seconds": 180,
+      "signatures": [
+        {
+          "bytes": 32,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v1_cbf",
+          "message": "aegis_cbf_feasible accepted param #1 = 0",
+          "mute": "",
+          "sha256": "c5c33ad32d80ec9661f2e1a688b36e0a1ad0b06fe4d1b45ac66087a314ead13c",
+          "signature": "ORACLE:CBF-FEASIBLE"
+        },
+        {
+          "bytes": 5,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v1_cbf",
+          "message": "non-finite state q=(-nan,-3.2) dq=(-12,-12): AI torque (-100,-100) passed as (-18,-14) mask=0x44",
+          "mute": "",
+          "sha256": "954b475009c0e99e08c77dfb4a92a7cae51d76bde52a97cb56fd58cd3e1950f5",
+          "signature": "ORACLE:CBF-NONFINITE"
+        },
+        {
+          "bytes": 16,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v1_cbf",
+          "message": "safe-stop at rest q=(2.2463,0.0000) commands j0 -18.000 Nm (gravity 1.951)",
+          "mute": "",
+          "sha256": "fb2b13a430202e86b048fc4413ade6ee0fecb80a78d6bfe4622a18578c39bb5b",
+          "signature": "ORACLE:CBF-STOPDRIVE"
+        }
+      ],
+      "workers": 24
+    },
+    {
+      "corpus_bytes": 21001,
+      "corpus_files": 43,
+      "cpu_minutes": 72.0,
+      "final_fork_stats": {
+        "corp": 46,
+        "cov": 216,
+        "crash": 0,
+        "exec_per_s": 16924,
+        "execs_last_job_counter": 18465705,
+        "ft": 190,
+        "oom": 0,
+        "time_s": 58,
+        "timeout": 0
+      },
+      "harness": "fuzz_v2_open",
+      "muted_after": [],
+      "rounds": 3,
+      "seconds": 180,
+      "signatures": [],
+      "workers": 24
+    },
+    {
+      "corpus_bytes": 1723,
+      "corpus_files": 100,
+      "cpu_minutes": 72.0,
+      "final_fork_stats": {
+        "corp": 100,
+        "cov": 226,
+        "crash": 0,
+        "exec_per_s": 170465,
+        "execs_last_job_counter": 188488528,
+        "ft": 226,
+        "oom": 0,
+        "time_s": 58,
+        "timeout": 0
+      },
+      "harness": "fuzz_v2_devparse",
+      "muted_after": [
+        "V1-ESTOP-RELEASE"
+      ],
+      "rounds": 3,
+      "seconds": 180,
+      "signatures": [
+        {
+          "bytes": 2,
+          "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+          "found_in_round": 1,
+          "harness": "fuzz_v2_devparse",
+          "message": "v1 /dev/aegis/estop releases ESTOP on a 1-byte write",
+          "mute": "",
+          "sha256": "f42d38c6240e4bcc35388e8a2ed07df04e506f6a59e667a6f698c74634053b73",
+          "signature": "ORACLE:V1-ESTOP-RELEASE"
+        }
+      ],
+      "workers": 24
+    }
+  ],
+  "run_id": "20261215T123313Z_9cdac98_f4a1",
+  "schema": "aegis.fuzz.summary.v1"
+}

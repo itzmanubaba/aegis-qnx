@@ -1,0 +1,390 @@
+### round 1 budget 60s mute=-
+$ taskset -c 8-47 /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/build/fuzz/fuzz_v1_status /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/work/20261215T123313Z_9cdac98_f4a1/fuzz_v1_status/corpus -fork=24 -ignore_crashes=1 -ignore_timeouts=1 -ignore_ooms=1 -max_total_time=60 -timeout=10 -rss_limit_mb=2048 -artifact_prefix=/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/work/20261215T123313Z_9cdac98_f4a1/fuzz_v1_status/artifacts/ -print_final_stats=1 -max_len=512
+t/crash: 0/0/1576 time: 55s job: 1577 dft_time: 0
+==505966== ERROR: libFuzzer: deadly signal
+#130750: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1577 time: 55s job: 1579 dft_time: 0
+==505978== ERROR: libFuzzer: deadly signal
+#130807: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1578 time: 55s job: 1582 dft_time: 0
+==505989== ERROR: libFuzzer: deadly signal
+#130843: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1579 time: 55s job: 1575 dft_time: 0
+==505961== ERROR: libFuzzer: deadly signal
+#130901: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1580 time: 56s job: 1584 dft_time: 0
+==505998== ERROR: libFuzzer: deadly signal
+#130930: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1581 time: 56s job: 1586 dft_time: 0
+==506007== ERROR: libFuzzer: deadly signal
+#130956: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1582 time: 56s job: 1581 dft_time: 0
+==505986== ERROR: libFuzzer: deadly signal
+#131034: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1583 time: 56s job: 1587 dft_time: 0
+==506010== ERROR: libFuzzer: deadly signal
+#131200: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1584 time: 56s job: 1589 dft_time: 0
+==506018== ERROR: libFuzzer: deadly signal
+#131212: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1585 time: 56s job: 1591 dft_time: 0
+==506024== ERROR: libFuzzer: deadly signal
+#131346: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1586 time: 56s job: 1590 dft_time: 0
+==506022== ERROR: libFuzzer: deadly signal
+#131374: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1587 time: 56s job: 1580 dft_time: 0
+==505983== ERROR: libFuzzer: deadly signal
+#131396: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1588 time: 56s job: 1594 dft_time: 0
+==506036== ERROR: libFuzzer: deadly signal
+#131467: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1589 time: 56s job: 1585 dft_time: 0
+==506000== ERROR: libFuzzer: deadly signal
+#131744: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1590 time: 56s job: 1595 dft_time: 0
+==506039== ERROR: libFuzzer: deadly signal
+#131759: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1591 time: 56s job: 1598 dft_time: 0
+==506054== ERROR: libFuzzer: deadly signal
+#131967: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1592 time: 56s job: 1592 dft_time: 0
+==506032== ERROR: libFuzzer: deadly signal
+#132014: cov: 491 ft: 366 corp: 66 exec/s: 47 oom/timeout/crash: 0/0/1593 time: 56s job: 1583 dft_time: 0
+==505992== ERROR: libFuzzer: deadly signal
+#132305: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1594 time: 56s job: 1599 dft_time: 0
+==506073== ERROR: libFuzzer: deadly signal
+#132443: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1595 time: 56s job: 1593 dft_time: 0
+==506034== ERROR: libFuzzer: deadly signal
+#132566: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1596 time: 56s job: 1588 dft_time: 0
+==506015== ERROR: libFuzzer: deadly signal
+#132603: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1597 time: 56s job: 1596 dft_time: 0
+==506046== ERROR: libFuzzer: deadly signal
+#132642: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1598 time: 56s job: 1601 dft_time: 0
+==506122== ERROR: libFuzzer: deadly signal
+#132894: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1599 time: 56s job: 1597 dft_time: 0
+==506049== ERROR: libFuzzer: deadly signal
+#132986: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1600 time: 56s job: 1602 dft_time: 0
+==506205== ERROR: libFuzzer: deadly signal
+#133029: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1601 time: 56s job: 1604 dft_time: 0
+==506243== ERROR: libFuzzer: deadly signal
+#133151: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1602 time: 56s job: 1605 dft_time: 0
+==506248== ERROR: libFuzzer: deadly signal
+#133192: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1603 time: 56s job: 1608 dft_time: 0
+==506258== ERROR: libFuzzer: deadly signal
+#133267: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1604 time: 56s job: 1600 dft_time: 0
+==506118== ERROR: libFuzzer: deadly signal
+#133337: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1605 time: 56s job: 1610 dft_time: 0
+==506266== ERROR: libFuzzer: deadly signal
+#133355: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1606 time: 56s job: 1607 dft_time: 0
+==506256== ERROR: libFuzzer: deadly signal
+#133425: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1607 time: 56s job: 1612 dft_time: 0
+==506275== ERROR: libFuzzer: deadly signal
+#133436: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1608 time: 56s job: 1609 dft_time: 0
+==506263== ERROR: libFuzzer: deadly signal
+#133462: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1609 time: 56s job: 1613 dft_time: 0
+==506282== ERROR: libFuzzer: deadly signal
+#133595: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1610 time: 56s job: 1603 dft_time: 0
+==506240== ERROR: libFuzzer: deadly signal
+#133767: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1611 time: 56s job: 1614 dft_time: 0
+==506284== ERROR: libFuzzer: deadly signal
+#133825: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1612 time: 56s job: 1615 dft_time: 0
+==506290== ERROR: libFuzzer: deadly signal
+#133855: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1613 time: 56s job: 1611 dft_time: 0
+==506271== ERROR: libFuzzer: deadly signal
+#133953: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1614 time: 56s job: 1616 dft_time: 0
+==506293== ERROR: libFuzzer: deadly signal
+#133974: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1615 time: 56s job: 1617 dft_time: 0
+==506296== ERROR: libFuzzer: deadly signal
+#134018: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1616 time: 57s job: 1606 dft_time: 0
+==506251== ERROR: libFuzzer: deadly signal
+#134111: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1617 time: 57s job: 1618 dft_time: 0
+==506300== ERROR: libFuzzer: deadly signal
+#134125: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1618 time: 57s job: 1619 dft_time: 0
+==506305== ERROR: libFuzzer: deadly signal
+#134166: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1619 time: 57s job: 1620 dft_time: 0
+==506310== ERROR: libFuzzer: deadly signal
+#134256: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1620 time: 57s job: 1625 dft_time: 0
+==506325== ERROR: libFuzzer: deadly signal
+#134323: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1621 time: 57s job: 1624 dft_time: 0
+==506322== ERROR: libFuzzer: deadly signal
+#134356: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1622 time: 57s job: 1623 dft_time: 0
+==506318== ERROR: libFuzzer: deadly signal
+#134416: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1623 time: 57s job: 1626 dft_time: 0
+==506337== ERROR: libFuzzer: deadly signal
+#134510: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1624 time: 57s job: 1621 dft_time: 0
+==506313== ERROR: libFuzzer: deadly signal
+#134546: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1625 time: 57s job: 1622 dft_time: 0
+==506316== ERROR: libFuzzer: deadly signal
+#134669: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1626 time: 57s job: 1628 dft_time: 0
+==506356== ERROR: libFuzzer: deadly signal
+#134771: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1627 time: 57s job: 1631 dft_time: 0
+==506367== ERROR: libFuzzer: deadly signal
+#134881: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1628 time: 57s job: 1627 dft_time: 0
+==506348== ERROR: libFuzzer: deadly signal
+#134903: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1629 time: 57s job: 1632 dft_time: 0
+==506371== ERROR: libFuzzer: deadly signal
+#134918: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1630 time: 57s job: 1633 dft_time: 0
+==506375== ERROR: libFuzzer: deadly signal
+#135041: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1631 time: 57s job: 1630 dft_time: 0
+==506362== ERROR: libFuzzer: deadly signal
+#135095: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1632 time: 57s job: 1634 dft_time: 0
+==506379== ERROR: libFuzzer: deadly signal
+#135235: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1633 time: 57s job: 1636 dft_time: 0
+==506388== ERROR: libFuzzer: deadly signal
+#135531: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1634 time: 57s job: 1635 dft_time: 0
+==506384== ERROR: libFuzzer: deadly signal
+#135643: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1635 time: 57s job: 1629 dft_time: 0
+==506359== ERROR: libFuzzer: deadly signal
+#135683: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1636 time: 57s job: 1638 dft_time: 0
+==506395== ERROR: libFuzzer: deadly signal
+#135706: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1637 time: 57s job: 1639 dft_time: 0
+==506402== ERROR: libFuzzer: deadly signal
+#135723: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1638 time: 57s job: 1637 dft_time: 0
+==506392== ERROR: libFuzzer: deadly signal
+#135797: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1639 time: 57s job: 1640 dft_time: 0
+==506404== ERROR: libFuzzer: deadly signal
+#135807: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1640 time: 57s job: 1641 dft_time: 0
+==506411== ERROR: libFuzzer: deadly signal
+#135940: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1641 time: 57s job: 1644 dft_time: 0
+==506424== ERROR: libFuzzer: deadly signal
+#136044: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1642 time: 57s job: 1645 dft_time: 0
+==506428== ERROR: libFuzzer: deadly signal
+#136244: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1643 time: 57s job: 1646 dft_time: 0
+==506430== ERROR: libFuzzer: deadly signal
+#136483: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1644 time: 57s job: 1642 dft_time: 0
+==506414== ERROR: libFuzzer: deadly signal
+#136558: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1645 time: 57s job: 1643 dft_time: 0
+==506416== ERROR: libFuzzer: deadly signal
+#136588: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1646 time: 57s job: 1649 dft_time: 0
+==506441== ERROR: libFuzzer: deadly signal
+#136601: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1647 time: 58s job: 1651 dft_time: 0
+==506451== ERROR: libFuzzer: deadly signal
+#136695: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1648 time: 58s job: 1650 dft_time: 0
+==506443== ERROR: libFuzzer: deadly signal
+#136856: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1649 time: 58s job: 1647 dft_time: 0
+==506434== ERROR: libFuzzer: deadly signal
+#136899: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1650 time: 58s job: 1652 dft_time: 0
+==506456== ERROR: libFuzzer: deadly signal
+#137004: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1651 time: 58s job: 1655 dft_time: 0
+==506463== ERROR: libFuzzer: deadly signal
+#137024: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1652 time: 58s job: 1653 dft_time: 0
+==506458== ERROR: libFuzzer: deadly signal
+#137053: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1653 time: 58s job: 1657 dft_time: 0
+==506471== ERROR: libFuzzer: deadly signal
+#137085: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1654 time: 58s job: 1648 dft_time: 0
+==506439== ERROR: libFuzzer: deadly signal
+#137245: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1655 time: 58s job: 1656 dft_time: 0
+==506468== ERROR: libFuzzer: deadly signal
+#137366: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1656 time: 58s job: 1659 dft_time: 0
+==506480== ERROR: libFuzzer: deadly signal
+#137413: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1657 time: 58s job: 1660 dft_time: 0
+==506486== ERROR: libFuzzer: deadly signal
+#137459: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1658 time: 58s job: 1654 dft_time: 0
+==506460== ERROR: libFuzzer: deadly signal
+#137485: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1659 time: 58s job: 1664 dft_time: 0
+==506499== ERROR: libFuzzer: deadly signal
+#137532: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1660 time: 58s job: 1665 dft_time: 0
+==506501== ERROR: libFuzzer: deadly signal
+#137691: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1661 time: 58s job: 1661 dft_time: 0
+==506488== ERROR: libFuzzer: deadly signal
+#138043: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1662 time: 58s job: 1658 dft_time: 0
+==506477== ERROR: libFuzzer: deadly signal
+#138332: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1663 time: 58s job: 1662 dft_time: 0
+==506493== ERROR: libFuzzer: deadly signal
+#138509: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1664 time: 58s job: 1666 dft_time: 0
+==506512== ERROR: libFuzzer: deadly signal
+#138565: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1665 time: 58s job: 1663 dft_time: 0
+==506497== ERROR: libFuzzer: deadly signal
+#138665: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1666 time: 58s job: 1667 dft_time: 0
+==506515== ERROR: libFuzzer: deadly signal
+#138955: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1667 time: 58s job: 1668 dft_time: 0
+==506517== ERROR: libFuzzer: deadly signal
+#138980: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1668 time: 58s job: 1669 dft_time: 0
+==506523== ERROR: libFuzzer: deadly signal
+#139014: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1669 time: 58s job: 1670 dft_time: 0
+==506528== ERROR: libFuzzer: deadly signal
+#139187: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1670 time: 58s job: 1672 dft_time: 0
+==506538== ERROR: libFuzzer: deadly signal
+#139315: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1671 time: 58s job: 1671 dft_time: 0
+==506530== ERROR: libFuzzer: deadly signal
+#139380: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1672 time: 58s job: 1675 dft_time: 0
+==506546== ERROR: libFuzzer: deadly signal
+#139415: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1673 time: 58s job: 1673 dft_time: 0
+==506541== ERROR: libFuzzer: deadly signal
+#139543: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1674 time: 58s job: 1674 dft_time: 0
+==506544== ERROR: libFuzzer: deadly signal
+#139631: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1675 time: 58s job: 1677 dft_time: 0
+==506559== ERROR: libFuzzer: deadly signal
+#139778: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1676 time: 58s job: 1676 dft_time: 0
+==506555== ERROR: libFuzzer: deadly signal
+#139791: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1677 time: 58s job: 1681 dft_time: 0
+==506574== ERROR: libFuzzer: deadly signal
+#139891: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1678 time: 58s job: 1679 dft_time: 0
+==506564== ERROR: libFuzzer: deadly signal
+#139969: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1679 time: 58s job: 1678 dft_time: 0
+==506562== ERROR: libFuzzer: deadly signal
+#140000: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1680 time: 58s job: 1684 dft_time: 0
+==506583== ERROR: libFuzzer: deadly signal
+#140030: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1681 time: 59s job: 1682 dft_time: 0
+==506578== ERROR: libFuzzer: deadly signal
+#140078: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1682 time: 59s job: 1687 dft_time: 0
+==506595== ERROR: libFuzzer: deadly signal
+#140234: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1683 time: 59s job: 1680 dft_time: 0
+==506566== ERROR: libFuzzer: deadly signal
+#140360: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1684 time: 59s job: 1689 dft_time: 0
+==506607== ERROR: libFuzzer: deadly signal
+#140424: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1685 time: 59s job: 1690 dft_time: 0
+==506609== ERROR: libFuzzer: deadly signal
+#140465: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1686 time: 59s job: 1691 dft_time: 0
+==506612== ERROR: libFuzzer: deadly signal
+#140615: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1687 time: 59s job: 1683 dft_time: 0
+==506581== ERROR: libFuzzer: deadly signal
+#140632: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1688 time: 59s job: 1686 dft_time: 0
+==506590== ERROR: libFuzzer: deadly signal
+#140649: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1689 time: 59s job: 1685 dft_time: 0
+==506588== ERROR: libFuzzer: deadly signal
+#140659: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1690 time: 59s job: 1694 dft_time: 0
+==506628== ERROR: libFuzzer: deadly signal
+#140678: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1691 time: 59s job: 1695 dft_time: 0
+==506630== ERROR: libFuzzer: deadly signal
+#140713: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1692 time: 59s job: 1696 dft_time: 0
+==506637== ERROR: libFuzzer: deadly signal
+#140741: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1693 time: 59s job: 1698 dft_time: 0
+==506644== ERROR: libFuzzer: deadly signal
+#140847: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1694 time: 59s job: 1688 dft_time: 0
+==506603== ERROR: libFuzzer: deadly signal
+#140906: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1695 time: 59s job: 1693 dft_time: 0
+==506622== ERROR: libFuzzer: deadly signal
+#140926: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1696 time: 59s job: 1692 dft_time: 0
+==506615== ERROR: libFuzzer: deadly signal
+#140937: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1697 time: 59s job: 1699 dft_time: 0
+==506650== ERROR: libFuzzer: deadly signal
+#141055: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1698 time: 59s job: 1701 dft_time: 0
+==506656== ERROR: libFuzzer: deadly signal
+#141432: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1699 time: 59s job: 1703 dft_time: 0
+==506663== ERROR: libFuzzer: deadly signal
+#141524: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1700 time: 59s job: 1700 dft_time: 0
+==506654== ERROR: libFuzzer: deadly signal
+#141642: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1701 time: 59s job: 1704 dft_time: 0
+==506668== ERROR: libFuzzer: deadly signal
+#141700: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1702 time: 59s job: 1705 dft_time: 0
+==506670== ERROR: libFuzzer: deadly signal
+#141732: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1703 time: 59s job: 1697 dft_time: 0
+==506641== ERROR: libFuzzer: deadly signal
+#141803: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1704 time: 59s job: 1707 dft_time: 0
+==506678== ERROR: libFuzzer: deadly signal
+#142150: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1705 time: 59s job: 1702 dft_time: 0
+==506661== ERROR: libFuzzer: deadly signal
+#142165: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1706 time: 59s job: 1709 dft_time: 0
+==506690== ERROR: libFuzzer: deadly signal
+#142201: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1707 time: 59s job: 1708 dft_time: 0
+==506685== ERROR: libFuzzer: deadly signal
+#142243: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1708 time: 59s job: 1711 dft_time: 0
+==506694== ERROR: libFuzzer: deadly signal
+#142421: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1709 time: 59s job: 1710 dft_time: 0
+==506692== ERROR: libFuzzer: deadly signal
+#142528: cov: 491 ft: 366 corp: 66 exec/s: 0 oom/timeout/crash: 0/0/1710 time: 60s job: 1706 dft_time: 0
+==506675== ERROR: libFuzzer: deadly signal
+INFO: fuzzed for 60 seconds, wrapping up soon
+INFO: exiting: 77 time: 60s
+
+### round 1 triage: 1742 new artifact(s), classified 400
+### round 2 budget 60s mute=STATUS-JSON
+$ taskset -c 8-47 /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/build/fuzz/fuzz_v1_status /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/work/20261215T123313Z_9cdac98_f4a1/fuzz_v1_status/corpus -fork=24 -ignore_crashes=1 -ignore_timeouts=1 -ignore_ooms=1 -max_total_time=60 -timeout=10 -rss_limit_mb=2048 -artifact_prefix=/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/work/20261215T123313Z_9cdac98_f4a1/fuzz_v1_status/artifacts/ -print_final_stats=1 -max_len=512
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2242613030
+INFO: Loaded 1 modules   (504 inline 8-bit counters): 504 [0x64c6d46657f0, 0x64c6d46659e8), 
+INFO: Loaded 1 PC tables (504 PCs): 504 [0x64c6d46659e8,0x64c6d4667968), 
+INFO: -fork=24: fuzzing in separate process(s)
+INFO: -fork=24: 70 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork507478.dir
+#10317: cov: 430 ft: 430 corp: 70 exec/s: 5158 oom/timeout/crash: 0/0/0 time: 2s job: 1 dft_time: 0
+#27242: cov: 430 ft: 430 corp: 70 exec/s: 5641 oom/timeout/crash: 0/0/0 time: 3s job: 2 dft_time: 0
+#49793: cov: 430 ft: 430 corp: 70 exec/s: 5637 oom/timeout/crash: 0/0/0 time: 4s job: 3 dft_time: 0
+#78671: cov: 430 ft: 430 corp: 70 exec/s: 5775 oom/timeout/crash: 0/0/0 time: 5s job: 4 dft_time: 0
+#135920: cov: 430 ft: 430 corp: 70 exec/s: 9541 oom/timeout/crash: 0/0/0 time: 6s job: 5 dft_time: 0
+#186891: cov: 430 ft: 430 corp: 70 exec/s: 7281 oom/timeout/crash: 0/0/0 time: 7s job: 6 dft_time: 0
+#269489: cov: 430 ft: 430 corp: 70 exec/s: 10324 oom/timeout/crash: 0/0/0 time: 8s job: 7 dft_time: 0
+#327436: cov: 430 ft: 430 corp: 70 exec/s: 6438 oom/timeout/crash: 0/0/0 time: 9s job: 8 dft_time: 0
+#410692: cov: 430 ft: 430 corp: 70 exec/s: 8325 oom/timeout/crash: 0/0/0 time: 10s job: 9 dft_time: 0
+#526345: cov: 430 ft: 430 corp: 70 exec/s: 10513 oom/timeout/crash: 0/0/0 time: 11s job: 10 dft_time: 0
+#662642: cov: 430 ft: 430 corp: 70 exec/s: 11358 oom/timeout/crash: 0/0/0 time: 12s job: 11 dft_time: 0
+#794666: cov: 430 ft: 430 corp: 70 exec/s: 10155 oom/timeout/crash: 0/0/0 time: 13s job: 12 dft_time: 0
+#878954: cov: 430 ft: 430 corp: 70 exec/s: 6020 oom/timeout/crash: 0/0/0 time: 14s job: 13 dft_time: 0
+#1019934: cov: 430 ft: 430 corp: 70 exec/s: 9398 oom/timeout/crash: 0/0/0 time: 15s job: 14 dft_time: 0
+#1149331: cov: 430 ft: 430 corp: 70 exec/s: 8087 oom/timeout/crash: 0/0/0 time: 16s job: 15 dft_time: 0
+#1273352: cov: 430 ft: 430 corp: 70 exec/s: 7295 oom/timeout/crash: 0/0/0 time: 17s job: 16 dft_time: 0
+#1415558: cov: 430 ft: 430 corp: 70 exec/s: 7900 oom/timeout/crash: 0/0/0 time: 18s job: 17 dft_time: 0
+#1544162: cov: 430 ft: 430 corp: 70 exec/s: 6768 oom/timeout/crash: 0/0/0 time: 19s job: 18 dft_time: 0
+#1756629: cov: 430 ft: 430 corp: 70 exec/s: 10623 oom/timeout/crash: 0/0/0 time: 20s job: 19 dft_time: 0
+#1921322: cov: 430 ft: 430 corp: 70 exec/s: 7842 oom/timeout/crash: 0/0/0 time: 21s job: 20 dft_time: 0
+#2155703: cov: 430 ft: 430 corp: 70 exec/s: 10653 oom/timeout/crash: 0/0/0 time: 22s job: 21 dft_time: 0
+#2388296: cov: 430 ft: 430 corp: 70 exec/s: 10112 oom/timeout/crash: 0/0/0 time: 23s job: 22 dft_time: 0
+#2551975: cov: 430 ft: 430 corp: 70 exec/s: 6819 oom/timeout/crash: 0/0/0 time: 24s job: 23 dft_time: 0
+#2833415: cov: 430 ft: 430 corp: 70 exec/s: 11257 oom/timeout/crash: 0/0/0 time: 25s job: 24 dft_time: 0
+#2991304: cov: 430 ft: 430 corp: 70 exec/s: 6072 oom/timeout/crash: 0/0/0 time: 28s job: 25 dft_time: 0
+#3280980: cov: 430 ft: 430 corp: 70 exec/s: 10728 oom/timeout/crash: 0/0/0 time: 30s job: 26 dft_time: 0
+#3575689: cov: 430 ft: 430 corp: 70 exec/s: 10525 oom/timeout/crash: 0/0/0 time: 32s job: 27 dft_time: 0
+#3784869: cov: 430 ft: 430 corp: 70 exec/s: 7213 oom/timeout/crash: 0/0/0 time: 34s job: 28 dft_time: 0
+#3960427: cov: 430 ft: 430 corp: 70 exec/s: 5851 oom/timeout/crash: 0/0/0 time: 36s job: 29 dft_time: 0
+#4170940: cov: 430 ft: 430 corp: 70 exec/s: 6790 oom/timeout/crash: 0/0/0 time: 38s job: 30 dft_time: 0
+#4515496: cov: 430 ft: 430 corp: 70 exec/s: 10767 oom/timeout/crash: 0/0/0 time: 40s job: 31 dft_time: 0
+#4817140: cov: 430 ft: 430 corp: 70 exec/s: 9140 oom/timeout/crash: 0/0/0 time: 42s job: 32 dft_time: 0
+#5039676: cov: 430 ft: 430 corp: 70 exec/s: 6545 oom/timeout/crash: 0/0/0 time: 44s job: 33 dft_time: 0
+#5235858: cov: 430 ft: 430 corp: 70 exec/s: 5605 oom/timeout/crash: 0/0/0 time: 46s job: 34 dft_time: 0
+#5626276: cov: 430 ft: 430 corp: 70 exec/s: 10844 oom/timeout/crash: 0/0/0 time: 48s job: 35 dft_time: 0
+#5831084: cov: 430 ft: 430 corp: 70 exec/s: 5535 oom/timeout/crash: 0/0/0 time: 50s job: 36 dft_time: 0
+#6039873: cov: 430 ft: 430 corp: 70 exec/s: 5494 oom/timeout/crash: 0/0/0 time: 52s job: 37 dft_time: 0
+#6370335: cov: 430 ft: 430 corp: 70 exec/s: 8473 oom/timeout/crash: 0/0/0 time: 54s job: 38 dft_time: 0
+#6594095: cov: 430 ft: 430 corp: 70 exec/s: 5594 oom/timeout/crash: 0/0/0 time: 56s job: 39 dft_time: 0
+#6831927: cov: 430 ft: 430 corp: 70 exec/s: 5800 oom/timeout/crash: 0/0/0 time: 58s job: 40 dft_time: 0
+#7238402: cov: 430 ft: 430 corp: 70 exec/s: 9677 oom/timeout/crash: 0/0/0 time: 60s job: 41 dft_time: 0
+INFO: fuzzed for 60 seconds, wrapping up soon
+INFO: exiting: 0 time: 60s
+
+### round 2 triage: 0 new artifact(s), classified 0
+### round 3 budget 58s mute=STATUS-JSON
+$ taskset -c 8-47 /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/build/fuzz/fuzz_v1_status /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/work/20261215T123313Z_9cdac98_f4a1/fuzz_v1_status/corpus -fork=24 -ignore_crashes=1 -ignore_timeouts=1 -ignore_ooms=1 -max_total_time=58 -timeout=10 -rss_limit_mb=2048 -artifact_prefix=/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/work/20261215T123313Z_9cdac98_f4a1/fuzz_v1_status/artifacts/ -print_final_stats=1 -max_len=512
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2495081717
+INFO: Loaded 1 modules   (504 inline 8-bit counters): 504 [0x5bb8b62a27f0, 0x5bb8b62a29e8), 
+INFO: Loaded 1 PC tables (504 PCs): 504 [0x5bb8b62a29e8,0x5bb8b62a4968), 
+INFO: -fork=24: fuzzing in separate process(s)
+INFO: -fork=24: 70 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork510184.dir
+#11506: cov: 429 ft: 429 corp: 70 exec/s: 5753 oom/timeout/crash: 0/0/0 time: 2s job: 1 dft_time: 0
+#29533: cov: 429 ft: 429 corp: 70 exec/s: 6009 oom/timeout/crash: 0/0/0 time: 3s job: 2 dft_time: 0
+#52708: cov: 429 ft: 429 corp: 70 exec/s: 5793 oom/timeout/crash: 0/0/0 time: 4s job: 3 dft_time: 0
+  NEW_FUNC: 0x5bb8b6256c98 in fz_float_mix /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/v1/../common/fuzz_common.h:69
+  NEW_FUNC: 0x5bb8b6256ef8 in fz_u16 /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/v1/../common/fuzz_common.h:52
+  NEW_FUNC: 0x5bb8b6257208 in aegis_ring_push /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/../src/aegis_dev.h:52
+  NEW_FUNC: 0x5bb8b62574a8 in aegis_pid_alive /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/../src/aegis_shm.h:98
+  NEW_FUNC: 0x5bb8b6257a08 in jz_ws /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/v1/../common/json_strict.h:30
+  NEW_FUNC: 0x5bb8b6257cf8 in jz_value /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/v1/../common/json_strict.h:146
+  NEW_FUNC: 0x5bb8b62582f8 in jz_container /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/v1/../common/json_strict.h:123
+  NEW_FUNC: 0x5bb8b6258d88 in jz_string /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/v1/../common/json_strict.h:57
+  NEW_FUNC: 0x5bb8b625a978 in jz_digits /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-56/qnx_target/fuzz/v1/../common/json_strict.h:86
+#81408: cov: 532 ft: 430 corp: 71 exec/s: 5740 oom/timeout/crash: 0/0/0 time: 5s job: 4 dft_time: 0
+#147903: cov: 532 ft: 430 corp: 71 exec/s: 11082 oom/timeout/crash: 0/0/0 time: 6s job: 5 dft_time: 0
+#186998: cov: 532 ft: 430 corp: 71 exec/s: 5585 oom/timeout/crash: 0/0/0 time: 7s job: 6 dft_time: 0
+#231440: cov: 532 ft: 430 corp: 71 exec/s: 5555 oom/timeout/crash: 0/0/0 time: 8s job: 7 dft_time: 0
+#286356: cov: 532 ft: 430 corp: 71 exec/s: 6101 oom/timeout/crash: 0/0/0 time: 9s job: 8 dft_time: 0
+#344308: cov: 532 ft: 430 corp: 71 exec/s: 5795 oom/timeout/crash: 0/0/0 time: 10s job: 9 dft_time: 0
+#407468: cov: 532 ft: 430 corp: 71 exec/s: 5741 oom/timeout/crash: 0/0/0 time: 11s job: 10 dft_time: 0
+#536723: cov: 532 ft: 430 corp: 71 exec/s: 10771 oom/timeout/crash: 0/0/0 time: 12s job: 11 dft_time: 0
+#611929: cov: 532 ft: 430 corp: 71 exec/s: 5785 oom/timeout/crash: 0/0/0 time: 13s job: 12 dft_time: 0
+#687385: cov: 532 ft: 430 corp: 71 exec/s: 5389 oom/timeout/crash: 0/0/0 time: 14s job: 13 dft_time: 0
+#767870: cov: 532 ft: 430 corp: 71 exec/s: 5365 oom/timeout/crash: 0/0/0 time: 15s job: 14 dft_time: 0
+#940209: cov: 532 ft: 430 corp: 71 exec/s: 10771 oom/timeout/crash: 0/0/0 time: 16s job: 15 dft_time: 0
+#1033783: cov: 532 ft: 430 corp: 71 exec/s: 5504 oom/timeout/crash: 0/0/0 time: 17s job: 16 dft_time: 0
+#1216514: cov: 532 ft: 430 corp: 71 exec/s: 10151 oom/timeout/crash: 0/0/0 time: 18s job: 17 dft_time: 0
+#1329040: cov: 532 ft: 430 corp: 71 exec/s: 5922 oom/timeout/crash: 0/0/0 time: 19s job: 18 dft_time: 0
+#1445139: cov: 532 ft: 430 corp: 71 exec/s: 5804 oom/timeout/crash: 0/0/0 time: 20s job: 19 dft_time: 0
+#1674630: cov: 532 ft: 430 corp: 71 exec/s: 10928 oom/timeout/crash: 0/0/0 time: 21s job: 20 dft_time: 0
+#1803753: cov: 532 ft: 430 corp: 71 exec/s: 5869 oom/timeout/crash: 0/0/0 time: 22s job: 21 dft_time: 0
+#2047950: cov: 532 ft: 430 corp: 71 exec/s: 10617 oom/timeout/crash: 0/0/0 time: 23s job: 22 dft_time: 0
+#2311465: cov: 532 ft: 430 corp: 71 exec/s: 10979 oom/timeout/crash: 0/0/0 time: 24s job: 23 dft_time: 0
+#2583091: cov: 532 ft: 430 corp: 71 exec/s: 10865 oom/timeout/crash: 0/0/0 time: 25s job: 24 dft_time: 0
+#2729207: cov: 532 ft: 430 corp: 71 exec/s: 5619 oom/timeout/crash: 0/0/0 time: 28s job: 25 dft_time: 0
+#2879127: cov: 532 ft: 430 corp: 71 exec/s: 5552 oom/timeout/crash: 0/0/0 time: 30s job: 26 dft_time: 0
+#3028232: cov: 532 ft: 430 corp: 71 exec/s: 5325 oom/timeout/crash: 0/0/0 time: 32s job: 27 dft_time: 0
+#3207818: cov: 532 ft: 430 corp: 71 exec/s: 6192 oom/timeout/crash: 0/0/0 time: 34s job: 28 dft_time: 0
+#3558881: cov: 532 ft: 430 corp: 71 exec/s: 11702 oom/timeout/crash: 0/0/0 time: 36s job: 29 dft_time: 0
+#3737861: cov: 532 ft: 430 corp: 71 exec/s: 5773 oom/timeout/crash: 0/0/0 time: 38s job: 30 dft_time: 0
+#3924385: cov: 532 ft: 430 corp: 71 exec/s: 5828 oom/timeout/crash: 0/0/0 time: 40s job: 31 dft_time: 0
+#4102320: cov: 532 ft: 430 corp: 71 exec/s: 5391 oom/timeout/crash: 0/0/0 time: 42s job: 32 dft_time: 0
+#4303459: cov: 532 ft: 430 corp: 71 exec/s: 5915 oom/timeout/crash: 0/0/0 time: 44s job: 33 dft_time: 0
+#4544063: cov: 532 ft: 430 corp: 71 exec/s: 6874 oom/timeout/crash: 0/0/0 time: 46s job: 34 dft_time: 0
+#4903932: cov: 532 ft: 430 corp: 71 exec/s: 9996 oom/timeout/crash: 0/0/0 time: 48s job: 35 dft_time: 0
+#5160541: cov: 532 ft: 430 corp: 71 exec/s: 6935 oom/timeout/crash: 0/0/0 time: 50s job: 36 dft_time: 0
+#5374921: cov: 532 ft: 430 corp: 71 exec/s: 5641 oom/timeout/crash: 0/0/0 time: 52s job: 37 dft_time: 0
+#5604659: cov: 532 ft: 430 corp: 71 exec/s: 5890 oom/timeout/crash: 0/0/0 time: 54s job: 38 dft_time: 0
+#6044021: cov: 532 ft: 430 corp: 71 exec/s: 10984 oom/timeout/crash: 0/0/0 time: 56s job: 39 dft_time: 0
+#6286615: cov: 532 ft: 430 corp: 71 exec/s: 5916 oom/timeout/crash: 0/0/0 time: 58s job: 40 dft_time: 0
+INFO: fuzzed for 58 seconds, wrapping up soon
+INFO: exiting: 0 time: 58s
+
+### round 3 triage: 0 new artifact(s), classified 0

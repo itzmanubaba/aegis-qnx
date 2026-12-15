@@ -1,0 +1,10 @@
+{
+  "bytes": 16,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 1,
+  "harness": "fuzz_v1_cbf",
+  "message": "safe-stop at rest q=(2.2463,0.0000) commands j0 -18.000 Nm (gravity 1.951)",
+  "mute": "",
+  "sha256": "fb2b13a430202e86b048fc4413ade6ee0fecb80a78d6bfe4622a18578c39bb5b",
+  "signature": "ORACLE:CBF-STOPDRIVE"
+}

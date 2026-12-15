@@ -1,0 +1,123 @@
+{
+  "schema": "aegis.evidence.v2",
+  "run_id": "20261215T123313Z_9cdac98_f4a1",
+  "stream": "fuzz",
+  "kind": "fuzz",
+  "started_utc": "2026-12-15T12:33:13.420481+00:00",
+  "ended_utc": "2026-12-15T12:52:03.840352+00:00",
+  "git_sha": "9cdac98b618c42b0fc2f638e795b8f854a2d013f",
+  "git_dirty": false,
+  "cmdline": [
+    "tools/fuzz_campaign.py",
+    "--seconds",
+    "180",
+    "--workers",
+    "24",
+    "--cpus",
+    "8-47"
+  ],
+  "host": {
+    "cpus": 48
+  },
+  "target": "none",
+  "robot": null,
+  "scenario": null,
+  "seed": null,
+  "model": null,
+  "inputs": [
+    {
+      "path": "qnx_target/fuzz/build/fuzz/fuzz_v1_rx",
+      "sha256": "6f35bf9449c0382c9d5b0409ee012fe3255ed77a640790a7dcfd41ff759c326d"
+    },
+    {
+      "path": "qnx_target/fuzz/build/fuzz/fuzz_v1_devparse",
+      "sha256": "bd69a7c31744625a2955b8c376ed415b01ea6af595a2feb0868db0336bbc97a2"
+    },
+    {
+      "path": "qnx_target/fuzz/build/fuzz/fuzz_v1_status",
+      "sha256": "968f66e8d1cbcd3962b8b84f945e7ab2e2be80dad7f8ac604192bf635eb9508e"
+    },
+    {
+      "path": "qnx_target/fuzz/build/fuzz/fuzz_v1_cbf",
+      "sha256": "5bf9f25ce9ad81611f06e784f64f2b37b5c149f00bdda74239f1bf7b0f908dbf"
+    },
+    {
+      "path": "qnx_target/fuzz/build/fuzz/fuzz_v2_open",
+      "sha256": "285ac0799978b7bfcc9c42ce098c237a9ca29a8ad517598f3da87ed663f69fc0"
+    },
+    {
+      "path": "qnx_target/fuzz/build/fuzz/fuzz_v2_devparse",
+      "sha256": "7d59171e5784d6ca1138e396b9b7db16a6ce74fae8066052fd59b690426f0246"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v1_cbf.txt",
+      "sha256": "eecb6adcbafc88d42cde79fdca0b2d0f59781dd00e4a624754dfc21d325b3806",
+      "bytes": 32323
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v1_cbf_merge.txt",
+      "sha256": "442e5048abb68fe0c75c3034a37e18ed57fec0b6c6b8081627ab3280a6cdd5fe",
+      "bytes": 1423
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v1_devparse.txt",
+      "sha256": "2f503229807def9fed06b3ef1f3607fb9f7a64ab9c4e35aeeb2d289b16d95e4c",
+      "bytes": 46720
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v1_devparse_merge.txt",
+      "sha256": "8a70944070f590ad8a15f93f545bed51d91e6b473c62746559bd30b872d4dc63",
+      "bytes": 1474
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v1_rx.txt",
+      "sha256": "f85810f62c767b14284fe9839102c84586abdf7790ab627621dcb91b1041c204",
+      "bytes": 31742
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v1_rx_merge.txt",
+      "sha256": "2514ebb80ee1a9c68a1418f21a31a0a9a73ffedcba8cbd0c432adfd3f3b41266",
+      "bytes": 1484
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v1_status.txt",
+      "sha256": "2856d3cce46aed561bac5d3ca66ba0890eae8efa6baeafb442f85afff1105deb",
+      "bytes": 32553
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v1_status_merge.txt",
+      "sha256": "f7ce659d61753e8aa517b1f4c9ed30513d8bc7f3339e216f5708c43c7a919786",
+      "bytes": 1427
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v2_devparse.txt",
+      "sha256": "ee6fe2f038b71fa853096efbb7370d25d189727487931af1e59e34313fe0de47",
+      "bytes": 31602
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v2_devparse_merge.txt",
+      "sha256": "4435179ac49ab95e3374ccb65b77582543284d10252435ee8b8c15cfe47758e8",
+      "bytes": 1420
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v2_open.txt",
+      "sha256": "7071d9f0a633660e1ad207d78a55e08a87490653b5f1019833d98576890b7093",
+      "bytes": 17796
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/fuzz_v2_open_merge.txt",
+      "sha256": "568b9f2455359db79164411143ddc111c1cff9368d99ed2eaa8ff7178f8fa1c1",
+      "bytes": 1415
+    },
+    {
+      "path": "codelab/evidence/fuzz/20261215T123313Z_9cdac98_f4a1/summary.json",
+      "sha256": "6ef7fed02c5f63b26985bdc156fb3f50b5c8dfbcc9d8eff5604b3c6d3325560d",
+      "bytes": 8096
+    }
+  ],
+  "result": "PASS",
+  "verdict": null,
+  "notes": "Fuzzing finds property violations; a finding is a bug in the fuzzed code (or a contract mismatch), not a failure of this run. result=PASS means the campaign ran to completion. Linux host build via the compat shim; not QNX evidence."
+}

@@ -1,0 +1,10 @@
+{
+  "bytes": 157,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 1,
+  "harness": "fuzz_v1_rx",
+  "message": "packet seq=0 accepted after seq=1",
+  "mute": "",
+  "sha256": "07a8e30f52d6de2614dd9f1e3ed8903bb72306815b2b17436cc6b60e319817eb",
+  "signature": "ORACLE:RX-REPLAY"
+}

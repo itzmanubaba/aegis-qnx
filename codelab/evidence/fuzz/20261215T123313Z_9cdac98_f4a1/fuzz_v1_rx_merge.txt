@@ -1,0 +1,26 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4106384352
+INFO: Loaded 1 modules   (374 inline 8-bit counters): 374 [0x5aded9139910, 0x5aded9139a86), 
+INFO: Loaded 1 PC tables (374 PCs): 374 [0x5aded9139a88,0x5aded913b1e8), 
+MERGE-OUTER: 236 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4132694454
+INFO: Loaded 1 modules   (374 inline 8-bit counters): 374 [0x5f7354f4c910, 0x5f7354f4ca86), 
+INFO: Loaded 1 PC tables (374 PCs): 374 [0x5f7354f4ca88,0x5f7354f4e1e8), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file '/tmp/libFuzzerTemp.Merge472023.txt'
+MERGE-INNER: 236 total files; 0 processed earlier; will process 236 files now
+#1	pulse  cov: 32 ft: 33 exec/s: 0 rss: 31Mb
+#2	pulse  cov: 91 ft: 93 exec/s: 0 rss: 31Mb
+#4	pulse  cov: 109 ft: 167 exec/s: 0 rss: 31Mb
+#8	pulse  cov: 119 ft: 221 exec/s: 0 rss: 31Mb
+#16	pulse  cov: 141 ft: 279 exec/s: 0 rss: 32Mb
+#32	pulse  cov: 177 ft: 454 exec/s: 0 rss: 32Mb
+#64	pulse  cov: 180 ft: 676 exec/s: 0 rss: 33Mb
+#128	pulse  cov: 181 ft: 882 exec/s: 0 rss: 35Mb
+#236	DONE   cov: 181 ft: 1161 exec/s: 0 rss: 37Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 53242 bytes
+MERGE-OUTER: consumed 0Mb (33Mb rss) to parse the control file
+MERGE-OUTER: 186 new files with 1161 new features added; 181 new coverage edges

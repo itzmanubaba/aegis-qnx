@@ -1,0 +1,10 @@
+{
+  "bytes": 98,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 1,
+  "harness": "fuzz_v1_rx",
+  "message": "58-byte datagram passes the v1 validator after truncation to 56 bytes",
+  "mute": "",
+  "sha256": "d6efbd801d922e43677d2eeea577fad282297688e02e22b47e8c583e91ecf7c3",
+  "signature": "ORACLE:RX-LEN"
+}

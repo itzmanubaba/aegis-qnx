@@ -1,0 +1,10 @@
+{
+  "bytes": 187,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 1,
+  "harness": "fuzz_v1_status",
+  "message": "invalid JSON (not a number (NaN/Infinity/garbage?)) at byte 180 near \"\"estop\":0,\"q\":[-nan,-3.0000],\"dq\":[-10.0000,-10\"",
+  "mute": "",
+  "sha256": "8f861f5797d3e2be96276c1038a4521c7cc7015c6f2fe8db1e4ca3fccf07863e",
+  "signature": "ORACLE:STATUS-JSON"
+}
