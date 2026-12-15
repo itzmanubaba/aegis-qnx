@@ -94,7 +94,7 @@ The stills were inspected by eye during development. Camera poses, troffer fill 
 - **`empty` + planar2 not tested** (planar2 not on this branch). A hanging 0.9 m pendulum from z 0.74 m would reach below the floor (R4).
 - **Ultrasound cart vs nurse walk:** the straight-line path comes within 0.42 m of the cart centre, so the human stream needs to route around it (R6).
 - **Not photoreal:**
-  - Primitive geometry, MuJoCo's classic renderer, no PBR shading: metallic/roughness are set but the native renderer ignores them.
+  - Primitive geometry and MuJoCo's native renderer. Metallic/roughness are set on the materials, but I did not check whether the native renderer uses them; the look relies on specular, shininess and reflectance.
   - Textures are procedural.
   - The pillow is a flat ellipsoid.
   - The monitor shows no vitals by design; the renderers must draw them.
