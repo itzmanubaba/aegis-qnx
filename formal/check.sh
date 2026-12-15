@@ -23,6 +23,7 @@ REPO="$(cd "$HERE/.." && pwd)"
 cd "$HERE"
 
 EVIDENCE=0
+export AEGIS_FORMAL_STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 SWEEP=0
 ONLY='*'
 while [[ $# -gt 0 ]]; do
