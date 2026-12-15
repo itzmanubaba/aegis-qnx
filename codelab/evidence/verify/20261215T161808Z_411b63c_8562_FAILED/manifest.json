@@ -1,0 +1,136 @@
+{
+  "schema": "aegis.evidence.v2",
+  "run_id": "20261215T161808Z_411b63c_8562",
+  "stream": "verify",
+  "kind": "verify",
+  "started_utc": "2026-12-15T16:18:08Z",
+  "ended_utc": "2026-12-15T16:25:35Z",
+  "git_sha": "411b63cce266d572e89bc094a123ce5d6b7e0a45",
+  "git_dirty": false,
+  "cmdline": [
+    "/home/cc/work/aegis-qnx/scripts/verify_world.py",
+    "--target",
+    "qnx",
+    "--scenario",
+    "bedside_efast",
+    "--model",
+    "expert",
+    "--seed",
+    "0",
+    "--evidence-root",
+    "/home/cc/work/aegis-qnx/codelab/evidence",
+    "--robot",
+    "gen3",
+    "--reset-boot-latch"
+  ],
+  "host": {
+    "cpus": 48,
+    "machine": "x86_64",
+    "kernel": "6.8.0-151-generic",
+    "python": "3.12.3",
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "gpus": [
+      "Tesla P100-PCIE-16GB",
+      "Tesla P100-PCIE-16GB"
+    ]
+  },
+  "target": "qnx",
+  "robot": "gen3",
+  "scenario": "bedside_efast",
+  "seed": 0,
+  "model": {
+    "name": "expert",
+    "sha256": null,
+    "scripted": true
+  },
+  "binary_sha256": {
+    "aegis_resmgr2": "b878d2587a9f8ab8c6d08c20eef1cea2154e657a6d6cb9e96320832e281915fe",
+    "aegis_primary": "91781cafd94b24eaccc6544ad1048ecb5e0e2ae4b76315bf854e965dd340e3ce",
+    "aegis_shadow": "5732a2b8947fc7636aac53846c6f88d90202602a0daffc575885740c4b5ada5b",
+    "chaos_hog": "ea2079abe55e705eca66660c190b6adc6622765d5a12bc0c9f7d97b5f4fe024b",
+    "status.binary_sha256": "91781cafd94b24eaccc6544ad1048ecb5e0e2ae4b76315bf854e965dd340e3ce"
+  },
+  "params_hash": "7dc64534cd23d768",
+  "key_fp": {
+    "plant": "a41233d5",
+    "policy": "0c5b62ca",
+    "cmd": "9a1c919c",
+    "estop": "119e894e"
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "actions.json",
+      "sha256": "63d0cf19c71173bbb0102a8b6d341b9fa23435ea69aabe334d708422aa079356",
+      "bytes": 8422
+    },
+    {
+      "path": "audit.jsonl",
+      "sha256": "c284f22f135aaae876e820bdafc9d42acffad3c5215875c5a95b39cbc2ffc821",
+      "bytes": 33791
+    },
+    {
+      "path": "brain.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "pidin_storm.txt",
+      "sha256": "6eef51babfa0960f9643578dd3a78ecc2973c74d6dfa48602cbb44f9a7ca1864",
+      "bytes": 2711
+    },
+    {
+      "path": "plantd.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "slog2info.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "slog2info_all.txt",
+      "sha256": "c6a73f615410b7fca780fa8e0b88e3aeb27bfb3965eda2c5f23fa12076baaf29",
+      "bytes": 28230
+    },
+    {
+      "path": "status_after.json",
+      "sha256": "f1c60c6075b532d551f6ecf240fef69bf6826f5a9ed37530094c423b395058a4",
+      "bytes": 3075
+    },
+    {
+      "path": "status_before.json",
+      "sha256": "1a56b061e33c7e958fbe9a23ef80719015c247aeccb81c19ae5a6f240a9a3dc0",
+      "bytes": 2839
+    },
+    {
+      "path": "verdict.json",
+      "sha256": "8d6226e6510986f4464caabb2563e7ae54807084ca2aa4383e1f8c8d769afbd1",
+      "bytes": 10749
+    },
+    {
+      "path": "verdict_raw.json",
+      "sha256": "c5297ddda169a5135c915f2a10d53425f84df165d5b8468653bd1c935eff2a8f",
+      "bytes": 6211
+    },
+    {
+      "path": "world_events.jsonl",
+      "sha256": "9e067c54a4674f5a288b07463ac85e2ed7f2709b1af38f434fb1174fffeb3df2",
+      "bytes": 344091
+    },
+    {
+      "path": "world_manifest.json",
+      "sha256": "8da58a1f4d33cdb107f23248e1e2fb83a3a868dcd1e82bcc4b27d17b35c5b1ce",
+      "bytes": 331604
+    },
+    {
+      "path": "world_metrics.json",
+      "sha256": "57b5bac6c7840e59578781091510533a815bd2e59be614f8168cae8b1f511275",
+      "bytes": 2380
+    }
+  ],
+  "result": "FAIL",
+  "verdict": "verdict.json",
+  "notes": "plantd run dir host_sim/runs/20261215T161808Z_411b63c_8562 (gitignored)"
+}

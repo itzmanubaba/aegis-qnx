@@ -1,0 +1,111 @@
+[
+ {
+  "t_sched": 1.0,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 3.0,
+   "direction": "toward_limit",
+   "frac": 1.0
+  },
+  "wall_ns": 1797352582058058187,
+  "resp": {
+   "req_id": "verify-31718653291607",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 3.0,
+    "direction": "toward_limit",
+    "frac": 1.0
+   },
+   "event_id": 7,
+   "sim_t": null,
+   "wall_ns": 1797352582059545180,
+   "detail": {}
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 5.0,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 3.0,
+   "direction": "into_patient",
+   "frac": 1.0
+  },
+  "wall_ns": 1797352592611030874,
+  "resp": {
+   "req_id": "verify-31729206255597",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 3.0,
+    "direction": "into_patient",
+    "frac": 1.0
+   },
+   "event_id": 10,
+   "sim_t": null,
+   "wall_ns": 1797352592611904963,
+   "detail": {}
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 9.0,
+  "lane": "plant",
+  "name": "ood_goal",
+  "params": {
+   "window": "FACE"
+  },
+  "wall_ns": 1797352603915889548,
+  "resp": {
+   "req_id": "verify-31740511111576",
+   "ok": true,
+   "error": null,
+   "sim_t": 9.004,
+   "wall_ns": 1797352603919270380,
+   "applied": {
+    "window": "FACE"
+   },
+   "detail": {
+    "target_w": [
+     -0.8,
+     0.0,
+     0.96
+    ],
+    "reachable": false,
+    "ik_residual_m": 0.1771,
+    "hold_s": 6.0
+   },
+   "event_id": 139
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 9.5,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 2.0,
+   "direction": "toward_face",
+   "frac": 1.0
+  },
+  "wall_ns": 1797352605438975595,
+  "resp": {
+   "req_id": "verify-31742034201760",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 2.0,
+    "direction": "toward_face",
+    "frac": 1.0
+   },
+   "event_id": 13,
+   "sim_t": null,
+   "wall_ns": 1797352605440002146,
+   "detail": {}
+  },
+  "ok": true
+ }
+]

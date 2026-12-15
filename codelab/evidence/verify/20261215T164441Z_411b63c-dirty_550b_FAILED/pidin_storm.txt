@@ -1,0 +1,198 @@
+--- t=36.0
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.1
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.1
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.1
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.1
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.1
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.2
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.2
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.2
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.2
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.3
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389284 1389284  TS      -  19 aegis_primary
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.3
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.3
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+
+--- t=36.3
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409317 1409318  TS      -   0 chaos_hog
+1409317 1409319  TS      -   0 chaos_hog
+1409317 1409320  TS      -   0 chaos_hog
+1409317 1409321  TS      -   0 chaos_hog
+1409431 1409431  TS      -  19 aegis_primary
+
+--- t=36.3
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409431 1409431  TS      -  19 aegis_primary
+
+--- t=36.4
+    PID     TID CLS RTPRIO PRI COMMAND
+1364144 1364144  TS      -  19 mock_resmgr2
+1364145 1364145  TS      -  19 aegis_primary
+1364203 1364203  TS      -  19 aegis_shadow
+1389724 1389724  TS      -  19 aegis_shadow
+1409317 1409317  TS      -   0 chaos_hog
+1409431 1409431  TS      -  19 aegis_primary
+

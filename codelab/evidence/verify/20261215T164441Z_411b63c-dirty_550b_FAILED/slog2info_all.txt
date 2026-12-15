@@ -1,0 +1,225 @@
+LINUX MOCK TARGET — NOT QNX: mock_resmgr2 pid 1364144 dev /tmp/aegis_mock_v2_hetr8akz/dev/aegis shm /aegis_state_1000_1357351_55710 (created, ESTOP latched)
+[32250.242] aegis_primary INFO: aegis_primary pid 1364145 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32250.244] aegis_primary INFO: aegis_primary pid 1364145 is ACTIVE at epoch 1 (cold start)
+[32250.246] aegis_primary CRITICAL: ESTOP LATCHED (source BOOT)
+[32250.246] aegis_primary WARN: state - -> ESTOP (reasons 0x8000 stop STO_BRAKE; state age -1 us, bad streak 0, have 0)
+[32250.545] aegis_shadow INFO: aegis_shadow pid 1364203 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32250.547] aegis_shadow INFO: standby: watching active pid 1364145 (epoch 1)
+[32250.794] aegis_primary WARN: ESTOP RESET+ENABLE (source NONE)
+[32250.794] aegis_primary WARN: state ESTOP -> RECOVERY (reasons 0x0 stop STO_BRAKE; state age -1 us, bad streak 0, have 0)
+[32251.295] mock_resmgr2 INFO: MARK 61215T164441Z_411b63c_dirty_550b
+[32257.350] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 12000 us, bad streak 0, h
+[32257.644] aegis_primary WARN: state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+[32258.816] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 10018 us, bad streak 0, h
+[32258.944] aegis_primary WARN: state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+[32259.290] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 10008 us, bad streak 0, h
+[32259.293] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1364203 took over at epoch 2 (active process gone)
+[32259.386] aegis_shadow INFO: adopted snapshot tick 4498 of pid 1364145 (state SENSOR_FAULT)
+[32259.390] aegis_shadow INFO: posix_spawn aegis_primary pid 1364738 as standby (after promotion)
+[32259.390] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32259.390] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 4020 us, bad streak 0, have 
+[32259.390] aegis_primary INFO: aegis_primary pid 1364738 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32259.392] aegis_primary INFO: standby: watching active pid 1364203 (epoch 2)
+[32259.525] aegis_shadow WARN: state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)
+[32259.733] aegis_shadow WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 10019 us, bad streak 
+[32259.840] aegis_shadow WARN: state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)
+[32267.625] aegis_shadow WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 10001 us, bad streak 
+[32267.636] aegis_primary CRITICAL: fenced active pid 1364203 with SIGKILL: active receiving but not driving
+[32267.636] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1364738 took over at epoch 3 (active receiving but not driving)
+[32267.636] aegis_primary INFO: adopted snapshot tick 8496 of pid 1364203 (state SENSOR_FAULT)
+[32267.638] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32267.638] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 1782 us, bad streak 0, have 1)
+[32267.638] aegis_primary WARN: rejects: mac+6 
+[32267.790] aegis_primary WARN: state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+[32268.640] aegis_primary WARN: rejects: mac+13 
+[32268.643] aegis_primary INFO: posix_spawn aegis_shadow pid 1364985 as standby (standby missing for 1 s)
+[32268.643] aegis_shadow INFO: aegis_shadow pid 1364985 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32268.646] aegis_shadow INFO: standby: watching active pid 1364738 (epoch 3)
+[32269.642] aegis_primary WARN: rejects: mac+100 
+[32270.642] aegis_primary WARN: rejects: peer+100 
+[32271.382] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 10001 us, bad streak 0, h
+[32271.539] aegis_primary WARN: state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+[32271.642] aegis_primary WARN: rejects: peer+1 
+[32272.644] aegis_primary WARN: rejects: peer+50 
+[32281.848] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 10000 us, bad streak 0, h
+[32281.954] aegis_primary WARN: state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+[32287.310] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 12000 us, bad streak 0, h
+[32287.580] aegis_primary WARN: state SENSOR_FAULT -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, have 1
+[32291.348] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 12022 us, bad streak
+[32291.490] aegis_primary WARN: state SENSOR_FAULT -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, have 1
+[32295.148] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 10000 us, bad streak
+[32352.076] aegis_shadow CRITICAL: fenced active pid 1364738 with SIGKILL: active receiving but not driving
+[32352.076] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1364985 took over at epoch 4 (active receiving but not driving)
+[32352.076] aegis_shadow INFO: adopted snapshot tick 46140 of pid 1364738 (state SENSOR_FAULT)
+[32352.078] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32352.078] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1856 us, bad streak 0, have
+[32352.078] aegis_shadow WARN: rejects: mac+119 peer+151 
+[32353.084] aegis_shadow INFO: posix_spawn aegis_primary pid 1373501 as standby (standby missing for 1 s)
+[32353.084] aegis_primary INFO: aegis_primary pid 1373501 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32353.086] aegis_primary INFO: standby: watching active pid 1364985 (epoch 4)
+[32403.102] aegis_primary CRITICAL: fenced active pid 1364985 with SIGKILL: active receiving but not driving
+[32403.102] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1373501 took over at epoch 5 (active receiving but not driving)
+[32403.102] aegis_primary INFO: adopted snapshot tick 67225 of pid 1364985 (state SENSOR_FAULT)
+[32403.102] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32403.102] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 553 us, bad streak 0, have 
+[32403.102] aegis_primary WARN: rejects: mac+119 peer+151 
+[32404.106] aegis_primary INFO: posix_spawn aegis_shadow pid 1375832 as standby (standby missing for 1 s)
+[32404.106] aegis_shadow INFO: aegis_shadow pid 1375832 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32404.108] aegis_shadow INFO: standby: watching active pid 1373501 (epoch 5)
+[32463.182] aegis_shadow CRITICAL: fenced active pid 1373501 with SIGKILL: active receiving but not driving
+[32463.182] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1375832 took over at epoch 6 (active receiving but not driving)
+[32463.182] aegis_shadow INFO: adopted snapshot tick 54943 of pid 1373501 (state SENSOR_FAULT)
+[32463.184] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32463.184] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1878 us, bad streak 1, have
+[32463.184] aegis_shadow WARN: rejects: mac+119 peer+151 nonfinite+1 
+[32464.184] aegis_shadow WARN: rejects: nonfinite+20 
+[32464.187] aegis_shadow INFO: posix_spawn aegis_primary pid 1385836 as standby (standby missing for 1 s)
+[32464.187] aegis_primary INFO: aegis_primary pid 1385836 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32464.190] aegis_primary INFO: standby: watching active pid 1375832 (epoch 6)
+[32464.488] aegis_primary CRITICAL: fenced active pid 1375832 with SIGKILL: active receiving but not driving
+[32464.488] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1385836 took over at epoch 7 (active receiving but not driving)
+[32464.488] aegis_primary INFO: adopted snapshot tick 30182 of pid 1375832 (state SENSOR_FAULT)
+[32464.490] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32464.490] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1758 us, bad streak 28, hav
+[32464.490] aegis_primary WARN: rejects: mac+119 peer+151 nonfinite+28 
+[32465.490] aegis_primary WARN: rejects: nonfinite+21 
+[32465.494] aegis_primary INFO: posix_spawn aegis_shadow pid 1385841 as standby (standby missing for 1 s)
+[32465.494] aegis_shadow INFO: aegis_shadow pid 1385841 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32465.497] aegis_shadow INFO: standby: watching active pid 1385836 (epoch 7)
+[32465.822] aegis_shadow CRITICAL: fenced active pid 1385836 with SIGKILL: active receiving but not driving
+[32465.822] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1385841 took over at epoch 8 (active receiving but not driving)
+[32465.822] aegis_shadow INFO: adopted snapshot tick 816 of pid 1385836 (state SENSOR_FAULT)
+[32465.824] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32465.824] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1878 us, bad streak 56, hav
+[32465.824] aegis_shadow WARN: rejects: mac+119 peer+151 nonfinite+56 
+[32466.824] aegis_shadow WARN: rejects: nonfinite+20 
+[32466.828] aegis_shadow INFO: posix_spawn aegis_primary pid 1385876 as standby (standby missing for 1 s)
+[32466.828] aegis_primary INFO: aegis_primary pid 1385876 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32466.830] aegis_primary INFO: standby: watching active pid 1385841 (epoch 8)
+[32467.128] aegis_primary CRITICAL: fenced active pid 1385841 with SIGKILL: active receiving but not driving
+[32467.128] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1385876 took over at epoch 9 (active receiving but not driving)
+[32467.128] aegis_primary INFO: adopted snapshot tick 816 of pid 1385841 (state SENSOR_FAULT)
+[32467.130] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32467.130] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1900 us, bad streak 82, hav
+[32467.130] aegis_primary WARN: rejects: mac+119 peer+151 nonfinite+82 
+[32468.132] aegis_primary WARN: rejects: nonfinite+21 
+[32468.136] aegis_primary INFO: posix_spawn aegis_shadow pid 1385923 as standby (standby missing for 1 s)
+[32468.136] aegis_shadow INFO: aegis_shadow pid 1385923 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32468.139] aegis_shadow INFO: standby: watching active pid 1385876 (epoch 9)
+[32468.457] aegis_shadow CRITICAL: fenced active pid 1385876 with SIGKILL: active receiving but not driving
+[32468.457] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1385923 took over at epoch 10 (active receiving but not driving)
+[32468.457] aegis_shadow INFO: adopted snapshot tick 814 of pid 1385876 (state SENSOR_FAULT)
+[32468.459] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32468.459] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1805 us, bad streak 110, ha
+[32468.459] aegis_shadow WARN: rejects: mac+119 peer+151 nonfinite+110 
+[32469.461] aegis_shadow WARN: rejects: nonfinite+20 
+[32469.463] aegis_shadow INFO: posix_spawn aegis_primary pid 1386012 as standby (standby missing for 1 s)
+[32469.463] aegis_primary INFO: aegis_primary pid 1386012 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32469.466] aegis_primary INFO: standby: watching active pid 1385923 (epoch 10)
+[32469.764] aegis_primary CRITICAL: fenced active pid 1385923 with SIGKILL: active receiving but not driving
+[32469.764] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1386012 took over at epoch 11 (active receiving but not driving)
+[32469.764] aegis_primary INFO: adopted snapshot tick 811 of pid 1385923 (state SENSOR_FAULT)
+[32469.766] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32469.766] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1883 us, bad streak 137, ha
+[32469.766] aegis_primary WARN: rejects: mac+119 peer+151 nonfinite+137 
+[32470.766] aegis_primary WARN: rejects: nonfinite+17 
+[32470.770] aegis_primary INFO: posix_spawn aegis_shadow pid 1386128 as standby (standby missing for 1 s)
+[32470.770] aegis_shadow INFO: aegis_shadow pid 1386128 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32470.772] aegis_shadow INFO: standby: watching active pid 1386012 (epoch 11)
+[32471.098] aegis_shadow CRITICAL: fenced active pid 1386012 with SIGKILL: active receiving but not driving
+[32471.098] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1386128 took over at epoch 12 (active receiving but not driving)
+[32471.098] aegis_shadow INFO: adopted snapshot tick 816 of pid 1386012 (state SENSOR_FAULT)
+[32471.100] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32471.100] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1878 us, bad streak 160, ha
+[32471.100] aegis_shadow WARN: rejects: mac+119 peer+151 nonfinite+160 
+[32472.100] aegis_shadow WARN: rejects: nonfinite+16 
+[32472.104] aegis_shadow INFO: posix_spawn aegis_primary pid 1386153 as standby (standby missing for 1 s)
+[32472.104] aegis_primary INFO: aegis_primary pid 1386153 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32472.106] aegis_primary INFO: standby: watching active pid 1386128 (epoch 12)
+[32472.404] aegis_primary CRITICAL: fenced active pid 1386128 with SIGKILL: active receiving but not driving
+[32472.404] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1386153 took over at epoch 13 (active receiving but not driving)
+[32472.404] aegis_primary INFO: adopted snapshot tick 816 of pid 1386128 (state SENSOR_FAULT)
+[32472.406] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32472.406] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1864 us, bad streak 182, ha
+[32472.406] aegis_primary WARN: rejects: mac+119 peer+151 nonfinite+182 
+[32473.408] aegis_primary WARN: rejects: nonfinite+16 
+[32473.411] aegis_primary INFO: posix_spawn aegis_shadow pid 1386257 as standby (standby missing for 1 s)
+[32473.411] aegis_shadow INFO: aegis_shadow pid 1386257 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32473.413] aegis_shadow INFO: standby: watching active pid 1386153 (epoch 13)
+[32473.713] aegis_shadow CRITICAL: fenced active pid 1386153 with SIGKILL: active receiving but not driving
+[32473.713] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1386257 took over at epoch 14 (active receiving but not driving)
+[32473.713] aegis_shadow INFO: adopted snapshot tick 804 of pid 1386153 (state SENSOR_FAULT)
+[32473.715] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32473.715] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1908 us, bad streak 204, ha
+[32473.715] aegis_shadow WARN: rejects: mac+119 peer+151 nonfinite+204 
+[32474.717] aegis_shadow WARN: rejects: nonfinite+17 
+[32474.720] aegis_shadow INFO: posix_spawn aegis_primary pid 1386288 as standby (standby missing for 1 s)
+[32474.720] aegis_primary INFO: aegis_primary pid 1386288 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32474.722] aegis_primary INFO: standby: watching active pid 1386257 (epoch 14)
+[32475.058] aegis_primary CRITICAL: fenced active pid 1386257 with SIGKILL: active receiving but not driving
+[32475.058] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1386288 took over at epoch 15 (active receiving but not driving)
+[32475.058] aegis_primary INFO: adopted snapshot tick 822 of pid 1386257 (state SENSOR_FAULT)
+[32475.060] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32475.060] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1758 us, bad streak 227, ha
+[32475.060] aegis_primary WARN: rejects: mac+119 peer+151 nonfinite+227 
+[32476.060] aegis_primary WARN: rejects: nonfinite+17 
+[32476.063] aegis_primary INFO: posix_spawn aegis_shadow pid 1386293 as standby (standby missing for 1 s)
+[32476.063] aegis_shadow INFO: aegis_shadow pid 1386293 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32476.065] aegis_shadow INFO: standby: watching active pid 1386288 (epoch 15)
+[32477.062] aegis_primary WARN: rejects: nonfinite+5 
+[32480.698] aegis_shadow CRITICAL: fenced active pid 1386288 with SIGKILL: active receiving but not driving
+[32480.698] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1386293 took over at epoch 16 (active receiving but not driving)
+[32480.698] aegis_shadow INFO: adopted snapshot tick 2931 of pid 1386288 (state SENSOR_FAULT)
+[32480.699] aegis_shadow WARN: bind 127.0.0.1:55710 failed: Address already in use (deadline 50 ms)
+[32480.699] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32480.699] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 552 us, bad streak 0, have 
+[32480.699] aegis_shadow WARN: rejects: mac+119 peer+151 nonfinite+249 
+[32480.701] aegis_shadow INFO: bound 127.0.0.1:55710 after 2.0 ms
+[32481.704] aegis_shadow INFO: posix_spawn aegis_primary pid 1386573 as standby (standby missing for 1 s)
+[32481.704] aegis_primary INFO: aegis_primary pid 1386573 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32481.706] aegis_primary INFO: standby: watching active pid 1386293 (epoch 16)
+[32483.488] aegis_primary CRITICAL: fenced active pid 1386293 with SIGKILL: active receiving but not driving
+[32483.488] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1386573 took over at epoch 17 (active receiving but not driving)
+[32483.488] aegis_primary INFO: adopted snapshot tick 3669 of pid 1386293 (state SENSOR_FAULT)
+[32483.490] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32483.490] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1935 us, bad streak 0, have
+[32483.490] aegis_primary WARN: rejects: mac+119 peer+151 nonfinite+249 
+[32484.496] aegis_primary INFO: posix_spawn aegis_shadow pid 1386919 as standby (standby missing for 1 s)
+[32484.496] aegis_shadow INFO: aegis_shadow pid 1386919 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32484.499] aegis_shadow INFO: standby: watching active pid 1386573 (epoch 17)
+[32536.339] aegis_shadow CRITICAL: fenced active pid 1386573 with SIGKILL: active receiving but not driving
+[32536.339] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1386919 took over at epoch 18 (active receiving but not driving)
+[32536.339] aegis_shadow INFO: adopted snapshot tick 27230 of pid 1386573 (state SENSOR_FAULT)
+[32536.341] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32536.341] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1876 us, bad streak 0, have
+[32536.341] aegis_shadow WARN: rejects: mac+119 peer+151 nonfinite+249 
+[32537.346] aegis_shadow INFO: posix_spawn aegis_primary pid 1389284 as standby (standby missing for 1 s)
+[32537.346] aegis_primary INFO: aegis_primary pid 1389284 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32537.348] aegis_primary INFO: standby: watching active pid 1386919 (epoch 18)
+[32549.259] aegis_primary CRITICAL: fenced active pid 1386919 with SIGKILL: active receiving but not driving
+[32549.259] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1389284 took over at epoch 19 (active receiving but not driving)
+[32549.259] aegis_primary INFO: adopted snapshot tick 32371 of pid 1386919 (state SENSOR_FAULT)
+[32549.260] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32549.260] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1402 us, bad streak 0, have
+[32549.260] aegis_primary WARN: rejects: mac+119 peer+151 nonfinite+249 
+[32550.265] aegis_primary INFO: posix_spawn aegis_shadow pid 1389724 as standby (standby missing for 1 s)
+[32550.265] aegis_shadow INFO: aegis_shadow pid 1389724 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32550.267] aegis_shadow INFO: standby: watching active pid 1389284 (epoch 19)
+[32677.878] aegis_shadow CRITICAL: fenced active pid 1389284 with SIGKILL: active receiving but not driving
+[32677.879] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1389724 took over at epoch 20 (active receiving but not driving)
+[32677.879] aegis_shadow INFO: adopted snapshot tick 70193 of pid 1389284 (state SENSOR_FAULT)
+[32677.879] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[32677.879] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 541 us, bad streak 0, have 
+[32677.879] aegis_shadow WARN: rejects: mac+119 peer+151 nonfinite+249 
+[32678.884] aegis_shadow INFO: posix_spawn aegis_primary pid 1409431 as standby (standby missing for 1 s)
+[32678.884] aegis_primary INFO: aegis_primary pid 1409431 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 keys d70c980
+[32678.886] aegis_primary INFO: standby: watching active pid 1389724 (epoch 20)
+[32693.679] aegis_primary CRITICAL: fenced active pid 1389724 with SIGKILL: active receiving but not driving
+[32693.679] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1409431 took over at epoch 21 (active receiving but not driving)
+[32693.679] aegis_primary INFO: adopted snapshot tick 71519 of pid 1389724 (state SENSOR_FAULT)
+[32693.680] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[32693.680] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 947 us, bad streak 0, have 
+[32693.680] aegis_primary WARN: rejects: mac+119 peer+151 nonfinite+249 
+[32694.684] aegis_primary INFO: posix_spawn aegis_shadow pid 1409584 as standby (standby missing for 1 s)
+[32694.685] aegis_shadow INFO: aegis_shadow pid 1409584 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 keys d70c9805
+[32694.687] aegis_shadow INFO: standby: watching active pid 1409431 (epoch 21)

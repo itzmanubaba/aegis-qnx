@@ -1,0 +1,332 @@
+{"seq":4,"t_mono_ns":31253348073561,"level":"CRITICAL","source":"primary","pid":1277506,"code":3,"text":"ESTOP LATCHED (source BOOT)"}
+{"seq":185,"t_mono_ns":31261771195784,"level":"CRITICAL","source":"shadow","pid":1277507,"code":4,"text":"PROMOTED: aegis_shadow pid 1277507 took over at epoch 2 (active process gone)"}
+{"seq":400,"t_mono_ns":31269480200032,"level":"CRITICAL","source":"primary","pid":1280666,"code":5,"text":"fenced active pid 1277507 with SIGKILL: active receiving but not driving"}
+{"seq":401,"t_mono_ns":31269480245972,"level":"CRITICAL","source":"primary","pid":1280666,"code":4,"text":"PROMOTED: aegis_primary pid 1280666 took over at epoch 3 (active receiving but not driving)"}
+{"seq":1378,"t_mono_ns":31471247080084,"level":"CRITICAL","source":"shadow","pid":1280997,"code":5,"text":"fenced active pid 1280666 with SIGKILL: active receiving but not driving"}
+{"seq":1379,"t_mono_ns":31471247156595,"level":"CRITICAL","source":"shadow","pid":1280997,"code":4,"text":"PROMOTED: aegis_shadow pid 1280997 took over at epoch 4 (active receiving but not driving)"}
+{"seq":1389,"t_mono_ns":31472582618521,"level":"CRITICAL","source":"primary","pid":1296378,"code":5,"text":"fenced active pid 1280997 with SIGKILL: active receiving but not driving"}
+{"seq":1390,"t_mono_ns":31472582656747,"level":"CRITICAL","source":"primary","pid":1296378,"code":4,"text":"PROMOTED: aegis_primary pid 1296378 took over at epoch 5 (active receiving but not driving)"}
+{"seq":1400,"t_mono_ns":31473890406510,"level":"CRITICAL","source":"shadow","pid":1296421,"code":5,"text":"fenced active pid 1296378 with SIGKILL: active receiving but not driving"}
+{"seq":1401,"t_mono_ns":31473890445913,"level":"CRITICAL","source":"shadow","pid":1296421,"code":4,"text":"PROMOTED: aegis_shadow pid 1296421 took over at epoch 6 (active receiving but not driving)"}
+{"seq":1407,"t_mono_ns":31474026353816,"level":"CRITICAL","source":"resmgr","pid":1277505,"code":101,"text":"NO ACTIVE CONTROLLER: nothing is driving (active not driving)"}
+{"seq":1409,"t_mono_ns":31474494147358,"level":"CRITICAL","source":"resmgr","pid":1277505,"code":101,"text":"NO ACTIVE CONTROLLER: nothing is driving (active not driving)"}
+{"seq":1415,"t_mono_ns":31475197936083,"level":"CRITICAL","source":"primary","pid":1296551,"code":5,"text":"fenced active pid 1296421 with SIGKILL: active receiving but not driving"}
+{"seq":1416,"t_mono_ns":31475197975530,"level":"CRITICAL","source":"primary","pid":1296551,"code":4,"text":"PROMOTED: aegis_primary pid 1296551 took over at epoch 7 (active receiving but not driving)"}
+{"seq":1426,"t_mono_ns":31476529756180,"level":"CRITICAL","source":"shadow","pid":1296552,"code":5,"text":"fenced active pid 1296551 with SIGKILL: active receiving but not driving"}
+{"seq":1427,"t_mono_ns":31476529783146,"level":"CRITICAL","source":"shadow","pid":1296552,"code":4,"text":"PROMOTED: aegis_shadow pid 1296552 took over at epoch 8 (active receiving but not driving)"}
+{"seq":1437,"t_mono_ns":31477835527847,"level":"CRITICAL","source":"primary","pid":1296565,"code":5,"text":"fenced active pid 1296552 with SIGKILL: active receiving but not driving"}
+{"seq":1438,"t_mono_ns":31477835566382,"level":"CRITICAL","source":"primary","pid":1296565,"code":4,"text":"PROMOTED: aegis_primary pid 1296565 took over at epoch 9 (active receiving but not driving)"}
+{"seq":1448,"t_mono_ns":31479145102541,"level":"CRITICAL","source":"shadow","pid":1296738,"code":5,"text":"fenced active pid 1296565 with SIGKILL: active receiving but not driving"}
+{"seq":1449,"t_mono_ns":31479145143305,"level":"CRITICAL","source":"shadow","pid":1296738,"code":4,"text":"PROMOTED: aegis_shadow pid 1296738 took over at epoch 10 (active receiving but not driving)"}
+{"seq":1459,"t_mono_ns":31480474659104,"level":"CRITICAL","source":"primary","pid":1296822,"code":5,"text":"fenced active pid 1296738 with SIGKILL: active receiving but not driving"}
+{"seq":1460,"t_mono_ns":31480474695456,"level":"CRITICAL","source":"primary","pid":1296822,"code":4,"text":"PROMOTED: aegis_primary pid 1296822 took over at epoch 11 (active receiving but not driving)"}
+{"seq":1470,"t_mono_ns":31481782152644,"level":"CRITICAL","source":"shadow","pid":1296879,"code":5,"text":"fenced active pid 1296822 with SIGKILL: active receiving but not driving"}
+{"seq":1471,"t_mono_ns":31481782189407,"level":"CRITICAL","source":"shadow","pid":1296879,"code":4,"text":"PROMOTED: aegis_shadow pid 1296879 took over at epoch 12 (active receiving but not driving)"}
+{"seq":1481,"t_mono_ns":31483101845319,"level":"CRITICAL","source":"primary","pid":1296929,"code":5,"text":"fenced active pid 1296879 with SIGKILL: active receiving but not driving"}
+{"seq":1483,"t_mono_ns":31483101875967,"level":"CRITICAL","source":"primary","pid":1296929,"code":4,"text":"PROMOTED: aegis_primary pid 1296929 took over at epoch 13 (active receiving but not driving)"}
+{"seq":1492,"t_mono_ns":31690595916312,"level":"CRITICAL","source":"shadow","pid":1296995,"code":5,"text":"fenced active pid 1296929 with SIGKILL: active receiving but not driving"}
+{"seq":1493,"t_mono_ns":31690595995925,"level":"CRITICAL","source":"shadow","pid":1296995,"code":4,"text":"PROMOTED: aegis_shadow pid 1296995 took over at epoch 14 (active receiving but not driving)"}
+{"seq":1502,"t_mono_ns":31699563538429,"level":"CRITICAL","source":"resmgr","pid":1277505,"code":101,"text":"NO ACTIVE CONTROLLER: nothing is driving (active not driving)"}
+{"seq":967,"t_mono_ns":31288446234894,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":968,"t_mono_ns":31288456310129,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":969,"t_mono_ns":31288482178540,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 4000 us, bad streak 0, have 1)"}
+{"seq":970,"t_mono_ns":31288496236487,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":971,"t_mono_ns":31288498182188,"level":"WARN","source":"primary","pid":1280666,"code":10,"text":"rejects: policy_stale+60 "}
+{"seq":972,"t_mono_ns":31288522180932,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":973,"t_mono_ns":31288538248996,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":974,"t_mono_ns":31288564233626,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":975,"t_mono_ns":31288576242069,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":976,"t_mono_ns":31288602238568,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":977,"t_mono_ns":31288614248482,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":978,"t_mono_ns":31288640178344,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":979,"t_mono_ns":31288656237981,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":980,"t_mono_ns":31288682177703,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":981,"t_mono_ns":31288693548186,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":982,"t_mono_ns":31288720213933,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":983,"t_mono_ns":31288730204271,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":984,"t_mono_ns":31288756164391,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2012 us, bad streak 0, have 1)"}
+{"seq":985,"t_mono_ns":31288772341498,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":986,"t_mono_ns":31288798178960,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 4005 us, bad streak 0, have 1)"}
+{"seq":987,"t_mono_ns":31288810238978,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":988,"t_mono_ns":31288836241001,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":989,"t_mono_ns":31288848237644,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":990,"t_mono_ns":31288874183703,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":991,"t_mono_ns":31288884176802,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> SENSOR_FAULT (reasons 0x100400 stop STO_BRAKE; state age 11998 us, bad streak"}
+{"seq":992,"t_mono_ns":31289344248609,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state SENSOR_FAULT -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1"}
+{"seq":993,"t_mono_ns":31289364183406,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4005 us, bad streak 0, have 1)"}
+{"seq":994,"t_mono_ns":31289378235682,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":995,"t_mono_ns":31289404184401,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1999 us, bad streak 0, have 1)"}
+{"seq":996,"t_mono_ns":31289420239615,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":997,"t_mono_ns":31289446235933,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":998,"t_mono_ns":31289458236904,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":999,"t_mono_ns":31289484244636,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1000,"t_mono_ns":31289498250806,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1001,"t_mono_ns":31289500180137,"level":"WARN","source":"primary","pid":1280666,"code":10,"text":"rejects: policy_stale+39 "}
+{"seq":1002,"t_mono_ns":31289524234551,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1003,"t_mono_ns":31289532247015,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1004,"t_mono_ns":31289558181210,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2002 us, bad streak 0, have 1)"}
+{"seq":1005,"t_mono_ns":31289572238149,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1006,"t_mono_ns":31289598178318,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 5996 us, bad streak 0, have 1)"}
+{"seq":1007,"t_mono_ns":31289614258333,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1008,"t_mono_ns":31289640177328,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4000 us, bad streak 0, have 1)"}
+{"seq":1009,"t_mono_ns":31289652251905,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1010,"t_mono_ns":31289678177827,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4000 us, bad streak 0, have 1)"}
+{"seq":1011,"t_mono_ns":31289690246438,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1012,"t_mono_ns":31289716239077,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1013,"t_mono_ns":31289728240674,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1014,"t_mono_ns":31289754176343,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 5999 us, bad streak 0, have 1)"}
+{"seq":1015,"t_mono_ns":31289768280092,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1016,"t_mono_ns":31289794181474,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2001 us, bad streak 0, have 1)"}
+{"seq":1017,"t_mono_ns":31289804241030,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1018,"t_mono_ns":31289830243492,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1019,"t_mono_ns":31289848240308,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1020,"t_mono_ns":31289874240463,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1021,"t_mono_ns":31289884236966,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1022,"t_mono_ns":31289910238958,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1023,"t_mono_ns":31289926244145,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1024,"t_mono_ns":31289952179120,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1998 us, bad streak 0, have 1)"}
+{"seq":1025,"t_mono_ns":31289964237475,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1026,"t_mono_ns":31289990177940,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3998 us, bad streak 0, have 1)"}
+{"seq":1027,"t_mono_ns":31290002235671,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1028,"t_mono_ns":31290028184353,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2003 us, bad streak 0, have 1)"}
+{"seq":1029,"t_mono_ns":31290040235400,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1030,"t_mono_ns":31290066179723,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2001 us, bad streak 0, have 1)"}
+{"seq":1031,"t_mono_ns":31290080234788,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1032,"t_mono_ns":31290106245164,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1033,"t_mono_ns":31290122248531,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1034,"t_mono_ns":31290148178483,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4000 us, bad streak 0, have 1)"}
+{"seq":1035,"t_mono_ns":31290158235812,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1036,"t_mono_ns":31290184178365,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4000 us, bad streak 0, have 1)"}
+{"seq":1037,"t_mono_ns":31290198241557,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1038,"t_mono_ns":31290224240112,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1039,"t_mono_ns":31290236237370,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1040,"t_mono_ns":31290262232722,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1041,"t_mono_ns":31290278234932,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1042,"t_mono_ns":31290304183994,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 6002 us, bad streak 0, have 1)"}
+{"seq":1043,"t_mono_ns":31290316238202,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1044,"t_mono_ns":31290342165732,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2001 us, bad streak 0, have 1)"}
+{"seq":1045,"t_mono_ns":31290358230897,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1046,"t_mono_ns":31290384144318,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4000 us, bad streak 0, have 1)"}
+{"seq":1047,"t_mono_ns":31290396175308,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1048,"t_mono_ns":31290422160162,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":1049,"t_mono_ns":31290434205766,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1050,"t_mono_ns":31290460165428,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2001 us, bad streak 0, have 1)"}
+{"seq":1051,"t_mono_ns":31290476206491,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1052,"t_mono_ns":31290502161282,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1999 us, bad streak 0, have 1)"}
+{"seq":1053,"t_mono_ns":31290502190590,"level":"WARN","source":"primary","pid":1280666,"code":10,"text":"rejects: policy_stale+55 "}
+{"seq":1054,"t_mono_ns":31290514204604,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1055,"t_mono_ns":31290540158918,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":1056,"t_mono_ns":31290552174208,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1057,"t_mono_ns":31290578142597,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4000 us, bad streak 0, have 1)"}
+{"seq":1058,"t_mono_ns":31290590231596,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1059,"t_mono_ns":31290616247128,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1060,"t_mono_ns":31290630249864,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1061,"t_mono_ns":31290656180608,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1853 us, bad streak 0, have 1)"}
+{"seq":1062,"t_mono_ns":31290672260386,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1063,"t_mono_ns":31290698235791,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1064,"t_mono_ns":31290710230209,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1065,"t_mono_ns":31290736169380,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1998 us, bad streak 0, have 1)"}
+{"seq":1066,"t_mono_ns":31290752232582,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1067,"t_mono_ns":31290778168571,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 5999 us, bad streak 0, have 1)"}
+{"seq":1068,"t_mono_ns":31290794227152,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1069,"t_mono_ns":31290820221460,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1070,"t_mono_ns":31290832218595,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1071,"t_mono_ns":31290858226883,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1072,"t_mono_ns":31290874226946,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1073,"t_mono_ns":31290900177120,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2004 us, bad streak 0, have 1)"}
+{"seq":1074,"t_mono_ns":31290912222552,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1075,"t_mono_ns":31290938166527,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":1076,"t_mono_ns":31290956224298,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1077,"t_mono_ns":31290982242255,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1078,"t_mono_ns":31290994227161,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1079,"t_mono_ns":31291020172353,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":1080,"t_mono_ns":31291036231412,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1081,"t_mono_ns":31291062249785,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1082,"t_mono_ns":31291080236741,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1083,"t_mono_ns":31291106173345,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1999 us, bad streak 0, have 1)"}
+{"seq":1084,"t_mono_ns":31291116221842,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1085,"t_mono_ns":31291142248581,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1086,"t_mono_ns":31291156239920,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1087,"t_mono_ns":31291182172590,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":1088,"t_mono_ns":31291202240367,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1089,"t_mono_ns":31291228164947,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1992 us, bad streak 0, have 1)"}
+{"seq":1090,"t_mono_ns":31291238238142,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1091,"t_mono_ns":31291264233581,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1092,"t_mono_ns":31291280223958,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1093,"t_mono_ns":31291306170858,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":1094,"t_mono_ns":31291320229696,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1095,"t_mono_ns":31291346171255,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1995 us, bad streak 0, have 1)"}
+{"seq":1096,"t_mono_ns":31291360226241,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1097,"t_mono_ns":31291370166552,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> SENSOR_FAULT (reasons 0x500000 stop STO_BRAKE; state age 10000 us, bad streak"}
+{"seq":1098,"t_mono_ns":31291478244304,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state SENSOR_FAULT -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1"}
+{"seq":1099,"t_mono_ns":31291484249209,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1100,"t_mono_ns":31291502243819,"level":"WARN","source":"primary","pid":1280666,"code":10,"text":"rejects: policy_stale+51 "}
+{"seq":1101,"t_mono_ns":31291510164610,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3998 us, bad streak 0, have 1)"}
+{"seq":1102,"t_mono_ns":31291524233394,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1103,"t_mono_ns":31291550186494,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2013 us, bad streak 0, have 1)"}
+{"seq":1104,"t_mono_ns":31291560247804,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1105,"t_mono_ns":31291586238083,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1106,"t_mono_ns":31291600265341,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1107,"t_mono_ns":31291626259584,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1108,"t_mono_ns":31291656234932,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1109,"t_mono_ns":31291682174112,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":1110,"t_mono_ns":31291722220949,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1111,"t_mono_ns":31291748170458,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":1112,"t_mono_ns":31291764241310,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1113,"t_mono_ns":31291790172617,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":1114,"t_mono_ns":31291816230068,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1115,"t_mono_ns":31291842170511,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":1116,"t_mono_ns":31291872229975,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1117,"t_mono_ns":31291898169889,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4002 us, bad streak 0, have 1)"}
+{"seq":1118,"t_mono_ns":31291982225778,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1119,"t_mono_ns":31292008169406,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1998 us, bad streak 0, have 1)"}
+{"seq":1120,"t_mono_ns":31292040225940,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1121,"t_mono_ns":31292066243504,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1122,"t_mono_ns":31292092223814,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1123,"t_mono_ns":31292118173982,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 6001 us, bad streak 0, have 1)"}
+{"seq":1124,"t_mono_ns":31292150226219,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1125,"t_mono_ns":31292176166865,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 6000 us, bad streak 0, have 1)"}
+{"seq":1126,"t_mono_ns":31292196236925,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1127,"t_mono_ns":31292222226127,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1128,"t_mono_ns":31292238217446,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1129,"t_mono_ns":31292264244086,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1130,"t_mono_ns":31292290218552,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1131,"t_mono_ns":31292316174622,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2002 us, bad streak 0, have 1)"}
+{"seq":1132,"t_mono_ns":31292348206077,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1133,"t_mono_ns":31292374222509,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1134,"t_mono_ns":31292452247170,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1135,"t_mono_ns":31292478227757,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1136,"t_mono_ns":31292502176892,"level":"WARN","source":"primary","pid":1280666,"code":10,"text":"rejects: policy_stale+109 "}
+{"seq":1137,"t_mono_ns":31292504241688,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1138,"t_mono_ns":31292530221312,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1139,"t_mono_ns":31292672332374,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1140,"t_mono_ns":31292698255181,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1141,"t_mono_ns":31292726235546,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1142,"t_mono_ns":31292752232035,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1143,"t_mono_ns":31292782253671,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1144,"t_mono_ns":31292808178493,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":1145,"t_mono_ns":31292892248334,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1146,"t_mono_ns":31292918178337,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":1147,"t_mono_ns":31292938244135,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1148,"t_mono_ns":31292964177228,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":1149,"t_mono_ns":31292992229268,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1150,"t_mono_ns":31293018174908,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4000 us, bad streak 0, have 1)"}
+{"seq":1151,"t_mono_ns":31293102237974,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1152,"t_mono_ns":31293128235230,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1153,"t_mono_ns":31293140245643,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1154,"t_mono_ns":31293166232149,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1155,"t_mono_ns":31293194233505,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1156,"t_mono_ns":31293220235984,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1157,"t_mono_ns":31293246226982,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1158,"t_mono_ns":31293272174914,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3998 us, bad streak 0, have 1)"}
+{"seq":1159,"t_mono_ns":31293312229206,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1160,"t_mono_ns":31293338239250,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1161,"t_mono_ns":31293358239601,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1162,"t_mono_ns":31293384174565,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4001 us, bad streak 0, have 1)"}
+{"seq":1163,"t_mono_ns":31293400229367,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1164,"t_mono_ns":31293426246261,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1165,"t_mono_ns":31293456240163,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1166,"t_mono_ns":31293482177207,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4000 us, bad streak 0, have 1)"}
+{"seq":1167,"t_mono_ns":31293504240828,"level":"WARN","source":"primary","pid":1280666,"code":10,"text":"rejects: policy_stale+147 "}
+{"seq":1168,"t_mono_ns":31293524234513,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1169,"t_mono_ns":31293550235444,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1170,"t_mono_ns":31293568228878,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1171,"t_mono_ns":31293594175736,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":1172,"t_mono_ns":31293614230154,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1173,"t_mono_ns":31293640173849,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":1174,"t_mono_ns":31293670227280,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1175,"t_mono_ns":31293696232639,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1176,"t_mono_ns":31293732237109,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1177,"t_mono_ns":31293758175541,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1996 us, bad streak 0, have 1)"}
+{"seq":1178,"t_mono_ns":31293780252684,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1179,"t_mono_ns":31293806173333,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)"}
+{"seq":1180,"t_mono_ns":31293816246668,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1181,"t_mono_ns":31293842175766,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2002 us, bad streak 0, have 1)"}
+{"seq":1182,"t_mono_ns":31293984238183,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1183,"t_mono_ns":31294010176261,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2003 us, bad streak 0, have 1)"}
+{"seq":1184,"t_mono_ns":31294020233394,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1185,"t_mono_ns":31294046241282,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1186,"t_mono_ns":31294072227303,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1187,"t_mono_ns":31294098248238,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1188,"t_mono_ns":31294130228108,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1189,"t_mono_ns":31294156232842,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1190,"t_mono_ns":31294196233372,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1191,"t_mono_ns":31294222239162,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1192,"t_mono_ns":31294234263651,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1193,"t_mono_ns":31294260176390,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4002 us, bad streak 0, have 1)"}
+{"seq":1194,"t_mono_ns":31294288248412,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1195,"t_mono_ns":31294314247939,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1196,"t_mono_ns":31294396229397,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1197,"t_mono_ns":31294422231588,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1198,"t_mono_ns":31294450230186,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1199,"t_mono_ns":31294477043594,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1200,"t_mono_ns":31294492248703,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1201,"t_mono_ns":31294504234761,"level":"WARN","source":"primary","pid":1280666,"code":10,"text":"rejects: policy_stale+131 "}
+{"seq":1202,"t_mono_ns":31294518229471,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1203,"t_mono_ns":31294544238380,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1204,"t_mono_ns":31294570176141,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1999 us, bad streak 0, have 1)"}
+{"seq":1205,"t_mono_ns":31294594246554,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1206,"t_mono_ns":31294620177139,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 6001 us, bad streak 0, have 1)"}
+{"seq":1207,"t_mono_ns":31294666174951,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 10001 us, bad streak"}
+{"seq":1208,"t_mono_ns":31294844237938,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state SENSOR_FAULT -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1"}
+{"seq":1209,"t_mono_ns":31294870230437,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1210,"t_mono_ns":31294896177435,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1998 us, bad streak 0, have 1)"}
+{"seq":1211,"t_mono_ns":31294914234693,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1212,"t_mono_ns":31294940239514,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1213,"t_mono_ns":31294960229358,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1214,"t_mono_ns":31294986246867,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1215,"t_mono_ns":31295012231131,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1216,"t_mono_ns":31295038241360,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1217,"t_mono_ns":31295060243623,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1218,"t_mono_ns":31295086228248,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1219,"t_mono_ns":31295124234175,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1220,"t_mono_ns":31295150229665,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1221,"t_mono_ns":31295162232610,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1222,"t_mono_ns":31295188175765,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2001 us, bad streak 0, have 1)"}
+{"seq":1223,"t_mono_ns":31295214227990,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1224,"t_mono_ns":31295240243915,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1225,"t_mono_ns":31295378229318,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1226,"t_mono_ns":31295404236148,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1227,"t_mono_ns":31295414237103,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1228,"t_mono_ns":31295440176339,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 5998 us, bad streak 0, have 1)"}
+{"seq":1229,"t_mono_ns":31295474233017,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1230,"t_mono_ns":31295500175576,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2002 us, bad streak 0, have 1)"}
+{"seq":1231,"t_mono_ns":31295504177320,"level":"WARN","source":"primary","pid":1280666,"code":10,"text":"rejects: policy_stale+106 "}
+{"seq":1232,"t_mono_ns":31295530229947,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1233,"t_mono_ns":31295556242107,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1234,"t_mono_ns":31295586231224,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1235,"t_mono_ns":31295612174019,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2002 us, bad streak 0, have 1)"}
+{"seq":1236,"t_mono_ns":31295624241737,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1237,"t_mono_ns":31295650228228,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1238,"t_mono_ns":31295678233213,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1239,"t_mono_ns":31295704176827,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":1240,"t_mono_ns":31295836230310,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1241,"t_mono_ns":31295862232201,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1242,"t_mono_ns":31295886244772,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1243,"t_mono_ns":31295912249345,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1244,"t_mono_ns":31295942243363,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1245,"t_mono_ns":31295968234307,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1246,"t_mono_ns":31296000263540,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1247,"t_mono_ns":31296026176644,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2002 us, bad streak 0, have 1)"}
+{"seq":1248,"t_mono_ns":31296050243225,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1249,"t_mono_ns":31296076183389,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2002 us, bad streak 0, have 1)"}
+{"seq":1250,"t_mono_ns":31296090260013,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1251,"t_mono_ns":31296116254628,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1252,"t_mono_ns":31296138242211,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1253,"t_mono_ns":31296164176327,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2001 us, bad streak 0, have 1)"}
+{"seq":1254,"t_mono_ns":31296194254463,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1255,"t_mono_ns":31296220175595,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4003 us, bad streak 0, have 1)"}
+{"seq":1256,"t_mono_ns":31296296230885,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1257,"t_mono_ns":31296322174496,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1996 us, bad streak 0, have 1)"}
+{"seq":1258,"t_mono_ns":31296348242283,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1259,"t_mono_ns":31296374249505,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1260,"t_mono_ns":31296402228090,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1261,"t_mono_ns":31296428175592,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 5996 us, bad streak 0, have 1)"}
+{"seq":1262,"t_mono_ns":31296506232860,"level":"WARN","source":"primary","pid":1280666,"code":10,"text":"rejects: policy_stale+136 "}
+{"seq":1263,"t_mono_ns":31296512248122,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1264,"t_mono_ns":31296538230563,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1265,"t_mono_ns":31296560254134,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1266,"t_mono_ns":31296586176084,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 4001 us, bad streak 0, have 1)"}
+{"seq":1267,"t_mono_ns":31296620244078,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":1268,"t_mono_ns":31296646176238,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 3999 us, bad streak 0, have 1)"}
+{"seq":1269,"t_mono_ns":31296676239854,"level":"WARN","source":"primary","pid":1280666,"code":2,"text":"state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)"}

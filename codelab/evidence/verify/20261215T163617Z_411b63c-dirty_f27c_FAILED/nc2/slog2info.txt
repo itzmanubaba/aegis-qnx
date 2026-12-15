@@ -1,0 +1,117 @@
+[31715.760] mock_resmgr2 INFO: MARK verify_nc2
+[31716.901] aegis_primary WARN: state RECOVERY -> INFEASIBLE (reasons 0x10000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31717.035] aegis_primary WARN: state INFEASIBLE -> FORCE_LIMIT (reasons 0x10000 stop NONE; state age 0 us, bad streak 0, have 
+[31717.145] aegis_primary WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x4000 stop NONE; state age 12001 us, bad streak 2, 
+[31717.155] aegis_shadow CRITICAL: fenced active pid 1315706 with SIGKILL: active receiving but not driving
+[31717.155] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1315708 took over at epoch 2 (active receiving but not driving)
+[31717.155] aegis_shadow INFO: adopted snapshot tick 1223 of pid 1315706 (state SENSOR_FAULT)
+[31717.157] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[31717.157] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 1927 us, bad streak 4, have 1)
+[31717.157] aegis_shadow WARN: rejects: implausible+4 
+[31717.269] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31717.953] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10001 us, bad streak 0,
+[31718.059] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31718.157] aegis_shadow WARN: rejects: implausible+2 
+[31718.160] aegis_shadow INFO: posix_spawn aegis_primary pid 1315792 as standby (standby missing for 1 s)
+[31718.160] aegis_primary INFO: aegis_primary pid 1315792 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[31718.160] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31718.162] aegis_primary INFO: standby: watching active pid 1315708 (epoch 2)
+[31720.255] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 11999 us, bad streak 0,
+[31720.361] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31722.409] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10000 us, bad streak 0,
+[31722.529] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31722.773] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10001 us, bad streak 0,
+[31722.959] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31723.745] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10000 us, bad streak 0,
+[31723.957] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31724.235] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10000 us, bad streak 0,
+[31724.337] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31724.735] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10001 us, bad streak 0,
+[31724.857] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31725.155] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 11988 us, bad streak 0,
+[31725.263] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31725.611] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10003 us, bad streak 0,
+[31725.751] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31726.117] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10016 us, bad streak 0,
+[31726.329] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31726.649] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10012 us, bad streak 0,
+[31726.759] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31726.999] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10006 us, bad streak 0,
+[31727.225] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31728.131] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10009 us, bad streak 0,
+[31728.241] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31728.373] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 11990 us, bad streak 0,
+[31728.475] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31729.083] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 12008 us, bad streak 0,
+[31729.257] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31729.625] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10008 us, bad streak 0,
+[31729.733] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31729.759] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10009 us, bad streak 0,
+[31729.913] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31730.377] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 12000 us, bad streak 0,
+[31730.567] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31731.281] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 11998 us, bad streak 0,
+[31731.389] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31731.799] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10006 us, bad streak 0,
+[31731.905] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31732.137] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 11993 us, bad streak 0,
+[31732.255] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31732.803] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10000 us, bad streak 0,
+[31732.945] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31733.079] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10012 us, bad streak 0,
+[31733.183] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31733.263] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10025 us, bad streak 0,
+[31733.371] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31733.425] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10011 us, bad streak 0,
+[31733.533] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31733.881] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10012 us, bad streak 0,
+[31734.073] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31734.111] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 11998 us, bad streak 0,
+[31734.219] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31734.283] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 11998 us, bad streak 0,
+[31734.385] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31734.837] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10003 us, bad streak 0,
+[31734.939] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31735.867] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10005 us, bad streak 0,
+[31735.977] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31736.013] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10001 us, bad streak 0,
+[31736.211] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31738.277] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 12016 us, bad streak 0,
+[31738.383] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31739.305] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10009 us, bad streak 0,
+[31739.409] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav
+[31740.527] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 11990 us, bad streak 0,
+[31740.837] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31741.265] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10005 us, bad streak 0
+[31741.371] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31742.275] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 11991 us, bad streak 0
+[31742.383] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31742.843] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10002 us, bad streak 0
+[31742.963] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31743.311] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10000 us, bad streak 0
+[31743.573] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31743.791] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10011 us, bad streak 0
+[31744.107] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31745.167] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10013 us, bad streak 0
+[31745.319] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31745.377] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10016 us, bad streak 0
+[31745.577] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31745.715] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10010 us, bad streak 0
+[31745.861] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31746.251] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10003 us, bad streak 0
+[31746.359] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31746.737] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10010 us, bad streak 0
+[31746.857] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31749.677] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10002 us, bad streak 0
+[31749.781] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31750.031] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 11997 us, bad streak 0
+[31750.137] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31751.733] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 11996 us, bad streak 0
+[31751.841] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31754.667] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10001 us, bad streak 0
+[31754.817] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31755.167] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10011 us, bad streak 0
+[31755.271] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31755.355] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10016 us, bad streak 0
+[31755.463] aegis_shadow WARN: state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha
+[31755.617] aegis_shadow WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 10012 us, bad streak 0

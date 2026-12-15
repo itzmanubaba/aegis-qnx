@@ -158,6 +158,8 @@ static int io_write_h(resmgr_context_t *ctp, io_write_t *msg, RESMGR_OCB_T *ocb)
             for (char *p = t; *p; ++p)
                 if (*p == '\n' || *p == '\r') *p = ' ';
             aegis_audit_add(&g_audit, 2, AEGIS_LVL_INFO, 112, client, now, t);
+            /* MARK also goes to slog2 so a verifier can cut the log at it (contract §11.2 I21) */
+            if (c.kind == AEGIS_CMD_MARK) aegis_log(AEGIS_SEV_INFO, "MARK %s", c.tok);
             rc = EOK;
         }
     }

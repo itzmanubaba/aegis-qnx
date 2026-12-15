@@ -25,6 +25,7 @@ import argparse
 import importlib
 import importlib.util
 import json
+import re
 import math
 import os
 import shutil
@@ -262,9 +263,21 @@ class MockTarget:
             os.close(fd)
 
     def slog(self) -> str:
-        # the mock logs to stderr (aegis_log2.h); _spawn captures it per process
-        return "".join((self.log_dir / f"mock_{n}.log").read_text(errors="replace")
-                       for n in ("resmgr", "primary", "shadow") if (self.log_dir / f"mock_{n}.log").exists())
+        # The mock logs to stderr as "[<mono s>.<ms>] name LEVEL: text" (aegis_log2.h); _spawn captures each
+        # process separately. Merge them in time order, like slog2info does, so the MARK cut works.
+        rows = []
+        for n in ("resmgr", "primary", "shadow"):
+            p = self.log_dir / f"mock_{n}.log"
+            if not p.exists():
+                continue
+            last = 0.0
+            for i, ln in enumerate(p.read_text(errors="replace").splitlines()):
+                m = re.match(r"\[(\d+)\.(\d{3})\]", ln)
+                if m:
+                    last = int(m.group(1)) + int(m.group(2)) / 1000.0
+                rows.append((last, n, i, ln))
+        rows.sort()
+        return "".join(r[3] + "\n" for r in rows)
 
     def audit(self) -> str:
         p = self.mock_dir / "dev/aegis/audit"

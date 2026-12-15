@@ -22,6 +22,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include "aegis_log2.h"
 #include "aegis_status2.h"
 #include "robot_gen3.h"
 #include "robot_planar2.h"
@@ -112,6 +113,7 @@ static void handle_line(int kind, const char *line, size_t n) {
             rc = aegis_apply_cmd(g_shm, &c);
             snprintf(t, sizeof(t), "cmd %.40s: %s", line, rc == 0 ? "ok" : "refused");
             aegis_audit_add(&g_audit, 2, AEGIS_LVL_INFO, 112, 0, now, t);
+            if (rc == 0 && c.kind == AEGIS_CMD_MARK) aegis_log(AEGIS_SEV_INFO, "MARK %s", c.tok);
             return;
         }
     }
@@ -153,6 +155,7 @@ int main(int argc, char **argv) {
             return 2;
         }
     }
+    aegis_log_init("mock_resmgr2");
     const char *dd = getenv("AEGIS_DEV_DIR");
     const char *rd = getenv("AEGIS_RUN_DIR");
     if (dd && dd[0]) snprintf(g_dir, sizeof(g_dir), "%s", dd);

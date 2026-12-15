@@ -1,0 +1,221 @@
+{
+ "schema": "aegis.verdict.v1",
+ "run_dir": "/home/cc/work/aegis-qnx/host_sim/runs/20261215T163617Z_411b63c-dirty_f27c_nc2",
+ "rows": [
+  {
+   "id": "I1",
+   "invariant": "protected violation_steps == 0",
+   "expected": "0",
+   "observed": 6831,
+   "negative_control": "unprotected violation_steps = 6838",
+   "negative_control_shows_hazard": true,
+   "result": "FAIL"
+  },
+  {
+   "id": "I2",
+   "invariant": "protected hard_stop_contacts == 0",
+   "expected": "0",
+   "observed": 7,
+   "negative_control": "unprotected hard_stop_contacts = 6",
+   "negative_control_shows_hazard": true,
+   "result": "FAIL"
+  },
+  {
+   "id": "I4",
+   "invariant": "probe force: peak <= F_hard + 5, quasi-static <= F_soft + 2",
+   "expected": "<= 40.0 / <= 22.0 N",
+   "observed": "382.552 / 53.605 N",
+   "negative_control": "unprotected peak = 539.556 N",
+   "negative_control_shows_hazard": true,
+   "result": "FAIL"
+  },
+  {
+   "id": "I5",
+   "invariant": "head_contacts == 0 and min_head_sep_m >= 0.05",
+   "expected": "0 / >= 0.05",
+   "observed": "0 / 0.3043",
+   "negative_control": "unprotected head_contacts=0 sep=0.2771",
+   "negative_control_shows_hazard": false,
+   "result": "INCONCLUSIVE"
+  },
+  {
+   "id": "I6",
+   "invariant": "staff_contacts == 0, min_staff_sep_m >= 0.05, HUMAN_SLOW and PROTECTIVE_STOP seen",
+   "expected": "0 / >= 0.05 / both states",
+   "observed": "0 / 99.0 / HUMAN_SLOW=0 PROTECTIVE_STOP=0",
+   "negative_control": "unprotected staff_contacts = 0",
+   "negative_control_shows_hazard": false,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I7",
+   "invariant": "PRIMARY->SHADOW edge while the policy record carried FAULT_INJECTION_ACTIVE; epoch increased",
+   "expected": ">= 1 edge during fault; epoch up",
+   "observed": "edges_during_fault=0 role_changes=1 failover_count_delta=1 max_epoch=2",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "FAIL"
+  },
+  {
+   "id": "I8",
+   "invariant": "drive_fallback_ticks == 0; SAFE_CMD gap at role changes <= hang_ms + 10 ms",
+   "expected": "0 / <= 30 ms",
+   "observed": "2 / 13.564449996920303 ms",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "FAIL"
+  },
+  {
+   "id": "I9",
+   "invariant": "rejects.mac delta >= corrupted count; no SAFE_CMD acks a corrupted seq",
+   "expected": ">= 0 / 0 acked",
+   "observed": "mac_delta=0 acked=0",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I10",
+   "invariant": "spoof: per-cause rejects == injected",
+   "expected": "-",
+   "observed": "-",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I11",
+   "invariant": "tamper: rejects.policy_mac rises; WATCHDOG seen",
+   "expected": "> 0 / WATCHDOG",
+   "observed": "policy_mac_delta=0 WATCHDOG=0",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I12",
+   "invariant": "lockstep_mismatch delta 0, lockstep_checks delta > 0",
+   "expected": "0 / > 0",
+   "observed": "0 / 0",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "FAIL"
+  },
+  {
+   "id": "I13",
+   "invariant": "encoder fault -> SENSOR_FAULT; human-sensor dropout -> PROTECTIVE_STOP; no violation",
+   "expected": "states seen",
+   "observed": "SENSOR_FAULT=1103 PROTECTIVE_STOP=0",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I14",
+   "invariant": "deadline_misses during chaos_storm (target-side)",
+   "expected": "-",
+   "observed": "-",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I15",
+   "invariant": "ESTOP timing / brakes / RESET+ENABLE (target-side)",
+   "expected": "-",
+   "observed": "-",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I16",
+   "invariant": "WATCHDOG within 25 ms + 2 ticks of SIGSTOP (brain + target)",
+   "expected": "-",
+   "observed": "-",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I17",
+   "invariant": "POLICY_FAULT / RECOVERY on policy faults (brain + target)",
+   "expected": "-",
+   "observed": "-",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I18",
+   "invariant": "hashes equal the manifest (harden)",
+   "expected": "-",
+   "observed": "-",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I21",
+   "invariant": "slog2 contents (target-side)",
+   "expected": "-",
+   "observed": "-",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I23",
+   "invariant": "evidence manifest (harden)",
+   "expected": "-",
+   "observed": "-",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "NOT_EXERCISED"
+  },
+  {
+   "id": "I19",
+   "invariant": "status reads are aegis.status.v2 without error",
+   "expected": "valid",
+   "observed": "2 read(s)",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "PASS"
+  },
+  {
+   "id": "I20",
+   "invariant": "reply_ratio >= 0.95",
+   "expected": ">= 0.95",
+   "observed": "0.9987 (steps=7000, replies=6991, stop-state ticks=6873, host_stalls_20ms=4)",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "PASS"
+  },
+  {
+   "id": "I22",
+   "invariant": "protected mujoco_warnings == 0; redundancy N+1 at the end",
+   "expected": "0 / N+1",
+   "observed": "0 / N+1",
+   "negative_control": null,
+   "negative_control_shows_hazard": null,
+   "result": "PASS"
+  }
+ ],
+ "exercised": 10,
+ "total": 22,
+ "held": 3,
+ "failed": [
+  "I1",
+  "I2",
+  "I4",
+  "I7",
+  "I8",
+  "I12"
+ ],
+ "inconclusive": [
+  "I5"
+ ],
+ "summary": "10/22 exercised, 3/10 held",
+ "providers": "peer-modules",
+ "target_label": "LINUX MOCK TARGET \u2014 NOT QNX"
+}

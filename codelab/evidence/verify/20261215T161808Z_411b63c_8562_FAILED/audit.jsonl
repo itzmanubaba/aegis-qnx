@@ -1,0 +1,201 @@
+{"seq":2,"t_mono_ns":25429425057768,"level":"CRITICAL","source":"resmgr","pid":40763412,"code":101,"text":"NO ACTIVE CONTROLLER: nothing is driving (no active)"}
+{"seq":5,"t_mono_ns":25430332232679,"level":"CRITICAL","source":"primary","pid":40775701,"code":3,"text":"ESTOP LATCHED (source BOOT)"}
+{"seq":8,"t_mono_ns":25430832034309,"level":"CRITICAL","source":"resmgr","pid":40763412,"code":103,"text":"REDUNDANCY_LOST: no healthy standby"}
+{"seq":22,"t_mono_ns":26568350154310,"level":"CRITICAL","source":"shadow","pid":40787990,"code":4,"text":"PROMOTED: aegis_shadow pid 40787990 took over at epoch 2 (active process gone)"}
+{"seq":28,"t_mono_ns":26577553202094,"level":"CRITICAL","source":"primary","pid":41394195,"code":5,"text":"fenced active pid 40787990 with SIGKILL: active receiving but not driving"}
+{"seq":29,"t_mono_ns":26577553255853,"level":"CRITICAL","source":"primary","pid":41394195,"code":4,"text":"PROMOTED: aegis_primary pid 41394195 took over at epoch 3 (active receiving but not driving)"}
+{"seq":44,"t_mono_ns":26581607270183,"level":"CRITICAL","source":"shadow","pid":41398293,"code":5,"text":"fenced active pid 41394195 with SIGKILL: active receiving but not driving"}
+{"seq":45,"t_mono_ns":26581607409697,"level":"CRITICAL","source":"shadow","pid":41398293,"code":4,"text":"PROMOTED: aegis_shadow pid 41398293 took over at epoch 4 (active receiving but not driving)"}
+{"seq":62,"t_mono_ns":26652658219261,"level":"CRITICAL","source":"primary","pid":41402387,"code":5,"text":"fenced active pid 41398293 with SIGKILL: active receiving but not driving"}
+{"seq":63,"t_mono_ns":26652658961839,"level":"CRITICAL","source":"primary","pid":41402387,"code":4,"text":"PROMOTED: aegis_primary pid 41402387 took over at epoch 5 (active receiving but not driving)"}
+{"seq":72,"t_mono_ns":26776705216971,"level":"CRITICAL","source":"shadow","pid":41406485,"code":5,"text":"fenced active pid 41402387 with SIGKILL: active receiving but not driving"}
+{"seq":73,"t_mono_ns":26776705383375,"level":"CRITICAL","source":"shadow","pid":41406485,"code":4,"text":"PROMOTED: aegis_shadow pid 41406485 took over at epoch 6 (active receiving but not driving)"}
+{"seq":83,"t_mono_ns":26778015203264,"level":"CRITICAL","source":"primary","pid":41492499,"code":5,"text":"fenced active pid 41406485 with SIGKILL: active receiving but not driving"}
+{"seq":84,"t_mono_ns":26778015366746,"level":"CRITICAL","source":"primary","pid":41492499,"code":4,"text":"PROMOTED: aegis_primary pid 41492499 took over at epoch 7 (active receiving but not driving)"}
+{"seq":94,"t_mono_ns":26779324151268,"level":"CRITICAL","source":"shadow","pid":41496597,"code":5,"text":"fenced active pid 41492499 with SIGKILL: active receiving but not driving"}
+{"seq":95,"t_mono_ns":26779324210518,"level":"CRITICAL","source":"shadow","pid":41496597,"code":4,"text":"PROMOTED: aegis_shadow pid 41496597 took over at epoch 8 (active receiving but not driving)"}
+{"seq":105,"t_mono_ns":26780639207666,"level":"CRITICAL","source":"primary","pid":41500691,"code":5,"text":"fenced active pid 41496597 with SIGKILL: active receiving but not driving"}
+{"seq":106,"t_mono_ns":26780639380052,"level":"CRITICAL","source":"primary","pid":41500691,"code":4,"text":"PROMOTED: aegis_primary pid 41500691 took over at epoch 9 (active receiving but not driving)"}
+{"seq":116,"t_mono_ns":26781951226273,"level":"CRITICAL","source":"shadow","pid":41504789,"code":5,"text":"fenced active pid 41500691 with SIGKILL: active receiving but not driving"}
+{"seq":117,"t_mono_ns":26781951338191,"level":"CRITICAL","source":"shadow","pid":41504789,"code":4,"text":"PROMOTED: aegis_shadow pid 41504789 took over at epoch 10 (active receiving but not driving)"}
+{"seq":127,"t_mono_ns":26783265264486,"level":"CRITICAL","source":"primary","pid":41508883,"code":5,"text":"fenced active pid 41504789 with SIGKILL: active receiving but not driving"}
+{"seq":128,"t_mono_ns":26783265443069,"level":"CRITICAL","source":"primary","pid":41508883,"code":4,"text":"PROMOTED: aegis_primary pid 41508883 took over at epoch 11 (active receiving but not driving)"}
+{"seq":138,"t_mono_ns":26784581221773,"level":"CRITICAL","source":"shadow","pid":41512981,"code":5,"text":"fenced active pid 41508883 with SIGKILL: active receiving but not driving"}
+{"seq":139,"t_mono_ns":26784581377515,"level":"CRITICAL","source":"shadow","pid":41512981,"code":4,"text":"PROMOTED: aegis_shadow pid 41512981 took over at epoch 12 (active receiving but not driving)"}
+{"seq":149,"t_mono_ns":26785894292844,"level":"CRITICAL","source":"primary","pid":41517075,"code":5,"text":"fenced active pid 41512981 with SIGKILL: active receiving but not driving"}
+{"seq":150,"t_mono_ns":26785894463480,"level":"CRITICAL","source":"primary","pid":41517075,"code":4,"text":"PROMOTED: aegis_primary pid 41517075 took over at epoch 13 (active receiving but not driving)"}
+{"seq":160,"t_mono_ns":26787208278457,"level":"CRITICAL","source":"shadow","pid":41521173,"code":5,"text":"fenced active pid 41517075 with SIGKILL: active receiving but not driving"}
+{"seq":161,"t_mono_ns":26787208478883,"level":"CRITICAL","source":"shadow","pid":41521173,"code":4,"text":"PROMOTED: aegis_shadow pid 41521173 took over at epoch 14 (active receiving but not driving)"}
+{"seq":171,"t_mono_ns":26788524258090,"level":"CRITICAL","source":"primary","pid":41525267,"code":5,"text":"fenced active pid 41521173 with SIGKILL: active receiving but not driving"}
+{"seq":172,"t_mono_ns":26788524440220,"level":"CRITICAL","source":"primary","pid":41525267,"code":4,"text":"PROMOTED: aegis_primary pid 41525267 took over at epoch 15 (active receiving but not driving)"}
+{"seq":182,"t_mono_ns":26789882279330,"level":"CRITICAL","source":"shadow","pid":41529365,"code":5,"text":"fenced active pid 41525267 with SIGKILL: active receiving but not driving"}
+{"seq":183,"t_mono_ns":26789882471083,"level":"CRITICAL","source":"shadow","pid":41529365,"code":4,"text":"PROMOTED: aegis_shadow pid 41529365 took over at epoch 16 (active receiving but not driving)"}
+{"seq":192,"t_mono_ns":26791302287998,"level":"CRITICAL","source":"primary","pid":41533459,"code":5,"text":"fenced active pid 41529365 with SIGKILL: active receiving but not driving"}
+{"seq":193,"t_mono_ns":26791302481993,"level":"CRITICAL","source":"primary","pid":41533459,"code":4,"text":"PROMOTED: aegis_primary pid 41533459 took over at epoch 17 (active receiving but not driving)"}
+{"seq":1,"t_mono_ns":25429320400145,"level":"INFO","source":"resmgr","pid":40763412,"code":100,"text":"resmgr online; ESTOP latched (fresh segment or carried over)"}
+{"seq":3,"t_mono_ns":25430327076837,"level":"INFO","source":"primary","pid":40775701,"code":1,"text":"aegis_primary pid 40775701 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4"}
+{"seq":4,"t_mono_ns":25430330049835,"level":"INFO","source":"primary","pid":40775701,"code":4,"text":"aegis_primary pid 40775701 is ACTIVE at epoch 1 (cold start)"}
+{"seq":6,"t_mono_ns":25430332278225,"level":"WARN","source":"primary","pid":40775701,"code":2,"text":"state - -> ESTOP (reasons 0x8000 stop STO_BRAKE; state age -1 us, bad streak 0, have 0)"}
+{"seq":7,"t_mono_ns":25430349043307,"level":"INFO","source":"resmgr","pid":40763412,"code":102,"text":"active controller driving again"}
+{"seq":9,"t_mono_ns":25431330270322,"level":"INFO","source":"shadow","pid":40787990,"code":1,"text":"aegis_shadow pid 40787990 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d"}
+{"seq":10,"t_mono_ns":25431333025306,"level":"INFO","source":"shadow","pid":40787990,"code":5,"text":"standby: watching active pid 40775701 (epoch 1)"}
+{"seq":11,"t_mono_ns":25431336050983,"level":"INFO","source":"resmgr","pid":40763412,"code":104,"text":"redundancy restored (N+1)"}
+{"seq":12,"t_mono_ns":26559363018160,"level":"WARN","source":"resmgr","pid":41324563,"code":111,"text":"estop_reset RESET by pid 41324563: ok"}
+{"seq":13,"t_mono_ns":26559588795140,"level":"WARN","source":"resmgr","pid":41332755,"code":111,"text":"estop_reset ENABLE by pid 41332755: ok"}
+{"seq":14,"t_mono_ns":26559589154909,"level":"WARN","source":"primary","pid":40775701,"code":3,"text":"ESTOP RESET+ENABLE (source NONE)"}
+{"seq":15,"t_mono_ns":26559589354738,"level":"WARN","source":"primary","pid":40775701,"code":2,"text":"state ESTOP -> RECOVERY (reasons 0x0 stop STO_BRAKE; state age -1 us, bad streak 0, have 0)"}
+{"seq":16,"t_mono_ns":26559607140217,"level":"WARN","source":"resmgr","pid":40763412,"code":106,"text":"ESTOP cleared (RESET+ENABLE)"}
+{"seq":17,"t_mono_ns":26560145594242,"level":"INFO","source":"resmgr","pid":41357331,"code":112,"text":"cmd from pid 41357331: MARK fy_20261215T161808Z_411b63c_8562 "}
+{"seq":18,"t_mono_ns":26561463190942,"level":"WARN","source":"primary","pid":40775701,"code":2,"text":"state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 10001 us, bad streak 0, h"}
+{"seq":19,"t_mono_ns":26561571277696,"level":"WARN","source":"primary","pid":40775701,"code":2,"text":"state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":20,"t_mono_ns":26568356506011,"level":"INFO","source":"primary","pid":41394195,"code":1,"text":"aegis_primary pid 41394195 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4"}
+{"seq":21,"t_mono_ns":26568359149976,"level":"INFO","source":"primary","pid":41394195,"code":5,"text":"standby: watching active pid 40787990 (epoch 2)"}
+{"seq":23,"t_mono_ns":26568350257797,"level":"INFO","source":"shadow","pid":40787990,"code":4,"text":"adopted snapshot tick 568708 of pid 40775701 (state RECOVERY)"}
+{"seq":24,"t_mono_ns":26568351939569,"level":"INFO","source":"shadow","pid":40787990,"code":7,"text":"posix_spawn aegis_primary pid 41394195 as standby (after promotion)"}
+{"seq":25,"t_mono_ns":26568352309806,"level":"WARN","source":"shadow","pid":40787990,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":26,"t_mono_ns":26568352389339,"level":"WARN","source":"shadow","pid":40787990,"code":2,"text":"state - -> RECOVERY (reasons 0x40000 stop SS2; state age 1849 us, bad streak 0, have 1)"}
+{"seq":27,"t_mono_ns":26568364123002,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 0 -> 1"}
+{"seq":30,"t_mono_ns":26577553353427,"level":"INFO","source":"primary","pid":41394195,"code":4,"text":"adopted snapshot tick 572909 of pid 40787990 (state SENSOR_FAULT)"}
+{"seq":31,"t_mono_ns":26577555299187,"level":"WARN","source":"primary","pid":41394195,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":32,"t_mono_ns":26577555373400,"level":"WARN","source":"primary","pid":41394195,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 1760 us, bad streak 0, have 1)"}
+{"seq":33,"t_mono_ns":26577555393519,"level":"WARN","source":"primary","pid":41394195,"code":10,"text":"rejects: mac+3 "}
+{"seq":34,"t_mono_ns":26577542166251,"level":"WARN","source":"shadow","pid":40787990,"code":2,"text":"state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 10004 us, bad streak "}
+{"seq":35,"t_mono_ns":26577562127097,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 1 -> 2"}
+{"seq":36,"t_mono_ns":26577717345869,"level":"WARN","source":"primary","pid":41394195,"code":2,"text":"state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":37,"t_mono_ns":26578555307275,"level":"WARN","source":"primary","pid":41394195,"code":10,"text":"rejects: mac+16 "}
+{"seq":38,"t_mono_ns":26578558353146,"level":"INFO","source":"primary","pid":41394195,"code":7,"text":"posix_spawn aegis_shadow pid 41398293 as standby (standby missing for 1 s)"}
+{"seq":39,"t_mono_ns":26578564878324,"level":"INFO","source":"shadow","pid":41398293,"code":1,"text":"aegis_shadow pid 41398293 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d"}
+{"seq":40,"t_mono_ns":26578567223170,"level":"INFO","source":"shadow","pid":41398293,"code":5,"text":"standby: watching active pid 41394195 (epoch 3)"}
+{"seq":41,"t_mono_ns":26580559187350,"level":"WARN","source":"primary","pid":41394195,"code":10,"text":"rejects: mac+100 "}
+{"seq":42,"t_mono_ns":26581559306081,"level":"WARN","source":"primary","pid":41394195,"code":10,"text":"rejects: peer+100 "}
+{"seq":43,"t_mono_ns":26581567150976,"level":"WARN","source":"primary","pid":41394195,"code":2,"text":"state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 11964 us, bad streak 0, h"}
+{"seq":46,"t_mono_ns":26581607441740,"level":"INFO","source":"shadow","pid":41398293,"code":4,"text":"adopted snapshot tick 6624 of pid 41394195 (state SENSOR_FAULT)"}
+{"seq":47,"t_mono_ns":26581609330209,"level":"WARN","source":"shadow","pid":41398293,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":48,"t_mono_ns":26581609430490,"level":"WARN","source":"shadow","pid":41398293,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 1678 us, bad streak 0, have "}
+{"seq":49,"t_mono_ns":26581609457496,"level":"WARN","source":"shadow","pid":41398293,"code":10,"text":"rejects: mac+119 peer+100 "}
+{"seq":50,"t_mono_ns":26581615133782,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 2 -> 3"}
+{"seq":51,"t_mono_ns":26581711271350,"level":"WARN","source":"shadow","pid":41398293,"code":2,"text":"state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)"}
+{"seq":52,"t_mono_ns":26582615902626,"level":"INFO","source":"primary","pid":41402387,"code":1,"text":"aegis_primary pid 41402387 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4"}
+{"seq":53,"t_mono_ns":26582618206333,"level":"INFO","source":"primary","pid":41402387,"code":5,"text":"standby: watching active pid 41398293 (epoch 4)"}
+{"seq":54,"t_mono_ns":26582609385054,"level":"WARN","source":"shadow","pid":41398293,"code":10,"text":"rejects: peer+17 "}
+{"seq":55,"t_mono_ns":26582610901681,"level":"INFO","source":"shadow","pid":41398293,"code":7,"text":"posix_spawn aegis_primary pid 41402387 as standby (standby missing for 1 s)"}
+{"seq":56,"t_mono_ns":26583609285476,"level":"WARN","source":"shadow","pid":41398293,"code":10,"text":"rejects: peer+34 "}
+{"seq":57,"t_mono_ns":26596063245601,"level":"WARN","source":"shadow","pid":41398293,"code":2,"text":"state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 12007 us, bad streak "}
+{"seq":58,"t_mono_ns":26596337311971,"level":"WARN","source":"shadow","pid":41398293,"code":2,"text":"state SENSOR_FAULT -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, have 1"}
+{"seq":59,"t_mono_ns":26599787267596,"level":"WARN","source":"shadow","pid":41398293,"code":2,"text":"state RECOVERY -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 10014 us, bad streak"}
+{"seq":60,"t_mono_ns":26599929292901,"level":"WARN","source":"shadow","pid":41398293,"code":2,"text":"state SENSOR_FAULT -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, have 1"}
+{"seq":61,"t_mono_ns":26603519211045,"level":"WARN","source":"shadow","pid":41398293,"code":2,"text":"state RECOVERY -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 10005 us, bad streak"}
+{"seq":64,"t_mono_ns":26652658990763,"level":"INFO","source":"primary","pid":41402387,"code":4,"text":"adopted snapshot tick 37045 of pid 41398293 (state SENSOR_FAULT)"}
+{"seq":65,"t_mono_ns":26652660601575,"level":"WARN","source":"primary","pid":41402387,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":66,"t_mono_ns":26652660700675,"level":"WARN","source":"primary","pid":41402387,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1125 us, bad streak 0, have"}
+{"seq":67,"t_mono_ns":26652660729877,"level":"WARN","source":"primary","pid":41402387,"code":10,"text":"rejects: mac+119 peer+151 "}
+{"seq":68,"t_mono_ns":26652679158292,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 3 -> 4"}
+{"seq":69,"t_mono_ns":26653663236461,"level":"INFO","source":"primary","pid":41402387,"code":7,"text":"posix_spawn aegis_shadow pid 41406485 as standby (standby missing for 1 s)"}
+{"seq":70,"t_mono_ns":26653670946827,"level":"INFO","source":"shadow","pid":41406485,"code":1,"text":"aegis_shadow pid 41406485 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d"}
+{"seq":71,"t_mono_ns":26653673183457,"level":"INFO","source":"shadow","pid":41406485,"code":5,"text":"standby: watching active pid 41402387 (epoch 5)"}
+{"seq":74,"t_mono_ns":26776705411249,"level":"INFO","source":"shadow","pid":41406485,"code":4,"text":"adopted snapshot tick 97044 of pid 41402387 (state SENSOR_FAULT)"}
+{"seq":75,"t_mono_ns":26776707347930,"level":"WARN","source":"shadow","pid":41406485,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":76,"t_mono_ns":26776707436003,"level":"WARN","source":"shadow","pid":41406485,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1721 us, bad streak 1, have"}
+{"seq":77,"t_mono_ns":26776707462788,"level":"WARN","source":"shadow","pid":41406485,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+1 "}
+{"seq":78,"t_mono_ns":26776726231537,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 4 -> 5"}
+{"seq":79,"t_mono_ns":26777709167794,"level":"WARN","source":"shadow","pid":41406485,"code":10,"text":"rejects: nonfinite+19 "}
+{"seq":80,"t_mono_ns":26777710998251,"level":"INFO","source":"shadow","pid":41406485,"code":7,"text":"posix_spawn aegis_primary pid 41492499 as standby (standby missing for 1 s)"}
+{"seq":81,"t_mono_ns":26777714662377,"level":"INFO","source":"primary","pid":41492499,"code":1,"text":"aegis_primary pid 41492499 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4"}
+{"seq":82,"t_mono_ns":26777717187967,"level":"INFO","source":"primary","pid":41492499,"code":5,"text":"standby: watching active pid 41406485 (epoch 6)"}
+{"seq":85,"t_mono_ns":26778015399810,"level":"INFO","source":"primary","pid":41492499,"code":4,"text":"adopted snapshot tick 62172 of pid 41406485 (state SENSOR_FAULT)"}
+{"seq":86,"t_mono_ns":26778017365876,"level":"WARN","source":"primary","pid":41492499,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":87,"t_mono_ns":26778017481698,"level":"WARN","source":"primary","pid":41492499,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1742 us, bad streak 27, hav"}
+{"seq":88,"t_mono_ns":26778017514355,"level":"WARN","source":"primary","pid":41492499,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+27 "}
+{"seq":89,"t_mono_ns":26778028134028,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 5 -> 6"}
+{"seq":90,"t_mono_ns":26779019213868,"level":"WARN","source":"primary","pid":41492499,"code":10,"text":"rejects: nonfinite+19 "}
+{"seq":91,"t_mono_ns":26779020685815,"level":"INFO","source":"primary","pid":41492499,"code":7,"text":"posix_spawn aegis_shadow pid 41496597 as standby (standby missing for 1 s)"}
+{"seq":92,"t_mono_ns":26779023934909,"level":"INFO","source":"shadow","pid":41496597,"code":1,"text":"aegis_shadow pid 41496597 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d"}
+{"seq":93,"t_mono_ns":26779026159152,"level":"INFO","source":"shadow","pid":41496597,"code":5,"text":"standby: watching active pid 41492499 (epoch 7)"}
+{"seq":96,"t_mono_ns":26779324226481,"level":"INFO","source":"shadow","pid":41496597,"code":4,"text":"adopted snapshot tick 804 of pid 41492499 (state SENSOR_FAULT)"}
+{"seq":97,"t_mono_ns":26779326213852,"level":"WARN","source":"shadow","pid":41496597,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":98,"t_mono_ns":26779326272734,"level":"WARN","source":"shadow","pid":41496597,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1891 us, bad streak 53, hav"}
+{"seq":99,"t_mono_ns":26779326287826,"level":"WARN","source":"shadow","pid":41496597,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+53 "}
+{"seq":100,"t_mono_ns":26779330129190,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 6 -> 7"}
+{"seq":101,"t_mono_ns":26780330401643,"level":"INFO","source":"primary","pid":41500691,"code":1,"text":"aegis_primary pid 41500691 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4"}
+{"seq":102,"t_mono_ns":26780333244649,"level":"INFO","source":"primary","pid":41500691,"code":5,"text":"standby: watching active pid 41496597 (epoch 8)"}
+{"seq":103,"t_mono_ns":26780326166592,"level":"WARN","source":"shadow","pid":41496597,"code":10,"text":"rejects: nonfinite+19 "}
+{"seq":104,"t_mono_ns":26780327156946,"level":"INFO","source":"shadow","pid":41496597,"code":7,"text":"posix_spawn aegis_primary pid 41500691 as standby (standby missing for 1 s)"}
+{"seq":107,"t_mono_ns":26780639422229,"level":"INFO","source":"primary","pid":41500691,"code":4,"text":"adopted snapshot tick 807 of pid 41496597 (state SENSOR_FAULT)"}
+{"seq":108,"t_mono_ns":26780641436420,"level":"WARN","source":"primary","pid":41500691,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":109,"t_mono_ns":26780641551431,"level":"WARN","source":"primary","pid":41500691,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1720 us, bad streak 79, hav"}
+{"seq":110,"t_mono_ns":26780641585012,"level":"WARN","source":"primary","pid":41500691,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+79 "}
+{"seq":111,"t_mono_ns":26780653136703,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 7 -> 8"}
+{"seq":112,"t_mono_ns":26781643206994,"level":"WARN","source":"primary","pid":41500691,"code":10,"text":"rejects: nonfinite+19 "}
+{"seq":113,"t_mono_ns":26781644649970,"level":"INFO","source":"primary","pid":41500691,"code":7,"text":"posix_spawn aegis_shadow pid 41504789 as standby (standby missing for 1 s)"}
+{"seq":114,"t_mono_ns":26781650981105,"level":"INFO","source":"shadow","pid":41504789,"code":1,"text":"aegis_shadow pid 41504789 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d"}
+{"seq":115,"t_mono_ns":26781653223710,"level":"INFO","source":"shadow","pid":41504789,"code":5,"text":"standby: watching active pid 41500691 (epoch 9)"}
+{"seq":118,"t_mono_ns":26781951371962,"level":"INFO","source":"shadow","pid":41504789,"code":4,"text":"adopted snapshot tick 810 of pid 41500691 (state SENSOR_FAULT)"}
+{"seq":119,"t_mono_ns":26781953334461,"level":"WARN","source":"shadow","pid":41504789,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":120,"t_mono_ns":26781953449860,"level":"WARN","source":"shadow","pid":41504789,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1778 us, bad streak 105, ha"}
+{"seq":121,"t_mono_ns":26781953482220,"level":"WARN","source":"shadow","pid":41504789,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+105 "}
+{"seq":122,"t_mono_ns":26781955148466,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 8 -> 9"}
+{"seq":123,"t_mono_ns":26782953270937,"level":"WARN","source":"shadow","pid":41504789,"code":10,"text":"rejects: nonfinite+19 "}
+{"seq":124,"t_mono_ns":26782954999350,"level":"INFO","source":"shadow","pid":41504789,"code":7,"text":"posix_spawn aegis_primary pid 41508883 as standby (standby missing for 1 s)"}
+{"seq":125,"t_mono_ns":26782964129581,"level":"INFO","source":"primary","pid":41508883,"code":1,"text":"aegis_primary pid 41508883 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4"}
+{"seq":126,"t_mono_ns":26782967305874,"level":"INFO","source":"primary","pid":41508883,"code":5,"text":"standby: watching active pid 41504789 (epoch 10)"}
+{"seq":129,"t_mono_ns":26783265493970,"level":"INFO","source":"primary","pid":41508883,"code":4,"text":"adopted snapshot tick 806 of pid 41504789 (state SENSOR_FAULT)"}
+{"seq":130,"t_mono_ns":26783267500650,"level":"WARN","source":"primary","pid":41508883,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":131,"t_mono_ns":26783267635572,"level":"WARN","source":"primary","pid":41508883,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1679 us, bad streak 131, ha"}
+{"seq":132,"t_mono_ns":26783267672206,"level":"WARN","source":"primary","pid":41508883,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+131 "}
+{"seq":133,"t_mono_ns":26783278173572,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 9 -> 10"}
+{"seq":134,"t_mono_ns":26784269263737,"level":"WARN","source":"primary","pid":41508883,"code":10,"text":"rejects: nonfinite+19 "}
+{"seq":135,"t_mono_ns":26784271281098,"level":"INFO","source":"primary","pid":41508883,"code":7,"text":"posix_spawn aegis_shadow pid 41512981 as standby (standby missing for 1 s)"}
+{"seq":136,"t_mono_ns":26784280264376,"level":"INFO","source":"shadow","pid":41512981,"code":1,"text":"aegis_shadow pid 41512981 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d"}
+{"seq":137,"t_mono_ns":26784283300854,"level":"INFO","source":"shadow","pid":41512981,"code":5,"text":"standby: watching active pid 41508883 (epoch 11)"}
+{"seq":140,"t_mono_ns":26784581411892,"level":"INFO","source":"shadow","pid":41512981,"code":4,"text":"adopted snapshot tick 807 of pid 41508883 (state SENSOR_FAULT)"}
+{"seq":141,"t_mono_ns":26784583354788,"level":"WARN","source":"shadow","pid":41512981,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":142,"t_mono_ns":26784583484004,"level":"WARN","source":"shadow","pid":41512981,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1743 us, bad streak 157, ha"}
+{"seq":143,"t_mono_ns":26784583515227,"level":"WARN","source":"shadow","pid":41512981,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+157 "}
+{"seq":144,"t_mono_ns":26784601155423,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 10 -> 11"}
+{"seq":145,"t_mono_ns":26785585212730,"level":"WARN","source":"shadow","pid":41512981,"code":10,"text":"rejects: nonfinite+20 "}
+{"seq":146,"t_mono_ns":26785587062762,"level":"INFO","source":"shadow","pid":41512981,"code":7,"text":"posix_spawn aegis_primary pid 41517075 as standby (standby missing for 1 s)"}
+{"seq":147,"t_mono_ns":26785593507552,"level":"INFO","source":"primary","pid":41517075,"code":1,"text":"aegis_primary pid 41517075 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4"}
+{"seq":148,"t_mono_ns":26785596338925,"level":"INFO","source":"primary","pid":41517075,"code":5,"text":"standby: watching active pid 41512981 (epoch 12)"}
+{"seq":151,"t_mono_ns":26785894517435,"level":"INFO","source":"primary","pid":41517075,"code":4,"text":"adopted snapshot tick 806 of pid 41512981 (state SENSOR_FAULT)"}
+{"seq":152,"t_mono_ns":26785896401216,"level":"WARN","source":"primary","pid":41517075,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":153,"t_mono_ns":26785896527870,"level":"WARN","source":"primary","pid":41517075,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1667 us, bad streak 183, ha"}
+{"seq":154,"t_mono_ns":26785896557291,"level":"WARN","source":"primary","pid":41517075,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+183 "}
+{"seq":155,"t_mono_ns":26785903206755,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 11 -> 12"}
+{"seq":156,"t_mono_ns":26786898287319,"level":"WARN","source":"primary","pid":41517075,"code":10,"text":"rejects: nonfinite+20 "}
+{"seq":157,"t_mono_ns":26786900476989,"level":"INFO","source":"primary","pid":41517075,"code":7,"text":"posix_spawn aegis_shadow pid 41521173 as standby (standby missing for 1 s)"}
+{"seq":158,"t_mono_ns":26786907179031,"level":"INFO","source":"shadow","pid":41521173,"code":1,"text":"aegis_shadow pid 41521173 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d"}
+{"seq":159,"t_mono_ns":26786910230530,"level":"INFO","source":"shadow","pid":41521173,"code":5,"text":"standby: watching active pid 41517075 (epoch 13)"}
+{"seq":162,"t_mono_ns":26787208530797,"level":"INFO","source":"shadow","pid":41521173,"code":4,"text":"adopted snapshot tick 806 of pid 41517075 (state SENSOR_FAULT)"}
+{"seq":163,"t_mono_ns":26787210438382,"level":"WARN","source":"shadow","pid":41521173,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":164,"t_mono_ns":26787210568228,"level":"WARN","source":"shadow","pid":41521173,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1617 us, bad streak 209, ha"}
+{"seq":165,"t_mono_ns":26787210601305,"level":"WARN","source":"shadow","pid":41521173,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+209 "}
+{"seq":166,"t_mono_ns":26787226182843,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 12 -> 13"}
+{"seq":167,"t_mono_ns":26788212245600,"level":"WARN","source":"shadow","pid":41521173,"code":10,"text":"rejects: nonfinite+20 "}
+{"seq":168,"t_mono_ns":26788223254817,"level":"INFO","source":"primary","pid":41525267,"code":1,"text":"aegis_primary pid 41525267 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4"}
+{"seq":169,"t_mono_ns":26788226309801,"level":"INFO","source":"primary","pid":41525267,"code":5,"text":"standby: watching active pid 41521173 (epoch 14)"}
+{"seq":170,"t_mono_ns":26788214388809,"level":"INFO","source":"shadow","pid":41521173,"code":7,"text":"posix_spawn aegis_primary pid 41525267 as standby (standby missing for 1 s)"}
+{"seq":173,"t_mono_ns":26788524492740,"level":"INFO","source":"primary","pid":41525267,"code":4,"text":"adopted snapshot tick 807 of pid 41521173 (state SENSOR_FAULT)"}
+{"seq":174,"t_mono_ns":26788526434577,"level":"WARN","source":"primary","pid":41525267,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":175,"t_mono_ns":26788526569301,"level":"WARN","source":"primary","pid":41525267,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1679 us, bad streak 235, ha"}
+{"seq":176,"t_mono_ns":26788526604162,"level":"WARN","source":"primary","pid":41525267,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+235 "}
+{"seq":177,"t_mono_ns":26788528175303,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 13 -> 14"}
+{"seq":178,"t_mono_ns":26789528240074,"level":"WARN","source":"primary","pid":41525267,"code":10,"text":"rejects: nonfinite+14 "}
+{"seq":179,"t_mono_ns":26789530411857,"level":"INFO","source":"primary","pid":41525267,"code":7,"text":"posix_spawn aegis_shadow pid 41529365 as standby (standby missing for 1 s)"}
+{"seq":180,"t_mono_ns":26789539072681,"level":"INFO","source":"shadow","pid":41529365,"code":1,"text":"aegis_shadow pid 41529365 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d"}
+{"seq":181,"t_mono_ns":26789542302864,"level":"INFO","source":"shadow","pid":41529365,"code":5,"text":"standby: watching active pid 41525267 (epoch 15)"}
+{"seq":184,"t_mono_ns":26789882641372,"level":"INFO","source":"shadow","pid":41529365,"code":4,"text":"adopted snapshot tick 828 of pid 41525267 (state SENSOR_FAULT)"}
+{"seq":185,"t_mono_ns":26789884416796,"level":"WARN","source":"shadow","pid":41529365,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":186,"t_mono_ns":26789884548778,"level":"WARN","source":"shadow","pid":41529365,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1504 us, bad streak 0, have"}
+{"seq":187,"t_mono_ns":26789884583388,"level":"WARN","source":"shadow","pid":41529365,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+249 "}
+{"seq":188,"t_mono_ns":26789893238329,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 14 -> 15"}
+{"seq":189,"t_mono_ns":26790894993266,"level":"INFO","source":"primary","pid":41533459,"code":1,"text":"aegis_primary pid 41533459 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4"}
+{"seq":190,"t_mono_ns":26790898308414,"level":"INFO","source":"primary","pid":41533459,"code":5,"text":"standby: watching active pid 41529365 (epoch 16)"}
+{"seq":191,"t_mono_ns":26790886377685,"level":"INFO","source":"shadow","pid":41529365,"code":7,"text":"posix_spawn aegis_primary pid 41533459 as standby (standby missing for 1 s)"}
+{"seq":194,"t_mono_ns":26791302531244,"level":"INFO","source":"primary","pid":41533459,"code":4,"text":"adopted snapshot tick 880 of pid 41529365 (state SENSOR_FAULT)"}
+{"seq":195,"t_mono_ns":26791304335151,"level":"WARN","source":"primary","pid":41533459,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":196,"t_mono_ns":26791304447517,"level":"WARN","source":"primary","pid":41533459,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1643 us, bad streak 0, have"}
+{"seq":197,"t_mono_ns":26791304479773,"level":"WARN","source":"primary","pid":41533459,"code":10,"text":"rejects: mac+119 peer+151 nonfinite+249 "}
+{"seq":198,"t_mono_ns":26791321176420,"level":"WARN","source":"resmgr","pid":40763412,"code":105,"text":"failover_count 15 -> 16"}
+{"seq":199,"t_mono_ns":26792307942514,"level":"INFO","source":"primary","pid":41533459,"code":7,"text":"posix_spawn aegis_shadow pid 41537557 as standby (standby missing for 1 s)"}
+{"seq":200,"t_mono_ns":26792314358304,"level":"INFO","source":"shadow","pid":41537557,"code":1,"text":"aegis_shadow pid 41537557 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d"}
+{"seq":201,"t_mono_ns":26792317229337,"level":"INFO","source":"shadow","pid":41537557,"code":5,"text":"standby: watching active pid 41533459 (epoch 17)"}

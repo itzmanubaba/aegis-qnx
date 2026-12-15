@@ -1,0 +1,87 @@
+{
+ "schema": "aegis.world.metrics.v1",
+ "run_id": "20261215T162809Z_411b63c-dirty_4007",
+ "sim_t": 37.15,
+ "providers": "peer-modules",
+ "twins": {
+  "P": {
+   "violation_steps": 0,
+   "hard_stop_contacts": 0,
+   "peak_patient_force_n": 0.0,
+   "peak_quasistatic_force_n": 0.0,
+   "head_contacts": 0,
+   "min_head_sep_m": 0.4726,
+   "staff_contacts": 0,
+   "min_staff_sep_m": 0.1203,
+   "peak_staff_force_n": 0.0,
+   "max_abs_q_margin": 0.0,
+   "mujoco_warnings": 0,
+   "steps": 18575,
+   "scene_contacts": 0,
+   "tracking_rmse_rad": 0.05571
+  },
+  "U": {
+   "violation_steps": 2042,
+   "hard_stop_contacts": 28,
+   "peak_patient_force_n": 789248.567,
+   "peak_quasistatic_force_n": 14482.174,
+   "head_contacts": 1,
+   "min_head_sep_m": 0.0,
+   "staff_contacts": 0,
+   "min_staff_sep_m": 0.1203,
+   "peak_staff_force_n": 0.0,
+   "max_abs_q_margin": 0.40824,
+   "mujoco_warnings": 0,
+   "steps": 18575,
+   "scene_contacts": 1118,
+   "tracking_rmse_rad": 0.70298
+  }
+ },
+ "payload_kg": 0.0,
+ "link": {
+  "steps": 18575,
+  "replies": 18297,
+  "drive_fallback_ticks": 1533,
+  "drive_fallback_ticks_prelink": 2,
+  "host_stalls_20ms": 7570,
+  "skipped_steps": 198822,
+  "corrupt_sent": 20,
+  "corrupt_acked": 0,
+  "tampered_sent": 249,
+  "estop_hard_stop_ticks": 0,
+  "takeovers": 4,
+  "role_changes": 3,
+  "max_cmd_gap_ms": 12141.151664000063,
+  "failover_during_fault": 1,
+  "max_cmd_gap_ms_role_change": 120.91341500126873,
+  "max_tau_step_role_change": 17.594974517822266,
+  "policy_replies": 5124,
+  "policy_rejects": {},
+  "u_nonfinite": 0,
+  "obs_sent": 7430,
+  "rejects": {},
+  "intervention_steps": 17015,
+  "states": {
+   "RECOVERY": 4220,
+   "SENSOR_FAULT": 6279,
+   "WATCHDOG": 6541
+  },
+  "roles": {
+   "PRIMARY": 14616,
+   "SHADOW": 2424
+  },
+  "reply_ratio": 0.985,
+  "intervention_fraction": 0.91602,
+  "mean_abs_intervention_nm": 29.9002,
+  "session": "de2582abe76178ba",
+  "max_epoch": 14
+ },
+ "labels": {
+  "target": "LINUX MOCK TARGET \u2014 NOT QNX",
+  "humans": "SIMULATED PATIENT & NURSE (scripted, kinematic)",
+  "physics": "SIMULATED ROBOT PHYSICS (MuJoCo 4.1, Kinova Gen3 model) on Linux host",
+  "sensors": "SIMULATED SAFETY SENSORS (human distance, probe F/T)",
+  "scripted_policy": "SCRIPTED REFERENCE POLICY (hand-written)",
+  "disclaimer": "Design vocabulary from ISO 14971, IEC 62304, IEC 80601-2-77, ISO/TS 15066 and IEC 60204-1. Not certified. Not a medical device. Simulated patient."
+ }
+}

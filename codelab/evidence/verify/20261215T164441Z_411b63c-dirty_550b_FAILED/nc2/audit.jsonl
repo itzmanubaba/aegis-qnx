@@ -1,0 +1,42 @@
+{"seq":3,"t_mono_ns":32218003728375,"level":"CRITICAL","source":"primary","pid":1357492,"code":1,"text":"LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER"}
+{"seq":5,"t_mono_ns":32218007805210,"level":"CRITICAL","source":"primary","pid":1357492,"code":3,"text":"ESTOP LATCHED (source BOOT)"}
+{"seq":8,"t_mono_ns":32218305403157,"level":"CRITICAL","source":"shadow","pid":1357637,"code":1,"text":"LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER"}
+{"seq":19,"t_mono_ns":32220643509910,"level":"CRITICAL","source":"shadow","pid":1357637,"code":5,"text":"fenced active pid 1357492 with SIGKILL: active receiving but not driving"}
+{"seq":20,"t_mono_ns":32220643559931,"level":"CRITICAL","source":"shadow","pid":1357637,"code":4,"text":"PROMOTED: aegis_shadow pid 1357637 took over at epoch 2 (active receiving but not driving)"}
+{"seq":30,"t_mono_ns":32221650371706,"level":"CRITICAL","source":"primary","pid":1362621,"code":1,"text":"LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER"}
+{"seq":1,"t_mono_ns":32217971348533,"level":"INFO","source":"resmgr","pid":1357467,"code":100,"text":"resmgr online; ESTOP latched (fresh segment or carried over)"}
+{"seq":2,"t_mono_ns":32218003659795,"level":"INFO","source":"primary","pid":1357492,"code":1,"text":"aegis_primary pid 1357492 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS"}
+{"seq":4,"t_mono_ns":32218005773382,"level":"INFO","source":"primary","pid":1357492,"code":4,"text":"aegis_primary pid 1357492 is ACTIVE at epoch 1 (cold start)"}
+{"seq":6,"t_mono_ns":32218007836412,"level":"WARN","source":"primary","pid":1357492,"code":2,"text":"state - -> ESTOP (reasons 0x8000 stop NONE; state age -1 us, bad streak 0, have 0)"}
+{"seq":7,"t_mono_ns":32218305364162,"level":"INFO","source":"shadow","pid":1357637,"code":1,"text":"aegis_shadow pid 1357637 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS"}
+{"seq":9,"t_mono_ns":32218307498310,"level":"INFO","source":"shadow","pid":1357637,"code":5,"text":"standby: watching active pid 1357492 (epoch 1)"}
+{"seq":10,"t_mono_ns":32218354463128,"level":"WARN","source":"resmgr","pid":0,"code":111,"text":"estop_reset RESET: ok"}
+{"seq":11,"t_mono_ns":32218554681815,"level":"WARN","source":"resmgr","pid":0,"code":111,"text":"estop_reset ENABLE: ok"}
+{"seq":12,"t_mono_ns":32218554687821,"level":"WARN","source":"resmgr","pid":1357467,"code":106,"text":"ESTOP cleared (RESET+ENABLE)"}
+{"seq":13,"t_mono_ns":32218555775624,"level":"WARN","source":"primary","pid":1357492,"code":3,"text":"ESTOP RESET+ENABLE (source NONE)"}
+{"seq":14,"t_mono_ns":32218555819302,"level":"WARN","source":"primary","pid":1357492,"code":2,"text":"state ESTOP -> RECOVERY (reasons 0x0 stop NONE; state age -1 us, bad streak 0, have 0)"}
+{"seq":15,"t_mono_ns":32219056102562,"level":"INFO","source":"resmgr","pid":0,"code":112,"text":"cmd MARK verify_nc2\u000a: ok"}
+{"seq":16,"t_mono_ns":32220385832480,"level":"WARN","source":"primary","pid":1357492,"code":2,"text":"state RECOVERY -> INFEASIBLE (reasons 0x10000 stop NONE; state age 0 us, bad streak 0, have 1)"}
+{"seq":17,"t_mono_ns":32220523801651,"level":"WARN","source":"primary","pid":1357492,"code":2,"text":"state INFEASIBLE -> FORCE_LIMIT (reasons 0x10000 stop NONE; state age 1999 us, bad streak 0, ha"}
+{"seq":18,"t_mono_ns":32220631836452,"level":"WARN","source":"primary","pid":1357492,"code":2,"text":"state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x0 stop NONE; state age 10009 us, bad streak 2, hav"}
+{"seq":21,"t_mono_ns":32220643573471,"level":"INFO","source":"shadow","pid":1357637,"code":4,"text":"adopted snapshot tick 1319 of pid 1357492 (state SENSOR_FAULT)"}
+{"seq":22,"t_mono_ns":32220643784762,"level":"WARN","source":"resmgr","pid":1357467,"code":105,"text":"failover_count 0 -> 1"}
+{"seq":23,"t_mono_ns":32220645488909,"level":"WARN","source":"shadow","pid":1357637,"code":3,"text":"ESTOP clear at activation (source NONE)"}
+{"seq":24,"t_mono_ns":32220645581736,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state - -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 1868 us, bad streak 4, have 1)"}
+{"seq":25,"t_mono_ns":32220645591520,"level":"WARN","source":"shadow","pid":1357637,"code":10,"text":"rejects: implausible+4 "}
+{"seq":26,"t_mono_ns":32220753578408,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav"}
+{"seq":27,"t_mono_ns":32220769519421,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10002 us, bad streak 0,"}
+{"seq":28,"t_mono_ns":32220871585949,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav"}
+{"seq":29,"t_mono_ns":32221650329356,"level":"INFO","source":"primary","pid":1362621,"code":1,"text":"aegis_primary pid 1362621 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS"}
+{"seq":31,"t_mono_ns":32221652464916,"level":"INFO","source":"primary","pid":1362621,"code":5,"text":"standby: watching active pid 1357637 (epoch 2)"}
+{"seq":32,"t_mono_ns":32221647510149,"level":"WARN","source":"shadow","pid":1357637,"code":10,"text":"rejects: implausible+1 "}
+{"seq":33,"t_mono_ns":32221650332452,"level":"INFO","source":"shadow","pid":1357637,"code":7,"text":"posix_spawn aegis_primary pid 1362621 as standby (standby missing for 1 s)"}
+{"seq":34,"t_mono_ns":32230776549215,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 11008 us, bad streak 0,"}
+{"seq":35,"t_mono_ns":32231115540513,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav"}
+{"seq":36,"t_mono_ns":32231185553154,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 10007 us, bad streak 0,"}
+{"seq":37,"t_mono_ns":32231289544803,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x40000 stop NONE; state age 0 us, bad streak 0, hav"}
+{"seq":38,"t_mono_ns":32239965484383,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 12001 us, bad streak 0,"}
+{"seq":39,"t_mono_ns":32240327548509,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha"}
+{"seq":40,"t_mono_ns":32242179523458,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 11993 us, bad streak 0"}
+{"seq":41,"t_mono_ns":32242317581384,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state SENSOR_FAULT -> FORCE_LIMIT (reasons 0x440000 stop NONE; state age 0 us, bad streak 0, ha"}
+{"seq":42,"t_mono_ns":32250049530684,"level":"WARN","source":"shadow","pid":1357637,"code":2,"text":"state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x440000 stop NONE; state age 11996 us, bad streak 0"}

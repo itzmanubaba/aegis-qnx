@@ -1,0 +1,570 @@
+LINUX MOCK TARGET — NOT QNX: mock_resmgr2 pid 1276134 dev /tmp/aegis_mock_v2_gf1856qb/dev/aegis shm /aegis_state_1000_1276075_45625 (created, ESTOP latched)
+[31226.040] aegis_primary INFO: aegis_primary pid 1276135 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[31226.040] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31226.042] aegis_primary INFO: aegis_primary pid 1276135 is ACTIVE at epoch 1 (cold start)
+[31226.044] aegis_primary CRITICAL: ESTOP LATCHED (source BOOT)
+[31226.044] aegis_primary WARN: state - -> ESTOP (reasons 0x8000 stop NONE; state age -1 us, bad streak 0, have 0)
+[31226.341] aegis_shadow INFO: aegis_shadow pid 1276136 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[31226.341] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31226.343] aegis_shadow INFO: standby: watching active pid 1276135 (epoch 1)
+[31226.592] aegis_primary WARN: ESTOP RESET+ENABLE (source NONE)
+[31226.592] aegis_primary WARN: state ESTOP -> RECOVERY (reasons 0x0 stop NONE; state age -1 us, bad streak 0, have 0)
+[31227.092] mock_resmgr2 INFO: MARK verify_nc2
+[31228.440] aegis_primary WARN: state RECOVERY -> INFEASIBLE (reasons 0x10000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.580] aegis_primary WARN: state INFEASIBLE -> WATCHDOG (reasons 0x110400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.612] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.638] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.728] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.732] aegis_primary WARN: state RECOVERY -> INFEASIBLE (reasons 0x110000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.754] aegis_primary WARN: state INFEASIBLE -> WATCHDOG (reasons 0x110400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.768] aegis_primary WARN: state WATCHDOG -> INFEASIBLE (reasons 0x110000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.794] aegis_primary WARN: state INFEASIBLE -> WATCHDOG (reasons 0x110400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.808] aegis_primary WARN: state WATCHDOG -> INFEASIBLE (reasons 0x110000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.834] aegis_primary WARN: state INFEASIBLE -> WATCHDOG (reasons 0x110400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.886] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.912] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.966] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31228.992] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.046] aegis_primary WARN: rejects: policy_stale+118 
+[31229.086] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.112] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.122] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.148] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.202] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.228] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31229.282] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.308] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.478] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.504] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.560] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.586] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31229.598] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.624] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31229.674] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.700] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.870] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.896] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x100400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.950] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31229.968] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x504000 stop NONE; state age 11999 us, bad streak 3, h
+[31229.977] aegis_shadow CRITICAL: fenced active pid 1276135 with SIGKILL: active receiving but not driving
+[31229.977] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1276136 took over at epoch 2 (active receiving but not driving)
+[31229.977] aegis_shadow INFO: adopted snapshot tick 1966 of pid 1276135 (state SENSOR_FAULT)
+[31229.979] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[31229.979] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x540400 stop NONE; state age 1892 us, bad streak 6, have 1)
+[31229.979] aegis_shadow WARN: rejects: implausible+6 policy_stale+363 
+[31230.979] aegis_shadow WARN: rejects: implausible+242 policy_stale+41 
+[31230.983] aegis_shadow INFO: posix_spawn aegis_primary pid 1276468 as standby (standby missing for 1 s)
+[31230.983] aegis_primary INFO: aegis_primary pid 1276468 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[31230.983] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31230.985] aegis_primary INFO: standby: watching active pid 1276136 (epoch 2)
+[31231.323] aegis_primary CRITICAL: fenced active pid 1276136 with SIGKILL: active receiving but not driving
+[31231.323] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1276468 took over at epoch 3 (active receiving but not driving)
+[31231.323] aegis_primary INFO: adopted snapshot tick 2483 of pid 1276136 (state SENSOR_FAULT)
+[31231.325] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[31231.325] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x500400 stop NONE; state age 1904 us, bad streak 6, have 1)
+[31231.325] aegis_primary WARN: rejects: implausible+320 policy_stale+426 
+[31231.797] aegis_primary WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 
+[31231.953] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31231.979] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.069] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.095] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.149] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.175] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.193] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.219] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.225] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.251] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.265] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.291] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31232.325] aegis_primary WARN: rejects: implausible+75 policy_stale+202 
+[31232.328] aegis_primary INFO: posix_spawn aegis_shadow pid 1276469 as standby (standby missing for 1 s)
+[31232.328] aegis_shadow INFO: aegis_shadow pid 1276469 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[31232.328] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31232.330] aegis_shadow INFO: standby: watching active pid 1276468 (epoch 3)
+[31232.425] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.451] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.541] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.567] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.619] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.646] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.743] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.769] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.780] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.805] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.815] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.841] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.933] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31232.959] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31233.051] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x100000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31233.077] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x104400 stop NONE; state age 4001 us, bad streak 1, have 1
+[31233.081] aegis_primary WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x104400 stop NONE; state age 8000 us, bad streak 3, ha
+[31233.094] aegis_shadow CRITICAL: fenced active pid 1276468 with SIGKILL: active receiving but not driving
+[31233.094] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1276469 took over at epoch 4 (active receiving but not driving)
+[31233.094] aegis_shadow INFO: adopted snapshot tick 1053 of pid 1276468 (state SENSOR_FAULT)
+[31233.096] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[31233.096] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x140400 stop NONE; state age 1904 us, bad streak 6, have 1)
+[31233.096] aegis_shadow WARN: rejects: implausible+401 policy_stale+826 
+[31233.998] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 
+[31234.012] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x144400 stop NONE; state age 9999 us, bad streak 3, ha
+[31234.096] aegis_shadow WARN: rejects: implausible+124 policy_stale+151 
+[31234.100] aegis_shadow INFO: posix_spawn aegis_primary pid 1276659 as standby (standby missing for 1 s)
+[31234.100] aegis_primary INFO: aegis_primary pid 1276659 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[31234.100] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31234.102] aegis_primary INFO: standby: watching active pid 1276469 (epoch 4)
+[31234.134] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 
+[31234.154] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x144400 stop NONE; state age 8000 us, bad streak 3, ha
+[31234.276] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 
+[31234.298] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x144400 stop NONE; state age 10000 us, bad streak 3, h
+[31234.418] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 
+[31234.462] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.488] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.500] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.526] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.618] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.644] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.736] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.762] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.772] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.798] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1998 us, bad streak 0, have 1
+[31234.892] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31234.918] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.010] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.036] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31235.048] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.074] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31235.096] aegis_shadow WARN: rejects: implausible+14 policy_stale+258 
+[31235.164] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.190] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31235.284] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.310] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31235.322] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.348] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1997 us, bad streak 0, have 1
+[31235.438] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.464] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31235.556] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.582] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.596] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.622] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1998 us, bad streak 0, have 1
+[31235.674] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.700] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31235.714] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.740] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.796] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.822] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31235.832] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.858] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.954] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31235.980] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31235.992] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.018] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.028] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.054] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1998 us, bad streak 0, have 1
+[31236.098] aegis_shadow WARN: rejects: policy_stale+266 
+[31236.144] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.170] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1998 us, bad streak 0, have 1
+[31236.264] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.290] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.308] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x140400 stop NONE; state age 10001 us, bad streak 0, h
+[31236.414] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 
+[31236.420] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.446] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 3998 us, bad streak 0, have 1
+[31236.538] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.564] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31236.616] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.642] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.696] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.722] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.774] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.800] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.856] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x540000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31236.880] aegis_shadow WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x544000 stop NONE; state age 9998 us, bad streak 3, ha
+[31236.892] aegis_primary CRITICAL: fenced active pid 1276469 with SIGKILL: active receiving but not driving
+[31236.892] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1276659 took over at epoch 5 (active receiving but not driving)
+[31236.892] aegis_primary INFO: adopted snapshot tick 2281 of pid 1276469 (state SENSOR_FAULT)
+[31236.894] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[31236.894] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x500400 stop NONE; state age 1907 us, bad streak 5, have 1)
+[31236.894] aegis_primary WARN: rejects: implausible+544 policy_stale+1695 
+[31237.894] aegis_primary WARN: rejects: implausible+224 policy_stale+59 
+[31237.897] aegis_primary INFO: posix_spawn aegis_shadow pid 1276762 as standby (standby missing for 1 s)
+[31237.897] aegis_shadow INFO: aegis_shadow pid 1276762 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[31237.897] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31237.899] aegis_shadow INFO: standby: watching active pid 1276659 (epoch 5)
+[31238.197] aegis_shadow CRITICAL: fenced active pid 1276659 with SIGKILL: active receiving but not driving
+[31238.197] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1276762 took over at epoch 6 (active receiving but not driving)
+[31238.197] aegis_shadow INFO: adopted snapshot tick 2048 of pid 1276659 (state SENSOR_FAULT)
+[31238.199] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[31238.199] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x540400 stop NONE; state age 1910 us, bad streak 7, have 1)
+[31238.199] aegis_shadow WARN: rejects: implausible+849 policy_stale+1770 
+[31239.201] aegis_shadow WARN: rejects: implausible+245 policy_stale+60 
+[31239.203] aegis_shadow INFO: posix_spawn aegis_primary pid 1276846 as standby (standby missing for 1 s)
+[31239.203] aegis_primary INFO: aegis_primary pid 1276846 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[31239.204] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31239.206] aegis_primary INFO: standby: watching active pid 1276762 (epoch 6)
+[31239.504] aegis_primary CRITICAL: fenced active pid 1276762 with SIGKILL: active receiving but not driving
+[31239.504] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1276846 took over at epoch 7 (active receiving but not driving)
+[31239.504] aegis_primary INFO: adopted snapshot tick 803 of pid 1276762 (state SENSOR_FAULT)
+[31239.506] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[31239.506] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x500400 stop NONE; state age 1923 us, bad streak 12, have 1)
+[31239.506] aegis_primary WARN: rejects: implausible+1161 policy_stale+1846 
+[31240.508] aegis_primary WARN: rejects: implausible+211 policy_stale+80 
+[31240.510] aegis_primary INFO: posix_spawn aegis_shadow pid 1276880 as standby (standby missing for 1 s)
+[31240.510] aegis_shadow INFO: aegis_shadow pid 1276880 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[31240.510] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31240.513] aegis_shadow INFO: standby: watching active pid 1276846 (epoch 7)
+[31240.827] aegis_shadow CRITICAL: fenced active pid 1276846 with SIGKILL: active receiving but not driving
+[31240.827] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1276880 took over at epoch 8 (active receiving but not driving)
+[31240.827] aegis_shadow INFO: adopted snapshot tick 811 of pid 1276846 (state SENSOR_FAULT)
+[31240.829] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[31240.829] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x140400 stop NONE; state age 1895 us, bad streak 6, have 1)
+[31240.829] aegis_shadow WARN: rejects: implausible+1443 policy_stale+1951 
+[31241.255] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x150400 stop NONE; state age 0 us, bad streak 0, have 
+[31241.263] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x144400 stop NONE; state age 7998 us, bad streak 3, ha
+[31241.381] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 
+[31241.427] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31241.453] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31241.497] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x144400 stop NONE; state age 10000 us, bad streak 3, h
+[31241.615] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 
+[31241.625] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31241.651] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31241.705] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31241.731] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31241.831] aegis_shadow WARN: rejects: implausible+60 policy_stale+225 
+[31241.834] aegis_shadow INFO: posix_spawn aegis_primary pid 1276914 as standby (standby missing for 1 s)
+[31241.837] aegis_primary INFO: aegis_primary pid 1276914 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[31241.837] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31241.839] aegis_primary INFO: standby: watching active pid 1276880 (epoch 8)
+[31241.903] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31241.929] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31241.983] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.009] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.019] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.045] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.099] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.125] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.219] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.245] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 4002 us, bad streak 0, have 1
+[31242.257] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.283] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.297] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.323] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.377] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.403] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.493] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.519] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31242.533] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.559] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.573] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.599] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.731] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.757] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.773] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.799] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31242.811] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.831] aegis_shadow WARN: rejects: policy_stale+261 
+[31242.837] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.851] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.877] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.887] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.913] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31242.929] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31242.955] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.047] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.073] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.085] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.111] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.127] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.153] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.165] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.191] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1998 us, bad streak 0, have 1
+[31243.205] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.231] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.243] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.269] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.283] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.309] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.321] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.347] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.439] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.465] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.481] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.507] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31243.521] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.547] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31243.557] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.583] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 4001 us, bad streak 0, have 1
+[31243.599] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x140400 stop NONE; state age 11998 us, bad streak 0, h
+[31243.799] aegis_primary CRITICAL: fenced active pid 1276880 with SIGKILL: active receiving but not driving
+[31243.799] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1276914 took over at epoch 9 (active receiving but not driving)
+[31243.799] aegis_primary INFO: adopted snapshot tick 1642 of pid 1276880 (state SENSOR_FAULT)
+[31243.801] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[31243.801] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x100400 stop NONE; state age 1949 us, bad streak 0, have 1)
+[31243.801] aegis_primary WARN: rejects: implausible+1503 policy_stale+2604 
+[31243.905] aegis_primary WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 
+[31243.913] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.939] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.951] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31243.977] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.069] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.095] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31244.109] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.135] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.145] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.171] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31244.225] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.251] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.345] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.371] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.425] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.451] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.461] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.487] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.541] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.567] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.581] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.607] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.621] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.647] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31244.741] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31244.765] aegis_primary WARN: state RECOVERY -> SENSOR_FAULT (reasons 0x504000 stop NONE; state age 9999 us, bad streak 3, ha
+[31244.801] aegis_primary WARN: rejects: implausible+13 policy_stale+232 
+[31244.803] aegis_primary INFO: posix_spawn aegis_shadow pid 1277079 as standby (standby missing for 1 s)
+[31244.805] aegis_shadow INFO: aegis_shadow pid 1277079 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[31244.805] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31244.807] aegis_shadow INFO: standby: watching active pid 1276914 (epoch 9)
+[31245.105] aegis_shadow CRITICAL: fenced active pid 1276914 with SIGKILL: active receiving but not driving
+[31245.105] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1277079 took over at epoch 10 (active receiving but not driving)
+[31245.105] aegis_shadow INFO: adopted snapshot tick 1628 of pid 1276914 (state SENSOR_FAULT)
+[31245.107] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[31245.107] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x540400 stop NONE; state age 1935 us, bad streak 8, have 1)
+[31245.107] aegis_shadow WARN: rejects: implausible+1576 policy_stale+2852 
+[31246.107] aegis_shadow WARN: rejects: implausible+189 policy_stale+33 
+[31246.110] aegis_shadow INFO: posix_spawn aegis_primary pid 1277144 as standby (standby missing for 1 s)
+[31246.110] aegis_primary INFO: aegis_primary pid 1277144 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[31246.110] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31246.112] aegis_primary INFO: standby: watching active pid 1277079 (epoch 10)
+[31246.410] aegis_primary CRITICAL: fenced active pid 1277079 with SIGKILL: active receiving but not driving
+[31246.410] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1277144 took over at epoch 11 (active receiving but not driving)
+[31246.410] aegis_primary INFO: adopted snapshot tick 801 of pid 1277079 (state SENSOR_FAULT)
+[31246.412] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[31246.412] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x500400 stop NONE; state age 1874 us, bad streak 5, have 1)
+[31246.412] aegis_primary WARN: rejects: implausible+1824 policy_stale+2902 
+[31247.378] aegis_primary WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 
+[31247.412] aegis_primary WARN: rejects: implausible+119 policy_stale+138 
+[31247.415] aegis_primary INFO: posix_spawn aegis_shadow pid 1277146 as standby (standby missing for 1 s)
+[31247.416] aegis_shadow INFO: aegis_shadow pid 1277146 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[31247.416] aegis_primary WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x504400 stop NONE; state age 9175 us, bad streak 3, ha
+[31247.416] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[31247.418] aegis_shadow INFO: standby: watching active pid 1277144 (epoch 11)
+[31247.536] aegis_primary WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 
+[31247.567] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.592] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.604] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.630] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31247.642] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.669] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.682] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.708] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.802] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.828] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1996 us, bad streak 0, have 1
+[31247.840] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.867] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.880] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.906] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2003 us, bad streak 0, have 1
+[31247.918] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.944] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.958] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31247.984] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.116] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.142] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.154] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.180] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.196] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.222] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2002 us, bad streak 0, have 1
+[31248.232] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.258] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.272] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.298] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.314] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.340] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.352] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.378] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.415] aegis_primary WARN: rejects: implausible+5 policy_stale+228 
+[31248.469] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.494] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.510] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.536] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.549] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.574] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2006 us, bad streak 0, have 1
+[31248.589] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.614] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.627] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.652] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.667] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.692] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31248.822] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.848] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.864] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.890] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31248.905] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.931] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.942] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31248.968] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2007 us, bad streak 0, have 1
+[31248.980] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.006] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2002 us, bad streak 0, have 1
+[31249.018] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.044] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31249.058] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.084] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31249.138] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.164] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.176] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.202] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31249.216] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.243] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.257] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.282] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.296] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.322] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.334] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.360] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.374] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.400] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.417] aegis_primary WARN: rejects: policy_stale+222 
+[31249.533] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.558] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 3998 us, bad streak 0, have 1
+[31249.572] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.598] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.611] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.636] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.652] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.678] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.691] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.716] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31249.731] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.757] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.770] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.796] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.808] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.834] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1993 us, bad streak 0, have 1
+[31249.966] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31249.993] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.006] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.033] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.044] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.070] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2008 us, bad streak 0, have 1
+[31250.085] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.111] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.202] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.228] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31250.240] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.266] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.278] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.304] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31250.318] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.344] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31250.360] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.386] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.398] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.418] aegis_primary WARN: rejects: policy_stale+227 
+[31250.424] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31250.518] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.544] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.558] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.585] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.594] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.620] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.636] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.662] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2001 us, bad streak 0, have 1
+[31250.753] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.778] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.793] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.818] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.833] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.859] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.873] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.898] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.911] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31250.936] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.066] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.093] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.108] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.134] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.148] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.174] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.186] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.213] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.226] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.253] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.264] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.290] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.384] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.410] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.419] aegis_primary WARN: rejects: policy_stale+234 
+[31251.424] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.450] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31251.464] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.490] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1997 us, bad streak 0, have 1
+[31251.500] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.526] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.540] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.566] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.582] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.608] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31251.698] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.724] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1997 us, bad streak 0, have 1
+[31251.738] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.764] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.778] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.804] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.819] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.844] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31251.854] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.880] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31251.892] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.918] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1997 us, bad streak 0, have 1
+[31251.934] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31251.960] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1995 us, bad streak 0, have 1
+[31251.976] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.002] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.015] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.040] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1999 us, bad streak 0, have 1
+[31252.055] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.080] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.093] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.119] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.130] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.157] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.250] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.277] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.286] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.312] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.326] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.352] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.368] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.395] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.404] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.418] aegis_primary WARN: rejects: policy_stale+224 
+[31252.430] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1992 us, bad streak 0, have 1
+[31252.566] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.593] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.604] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.630] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.645] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.670] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 2000 us, bad streak 0, have 1
+[31252.682] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.708] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 3999 us, bad streak 0, have 1
+[31252.722] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.748] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.760] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.786] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.800] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.826] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31252.999] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31253.024] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31253.037] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31253.062] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 1)
+[31253.077] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31253.102] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 1995 us, bad streak 0, have 1
+[31253.116] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[31253.142] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x500400 stop NONE; state age 5994 us, bad streak 0, have 1
+[31253.148] aegis_primary WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x500400 stop NONE; state age 11991 us, bad streak 0, h

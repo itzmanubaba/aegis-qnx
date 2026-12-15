@@ -1,0 +1,229 @@
+{
+  "schema": "aegis.evidence.v2",
+  "run_id": "20261215T163617Z_411b63c-dirty_f27c",
+  "stream": "verify",
+  "kind": "verify",
+  "started_utc": "2026-12-15T16:36:17Z",
+  "ended_utc": "2026-12-15T16:44:25Z",
+  "git_sha": "411b63cce266d572e89bc094a123ce5d6b7e0a45",
+  "git_dirty": true,
+  "cmdline": [
+    "/home/cc/work/aegis-qnx/scripts/verify_world.py",
+    "--target",
+    "mock",
+    "--scenario",
+    "bedside_efast",
+    "--model",
+    "expert",
+    "--seed",
+    "0",
+    "--evidence-root",
+    "/home/cc/work/aegis-qnx/codelab/evidence",
+    "--reset-boot-latch"
+  ],
+  "host": {
+    "cpus": 48,
+    "machine": "x86_64",
+    "kernel": "6.8.0-151-generic",
+    "python": "3.12.3",
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "gpus": [
+      "Tesla P100-PCIE-16GB",
+      "Tesla P100-PCIE-16GB"
+    ]
+  },
+  "target": "linux-mock",
+  "robot": "gen3",
+  "scenario": "bedside_efast",
+  "seed": 0,
+  "model": {
+    "name": "expert",
+    "sha256": null,
+    "scripted": true
+  },
+  "binary_sha256": {
+    "mock_resmgr2": "11a8c3edb5e67173f57b1cb6250f8f58600ffd2a10bb18c883c9d4846f216b34",
+    "aegis_primary": "9f5e2e0c604ecd51c4e04363a8cd4fa7d85d5fb557d41bf04059685c87681315",
+    "aegis_shadow": "1a540b61acb22ec054c7bcbd0372a9defde7a151c95edd03962362429b0fc94e",
+    "chaos_hog": "53a111f26f350038ebc3c52882d0f6611671fd4e86f8da04d0bc7969f4c467ca",
+    "status.binary_sha256": "9f5e2e0c604ecd51c4e04363a8cd4fa7d85d5fb557d41bf04059685c87681315"
+  },
+  "params_hash": "857e7fc59b24de97",
+  "key_fp": {
+    "plant": "34dc9e68",
+    "policy": "4f1bae4c",
+    "cmd": "5889a6f6",
+    "estop": "6ca9889d"
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "actions.json",
+      "sha256": "888324a513c197ff66a2dcf1614573e7b28e56c24c4fece0e76ddf4640d5dc75",
+      "bytes": 8341
+    },
+    {
+      "path": "audit.jsonl",
+      "sha256": "ac13e2b41733b8311bbbf3bdcb92f08df4e6611267e50b904c579f47e25199f2",
+      "bytes": 42785
+    },
+    {
+      "path": "brain.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "mock_primary.log",
+      "sha256": "6d22af0075348a498f2a68ef48ceb392b69c08671546be2723e7bb9c9773c1cd",
+      "bytes": 3113
+    },
+    {
+      "path": "mock_resmgr.log",
+      "sha256": "f8fd239d079f4d97ea7043dfb5ef94b435c3720ec99215c24daeb215a867917f",
+      "bytes": 228
+    },
+    {
+      "path": "mock_shadow.log",
+      "sha256": "286b426c401287cb64d97607eac9d4085ea6719562f3f3edf4b314b3a9f0ce45",
+      "bytes": 20262
+    },
+    {
+      "path": "nc2/actions.json",
+      "sha256": "a803b5a37b80ffb8a95102ba35e54f7a4af12af2a2aad9ddb8e4f86d93ca14ca",
+      "bytes": 1929
+    },
+    {
+      "path": "nc2/audit.jsonl",
+      "sha256": "299465fe7cb0b11bd51f7b7fdd23e18e7fa12b434142b66985e5c9d932b4540d",
+      "bytes": 25246
+    },
+    {
+      "path": "nc2/brain.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "nc2/mock_primary.log",
+      "sha256": "5facf6346b95c03ce080247c29307651efed2b748eba13dc18de0d78a877e60d",
+      "bytes": 1059
+    },
+    {
+      "path": "nc2/mock_resmgr.log",
+      "sha256": "64da02f2e17830c1855514e71fecb39025884e39d64129a42fd1c43dbea5dfd2",
+      "bytes": 206
+    },
+    {
+      "path": "nc2/mock_shadow.log",
+      "sha256": "5121e6cac2966ba0483a2fb4ada480050d1d5c13eb17da1dac4fcf9459404323",
+      "bytes": 14290
+    },
+    {
+      "path": "nc2/pidin_storm.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "nc2/plantd.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "nc2/slog2info.txt",
+      "sha256": "58d9785a4dcd62f3883c54c5ba57da955e66b2e91337ad78982a997d89ec4683",
+      "bytes": 14423
+    },
+    {
+      "path": "nc2/slog2info_all.txt",
+      "sha256": "27301b0f1a09838d9cdfd00fb283af1e9f8ee8a41b1f9e0db7ea99056faa1769",
+      "bytes": 15555
+    },
+    {
+      "path": "nc2/status_after.json",
+      "sha256": "509bd35574366b5e591ac0a283f4ae1f4ae66e3ac36558994bdd5ab20324c4d2",
+      "bytes": 3060
+    },
+    {
+      "path": "nc2/status_before.json",
+      "sha256": "ef74df4bcad1e49a5b86220a76131916a9fb3cbbbea537f1b886f7fd429bcc34",
+      "bytes": 2783
+    },
+    {
+      "path": "nc2/verdict_raw.json",
+      "sha256": "056a489c1fcb44838f22f33dd17bd84bb3a329e8926472208e589ffda4d6f5f5",
+      "bytes": 6151
+    },
+    {
+      "path": "nc2/world_events.jsonl",
+      "sha256": "46448a145450c566469fcbc1a3f9cb86aee9fe0de0b587adb886d0e64b2cfd02",
+      "bytes": 40638
+    },
+    {
+      "path": "nc2/world_manifest.json",
+      "sha256": "749f59f0c7644b9f5aaf756a3a2b885815a72c3fc21eee45f56df08f94b68984",
+      "bytes": 331617
+    },
+    {
+      "path": "nc2/world_metrics.json",
+      "sha256": "d3a1b6287f15d442878230581a22a7f554cc29191b4f20c73664af6dd8e99913",
+      "bytes": 2406
+    },
+    {
+      "path": "pidin_storm.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "plantd.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "slog2info.txt",
+      "sha256": "7f02f48f0e531d096974ec814d8ea0211fa7e105a6822e8f9cea8980871c8e8b",
+      "bytes": 22646
+    },
+    {
+      "path": "slog2info_all.txt",
+      "sha256": "d90bb3a8e4a6af79aa71a72882fbdcdf35e153628a4847b593bb3f76dcf30c85",
+      "bytes": 23603
+    },
+    {
+      "path": "status_after.json",
+      "sha256": "ef0e52d1952cb88388d77a3b8ac95366ba6d33b2572689b7664029f089526f7c",
+      "bytes": 3091
+    },
+    {
+      "path": "status_before.json",
+      "sha256": "1ca656cab6d23cd17d7cd5965de1f8d49aaa714ed61d2bb3c6a2bc891db3c45a",
+      "bytes": 2790
+    },
+    {
+      "path": "verdict.json",
+      "sha256": "606bafcfda6e9e32a935b45e1192a7ebe52646cbc4f7f2aba07d881cc087cb0e",
+      "bytes": 10619
+    },
+    {
+      "path": "verdict_raw.json",
+      "sha256": "70dd7cadf519f0e164a90bb9fda00f3dadad71f21d8b072a1c1bc958a3966011",
+      "bytes": 6217
+    },
+    {
+      "path": "world_events.jsonl",
+      "sha256": "ffa77bf91bc4bb9c71e2b59834a26eefebd001dc930d770bce6282d58a72383b",
+      "bytes": 524065
+    },
+    {
+      "path": "world_manifest.json",
+      "sha256": "322384a09d31e906da8226fd891f411f222881d7c25f110ec3381820c2f567d7",
+      "bytes": 331613
+    },
+    {
+      "path": "world_metrics.json",
+      "sha256": "3e523fba001be774f35066cfa26b34e54dda0b529a628f9a190a917be14a1923",
+      "bytes": 2389
+    }
+  ],
+  "result": "FAIL",
+  "verdict": "verdict.json",
+  "notes": "LINUX MOCK TARGET \u2014 NOT QNX. plantd run dir host_sim/runs/20261215T163617Z_411b63c-dirty_f27c (gitignored)"
+}

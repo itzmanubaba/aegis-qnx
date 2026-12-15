@@ -22,6 +22,13 @@ ctl {"op":"estop_release"} clears.
 """
 from __future__ import annotations
 
+# Integrator (mega merge): one BLAS/OpenMP thread. The 500 Hz loop does only tiny matrix ops; with the default
+# (one thread per core, 48 here) every np.linalg call fanned out across a loaded host and the loop ran ~10x
+# slower than real time (host_stalls_20ms on 40% of ticks). Must be set before numpy is imported.
+import os as _os
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    _os.environ.setdefault(_v, "1")
+
 import argparse
 import collections
 import importlib
