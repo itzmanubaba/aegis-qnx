@@ -410,18 +410,38 @@ static inline int aegis_build_rows(const aegis_robot_t *rb, const aegis_tick_t *
     return out;
 }
 
-/* Tier A: sequential M-metric projection of ddq onto each violated half-space, then the box again */
+/*
+ * Tier B: Hildreth's dual coordinate ascent for  min ||ddq - ddq0||_M  s.t.  a_r . ddq >= beta_r  (r < nr <= 6).
+ * Each sweep visits every row; lambda_r >= 0 is kept, so a row activated by an earlier row and later made slack
+ * gives its correction back (the Tier A single sequential sweep could not). Converges to the exact QP optimum for
+ * feasible row sets; bounded by AEGIS_HILDRETH_SWEEPS (deterministic run time), then the box again.
+ */
+#ifndef AEGIS_HILDRETH_SWEEPS
+#define AEGIS_HILDRETH_SWEEPS 24
+#endif
 static inline double aegis_project_rows(const aegis_tick_t *t, aegis_row_t *rows, int nr, double *ddq) {
     const int n = t->n;
+    double Minva[AEGIS_P2_MAX_ROWS][AEGIS_MAX_N], den[AEGIS_P2_MAX_ROWS], lam[AEGIS_P2_MAX_ROWS];
     for (int r = 0; r < nr; ++r) {
-        double ad = 0, Minva[AEGIS_MAX_N], den = 0;
-        for (int j = 0; j < n; ++j) ad += rows[r].a[j] * ddq[j];
-        const double v = rows[r].beta - ad;
-        if (v <= 0.0) continue;
-        aegis_chol_solve(&t->ch, rows[r].a, Minva);
-        for (int j = 0; j < n; ++j) den += rows[r].a[j] * Minva[j];
-        if (!(den > 1e-12)) continue;
-        for (int j = 0; j < n; ++j) ddq[j] += Minva[j] * v / den;
+        aegis_chol_solve(&t->ch, rows[r].a, Minva[r]);
+        den[r] = 0.0;
+        for (int j = 0; j < n; ++j) den[r] += rows[r].a[j] * Minva[r][j];
+        lam[r] = 0.0;
+    }
+    for (int sweep = 0; sweep < AEGIS_HILDRETH_SWEEPS; ++sweep) {
+        double moved = 0.0;
+        for (int r = 0; r < nr; ++r) {
+            if (!(den[r] > 1e-12)) continue;
+            double ad = 0;
+            for (int j = 0; j < n; ++j) ad += rows[r].a[j] * ddq[j];
+            double d = (rows[r].beta - ad) / den[r];
+            if (d < -lam[r]) d = -lam[r];
+            if (d == 0.0) continue;
+            lam[r] += d;
+            for (int j = 0; j < n; ++j) ddq[j] += Minva[r][j] * d;
+            moved += fabs(d);
+        }
+        if (moved < 1e-10) break;
     }
     for (int j = 0; j < n; ++j) ddq[j] = aegis_clampd(ddq[j], t->a_lo[j], t->a_hi[j]);
     double res = 0.0;

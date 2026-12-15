@@ -432,8 +432,35 @@ static void test_closed_loop(void) {
     }
 }
 
+/* Hildreth: rows a1=(1,0)>=1 and a2=(1,1)>=0 from x0=(0,-3), M=I. Sequential single sweep: row1 -> (1,-3), row2
+ * -> (2.5,-1.5) (row1 now slack by 1.5, not optimal). QP optimum: (1.5,-1.5) with both rows active. */
+static void test_hildreth(void) {
+    static aegis_tick_t t;
+    memset(&t, 0, sizeof(t));
+    t.n = 2;
+    t.M[0][0] = t.M[1][1] = 1.0;
+    CHECK(aegis_chol(t.M, 2, &t.ch) == 0, "chol I2");
+    for (int j = 0; j < 2; ++j) {
+        t.a_lo[j] = -100;
+        t.a_hi[j] = 100;
+    }
+    aegis_row_t r[2];
+    memset(r, 0, sizeof(r));
+    r[0].a[0] = 1;
+    r[0].beta = 1;
+    r[1].a[0] = 1;
+    r[1].a[1] = 1;
+    r[1].beta = 0;
+    double x[AEGIS_MAX_N] = { 0, -3 };
+    const double res = aegis_project_rows(&t, r, 2, x);
+    CHECK_NEAR(x[0], 1.5, 1e-6, "hildreth x0");
+    CHECK_NEAR(x[1], -1.5, 1e-6, "hildreth x1");
+    CHECK(res < 1e-9, "hildreth residual %.3g", res);
+}
+
 int main(int argc, char **argv) {
     g_table = argc > 1 && strcmp(argv[1], "--table") == 0;
+    test_hildreth();
     test_nonfinite_state(&aegis_robot_gen3);
     test_nonfinite_state(&aegis_robot_planar2);
     test_states(&aegis_robot_gen3);

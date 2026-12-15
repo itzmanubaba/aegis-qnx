@@ -1703,6 +1703,6 @@
   "max_abs_tau_ai_minus_safe_nm": 3.552713678800501e-15
  },
  "min_margin_lie_ff_rad": 0.03544,
- "wall_s": 7.5,
+ "wall_s": 7.0,
  "fails_with_lie_ff": 0
 }
