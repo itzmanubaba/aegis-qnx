@@ -110,6 +110,7 @@ def child(spec: dict, out_dir: Path, prim_cpu: int, shad_cpu: int) -> dict:
     """Runs inside the namespaces as the normal user (pid 1)."""
     signal.signal(signal.SIGCHLD, signal.SIG_IGN)        # pid 1: auto-reap every orphan (no zombies)
     sys.path.insert(0, str(HOST_SIM))
+    from aegis_proto import CTRL_PORT  # noqa: E402
     from bridge import PlantBridge  # noqa: E402
 
     mock = out_dir / "stack"
@@ -147,7 +148,7 @@ def child(spec: dict, out_dir: Path, prim_cpu: int, shad_cpu: int) -> dict:
         return dict(res, error="shadow did not arm")
     res["status_before"] = _status(dev)
 
-    br = PlantBridge(host="127.0.0.1", port=5555, backend="mujoco")
+    br = PlantBridge(host="127.0.0.1", port=CTRL_PORT, backend="mujoco")
     br.start()
     if not wait_for(lambda: br.reply is not None, 3.0):
         br.stop()

@@ -13,7 +13,7 @@ forces, gravity off.
 The patient is posed once at t = 0 and held (no breathing) during the measurement so the skin does
 not move under the probe.
 
-    cd host_sim && python -m world.human.tools.measure_skin --out ../codelab/evidence/human
+    cd host_sim && python -m world.human.tests.tools.measure_skin --out ../codelab/evidence/human
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ import mujoco
 import numpy as np
 
 from world.human import SCAN_WINDOWS, SKIN_PARAMS, HumanAnimator, attach_humans
-from world.human.tools.testbed import PROBE_HALF, build_testbed, effective_mass_along, ik_probe
+from world.human.tests.tools.testbed import PROBE_HALF, build_testbed, effective_mass_along, ik_probe
 
 FORCES = (1.0, 2.0, 4.0, 6.0, 8.0, 12.0, 16.0, 20.0)
 SETTLE_S, AVG_S = 2.5, 0.5
@@ -159,7 +159,7 @@ def main(argv=None):
                    "robot": "Menagerie kinova_gen3 unmodified, actuators removed, gravcomp=1, joint damping 20",
                    "probe": "TEST DOUBLE box 0.065x0.022x0.14 m, 0.25 kg",
                    "patient": "posed once at t=0 (seed 0) and held"},
-        "meta": {"tool": "world.human.tools.measure_skin",
+        "meta": {"tool": "world.human.tests.tools.measure_skin",
                  "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                  "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
                                        text=True).stdout.strip(),

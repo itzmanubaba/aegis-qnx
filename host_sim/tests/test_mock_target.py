@@ -160,9 +160,9 @@ HAVE_V2 = all((V2_BIN / b).exists() for b in ("mock_resmgr2", "aegis_primary", "
 def test_plantd_v2_against_qnx_core_mock(tmp_path):
     """plantd + the TEST-DOUBLE policy server against qnx-core's real v2 mock binaries (NOT QNX): corrupt, spoof,
     tamper and a kill -9 of the primary inside the rogue window, checked by plant_bridge.check_v2."""
-    pytest.importorskip("world.scenarios.testing.doubles").menagerie_dir()
+    pytest.importorskip("world.scenarios.tests.doubles").menagerie_dir()
     out = tmp_path / "mockv2"
-    r = subprocess.run([sys.executable, "-W", "ignore", "-m", "world.scenarios.testing.run_mock_v2", "--mock-bin",
+    r = subprocess.run([sys.executable, "-W", "ignore", "-m", "world.scenarios.tests.run_mock_v2", "--mock-bin",
                         str(V2_BIN), "--out", str(out), "--duration", "24", "--port", "8175"],
                        cwd=ROOT / "host_sim", capture_output=True, text=True, timeout=600)
     print(r.stdout[-6000:])

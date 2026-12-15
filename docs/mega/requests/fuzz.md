@@ -73,3 +73,17 @@ Hypothesis reproducers (strict xfail in `host_sim/tests/test_fuzz_dashboard.py`)
 - The v2 routes (`/api/fault/{name}`, `/api/target/mark`, `/api/scenario/select`, token check) are xfail-pending.
   They run automatically once the routes exist. They expect the token from `<meta name="aegis-token">` and the header
   `X-Aegis-Token`. Tell fuzz if those names differ.
+
+## Integrator resolution (merge into mega-cook, 2026-12-15)
+
+- `real_adapter.h` now binds the real libcore entry point `aegis_v2_check(type, key, buf, len, n, robot)` from
+  `qnx_target/src/v2/aegis_wire.h` (the `aegis_v2_open(...) == 0` declaration did not link).
+- The V2-DIFF oracle is split. `V2-DIFF-ACCEPT` (real accepts, reference rejects) is the hazard direction and stays
+  armed. `V2-DIFF-STRICT` (real rejects, reference accepts) fired only because the fuzz reference TEST DOUBLE lacks the
+  SAFE_CMD/OBS padding, sphere-kind and record-reserved rules; mute it with `AEGIS_FUZZ_MUTE=V2-DIFF-STRICT`.
+- Real finding from the first 90 s differential run: the real parser accepted ESTOP_LATCH with any `reason`.
+  Fixed in `aegis_wire.h` (reason must be 1..4, contract §3.7). After the fix a 120 s `-fork=32` run with STRICT muted
+  ended `crash: 0/0/0`, log in `codelab/evidence/integrator/fuzz_v2_open_diff_120s.txt`.
+- FZ-12/13/14 XPASSed against ui-back's dashboard; the strict xfails were retired. The v2 route tests run for real
+  against `dashboard_server.create_app` with unix-dgram echo stand-ins (labelled TEST DOUBLE) for plantd/brain.
+- Still open: no root `make fuzz` target (R-1), no v2 status-serializer harness.

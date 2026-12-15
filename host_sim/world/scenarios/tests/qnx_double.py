@@ -7,7 +7,7 @@ first authenticated peer, keeps per-cause reject counters, runs the ShieldDouble
 with one SAFE_CMD (k3). Status (`aegis.status.v2` subset, labelled test-double) is written atomically to
 --status-file every 100 ms.
 
-    python -m world.scenarios.testing.qnx_double --port 5601 --key-dir DIR --robot gen3 --status-file F
+    python -m world.scenarios.tests.qnx_double --port 5601 --key-dir DIR --robot gen3 --status-file F
         [--shield bypass] [--providers module:fn]
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ def main(argv=None) -> int:
     ap.add_argument("--shield", default="on", choices=("on", "clip", "bypass"),
                     help="on: ShieldDouble law (slow, ~ms per tick); clip: saturation + watchdog hold only, fast "
                          "enough for 500 Hz protocol tests; bypass: no shield (negative control)")
-    ap.add_argument("--providers", default="world.scenarios.testing.doubles:providers")
+    ap.add_argument("--providers", default="world.scenarios.tests.doubles:providers")
     a = ap.parse_args(argv)
     keys = W.load_keys(a.key_dir, ("plant", "policy", "cmd"))
     mod, fn = a.providers.split(":")

@@ -149,6 +149,7 @@ def test_robot_attached_keeps_scene_static(robot_icu):
     assert m.nq == 7 and m.nmocap == 0     # scene adds no DOF
 
 
+@pytest.mark.gpu
 @pytest.mark.skipif(os.environ.get("MUJOCO_GL") != "egl", reason="needs MUJOCO_GL=egl (GPU 1)")
 def test_render_cam_hero():
     from world.scene.render_check import non_background_fraction

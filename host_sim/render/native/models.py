@@ -13,7 +13,7 @@ Model sources (chosen explicitly; the choice is printed and written to every sid
     so a rendered pose is exactly the recorded joint vector through the plant's kinematics. The staging is labelled
     in the frame footer ("geometry: planar2 v1 plant MJCF · render-native staging").
 
-``auto`` = ``world`` if importable, else ``planar2_v1`` when the run has 2 joints, else an error (no silent
+``auto`` = ``world`` if importable and the run's scenario is a World scenario, else ``planar2_v1`` when the run has 2 joints, else an error (no silent
 fallback for a 7-DOF run).
 """
 from __future__ import annotations
@@ -113,6 +113,14 @@ def world_importable() -> bool:
     except ImportError:
         return False
     return True
+
+
+def _is_world_scenario(name: str) -> bool:
+    try:
+        from world.scenarios.world import SCENARIOS
+    except ImportError:
+        return False
+    return name in SCENARIOS
 
 
 def build_world(manifest: dict) -> RenderWorld:
@@ -320,7 +328,10 @@ def _look_at(pos: np.ndarray, target: np.ndarray, up=np.array([0.0, 0.0, 1.0])) 
 
 def build(source: str, manifest: dict, n_joints: int) -> RenderWorld:
     if source == "auto":
-        if world_importable() and (manifest.get("robot") or {}).get("joint_names"):
+        # Integrator (World merged): a run recorded on the v1 plant (capture_v1, scenario "v1_*") is rendered
+        # through the v1 plant MJCF it was recorded on; only runs of a World scenario go through the World.
+        if world_importable() and (manifest.get("robot") or {}).get("joint_names") \
+                and _is_world_scenario(manifest.get("scenario", "bedside_efast")):
             source = "world"
         elif n_joints == 2:
             source = "planar2_v1"

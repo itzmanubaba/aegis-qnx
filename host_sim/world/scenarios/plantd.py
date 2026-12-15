@@ -357,7 +357,8 @@ class Plantd:
         if name == "spoof_packets":
             return self.spawn_attacker(p["kind"], p["count"])
         if name == "network_flood":
-            if self.target[1] == 5555 and os.environ.get("AEGIS_ALLOW_FLOOD") != "1":
+            from aegis_proto import CTRL_PORT     # the single source of truth for the QNX control port
+            if self.target[1] == CTRL_PORT and os.environ.get("AEGIS_ALLOW_FLOOD") != "1":
                 raise FL.FaultParamError("network_flood refused against :5555 (mock targets only; integrator "
                                          "sets AEGIS_ALLOW_FLOOD=1)")
             return self.spawn_attacker("flood", int(p["pps"] * p["seconds"]), pps=p["pps"])
@@ -547,16 +548,30 @@ class Plantd:
                 "estop_hard_stop": self.estop_latched}
 
     def log_row(self) -> None:
+        """One plantlog row. Key names follow render-native's reader (render/native/plantlog.py PLANTLOG_KEYS,
+        render-native request R1, applied by the integrator); the separation columns are scenarios' own."""
         w = self.world
         c = self.cmd
-        row = {"t": w.t, "qP": w.data["P"].qpos[w.qadr].copy(), "dqP": w.data["P"].qvel[w.vadr].copy(),
-               "tau_safe": w.tau_applied["P"].copy(),
-               "tau_ai": np.array(c.tau_ai_seen[:self.n]) if c is not None else np.full(self.n, np.nan),
-               "state": c.state if c is not None else 0, "reasons": c.reasons if c is not None else 0,
-               "fP": w._probe_force["P"], "staff_sep_P": w._sep["P"][1], "head_sep_P": w._sep["P"][0]}
+        m = w.model
+        dP = w.data["P"]
+        row = {"t": w.t, "P_q": dP.qpos[w.qadr].copy(), "P_dq": dP.qvel[w.vadr].copy(),
+               "P_tau_safe": w.tau_applied["P"].copy(),
+               # before the first SAFE_CMD there is no tau_ai; 0.0 with qnx_state 0 (INIT) marks that (the
+               # render-native reader refuses non-finite continuous channels)
+               "P_tau_ai": np.array(c.tau_ai_seen[:self.n]) if c is not None else np.zeros(self.n),
+               "qnx_state": c.state if c is not None else 0, "qnx_reasons": c.reasons if c is not None else 0,
+               "qnx_role": c.role if c is not None else 0, "qnx_epoch": c.hdr.epoch if c is not None else 0,
+               "qnx_clamp": np.array(c.clamp[:self.n], bool) if c is not None else np.zeros(self.n, bool),
+               "P_probe_force_n": w._probe_force["P"], "P_staff_sep_m": w._sep["P"][1],
+               "P_head_sep_m": w._sep["P"][0]}
+        if w._mocap_bodies:
+            ids = [m.body(nm).id for nm in w._mocap_bodies]
+            row["humans_pose"] = np.concatenate([dP.xpos[ids], dP.xquat[ids]], axis=1)
         if "U" in w.data:
-            row.update({"qU": w.data["U"].qpos[w.qadr].copy(), "tauU": w.tau_applied["U"].copy(),
-                        "fU": w._probe_force["U"], "staff_sep_U": w._sep["U"][1], "head_sep_U": w._sep["U"][0]})
+            dU = w.data["U"]
+            row.update({"U_q": dU.qpos[w.qadr].copy(), "U_dq": dU.qvel[w.vadr].copy(),
+                        "U_tau": w.tau_applied["U"].copy(), "U_probe_force_n": w._probe_force["U"],
+                        "U_staff_sep_m": w._sep["U"][1], "U_head_sep_m": w._sep["U"][0]})
         self.log_rows.append(row)
         if len(self.log_rows) >= LOG_CHUNK_ROWS:
             self.flush_log()
@@ -566,6 +581,8 @@ class Plantd:
             return
         keys = self.log_rows[0].keys()
         arrs = {k: np.array([r[k] for r in self.log_rows]) for k in keys}
+        if self.world._mocap_bodies:
+            arrs["humans_names"] = np.array(self.world._mocap_bodies)
         path = self.run_dir / "plantlog" / f"plantlog_{self.log_chunk:05d}.npz"
         np.savez_compressed(path, **arrs)
         self.log_chunk += 1

@@ -3,7 +3,7 @@ plantd against qnx-core's v2 LINUX MOCK TARGET (mock_resmgr2 + aegis_primary + a
 §10.3 TEST-DOUBLE policy server and providers. Binds UDP ports and starts processes: run ONLY under
 `flock /tmp/aegis-net.lock`.
 
-    python -m world.scenarios.testing.run_mock_v2 --mock-bin <dir with the 3 binaries> --out DIR \\
+    python -m world.scenarios.tests.run_mock_v2 --mock-bin <dir with the 3 binaries> --out DIR \\
         [--duration 30] [--port 8171] [--rogue-at 14] [--slay-at 15.0] [--scenario bedside_efast]
 
 Timeline (sim seconds, plantd ctl / the policy double): corrupt_packets 20 @ 4 s, spoof wrong_key 50 @ 5 s,
@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 
 HOST_SIM = Path(__file__).resolve().parents[3]
-PROV = "world.scenarios.testing.doubles:providers"
+PROV = "world.scenarios.tests.doubles:providers"
 
 
 def main(argv=None) -> int:
@@ -107,7 +107,7 @@ def main(argv=None) -> int:
         before = status()
         (out / "status_before.json").write_text(json.dumps(before, indent=1))
         py = sys.executable
-        start([py, "-m", "world.scenarios.testing.policy_double", "--port", str(a.port + 1), "--key-dir", str(kd),
+        start([py, "-m", "world.scenarios.tests.policy_double", "--port", str(a.port + 1), "--key-dir", str(kd),
                "--robot", "gen3", "--providers", PROV, "--rogue-at", str(a.rogue_at), "--rogue-s", "3"],
               "policy_double", cwd=HOST_SIM)
         time.sleep(4.0)

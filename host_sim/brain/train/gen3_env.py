@@ -93,12 +93,17 @@ def menagerie_dir() -> Path:
 
 
 def scan_windows() -> dict:
-    try:  # the human stream's table wins once it exists
+    """Scan windows of the training world.
+
+    Integrator (merge of mega/human): the human stream's SCAN_WINDOWS now exist, but with the probe square to the
+    skin the Gen3 at the contract mount cannot reach all of them (IK residual 0.032 m measured here; robot R-4,
+    human report). models/gen3_efast_v1 was trained on DEFAULT_WINDOWS_W, so that stays the default and the
+    model/evidence stay consistent. AEGIS_BRAIN_WINDOWS=human opts into the human table (retraining needed)."""
+    if os.environ.get("AEGIS_BRAIN_WINDOWS", "train") == "human":
         from world.human import SCAN_WINDOWS  # type: ignore
 
         return {k: {kk: v[kk] for kk in ("pos_w", "normal_w", "axis_w")} for k, v in SCAN_WINDOWS.items()}
-    except Exception:
-        return DEFAULT_WINDOWS_W
+    return DEFAULT_WINDOWS_W
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -434,8 +439,13 @@ def estimate_a_brake(kin: Kinematics, samples: int = 512, seed: int = 0) -> np.n
     try:
         from world.robot import load_robot  # type: ignore
 
-        return np.asarray(load_robot("gen3").params["a_brake"], float)
-    except Exception:
+        # Integrator (merge of mega/robot): the robot's authoritative a_brake goes through the same local cap as the
+        # estimate below; uncapped, a_brake·L exceeds the wrist dq_max and this numpy box clamps every tick
+        # (3000/3000 expert ticks measured), the issue brain-train filed. qnx-core's C shield avoids it differently
+        # (its deviation D1: -a_brake·L only on the braking curve). models/gen3_efast_v1 was trained with the cap.
+        return np.minimum(np.asarray(load_robot("gen3").params["a_brake"], float),
+                          0.25 * DQ_MAX / ShieldParams.latency)
+    except ImportError:
         pass
     rng = np.random.default_rng(seed)
     gm = kin.gm

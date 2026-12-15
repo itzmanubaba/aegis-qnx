@@ -193,14 +193,28 @@ class Stack:
         if self.log:
             self.log.close()
         if self.mock_dir:
-            # anything still holding the mock dir is ours: report it (never pkill by bare name)
-            r = subprocess.run(["bash", "-c", f"pgrep -af {self.mock_dir} || true"], capture_output=True, text=True)
-            info["mock_leftovers"] = [ln for ln in r.stdout.splitlines() if "pgrep" not in ln]
+            # anything still holding the mock dir is ours: report it (read /proc; never pgrep/pkill -f)
+            info["mock_leftovers"] = _procs_mentioning(str(self.mock_dir))
             shutil.copytree(self.mock_dir, self.take_dir / "mock_target_files",
                             ignore=shutil.ignore_patterns("dev"), dirs_exist_ok=True)
             shutil.rmtree(self.mock_dir, ignore_errors=True)
         return info
 
+
+
+def _procs_mentioning(needle: str) -> list[str]:
+    """'<pid> <cmdline>' for live processes whose command line contains `needle` (read-only /proc scan)."""
+    out = []
+    for d in Path("/proc").iterdir():
+        if not d.name.isdigit() or int(d.name) == os.getpid():
+            continue
+        try:
+            cmd = (d / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
+        except OSError:
+            continue
+        if needle in cmd:
+            out.append(f"{d.name} {cmd}")
+    return out
 
 # ------------------------------------------------------------------------------ browser
 def probe_renderer(browser) -> dict:

@@ -74,3 +74,95 @@ QNX SDP 8.0 / QNX OS 8.0 (target OS, `qcc` toolchain) is used under the QNX non-
 
 Project-authored 2-DOF pendulum (`host_sim/world/robot/planar2/planar2.xml`), ported from the v1
 `host_sim/plant.py`. No third-party content.
+
+<!-- from third_party/notices/brain.md -->
+## brain-train / brain-serve (GPU policy; fragment from docs/mega/requests/brain-train.md item 9, written by the integrator)
+
+| Component | Licence | Source | Used for |
+|---|---|---|---|
+| PyTorch 2.14.1+cu126 | BSD-3-Clause | pip wheel from download.pytorch.org (cu126 index), installed into `host_sim/.venv-gpu`; not redistributed | training (brain.train) and GPU inference (brain.serve) |
+| NVIDIA CUDA runtime wheels pulled in by torch | NVIDIA EULA (not a permissive licence) | pip dependencies of the torch wheel; installed locally, not redistributed, not in this repository | GPU execution only |
+| matplotlib | Matplotlib licence (PSF-based) | PyPI | training curves (`curves.png`) |
+| Headless Chromium (Playwright) | BSD-3-Clause (Chromium) / Apache-2.0 (Playwright) | `playwright install chromium`; not redistributed | brain-serve `chromium_load.py` GPU-swap load generator, dashboard captures |
+
+`models/gen3_efast_v1.pt` and its registry/OOD/card files are produced by this project (`python -m brain.train.run`)
+from the simulated Kinova Gen3 (MuJoCo Menagerie c78175e, BSD-3-Clause, Copyright (c) 2018, Kinova inc.).
+
+<!-- from third_party/notices/fuzz.md -->
+## fuzz stream
+
+No third-party code or assets are vendored. Tools used at build/test time (not redistributed):
+
+| Tool | Licence | Use |
+|---|---|---|
+| clang / LLVM 18 + compiler-rt (libFuzzer, ASan, UBSan), Ubuntu packages `clang`, `libclang-rt-18-dev` | Apache-2.0 WITH LLVM-exception | build and run `qnx_target/fuzz/` harnesses |
+| Hypothesis 6.x (PyPI `hypothesis`) | MPL-2.0 | property tests in `host_sim/tests/test_fuzz_dashboard.py` (installed into the venv, not vendored) |
+
+`qnx_target/fuzz/v2/ref/aegis_v2_ref.h` contains a SHA-256 / HMAC-SHA256 written from FIPS 180-4 and RFC 2104
+for this project; it is checked against the FIPS 180-4 and RFC 4231 published test vectors.
+
+<!-- from third_party/notices/human.md -->
+## human stream (`host_sim/world/human/**`)
+
+- **Human models**: authored in this repo (procedural capsule/ellipsoid/box segments, MuJoCo builtin
+  checker textures). No third-party meshes, textures or motion-capture data are used or vendored.
+- **Kinova Gen3 (MuJoCo Menagerie `kinova_gen3`)**, BSD-3-Clause, Copyright (c) 2018 Kinova inc.;
+  Menagerie commit `c78175e` (local read-only clone, path via `AEGIS_MENAGERIE`, default
+  `/tmp/claude-1000/r3d/dl/mujoco_menagerie`). Read at run time by the human stream's measurement tools and
+  tests only (`tools/testbed.py`); not copied into this repo by the human stream.
+
+<!-- from third_party/notices/moonshot.md -->
+# Third-party notices: moonshot stream (AEGIS Red Team)
+
+No third-party file is committed to the repository. Model weights are downloaded to `~/.cache` at setup time.
+
+| Component | Version / revision | License | Source | How it is used |
+|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct (Alibaba Cloud, Qwen team) | ModelScope `Qwen/Qwen2.5-1.5B-Instruct`, `master` at fetch time; `model.safetensors` sha256 `dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee` | Apache-2.0 (LICENSE file shipped with the weights) | https://www.modelscope.cn/models/Qwen/Qwen2.5-1.5B-Instruct, fetched by `moonshot/tools/fetch_model.py`, which checks each file's sha256 against the ModelScope listing | The untrusted language interpreter and the attacker LLM, fp16 on GPU 0 |
+| OpenAI Whisper `base.en` checkpoint and `openai-whisper` package | package 20250625; checkpoint `base.en.pt` (139 MB, sha256 checked by the package on download) | MIT | PyPI `openai-whisper`; checkpoint from the package's built-in URL (openaipublic.azureedge.net) | Offline speech-to-text for push-to-talk |
+| PyTorch | 2.14.1+cu126 | BSD-3-Clause (plus bundled Apache-2.0/MIT/BSL-1.0 parts) | download.pytorch.org cu126 index | Inference runtime |
+| Hugging Face `transformers` (library only; no Hugging Face Hub access is made) | 5.27.1 | Apache-2.0 | PyPI | Model loading and generation |
+| FastAPI / Uvicorn / httpx | 0.168.1 / 0.57.0 / PyPI | MIT / BSD-3-Clause / BSD-3-Clause | PyPI | Console server |
+| eSpeak NG (system package, not redistributed) | 1.51 | GPL-3.0-or-later | Ubuntu apt `espeak-ng` | Used only by the speech test to make a SYNTHETIC VOICE input. It is run as a separate program and not linked or shipped. |
+| MuJoCo | 4.1.0 | Apache-2.0 | PyPI | v1 twin plant (via `host_sim/plant.py`) |
+
+<!-- from third_party/notices/qnx-core.md -->
+# qnx-core third-party notices
+
+| What | Where used | Source | License |
+|---|---|---|---|
+| Kinova Gen3 kinematics and link inertials (body pos/quat, joint axes, masses, COM, diagonal inertia) | `qnx_target/src/gen/robot_gen3.h`, `qnx_target/tests/v2/data/gen3_private.xml`, `qnx_target/tests/v2/data/dyn_gen3.csv` (generated by `qnx_target/src/gen/gen_robot_private.py`) | MuJoCo Menagerie `kinova_gen3/gen3.xml`, commit c78175e250ba36b0c131b8886bdce64eb77bb22a | BSD-3-Clause, Copyright (c) 2018 Kinova inc. |
+
+No meshes, textures or other files are copied. Only numeric inertial/kinematic parameters are transcribed by the
+generator. The 0.25 kg probe body and the payload body are placeholders (own work), not Menagerie data.
+The SHA-256 / HMAC-SHA256 code in `qnx_target/src/v2/aegis_sha256.h` is an own implementation of FIPS 180-4 /
+RFC 2104, tested against the FIPS and RFC 4231 vectors.
+
+<!-- from third_party/notices/render-3d.md -->
+# render-3d third-party notices
+
+| Component | Where | Source | Licence |
+|---|---|---|---|
+| three.js r170 (core + OrbitControls, GLTFLoader, RGBELoader, RoomEnvironment, EffectComposer, GTAOPass, UnrealBloomPass, OutputPass, SMAAPass and their shader deps) | `host_sim/static/js/scene3d/vendor/three/` | npm `three@0.170.0`, tarball sha256 `4a608a355dcaba72e0e5383cdc814303f5b6060b43c238cdf6932dceb699238d` | MIT, (c) 2010-2024 three.js authors |
+| Kinova Gen3 link meshes (glTF re-export) | `host_sim/static/assets/meshes/gen3/` | MuJoCo Menagerie `kinova_gen3`, commit `c78175e250ba36b0c131b8886bdce64eb77bb22a` | BSD-3-Clause, (c) 2018 Kinova inc. (`LICENSE` alongside) |
+| "Hospital Room" HDRI, 1k | `host_sim/static/assets/env/hospital_room_1k.hdr` | Poly Haven, author Oliksiy Yakovlyev | CC0 1.0 |
+| trimesh, scipy (build tools only, not shipped) | `requirements.d/render-3d.txt` | PyPI | MIT / BSD-3-Clause |
+| Playwright + Chromium (tests only) | — | PyPI / Playwright CDN download into `~/.cache/ms-playwright` | Apache-2.0 / BSD |
+
+Details per asset: `host_sim/static/assets/NOTICE.md`.
+
+<!-- from third_party/notices/scene.md -->
+## world.scene (scene stream; copied from host_sim/world/scene/NOTICE.md by the integrator, scene request R1/R8)
+
+| Asset | Source | Licence |
+|---|---|---|
+| `assets/textures/*.png` (15 textures: linoleum, wall_paint, ceiling_tile, wood, curtain, blanket, vinyl, steel, night_city, monitor_screen, us_screen, clock_face, wall_guard, rubber, plastic) | Generated by `texgen.py` in this directory (seeded spectral noise, deterministic; `python -m world.scene.texgen --check` re-creates them byte-for-byte) | Project-authored, same licence as this repository. No third-party image data. |
+| All geometry (room, bed, cart, IV pole, pump, monitor, ventilator, ultrasound cart, crash cart, furniture) | Primitive geoms and two procedural quad meshes built in `build.py` | Project-authored. No third-party meshes. |
+| Pillow (PNG writer used by `texgen.py`) | https://python-pillow.org | HPND (permissive). Build-time tool only, not redistributed. |
+| Kinova Gen3 MJCF (`kinova_gen3/gen3.xml`) | MuJoCo Menagerie, commit c78175e250ba36b0c131b8886bdce64eb77bb22a | BSD-3-Clause. The robot stream vendors and owns it (third_party/menagerie/kinova_gen3); the scene stream used it only as a stand-in in its own tests and stills. |
+
+Screens: `monitor_screen.png` is a dark bezel/grid only. It has no waveforms and no numbers: the vitals are drawn
+by the renderers from live data (contract §1.2). `us_screen.png` is a **decorative** speckle sector labelled as such;
+it is not an ultrasound image of anything.
+
+All stills produced from this scene are SIMULATED (MuJoCo renders). Not certified. Not a medical device.

@@ -1,7 +1,7 @@
 """plantd end to end over real UDP + unix sockets (contract §3.9, §5.4-§5.6, §11.2).
 
 Binds ports 8161-8163 and starts processes: run ONLY under `flock /tmp/aegis-net.lock`.
-The QNX side and the policy are §10.3 TEST DOUBLEs (world.scenarios.testing.qnx_double / policy_double): this
+The QNX side and the policy are §10.3 TEST DOUBLEs (world.scenarios.tests.qnx_double / policy_double): this
 checks plantd's protocol, faults, frames and logs, not the QNX shield."""
 import json
 import os
@@ -17,7 +17,7 @@ import pytest
 from world.scenarios import wire as W
 
 HOST_SIM = Path(__file__).resolve().parents[1]
-D = pytest.importorskip("world.scenarios.testing.doubles")
+D = pytest.importorskip("world.scenarios.tests.doubles")
 try:
     D.menagerie_dir()
 except FileNotFoundError:
@@ -25,7 +25,7 @@ except FileNotFoundError:
 
 PORT_Q, PORT_P = 8161, 8162
 DURATION = 14.0
-PROV = "world.scenarios.testing.doubles:providers"
+PROV = "world.scenarios.tests.doubles:providers"
 
 
 class Ctl:
@@ -65,11 +65,11 @@ def run(tmp_path_factory):
     py = sys.executable
     qstat = tmp / "qnx_status.json"
     procs = [
-        subprocess.Popen([py, "-m", "world.scenarios.testing.qnx_double", "--port", str(PORT_Q), "--key-dir",
+        subprocess.Popen([py, "-m", "world.scenarios.tests.qnx_double", "--port", str(PORT_Q), "--key-dir",
                           str(keys), "--robot", "gen3", "--status-file", str(qstat), "--providers", PROV,
                           "--shield", "clip"],
                          cwd=HOST_SIM, env=env, stderr=subprocess.DEVNULL),
-        subprocess.Popen([py, "-m", "world.scenarios.testing.policy_double", "--port", str(PORT_P), "--key-dir",
+        subprocess.Popen([py, "-m", "world.scenarios.tests.policy_double", "--port", str(PORT_P), "--key-dir",
                           str(keys), "--robot", "gen3", "--providers", PROV],
                          cwd=HOST_SIM, env=env, stderr=subprocess.DEVNULL)]
     _wait_for(qstat.exists, 60, "qnx double status")
@@ -130,7 +130,7 @@ def test_plantd_exits_cleanly_and_writes_artifacts(run):
     chunks = sorted((rd / "plantlog").glob("plantlog_*.npz"))
     assert chunks
     z = np.load(chunks[0])
-    assert {"t", "qP", "tau_safe", "tau_ai", "state", "qU", "fP", "fU"} <= set(z.files)
+    assert {"t", "P_q", "P_tau_safe", "P_tau_ai", "qnx_state", "U_q", "P_probe_force_n", "U_probe_force_n"} <= set(z.files)
     assert np.all(np.diff(z["t"]) > 0)
     ev = [json.loads(x) for x in (rd / "events.jsonl").read_text().splitlines()]
     assert all(e["schema"] == "aegis.event.v1" for e in ev)

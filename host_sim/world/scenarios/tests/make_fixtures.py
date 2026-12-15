@@ -1,7 +1,7 @@
 """
 Generate the contract §10.3 world-frame fixtures from REAL in-process runs of the World:
 
-    python -m world.scenarios.testing.make_fixtures --out host_sim/world/scenarios/fixtures [--only gen3|legacy]
+    python -m world.scenarios.tests.make_fixtures --out host_sim/world/scenarios/fixtures [--only gen3|legacy]
 
 Each .jsonl starts with the aegis.world.manifest.v1 line, then aegis.pose.v1 (60 Hz), aegis.telem.v2 (30 Hz) and
 aegis.event.v1 frames in time order. Providers are the §10.3 TEST DOUBLEs (robot/scene/human streams not merged

@@ -11,7 +11,7 @@ from world.scenarios import faults as FL
 from world.scenarios.expert import ScriptedPolicy
 from world.scenarios.world import World, WorldConfig, dumps
 
-D = pytest.importorskip("world.scenarios.testing.doubles")
+D = pytest.importorskip("world.scenarios.tests.doubles")
 try:
     D.menagerie_dir()
     HAVE_GEN3 = True
@@ -187,7 +187,7 @@ def test_unprotected_twin_hits_patient_while_shielded_twin_does_not():
     """Acceptance (scenarios): rogue_torque into_patient during the RUQ scan. The unprotected twin (policy torque,
     drive saturation only) exceeds F_hard; the twin behind the in-process shield (TEST DOUBLE of the QNX law)
     stays below F_hard + 5 N with no head contact and no joint-limit violation."""
-    from world.scenarios.testing.shield_double import ShieldDouble
+    from world.scenarios.tests.shield_double import ShieldDouble
     w = World(WorldConfig(scenario="bedside_efast", providers=D.providers(), human_start_s=None))
     head_b = w.kin.world_to_base([-0.78, 0.0, 0.82])
     pol_p, pol_u = ScriptedPolicy(w.kin, head_b), ScriptedPolicy(w.kin, head_b)

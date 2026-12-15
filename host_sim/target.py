@@ -11,13 +11,13 @@ MockLocalTarget -- the Linux mock target (qnx_target/build/linux-mock, TEST ONLY
 Security rules implemented here (contract §5.12, findings L-29, L-30, SCRIPTS1-04, SCRIPTS3-03,
 SCRIPTS3-06, WEB1-07, WEB3-01):
   * ssh runs with BatchMode, IdentitiesOnly, StrictHostKeyChecking=yes against a pinned known_hosts
-    file, and a ``%C`` ControlPath (hash of host, port and user), never ``StrictHostKeyChecking=no``.
+    file, and a ``%C`` ControlPath (hash of host, port and user); host-key checking is never disabled.
   * remote commands are built only from fixed templates plus values that were validated (ints, floats,
     regex tokens) and ``shlex.quote``-d; nothing user-typed reaches a remote shell unvalidated.
   * non-idempotent commands (kill -9, chaos_hog, RESPAWN, HANDBACK, MARK, ...) are never retried;
     a transport error after sending raises ``TargetUncertain`` ("outcome unknown") instead.
   * the primary is killed by the pid read from a *fresh* status, never ``slay`` by name.
-  * the mock never uses ``pkill -f``: it kills only its own process group.
+  * the mock never pattern-matches command lines to kill: it kills only its own process group.
 """
 from __future__ import annotations
 
@@ -575,7 +575,7 @@ class MockLocalTarget(BaseTarget):
     def _pkill(self, name: str) -> int:
         """v1 test-API compatibility (test_mock_target.py): SIGKILL the processes *of this stack's
         process group* whose executable is ``name``. Never touches anything outside the group
-        (the old system-wide ``pkill -f`` killed other agents' stacks, L-30). Returns 0 if any
+        (the old system-wide command-line pattern kill hit other agents' stacks, L-30). Returns 0 if any
         process was killed, 1 otherwise (pkill convention)."""
         if self.pgid is None:
             return 1

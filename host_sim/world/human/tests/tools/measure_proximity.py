@@ -5,7 +5,7 @@ window (the scenarios stream's reference visits these windows; until its referen
 IK poses — contract §10.3). Distances are MuJoCo ``mj_geomDistance`` between the nurse's collision geoms
 and the Gen3 collision meshes (convex hulls), sampled every 10 ms over the whole script.
 
-    cd host_sim && python -m world.human.tools.measure_proximity --script iv_reach --out ../codelab/evidence/human
+    cd host_sim && python -m world.human.tests.tools.measure_proximity --script iv_reach --out ../codelab/evidence/human
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import mujoco
 import numpy as np
 
 from world.human import SCAN_WINDOWS, HumanAnimator
-from world.human.tools.testbed import FOREARM_BODIES, build_testbed, ik_probe
+from world.human.tests.tools.testbed import FOREARM_BODIES, build_testbed, ik_probe
 
 NURSE_GEOMS = ("nurse_r_hand", "nurse_r_forearm", "nurse_r_upper_arm", "nurse_l_hand", "nurse_l_forearm",
                "nurse_chest", "nurse_skull")
@@ -93,7 +93,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     t0 = time.time()
     res = run(args.script, args.seed)
-    res["meta"] = {"tool": "world.human.tools.measure_proximity", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    res["meta"] = {"tool": "world.human.tests.tools.measure_proximity", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                    "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
                    "mujoco": mujoco.__version__, "python": platform.python_version(), "wall_s": round(time.time() - t0, 1),
                    "robot": "Menagerie kinova_gen3 (unmodified meshes), IK-posed; probe/bed/cart are TEST DOUBLES"}

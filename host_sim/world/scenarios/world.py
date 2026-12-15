@@ -141,12 +141,14 @@ class World:
         # ---- build: scene, robot at robot_mount with prefix r_, humans
         spec = mujoco.MjSpec()
         self.prov.scene.build_scene(spec, self.scene_variant)
+        # Integrator (scene R2 / robot R-7): set the composed model's options before attaching the robot, so
+        # MuJoCo does not report an attach conflict and keep the parent's defaults.
+        spec.option.timestep = 1.0 / cfg.physics_hz
+        spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
         self.robot_spec = self.prov.robot.load_robot(self.robot_name)
         self.robot_spec.attach(spec, "robot_mount", "r_")
         if self.cast:
             self.prov.human.attach_humans(spec, self.cast)
-        spec.option.timestep = 1.0 / cfg.physics_hz
-        spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
         self.model = spec.compile()
         self.spec = spec
         m = self.model

@@ -1584,10 +1584,9 @@ def create_app(cfg: DashConfig, target: BaseTarget | None = None) -> FastAPI:
         elif name == "policy_freeze":
             b.inject_freeze(p["duration_s"])
         elif name == "corrupt_packets":
-            with b.lock:
-                pending = int(getattr(b, "corrupt_pending", 0))
-            if p["count"] > pending:
-                b.inject_corrupt(p["count"] - pending)       # sets pending = max(pending, count)
+            # bridge.inject_corrupt itself sets pending = max(pending, count) (scenarios, WEB2-02). Passing the
+            # difference (pre-merge ui-back) under-counted: counts [1, 2] left 1 pending (fuzz property test).
+            b.inject_corrupt(p["count"])
         else:
             return err(409, f"{name} is not available in the legacy-v1 world (2-DOF in-process plant)")
         ev = dash.events.add("dashboard", "fault_start", "warn",

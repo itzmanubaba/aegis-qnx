@@ -12,26 +12,29 @@ import numpy as np
 
 from . import SCENE_SITES, build_scene
 from . import layout as L
-from .robot_double import RobotUnavailable, attach_gen3, home_q, ik_site, robot_qpos_adr  # noqa: F401 (re-export)
+from .robot_attach import RobotUnavailable, attach_gen3, home_q, ik_site, robot_qpos_adr  # noqa: F401 (re-export)
 
 # Objects the contract (§1.2) requires to sit outside the 1.0 m reach sphere around robot_mount.
 FREE_OBJECTS = ("scene_window", "scene_sink", "scene_chair", "scene_curtain_a", "scene_curtain_b",
                 "scene_gas_panel", "scene_bin", "scene_sharps")
 
-# Approximate eFAST window centres used ONLY to drive the robot test double through realistic scan postures for the
-# robot-vs-SCENE clearance check (the patient itself is the human stream's and is not part of this check).
-# TEST DOUBLE (contract §10.3): replaced by world.human.SCAN_WINDOWS after merge.
-ASSUMED_WINDOWS_W = {
-    "RUQ": (-0.12, -0.10, 0.90),
-    "LUQ": (-0.12, 0.10, 0.90),
-    "SUBX": (-0.28, 0.0, 0.92),
-    "SUPRA": (0.12, 0.0, 0.86),
-}
+# eFAST window centres used to drive the robot through realistic scan postures for the robot-vs-SCENE clearance
+# check (the patient itself is the human stream's and is not part of this check). Integrator: these are now the human
+# stream's world.human.SCAN_WINDOWS positions (pre-merge the scene stream used approximate stand-ins).
+def _windows_w() -> dict:
+    from world.human import SCAN_WINDOWS
+    return {k: tuple(float(x) for x in v["pos_w"]) for k, v in SCAN_WINDOWS.items()}
+
+
+ASSUMED_WINDOWS_W = _windows_w()
 
 
 def compose(variant: str = "icu_bay", robot: bool = True):
     spec = mujoco.MjSpec()
     build_scene(spec, variant)
+    # composed-model options set before attaching (scene R2): Gen3's own 1 ms implicitfast, no attach conflict
+    spec.option.timestep = 0.001
+    spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
     src = None
     if robot:
         src = attach_gen3(spec)

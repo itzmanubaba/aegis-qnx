@@ -30,7 +30,7 @@ and process kills, and watch the protected arm stay inside its limits while an u
   `ThreadCtl(_NTO_TCTL_RUNMASK)` and `PTHREAD_PRIO_INHERIT` instead
 - A lock-free seqlock in `/dev/shmem`, zero-allocation hot paths, and `slog2` audit trails
 - Safe process failover: liveness, fencing, an exclusive "right to drive" lock, handover, and the real bugs that break naive versions
-- Why a safety filter needs an explicit **latency budget**, and how to prove one
+- Why a safety filter needs an explicit **latency budget**, and how to test one with a negative control
 - Turning every bug into a deterministic check: project lint rules with self-tests, and a **TLA+ model** of the
   failover protocol that found a real handover bug
 
@@ -66,22 +66,27 @@ make setup          # host_sim/.venv with FastAPI, uvicorn, websockets, pytest, 
 make test           # C unit tests (gcc) + Python tests -- no QNX needed yet
 ```
 
-Real output from `make test` on the development host, excerpted (full log: [`evidence/host/c_build_and_tests.txt`](evidence/host/c_build_and_tests.txt)):
+Real output from the C part of `make test` (`make -C qnx_target host test`), re-run by the integrator on the merged tree, excerpted (full log: [`evidence/host/c_build_and_tests.txt`](evidence/host/c_build_and_tests.txt)):
 
 ```
 [closed-loop] RK4 plant @500 Hz, 1-step command delay, random initial states
   rogue +80/+60 Nm               trials=300  violations=0  closest approach to hard limit = 0.0443 rad
+  rogue -80/-60 Nm               trials=300  violations=0  closest approach to hard limit = 0.0443 rad
   random bang-bang 120 Nm        trials=300  violations=0  closest approach to hard limit = 0.0576 rad
   rogue + 12 ms failover hold    trials=300  violations=0  closest approach to hard limit = 0.0442 rad
   policy freeze -> watchdog      trials=300  violations=0  closest approach to hard limit = 0.0444 rad
+  rogue + 6ms delay + hold@peak  trials=300  violations=0  closest approach to hard limit = 0.0456 rad
 [latency] latency-aware, delay-robust barrier vs stale state + held commands (rogue torque)
   L=  5 ms | state  40 ms stale, holds <=  50 ms | violations=116166 (negative control)
+  L=  5 ms | state  20 ms stale, holds <=   0 ms | violations=0      closest approach=0.0480 rad
+  L= 30 ms | state  40 ms stale, holds <=   0 ms | violations=0      closest approach=0.0398 rad
   L= 60 ms | state  50 ms stale, holds <=  50 ms | violations=0      closest approach=0.0318 rad
   L= 80 ms | state  60 ms stale, holds <= 100 ms | violations=0      closest approach=0.0134 rad
+  L= 80 ms | state  80 ms stale, holds <=   0 ms | violations=0      closest approach=0.0106 rad
 60 checks passed, 0 failed
 [seqlock] 2M concurrent reads vs. a free-running (worst-case) writer
-36 checks passed, 0 failed
-======================== 36 passed, 1 warning in 27.45s ========================
+[seqlock] 2M concurrent reads vs. a 100 kHz writer (100x the control rate)
+47 checks passed, 0 failed
 ```
 
 > **How can C written for QNX run under gcc on Linux?** `qnx_target/compat/aegis_os.h` includes the real QNX headers when
@@ -212,7 +217,7 @@ Both controllers `#include` the same header, so a failover can never change the 
 **Why this exists.** The first QNX runs under TCG emulation exposed it. During a rogue-torque spike combined with a CPU storm,
 emulator stalls delivered plant state tens of milliseconds late, and the protected arm overshot its limit by 0.017 rad. The
 original law had only been verified for a few milliseconds of delay. The test suite now carries a **latency envelope** with a
-negative control, which proves the test can detect the failure (real output above):
+negative control, which shows the test can detect the failure (real output above):
 
 | Budget L | Verified for | Used by |
 |---|---|---|
@@ -523,7 +528,7 @@ PASS  reuseaddr: TLC finds the expected counterexample (Invariant NoSplitBrain i
 PASS  prefix: TLC finds the expected counterexample (Invariant NeverHandOverToFenced is violated)
 ```
 
-- **`shipped`** proves the following:
+- **`shipped`** is model-checked (within the bounds in `formal/README.md`) for the following:
   - `NoSplitBrain`: at most one controller drives at any instant.
   - `DriverHoldsPort`: whoever drives holds the exclusive port.
   - `NeverHandOverToFenced`: control never goes back to a fenced process.

@@ -14,7 +14,7 @@ import world.human as H
 from world.human import (SCAN_WINDOWS, SKIN_FORCE_CURVE, HumanAnimator, Sphere, attach_humans)
 from world.human.body import PEOPLE
 from world.human.spheres import SEGMENT_SPHERES, sample_geom_surface
-from world.human.tools import testbed
+from world.human.tests.tools import testbed
 
 REPO = Path(__file__).resolve().parents[4]
 
@@ -248,14 +248,14 @@ needs_gen3 = pytest.mark.skipif(not testbed.have_gen3(), reason="Menagerie Gen3 
 
 @needs_gen3
 def test_staged_contact_nonzero_force():
-    from world.human.tools.measure_skin import measure_gen3
+    from world.human.tests.tools.measure_skin import measure_gen3
     rows = measure_gen3(("RUQ",), (8.0,))["RUQ"]
     assert rows[0]["contact_force_n"] > 7.0 and rows[0]["indentation_m"] > 0.003
 
 
 @needs_gen3
 def test_iv_reach_within_0p15_of_robot_forearm():
-    from world.human.tools.measure_proximity import run
+    from world.human.tests.tools.measure_proximity import run
     res = run("iv_reach", 0, dt=0.02, windows=("RUQ",))
     best = res["windows"]["RUQ"]["min_hand_forearm_to_robot_forearm"]["min_m"]
     assert 0.0 < best <= 0.15, best

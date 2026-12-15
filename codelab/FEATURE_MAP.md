@@ -1,45 +1,77 @@
-# AEGIS-QNX Feature Map
+# AEGIS-QNX Feature Map (dashboard v2)
 
-This is the shared vocabulary for the dashboard: every control, the API route it calls, what runs on the target,
-and the functional-safety invariant that verifies it. `host_sim/tests/test_feature_map.py` keeps this table in
-lockstep with `host_sim/static/index.html` and `host_sim/dashboard_server.py`. Add a control, and the test fails
-until it is mapped here.
+The shared vocabulary for the v2 mission-control dashboard: every control, the API route it calls, what runs, and
+what verifies it. `host_sim/tests/test_feature_map.py` keeps the `data-action` table below in lockstep with the
+controls that `host_sim/static/index.html` and `host_sim/static/js/**` ship, and checks every value against the closed
+list in contract §5.13 (`fault:<name>` against the §1.5 catalogue). Add a control and the test fails until it is
+mapped here.
 
-| Control (`id`) | Label | API route | What runs | Verified by |
+Every POST carries the per-launch token (`X-Aegis-Token`); the server rejects a missing/wrong token (403), a foreign
+Host (421) or Origin, and out-of-range or non-finite parameters (422, never clamped).
+
+## Controls with a fixed `data-action`
+
+| Control | Label | API route | What runs | Verified by |
 | --- | --- | --- | --- | --- |
-| `btnRogue` | Inject Rogue Torque Spike | `POST /api/fault/rogue` | Host AI policy outputs +80/+60 Nm for 1.5 s | `rogue`: unprotected arm violates limits; protected arm reports `CBF_CLAMPED`, zero violations |
-| `btnFreeze` | Inject AI Inference Freeze | `POST /api/fault/freeze` | Host AI policy stops sending commands for 250 ms | `freeze`: `WATCHDOG` engages (τ = −K<sub>d</sub>·q̇), zero violations |
-| `btnChaos` | Toggle chaos_hog CPU Storm | `POST /api/target/chaos` | `chaos_hog 4 10 20` on QNX (4 SCHED_RR threads, prio 10, self-terminating) | `full` scenario: rogue spike under a bounded storm; zero violations, drive fallback never used |
-| `btnSlay` | Trigger slay -9 safety_supervisor | `POST /api/target/slay` | `slay -9 safety_supervisor` on QNX | `failover`: SHADOW drives after slay, `failover_count` increments, new primary pid after respawn |
-| `btnEstop` | Toggle /dev/aegis/estop | `POST /api/target/estop` | `echo 1 > /dev/aegis/estop` / `echo 0` | `verify_e2e.sh`: estop latches and releases through the resource manager; `full` scenario toggles it live |
-| `btnRespawn` | RESPAWN → /dev/aegis/cmd | `POST /api/target/respawn` | `echo RESPAWN > /dev/aegis/cmd` | `tests/test_dev.c`: `cmd_respawn_seq` bumped; `verify_e2e.sh`: slog2 trail has `posix_spawn` + `HANDOVER` |
-| `btnResetCounters` | RESET_COUNTERS → /dev/aegis/cmd | `POST /api/target/reset_counters` | `echo RESET_COUNTERS > /dev/aegis/cmd` | `tests/test_dev.c`: command parsed, `cmd_reset_seq` bumped |
-| `btnCorrupt` | Send 5 bad-CRC packets | `POST /api/fault/corrupt` | Host sends 5 packets with a flipped CRC32 | `full` scenario: target `crc_rejects` ≥ packets sent |
-| `btnSimReset` | Re-home both arms | `POST /api/sim/reset` | Both plant arms return to the home pose | `test_plant_policy.py`: re-homing never rewinds the link sequence (fresh replies stay accepted) |
+| `data-action=estop` | E-STOP (also `Space`, everywhere) | `POST /api/estop` | separate lane: ESTOP_LATCH UDP frame (k4) to the target and plantd, then `echo 1 > /dev/aegis/estop` over ssh | `test_dashboard.py` (E-STOP < 200 ms while 5 slow actions run); `verify_e2e.sh` |
+| `data-action=estop-reset` | hold 1.5 s: RESET | `POST /api/estop/reset` `{"step":"RESET"}` | `RESET` to `/dev/aegis/estop_reset` | `test_ui_front.py` (hold-to-reset); qnx-core `test_status` (RESET/ENABLE window) |
+| `data-action=estop-enable` | ENABLE (within 10 s of RESET) | `POST /api/estop/reset` `{"step":"ENABLE"}` | `ENABLE` to `/dev/aegis/estop_reset` | qnx-core `test_status`: ESTOP only clears on RESET then ENABLE (L-10) |
+| `data-action=scenario-select` | Load scenario / model / seed | `POST /api/scenario/select` | plantd `select` (run-dir world) | `test_dashboard.py`; `test_fuzz_dashboard.py` (never 5xx) |
+| `data-action=scenario-reset` | Reset scenario (`Shift+R`) | `POST /api/scenario/reset` | plantd `reset`; legacy-v1: re-home both arms | `test_dashboard.py` |
+| `data-action=chaos` | chaos_hog CPU storm | `POST /api/target/chaos` | `chaos_hog` (SCHED_RR prio 10, self-terminating) on the target | `verify_e2e.sh` (storm row, pidin sample) |
+| `data-action=slay` | slay -9 primary | `POST /api/target/slay` | `kill -9 <pid>` of the primary from a fresh status read (never by name) | `test_dashboard.py`; `verify_e2e.sh` failover row |
+| `data-action=respawn` | RESPAWN | `POST /api/target/respawn` | `RESPAWN` to `/dev/aegis/cmd` | `test_dashboard.py` |
+| `data-action=handback` | HANDBACK | `POST /api/target/handback` | `HANDBACK` to `/dev/aegis/cmd` | qnx-core `test_mock_procs.py` (HANDBACK) |
+| `data-action=reset-counters` | RESET_COUNTERS | `POST /api/target/reset_counters` | `RESET_COUNTERS` to `/dev/aegis/cmd` (counters before are logged) | `test_dashboard.py` |
+| `data-action=mark` | MARK `<token>` | `POST /api/target/mark` | `MARK <tok>` to `/dev/aegis/cmd` (slog2 marker for the verifier window) | `test_fuzz_dashboard.py` (token grammar) |
+| `data-action=record-start` | Record | `POST /api/record/start` | dashboard records the live streams into the run dir | `test_dashboard.py` |
+| `data-action=record-stop` | Stop recording | `POST /api/record/stop` | closes the recording | `test_dashboard.py` |
+| `data-action=replay-start` | Replay a run | `POST /api/replay/start` | streams a recorded run, labelled REPLAY | `test_dashboard.py` |
+| `data-action=replay-stop` | Stop replay | `POST /api/replay/stop` | back to live | `test_dashboard.py` |
+| `data-action=split-toggle` | AEGIS OFF / AEGIS ON split view (`S`) | none (client) | render-3d `setSplit` | `test_ui_front.py` (scene3d handle contract) |
+| `data-action=overlay:envelopes` | joint-limit envelopes | none (client) | render-3d overlay | `test_ui_front.py` |
+| `data-action=overlay:zones` | human slow/stop zones | none (client) | render-3d overlay (design values, labelled) | `test_ui_front.py` |
+| `data-action=overlay:ghost` | AI intent ghost arm (approx.) | none (client) | render-3d overlay | `test_ui_front.py` |
+| `data-action=overlay:forces` | probe force arrow | none (client) | render-3d overlay | `test_ui_front.py` |
+| `data-action=overlay:trails` | tool trails | none (client) | render-3d overlay | `test_ui_front.py` |
+| `data-action=overlay:labels` | labels | none (client) | render-3d overlay | `test_ui_front.py` |
+| `data-action=overlay:xray` | x-ray (`X`) | none (client) | render-3d overlay | `test_ui_front.py` |
+| `data-action=quality:high` | render quality high | none (client) | render-3d `setQuality` | `test_render_web.py` (fps by tier) |
+| `data-action=quality:medium` | render quality medium | none (client) | render-3d `setQuality` | `test_render_web.py` |
+| `data-action=quality:low` | render quality low | none (client) | render-3d `setQuality` | `test_render_web.py` |
 
-## Read-only surfaces
+## Fault buttons (generated from `/api/config.faults`)
+
+The fault panel builds one button per §1.5 fault at runtime, `data-action=fault:<name>`, posting the typed parameters
+to `POST /api/fault/<name>` (`slay_primary` and `estop` route to the target lanes above). Run-dir faults go to
+`plant.ctl` (plantd) or `brain.ctl` (brain supervisor) as `{"op":"inject",...}`; in the legacy-v1 world only
+`rogue_torque` (toward_limit), `policy_freeze` and `corrupt_packets` are available and the rest answer 409.
+
+| Fault | Routed to | Verified by |
+| --- | --- | --- |
+| `rogue_torque`, `policy_freeze`, `policy_nan`, `policy_kill`, `cuda_crash`, `gpu_contention`, `weight_corrupt`, `adv_obs` | brain supervisor | `test_brain_serve_cpu.py`, `test_brain_serve_gpu.py` (real processes) |
+| `ood_goal`, `governor_off`, `payload_swap`, `shove`, `human_intrusion`, `patient_motion`, `sensor_dropout`, `encoder_noise`, `corrupt_packets`, `spoof_packets`, `tamper`, `network_flood` | plantd | `test_world.py`, `test_plantd_e2e.py` |
+| `chaos_storm`, `slay_primary`, `estop` | target lanes | see the table above |
+
+Parameter validation for every fault (422 on out-of-range or non-finite, echo of the applied values) is
+property-tested in `test_fuzz_dashboard.py`.
+
+## Read-only surfaces (contract §5.13 DOM ids)
 
 | Surface (`id`) | Source | Meaning |
 | --- | --- | --- |
-| `statePill` | QNX reply packet `state` | `NOMINAL` / `CBF_CLAMPED` / `WATCHDOG` / `FAILOVER` / `ESTOP` |
-| `rolePrimary`, `roleShadow` | QNX reply packet `role` + `/dev/aegis/status` | which QNX controller drives the arm |
-| `m0`, `m1` | plant state vs CBF envelope | joint safety margin remaining |
-| `heroViol` | plant | protected-arm joint-limit violation ticks (the invariant: 0) |
-| `feed` | resmgr audit ring in `/dev/aegis/status` (polled every 0.5 s; entries already there at connect are shown as `earlier`, dimmed) + host/operator events, each tagged with its re-home epoch; target actions slower than 1 s add a "reached the target" line | audit trail |
+| `statePill` | target status / SAFE_CMD `state` | one of the 13 §4.7 states, plus UNKNOWN and NOLINK |
+| `rolePill`, `epochChip` | target status | which controller drives, and the ownership epoch |
+| `linkChip` | plant reply ratio | HONESTY3-01: how many plant ticks got a fresh reply |
+| `targetLabel`, `policyLabel`, `simLabel`, `disclaimer` | `/api/config` labels | mandatory §1.6 labels (LINUX MOCK TARGET — NOT QNX, SCRIPTED, SIMULATED) |
+| `scene3d`, `scene2d` | render-3d module / 2D fallback | the world view |
+| `marginBars`, `charts` | telemetry | per-joint margin and AI-request vs applied torque (shaded where the clamp bit is set) |
+| `latencyHist` | `/api/brain/stats` | policy latency histogram |
+| `timeline`, `pidinTable`, `slogFeed`, `auditFeed` | events, pidin, slog2, `/dev/aegis/audit` | 60 s swimlanes and the target's own logs |
+| `faultPanel`, `estopBtn`, `estopReset`, `replayBar`, `injectChip`, `toast` | controls | see the tables above |
 
-## Headless capture (live QNX guest, 2026-12-15, re-captured in the polish-r2 pass)
+## Screenshots
 
-`scripts/capture_dashboard.py` presses each control with a pointer click and takes the screenshot only after the
-listed state was observed in `/api/state` ([`capture_log.json`](img/mega/capture_log.json)).
-
-| Control (`id`) | Screenshot | Observed before the screenshot |
-| --- | --- | --- |
-| `btnRogue` | [`02_rogue_torque_cbf_clamped.png`](img/mega/02_rogue_torque_cbf_clamped.png) | unprotected arm violated, target state `CBF_CLAMPED` |
-| `btnFreeze` | [`03_inference_freeze_watchdog.png`](img/mega/03_inference_freeze_watchdog.png) | `WATCHDOG` count increased |
-| `btnChaos` | [`04_chaos_hog_storm_on.png`](img/mega/04_chaos_hog_storm_on.png) | target reports `chaos_on` |
-| `btnSlay` | [`05_slay9_n1_failover_shadow.png`](img/mega/05_slay9_n1_failover_shadow.png), [`06_primary_respawned.png`](img/mega/06_primary_respawned.png) | role `SHADOW`; then role `PRIMARY` and a new primary pid alive in `/dev/aegis/status` |
-| `btnEstop` | [`07_estop_latched.png`](img/mega/07_estop_latched.png) | target state `ESTOP` (then released) |
-| `btnCorrupt` | [`08_crc_rejects.png`](img/mega/08_crc_rejects.png) | target `crc_rejects` up by 5 |
-| `btnRespawn` | [`09_respawn_command.png`](img/mega/09_respawn_command.png) | role `PRIMARY` after the command |
-| `btnResetCounters` | [`01_nominal.png`](img/mega/01_nominal.png), [`10_reset_rehomed.png`](img/mega/10_reset_rehomed.png) | HTTP 200; the respawn and lockstep tiles count since boot and are not cleared |
-| `btnSimReset` | [`10_reset_rehomed.png`](img/mega/10_reset_rehomed.png) | HTTP 200, both arms at home |
+The v1 captures (2026-12-15) are kept in `codelab/img/mega/` and listed in the README history. v2 dashboard
+captures are listed here only once they come from a real run of this dashboard; see the integrator report in
+`docs/mega/reports/integrator.md` for their status.

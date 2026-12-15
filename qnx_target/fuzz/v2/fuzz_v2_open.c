@@ -10,7 +10,8 @@
  *   V2REF-SEAL    an accepted frame does not re-seal to the identical tag
  *   V2REF-MACBIT  flipping any single bit of an accepted frame is still accepted (MAC coverage)
  * When built with AEGIS_HAVE_V2_CORE=1 it additionally diffs qnx-core's real aegis_v2_open():
- *   V2-DIFF       real and reference disagree on accept/reject
+ *   V2-DIFF-ACCEPT  real accepts a frame the reference rejects (hazard direction)
+ *   V2-DIFF-STRICT  real rejects a frame the reference accepts (reference incomplete; see requests/fuzz.md)
  */
 #include "../common/fuzz_common.h"
 #include "ref/aegis_v2_ref.h"
@@ -47,9 +48,14 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
     }
 #if AEGIS_FUZZ_DIFF
     int real_ok = real_v2_open_ok(type, key, fr, len);
-    if (real_ok != (r == REF_OK))
-        AEGIS_ORACLE("V2-DIFF", "type %u len %zu: real %s, reference %s", type, len, real_ok ? "accepts" : "rejects",
-                     ref_reason_name(r));
+    /* Integrator: split by direction. V2-DIFF-ACCEPT (real accepts what the contract reference rejects) is the
+     * hazard direction. V2-DIFF-STRICT (real rejects, reference accepts) fires today because the TEST DOUBLE
+     * reference does not model every §3.9 padding rule (SAFE_CMD/OBS unused slots, sphere kind range, record
+     * reserved/rflags); mute it for exploration with AEGIS_FUZZ_MUTE=V2-DIFF-STRICT (docs/mega/requests/fuzz.md). */
+    if (real_ok && r != REF_OK)
+        AEGIS_ORACLE("V2-DIFF-ACCEPT", "type %u len %zu: real accepts, reference %s", type, len, ref_reason_name(r));
+    if (!real_ok && r == REF_OK)
+        AEGIS_ORACLE("V2-DIFF-STRICT", "type %u len %zu: real rejects, reference ok", type, len);
 #endif
     return 0;
 }

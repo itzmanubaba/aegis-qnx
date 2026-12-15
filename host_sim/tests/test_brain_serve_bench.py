@@ -17,9 +17,8 @@ from test_brain_serve_rig import HOST_SIM, make_keyring, make_neural_model, writ
 torch = pytest.importorskip("torch")
 pytestmark = [pytest.mark.gpu, pytest.mark.slow]
 
-NOTE = ("world.robot = TEST DOUBLE planar 2-link point-mass arm (tests/test_brain_serve_rig.py); "
-        "brain.train.arch = TEST DOUBLE MLP builder; GPU model 'test_rand_mlp' = RANDOMLY INITIALISED "
-        "mlp:20-256-256-2 (not trained). Measures the serving path, not policy quality.")
+NOTE = ("world.robot = real planar2 model; brain.train.arch = real builder; GPU model 'test_rand_mlp' = "
+        "RANDOMLY INITIALISED mlp:20-256-256-2:tanh (not trained). Measures the serving path, not policy quality.")
 
 
 def test_bench_campaign(tmp_path):

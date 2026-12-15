@@ -1,12 +1,10 @@
-make: Entering directory '/home/manubaba/aegis-qnx/qnx_target'
+# make -C qnx_target host test, run by the integrator on 2026-12-15T15:36:02Z at git e79c766 (+ uncommitted integration edits); C part of make test (the Python part needs the shared net lock)
+make: Entering directory '/home/cc/work/aegis-qnx/qnx_target'
 mkdir -p build/linux-mock
 gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat linux_mock/mock_resmgr.c -o build/linux-mock/mock_resmgr -lm -lpthread
 gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/safety_supervisor.c -o build/linux-mock/safety_supervisor -lm -lpthread
 gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/shadow_controller.c -o build/linux-mock/shadow_controller -lm -lpthread
 gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/chaos_hog.c -o build/linux-mock/chaos_hog -lm -lpthread
-mkdir -p build/tests
-gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat tests/test_cbf.c -o build/tests/test_cbf -lm -lpthread
-gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat tests/test_dev.c -o build/tests/test_dev -lm -lpthread
 == build/tests/test_cbf
 [crc32] known-answer vectors + wire layout
   reference plant packet CRC32 = 0xCDBDCF71
@@ -35,7 +33,9 @@ gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompa
 [dev] status JSON + audit monitor transitions
 [dev] NO ACTIVE CONTROLLER threshold tracks the hang fence (-T)
 [seqlock] 2M concurrent reads vs. a free-running (worst-case) writer
-  consistent=1816809 torn=0 busy(retry-limit)=183191
+  consistent=1658647 torn=0 busy(retry-limit)=341353
+[seqlock] 2M concurrent reads vs. a 100 kHz writer (100x the control rate)
+  consistent=1999292 torn=0 busy(retry-limit)=708
 
-44 checks passed, 0 failed
-make: Leaving directory '/home/manubaba/aegis-qnx/qnx_target'
+47 checks passed, 0 failed
+make: Leaving directory '/home/cc/work/aegis-qnx/qnx_target'

@@ -14,90 +14,8 @@ import numpy as np
 
 HOST_SIM = Path(__file__).resolve().parents[1]
 
-# ---------------------------------------------------------------------------------------------------------------
-ROBOT_DOUBLE = r'''
-# TEST DOUBLE (contract §10.3) of world.robot (owned by the robot stream), used ONLY by
-# tests/test_brain_serve_*.py, injected into brain-serve worker subprocesses via PYTHONPATH.  It implements the
-# §5.1 API surface brain-serve uses (load_robot, RobotSpec.n/.params, Kin.mass/bias/gravity/fk_tool/jac_tool/
-# world_to_base) for a textbook planar 2-link arm with point masses.  Never imported outside these tests; once the
-# real world.robot is on the path (host_sim/ comes first in PYTHONPATH) the real one wins.
-import numpy as np
-
-L1, L2, M1, M2, G = 0.5, 0.5, 1.0, 1.0, 9.81
-PARAMS = {"robot": "planar2", "robot_id": 1, "n": 2, "q_min": [-2.2, -2.0], "q_max": [2.2, 2.0],
-          "tau_max": [18.0, 14.0], "dq_max": [3.5, 3.5]}
-
-
-class RobotSpec:
-    def __init__(self, name):
-        if name != "planar2":
-            raise ValueError(f"test double only knows planar2, not {name!r}")
-        self.name, self.n, self.params = name, 2, dict(PARAMS)
-
-
-def load_robot(name):
-    return RobotSpec(name)
-
-
-class Kin:
-    def __init__(self, spec, payload_kg=0.0):
-        self.spec = spec
-
-    def mass(self, q):
-        c2 = np.cos(q[1])
-        m11 = M1 * L1**2 + M2 * (L1**2 + 2 * L1 * L2 * c2 + L2**2)
-        m12 = M2 * (L1 * L2 * c2 + L2**2)
-        return np.array([[m11, m12], [m12, M2 * L2**2]])
-
-    def gravity(self, q):
-        # angles from the downward vertical; x horizontal, z up
-        g1 = (M1 + M2) * G * L1 * np.sin(q[0]) + M2 * G * L2 * np.sin(q[0] + q[1])
-        return np.array([g1, M2 * G * L2 * np.sin(q[0] + q[1])])
-
-    def bias(self, q, dq):
-        h = -M2 * L1 * L2 * np.sin(q[1])
-        c = np.array([h * (2 * dq[0] * dq[1] + dq[1] ** 2), -h * dq[0] ** 2])
-        return c + self.gravity(q)
-
-    def fk_tool(self, q):
-        x = L1 * np.sin(q[0]) + L2 * np.sin(q[0] + q[1])
-        z = -L1 * np.cos(q[0]) - L2 * np.cos(q[0] + q[1])
-        a = q[0] + q[1]   # tool +Z along the second link, pointing away from the elbow
-        # rotation about +Y by angle (pi - a) maps tool +Z to (sin a, 0, -cos a)
-        th = np.pi - a
-        return np.array([x, 0.0, z]), np.array([np.cos(th / 2), 0.0, np.sin(th / 2), 0.0])
-
-    def jac_tool(self, q):
-        j = np.zeros((6, 2))
-        j[0] = [L1 * np.cos(q[0]) + L2 * np.cos(q[0] + q[1]), L2 * np.cos(q[0] + q[1])]
-        j[2] = [L1 * np.sin(q[0]) + L2 * np.sin(q[0] + q[1]), L2 * np.sin(q[0] + q[1])]
-        j[4] = [1.0, 1.0]
-        return j
-
-    def world_to_base(self, p):
-        return np.asarray(p, dtype=float)
-
-    def base_to_world(self, p):
-        return np.asarray(p, dtype=float)
-'''
-
-# TEST DOUBLE (contract §10.3) of brain.train.arch (owned by brain-train): an MLP builder for "mlp:<d0>-<d1>-...".
-ARCH_DOUBLE = r'''
-import torch.nn as nn
-
-
-def build(arch):
-    kind, _, dims = arch.partition(":")
-    if kind != "mlp":
-        raise ValueError(arch)
-    d = [int(x) for x in dims.split("-")]
-    layers = []
-    for i in range(len(d) - 1):
-        layers.append(nn.Linear(d[i], d[i + 1]))
-        if i < len(d) - 2:
-            layers.append(nn.Tanh())
-    return nn.Sequential(*layers)
-'''
+# Integrator (merge of mega/robot + mega/brain-train): the world.robot and brain.train.arch TEST DOUBLES that used to
+# be written here are gone; the real modules are in host_sim/ and are what the worker subprocesses import.
 
 KEY_NAMES = ["plant", "policy", "cmd", "estop", "obs", "policy_u"]
 KEY_FILES = {"plant": "plant.key", "policy": "policy.key", "cmd": "cmd.key", "estop": "estop.key",
@@ -118,12 +36,9 @@ def make_keyring(d: Path) -> dict:
 
 
 def write_doubles(root: Path, neural: bool = False) -> Path:
+    """Kept for callers' signatures: returns an empty extra-PYTHONPATH dir (no doubles are injected any more)."""
     pp = root / "pp"
-    (pp / "world" / "robot").mkdir(parents=True, exist_ok=True)
-    (pp / "world" / "robot" / "__init__.py").write_text(ROBOT_DOUBLE)
-    if neural:
-        (pp / "brain" / "train").mkdir(parents=True, exist_ok=True)
-        (pp / "brain" / "train" / "arch.py").write_text(ARCH_DOUBLE)
+    pp.mkdir(parents=True, exist_ok=True)
     return pp
 
 
@@ -131,14 +46,10 @@ def make_neural_model(root: Path, hidden=256, seed=0) -> Path:
     """A randomly initialised MLP in a registry (NOT a trained policy; labelled in the registry entry)."""
     import hashlib
     import torch
-    sys.path.insert(0, str(root / "pp"))
-    try:
-        from brain.train.arch import build  # the double written by write_doubles(neural=True)
-    finally:
-        sys.path.pop(0)
+    from brain.train.arch import build  # the real brain-train module
     md = root / "models"
     md.mkdir(exist_ok=True)
-    arch = f"mlp:{OBS_DIM}-{hidden}-{hidden}-{N}"
+    arch = f"mlp:{OBS_DIM}-{hidden}-{hidden}-{N}:tanh"
     torch.manual_seed(seed)
     net = build(arch)
     f = md / "test_rand_mlp.pt"

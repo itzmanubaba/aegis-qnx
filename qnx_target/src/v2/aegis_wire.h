@@ -121,7 +121,9 @@ static inline int aegis_v2_padding_ok(unsigned msg_type, const uint8_t *buf) {
     case AEGIS_V2_MSG_ESTOP_LATCH: {
         aegis_v2_estop_latch_t es;
         memcpy(&es, buf, sizeof(es));
-        return es.action == AEGIS_V2_ESTOP_ACTION_LATCH;
+        /* §3.7: only action 1 (LATCH) is valid; reason is 1 OPERATOR .. 4 TEST (integrator: found by the fuzz V2-DIFF
+         * differential and proto-py Q-3.4 once qnx-core merged). */
+        return es.action == AEGIS_V2_ESTOP_ACTION_LATCH && es.reason >= 1u && es.reason <= 4u;
     }
     case AEGIS_V2_MSG_OBS: {
         aegis_v2_obs_t ob;

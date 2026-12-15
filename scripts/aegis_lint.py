@@ -202,6 +202,11 @@ def shell_commands(path: str, text: str) -> Iterator[tuple[int, str]]:
 def remote_background_redirects(path: str, text: str) -> Iterator[tuple[int, str]]:
     for n, code in shell_commands(path, text):
         for m in BACKGROUND.finditer(code):
+            # Integrator: Python string literals also hold prose ("PATIENT & NURSE") and ASS colour codes
+            # ("&H00FFFFFF"); a shell background '&' is never followed by an upper-case word or a hex code.
+            if path.endswith(".py") and (re.match(r"&[A-Z0-9]", code[m.start():])
+                                         or re.match(r"\s&\s+[A-Z]", code[max(0, m.start() - 1):])):
+                continue
             seg = re.split(r"[;\n]|&&|\|\||(?<![&>|])&(?![&>\d])", code[:m.start()])[-1]
             if not seg.strip():
                 continue
@@ -270,15 +275,31 @@ def no_cdn(path: str, text: str) -> Iterator[tuple[int, str]]:
                       "the file under host_sim/static/js/**/vendor/ with its licence notice.")
 
 
+def _code_only(path: str, text: str) -> str:
+    """Comments blanked (line numbers kept) so a comment that states the rule is not a violation."""
+    if path.endswith((".c", ".h")):
+        return strip_c(text)
+    out = []
+    for line in text.splitlines(keepends=True):
+        out.append(re.sub(r"#.*", "", line) if path.endswith(".py") else line)
+    return "".join(out)
+
+
+HOST_SIDE_QNX_TARGET = ("qnx_target/fuzz/", "qnx_target/tests/")
+
+
 def key_isolation(path: str, text: str) -> Iterator[tuple[int, str]]:
+    code = _code_only(path, text)
     if path.startswith("host_sim/world/") and re.search(r"policy\.key\b|['\"]policy['\"]\s*\)?\s*\]?\s*#?\s*k2",
-                                                         text):
-        for m in re.finditer(r"policy\.key\b", text):
+                                                         code):
+        for m in re.finditer(r"policy\.key\b", code):
+            if re.search(r"\bnever\b[^\n]{0,40}$", code[max(0, m.start() - 60):m.start()]):
+                continue          # e.g. a docstring stating "plantd never opens policy.key"
             yield line_of(text, m.start()), (
                 "plantd/world code references policy.key (k2): the protected AI record is signed with k2 so "
                 "that the plant cannot forge it (contract §3.2). plantd must never hold k2.")
-    if path.startswith(("qnx_target/", "shared/")):
-        for m in re.finditer(r"policy_u", text):
+    if path.startswith(("qnx_target/", "shared/")) and not path.startswith(HOST_SIDE_QNX_TARGET):
+        for m in re.finditer(r"policy_u", code):
             yield line_of(text, m.start()), (
                 "QNX code references policy_u (k6, the unprotected twin's key). The shield must never be able "
                 "to read or produce unprotected-arm records (contract §3.2).")
@@ -333,6 +354,9 @@ def recv_msg_trunc(path: str, text: str) -> Iterator[tuple[int, str]]:
             if depth == 0:
                 break
             i += 1
+        tail = code[i + 1:i + 400]
+        if m.group(0).startswith("recvmsg") and re.search(r"msg_flags\s*&\s*MSG_TRUNC", tail):
+            continue      # recvmsg reports truncation in msghdr.msg_flags, which the caller checks
         if "MSG_TRUNC" not in code[m.start():i + 1]:
             yield line_of(text, m.start()), (
                 "recv without MSG_TRUNC: an oversized datagram is silently truncated to the buffer and its real "
@@ -344,7 +368,9 @@ def no_pkill_f(path: str, text: str) -> Iterator[tuple[int, str]]:
     msg = ("pkill/pgrep -f matches any process whose command line contains the pattern (other users' runs, "
            "editors, this agent's own shell). Kill what you started by pid / process group (contract §0.2).")
     if path.endswith(".py"):
-        for n, line in enumerate(text.splitlines(), 1):
+        for n, line in enumerate(_code_only(path, text).splitlines(), 1):
+            if re.search(r"\bnever\b[^\n]{0,10}`?p(kill|grep)", line):
+                continue          # prose stating the rule ("never `pkill -f <name>`")
             if re.search(r"['\"]p(kill|grep)['\"]", line) and re.search(r"['\"]-[a-zA-Z0-9]*f[a-zA-Z0-9]*['\"]", line):
                 yield n, msg
             elif re.search(r"\bp(kill|grep)\s+(-\S+\s+)*-[a-zA-Z0-9]*f", line.split("#", 1)[0]):
@@ -358,6 +384,8 @@ def no_pkill_f(path: str, text: str) -> Iterator[tuple[int, str]]:
 def no_insecure_ssh(path: str, text: str) -> Iterator[tuple[int, str]]:
     for m in re.finditer(r"StrictHostKeyChecking\s*[= ]\s*['\"]?(no|accept-new|off)\b|UserKnownHostsFile\s*[= ]\s*"
                          r"['\"]?/dev/null", text, re.I):
+        if re.match(r"['\"]?\s+not\s+in\b", text[m.end():m.end() + 12]):
+            continue      # a test asserting the insecure option is absent
         yield line_of(text, m.start()), (
             f"{m.group(0)!r}: accepts any host key, so anything that answers on the forwarded port gets the "
             "operator's commands (slay, estop). Pin the guest key: scripts/qnx_known_hosts via "
@@ -503,14 +531,7 @@ REPO_RULES = {"test-double-scope": (
 # the owner and the request filed in docs/mega/requests/harden.md. Listed findings are reported as KNOWN and do
 # not fail the lint; an entry that no longer matches anything fails it (so fixed debt is removed, not hidden).
 KNOWN_DEBT: dict[tuple[str, str], str] = {
-    ("no-pkill-f", "host_sim/target.py"): "ui-back: kill the mock by process group (§5.12) [L-37(7)]",
     ("recv-msg-trunc", "qnx_target/src/aegis_ctrl.h"): "qnx-core: v2 drain uses MSG_TRUNC + exact length (§3.11)",
-    ("no-insecure-ssh", "host_sim/target.py"): "ui-back: pinned known_hosts + IdentitiesOnly (§5.12) [SCRIPTS1-04]",
-    ("no-unsafe-dom", "demo/director.html"): "demo: textContent instead of innerHTML in the director page",
-    ("no-inline-script", "host_sim/static/index.html"): "ui-front: v2 index.html (module script, no inline style)",
-    ("no-overclaims", "demo/NARRATION.md"): "demo: replace 'guarantees' with measured wording [DEMO3-05]",
-    ("no-overclaims", "codelab/CODELAB.md"): "integrator: replace 'prove(s)' with measured wording [HONESTY1-11]",
-    ("quoted-output", "codelab/CODELAB.md"): "integrator: regenerate the make test excerpt from its log [HONESTY1-05]",
 }
 
 

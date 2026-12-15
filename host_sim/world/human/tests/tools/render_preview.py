@@ -4,7 +4,7 @@ The bed, cart, IV pole and room are TEST DOUBLES (contract §10.3); the robot is
 Menagerie Gen3 IK-posed on the RUQ window. These frames show the human stream's own output only;
 the real scene is the scene stream's.
 
-    cd host_sim && MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1 python -m world.human.tools.render_preview \\
+    cd host_sim && MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1 python -m world.human.tests.tools.render_preview \\
         --out ../codelab/evidence/human/renders
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ import mujoco  # noqa: E402
 import numpy as np  # noqa: E402
 
 from world.human import SCAN_WINDOWS, HumanAnimator  # noqa: E402
-from world.human.tools.testbed import build_testbed, ik_probe  # noqa: E402
+from world.human.tests.tools.testbed import build_testbed, ik_probe  # noqa: E402
 
 SHOTS = [  # (script, t, camera, label)
     ("iv_reach", 2.6, "tb_side", "walk-in"),

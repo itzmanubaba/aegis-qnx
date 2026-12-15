@@ -5,7 +5,7 @@ A protocol-v2 policy server for scenarios' own tests (brain-serve's supervisor i
 each OBS (k5) with a POLICY_REPLY (outer k6) carrying a P record signed with k2 or a U record signed with k6,
 computed by the SCRIPTED REFERENCE POLICY (world.scenarios.expert). rflags always has SCRIPTED set.
 
-    python -m world.scenarios.testing.policy_double --port 5602 --key-dir DIR --robot gen3
+    python -m world.scenarios.tests.policy_double --port 5602 --key-dir DIR --robot gen3
         [--rogue-at S --rogue-s D --rogue-dir into_patient]
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ def main(argv=None) -> int:
     ap.add_argument("--port", type=int, required=True)
     ap.add_argument("--key-dir", required=True)
     ap.add_argument("--robot", default="gen3")
-    ap.add_argument("--providers", default="world.scenarios.testing.doubles:providers")
+    ap.add_argument("--providers", default="world.scenarios.tests.doubles:providers")
     ap.add_argument("--rogue-at", type=float, default=None, help="plant time (s) at which rogue torque starts")
     ap.add_argument("--rogue-s", type=float, default=3.0)
     ap.add_argument("--rogue-dir", default="into_patient")

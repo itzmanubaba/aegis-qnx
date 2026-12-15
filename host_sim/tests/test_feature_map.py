@@ -123,6 +123,7 @@ def v2_actions_in_ui() -> set[str]:
         texts += [p.read_text() for p in JS_DIR.rglob("*.js") if "vendor" not in p.parts]
     acts = set()
     for t in texts:
-        acts |= set(re.findall(r'data-action="([^"]+)"', t))
+        # skip JS template lookups such as querySelector(`[data-action="${map[lk]}"]`) (not a shipped value)
+        acts |= {a for a in re.findall(r'data-action="([^"]+)"', t) if "${" not in a}
         acts |= set(re.findall(r"dataset\.action\s*=\s*['\"`]([^'\"`$]+)['\"`]", t))
     return acts

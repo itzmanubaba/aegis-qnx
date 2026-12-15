@@ -146,8 +146,11 @@ def test_both_controllers_use_the_same_cbf_law():
 
 
 def test_no_qnx7_aps_apis():
-    for path in list(SRC.glob("*")) + list((ROOT / "qnx_target" / "compat").glob("*")):
-        text = path.read_text()
+    # Integrator: recurse (qnx-core's v2 sources live in SRC/v2 and SRC/gen) and skip directories.
+    for path in list(SRC.rglob("*")) + list((ROOT / "qnx_target" / "compat").rglob("*")):
+        if not path.is_file():
+            continue
+        text = path.read_text(errors="replace")
         assert "sched_aps" not in text and "SCHED_APS" not in text, path.name
 
 
@@ -769,9 +772,9 @@ def test_v2_c_header_matches_python_when_present(tmp_path):
     """shared/aegis_proto_v2.h is qnx-core's (contract §3). Until the qnx-core merge it is absent on this branch;
     the Python side is then held to the contract tables above and this test warns loudly."""
     if not PROTO_V2_H.exists():
-        warnings.warn(f"{PROTO_V2_H.relative_to(ROOT)} not in tree yet (qnx-core merge pending): C<->Python v2 "
-                      "layout sync NOT exercised in this run; contract<->Python sync was.", stacklevel=1)
-        return
+        pytest.fail(f"{PROTO_V2_H.relative_to(ROOT)} not in tree yet (qnx-core merge pending): C<->Python v2 "
+                      "layout sync NOT exercised in this run; contract<->Python sync was."
+                    + ' [integrator: after the qnx-core merge a missing C file is a failure, not a warning]')
     summary = check_proto_header(PROTO_V2_H, tmp_path)
     assert summary["runtime_probe"], "aegis_v2_state_priority()/name functions expected in the header"
 
@@ -789,9 +792,9 @@ def check_vectors_json(path: Path):
 
 def test_v2_c_vectors_match_python_when_present():
     if not VECTORS_JSON.exists():
-        warnings.warn(f"{VECTORS_JSON.relative_to(ROOT)} not in tree yet (qnx-core merge pending): C-generated "
-                      "golden frames NOT compared in this run.", stacklevel=1)
-        return
+        pytest.fail(f"{VECTORS_JSON.relative_to(ROOT)} not in tree yet (qnx-core merge pending): C-generated "
+                      "golden frames NOT compared in this run."
+                    + ' [integrator: after the qnx-core merge a missing C file is a failure, not a warning]')
     check_vectors_json(VECTORS_JSON)
 
 
@@ -850,8 +853,8 @@ def python_only_rule(t, frame) -> str | None:
                 or m.reasons & ~proto.KNOWN_REASONS or m.state not in proto.STATE_NAMES_V2 \
                 or m.role not in (1, 2) or m.stop_cat not in (0, 1, 2, 3):
             return "SAFE_CMD enum/bit ranges"
-    if t == proto.MsgType.ESTOP_LATCH and m.reason not in (1, 2, 3, 4):
-        return "ESTOP reason range"
+    # ESTOP reason range: enforced by C too since the integrator merge (aegis_v2_padding_ok), so no longer
+    # a Python-only rule.
     if t == proto.MsgType.POLICY_REPLY:
         rec = proto.unpack_policy_record(m.policy_record)
         if rec.n_joints != h.n_joints:
@@ -906,9 +909,9 @@ def run_differential(lib) -> tuple[int, dict, list]:
 
 def test_v2_c_wire_check_agrees_with_python_when_present(tmp_path):
     if not (SRC_V2 / "aegis_wire.h").exists() or not PROTO_V2_H.exists():
-        warnings.warn("qnx_target/src/v2/aegis_wire.h not in tree yet (qnx-core merge pending): C<->Python "
-                      "receive-rule differential NOT exercised in this run.", stacklevel=1)
-        return
+        pytest.fail("qnx_target/src/v2/aegis_wire.h not in tree yet (qnx-core merge pending): C<->Python "
+                      "receive-rule differential NOT exercised in this run."
+                    + ' [integrator: after the qnx-core merge a missing C file is a failure, not a warning]')
     lib = build_wire_shim(tmp_path, [SRC_V2, PROTO_V2_H.parent])
     key, frame = proto.golden_vectors()["SAFE_CMD"]
     import ctypes
@@ -1015,10 +1018,11 @@ def render_reference_params_header() -> str:
 
 
 def _gcc_compiles(header: Path, include_dirs=()) -> subprocess.CompletedProcess:
-    src = header.parent / f"_compile_{header.stem}.c"
-    src.write_text(f'#include "{header.name}"\nint aegis_sync_dummy;\n')
+    # the translation unit is fed on stdin so nothing is written next to a checked-in header (integrator: the old
+    # version left shared/_compile_aegis_params_v2.c in the tree)
     return subprocess.run([GCC, "-std=c11", "-Wall", "-Werror", "-fsyntax-only", f"-I{header.parent}",
-                           *[f"-I{d}" for d in include_dirs], str(src)], capture_output=True, text=True)
+                           *[f"-I{d}" for d in include_dirs], "-x", "c", "-"],
+                          input=f'#include "{header.name}"\nint aegis_sync_dummy;\n', capture_output=True, text=True)
 
 
 def test_v2_params_checks_on_reference(tmp_path):
@@ -1041,9 +1045,9 @@ def test_v2_params_checks_on_reference(tmp_path):
 def test_v2_params_header_matches_python_when_present():
     present = [p for p in PARAMS_V2_H_CANDIDATES if p.exists()]
     if not present:
-        warnings.warn("aegis_params_v2.h not in tree yet (qnx-core merge pending): params block sync NOT "
-                      "exercised in this run.", stacklevel=1)
-        return
+        pytest.fail("aegis_params_v2.h not in tree yet (qnx-core merge pending): params block sync NOT "
+                      "exercised in this run."
+                    + ' [integrator: after the qnx-core merge a missing C file is a failure, not a warning]')
     assert len(present) == 1, f"two aegis_params_v2.h copies: {present}"
     r = _gcc_compiles(present[0])
     assert r.returncode == 0, f"{present[0]} does not compile:\n{r.stderr}"

@@ -1,7 +1,7 @@
 """Audit of the scripted motion: max segment speed per script (pose continuity), sphere velocity range,
 sphere counts, apply()/spheres() cost, and the patient landmarks vs contract §1.2.
 
-    cd host_sim && python -m world.human.tools.audit_motion --out ../codelab/evidence/human
+    cd host_sim && python -m world.human.tests.tools.audit_motion --out ../codelab/evidence/human
 """
 from __future__ import annotations
 
@@ -92,7 +92,7 @@ def main(argv=None):
     res["contract_landmarks"] = {"pelvis": [0.20, 0.0, 0.80], "head_centre": [-0.78, 0.0, 0.82],
                                  "abdomen_skin_top_z": 0.90, "tolerance_m": 0.10}
     res["scan_windows"] = SCAN_WINDOWS
-    res["meta"] = {"tool": "world.human.tools.audit_motion", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    res["meta"] = {"tool": "world.human.tests.tools.audit_motion", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                    "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
                                          text=True).stdout.strip(),
                    "mujoco": mujoco.__version__, "python": platform.python_version(),

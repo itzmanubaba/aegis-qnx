@@ -1,7 +1,7 @@
 """brain-serve GPU path (`pytest -m gpu`): neural worker on cuda:0 with CUDA graphs, real CUDA faults, GPU contention.
 
-The network is a RANDOMLY INITIALISED MLP (test double registry; brain-train's trained model is not on this
-branch).  It exercises the serving path, not policy quality.  Needs the GPU venv (torch cu126 on the P100).
+The network is a RANDOMLY INITIALISED MLP in a test registry (built with the real brain.train.arch; the trained
+gen3 model is exercised by the integrator's live runs).  It exercises the serving path, not policy quality.  Needs the GPU venv (torch cu126 on the P100).
 """
 import math
 import time

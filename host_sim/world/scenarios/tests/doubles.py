@@ -4,7 +4,7 @@
 Stand-ins for the robot, scene and human streams' modules (`world.robot`, `world.scene`,
 `world.human`), written to the contract §5.1-§5.3 API so the World can be built and tested before
 those streams are merged. Imported ONLY by scenarios' own tests and fixture generator
-(`python -m world.scenarios.testing.make_fixtures`), never by World/plantd at run time: the World
+(`python -m world.scenarios.tests.make_fixtures`), never by World/plantd at run time: the World
 takes its providers explicitly (`world.scenarios.providers`), and the default providers are the
 real peer modules.
 
