@@ -107,4 +107,4 @@ The stills were inspected by eye during development. Camera poses, troffer fill 
 - b427021 free gel bottle
 - 4e8b350 cam_hero reframe
 - 486da57 evidence
-- one more commit with this report and `docs/mega/requests/scene.md`
+- f550704 this report and `docs/mega/requests/scene.md`
