@@ -1,0 +1,212 @@
+{
+ "schema": "aegis.evidence.v2",
+ "run_id": "20261215T120221Z_760ab0a_184c",
+ "stream": "render-native",
+ "kind": "render",
+ "started_utc": "2026-12-15T12:02:21Z",
+ "ended_utc": "2026-12-15T12:02:50Z",
+ "git_sha": "760ab0ac6b78447db36e876f47ac2942db6470b4",
+ "git_dirty": false,
+ "cmdline": [
+  "python",
+  "-m",
+  "render.native.evidence"
+ ],
+ "host": {
+  "cpus": 48,
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "gpus": [
+   "Tesla P100-PCIE-16GB",
+   "Tesla P100-PCIE-16GB"
+  ]
+ },
+ "target": "linux-mock",
+ "robot": "planar2",
+ "scenario": "v1_full (recorded run, replayed)",
+ "seed": null,
+ "model": null,
+ "inputs": [
+  {
+   "path": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full/plantlog/plantlog_00000.npz",
+   "sha256": "bd806ff596f91a49ee6aed4b7ebc2ba0a9d81fb687c82807ad996bc9a759f865"
+  },
+  {
+   "path": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full/plantlog/plantlog_00001.npz",
+   "sha256": "046f01787a694275ec27722820e03e6e5b25271bc6c201ba1b1034d672536026"
+  },
+  {
+   "path": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full/manifest.json",
+   "sha256": "ce710f446bcda15e44016d1051a88592951f766432c7f9da8f05baca5d6542a8"
+  },
+  {
+   "path": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full/events.jsonl",
+   "sha256": "002fc80cd3b619341c8c3560dc7ac63c79a3b1b3482030e4e5b5beb293833610"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "replay_failover.json",
+   "sha256": "3fca1f87f679f9c552abb42760f847315801319b31e028fd6bce0b19b70a7eb0",
+   "bytes": 4460
+  },
+  {
+   "path": "replay_failover.log",
+   "sha256": "8e3283f948e1412fb3fb055e8a05e503f74d87cc9219b8a828a8699050233b90",
+   "bytes": 536
+  },
+  {
+   "path": "selftest.json",
+   "sha256": "c33b6147ddf0616fcaee6e075810d492a031770ccb68da67c46f81920f8e4162",
+   "bytes": 1086
+  },
+  {
+   "path": "selftest.log",
+   "sha256": "c33b6147ddf0616fcaee6e075810d492a031770ccb68da67c46f81920f8e4162",
+   "bytes": 1086
+  },
+  {
+   "path": "still_cam_hero.json",
+   "sha256": "e76477ee1ad74602c431081c06b8468cc933561155d8d941e612a48b2c8ed7fe",
+   "bytes": 3477
+  },
+  {
+   "path": "still_cam_hero.log",
+   "sha256": "aa4de1da1391a0cf421f099fe65faada0262f29d20e5f0c260ac1cf4afdd1a72",
+   "bytes": 384
+  },
+  {
+   "path": "still_cam_hero.png",
+   "sha256": "bc7443012592095fea07c624e4d2c3b1d080e9a99303068e0c779f118efa241e",
+   "bytes": 340500
+  },
+  {
+   "path": "still_cam_side.json",
+   "sha256": "99b2a19bf9c60b0a18a3edc3cb479f56cb6231b86819408e20e27c7ee9771ca3",
+   "bytes": 3474
+  },
+  {
+   "path": "still_cam_side.log",
+   "sha256": "5f76a391070c2b61dae25f75bfde9e6969b85a6a3f246cfa5b2acebffa2204e3",
+   "bytes": 381
+  },
+  {
+   "path": "still_cam_side.png",
+   "sha256": "f3ef60d93781d29fcb7d1b74cb3dd377b70de6d362cb0c8ad4630ede48bc5f75",
+   "bytes": 411370
+  },
+  {
+   "path": "host_sim/runs/render-native/20261215T120221Z_760ab0a_184c/failover_split_0.25x.json",
+   "sha256": "3fca1f87f679f9c552abb42760f847315801319b31e028fd6bce0b19b70a7eb0",
+   "bytes": 4460,
+   "stored": "host_sim/runs"
+  },
+  {
+   "path": "host_sim/runs/render-native/20261215T120221Z_760ab0a_184c/failover_split_0.25x.mp4",
+   "sha256": "0e8fc6ef33f15f2a8b686c5c9bf9ac19872e9d18fb8a2005fb9322571476c8c7",
+   "bytes": 978042,
+   "stored": "host_sim/runs"
+  }
+ ],
+ "steps": [
+  {
+   "name": "selftest",
+   "cmdline": [
+    "python",
+    "-m",
+    "render.native",
+    "selftest",
+    "--gpu",
+    "1"
+   ],
+   "rc": 0,
+   "wall_s": 0.98,
+   "log": "selftest.log"
+  },
+  {
+   "name": "replay_failover",
+   "cmdline": [
+    "python",
+    "-m",
+    "render.native",
+    "replay",
+    "--run-dir",
+    "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full",
+    "--t0",
+    "2.080",
+    "--t1",
+    "4.580",
+    "--speed",
+    "0.25",
+    "--camera",
+    "cam_hero",
+    "--twins",
+    "split",
+    "--fps",
+    "60",
+    "--size",
+    "1920x1080",
+    "--out",
+    "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/runs/render-native/20261215T120221Z_760ab0a_184c/failover_split_0.25x.mp4"
+   ],
+   "rc": 0,
+   "wall_s": 24.46,
+   "log": "replay_failover.log"
+  },
+  {
+   "name": "still_cam_hero",
+   "cmdline": [
+    "python",
+    "-m",
+    "render.native",
+    "still",
+    "--run-dir",
+    "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full",
+    "--t",
+    "2.130",
+    "--camera",
+    "cam_hero",
+    "--twins",
+    "split",
+    "--size",
+    "1920x1080",
+    "--out",
+    "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/codelab/evidence/render-native/.tmp_20261215T120221Z_760ab0a_184c/still_cam_hero.png"
+   ],
+   "rc": 0,
+   "wall_s": 1.33,
+   "log": "still_cam_hero.log"
+  },
+  {
+   "name": "still_cam_side",
+   "cmdline": [
+    "python",
+    "-m",
+    "render.native",
+    "still",
+    "--run-dir",
+    "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full",
+    "--t",
+    "3.580",
+    "--camera",
+    "cam_side",
+    "--twins",
+    "ghost",
+    "--size",
+    "1920x1080",
+    "--out",
+    "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/codelab/evidence/render-native/.tmp_20261215T120221Z_760ab0a_184c/still_cam_side.png"
+   ],
+   "rc": 0,
+   "wall_s": 1.6,
+   "log": "still_cam_side.log"
+  }
+ ],
+ "replay_window_s": [
+  2.08,
+  4.58
+ ],
+ "source_run_id": "20261215T115902Z_5bab255_50a0",
+ "result": "PASS",
+ "verdict": null,
+ "notes": "Renders of a run recorded against the LINUX MOCK TARGET (not QNX), scripted reference policy, planar 2-DOF v1 physics. PASS means: every render command exited 0, the MP4 frame count from ffprobe equals the frames written, and the EGL context was found on GPU 1 only."
+}

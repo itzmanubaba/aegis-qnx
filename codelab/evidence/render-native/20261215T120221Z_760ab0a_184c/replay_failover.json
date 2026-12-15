@@ -1,0 +1,166 @@
+{
+ "schema": "aegis.render.v1",
+ "kind": "replay",
+ "cmdline": [
+  "python",
+  "-m",
+  "render.native",
+  "replay",
+  "--run-dir",
+  "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full",
+  "--t0",
+  "2.080",
+  "--t1",
+  "4.580",
+  "--speed",
+  "0.25",
+  "--camera",
+  "cam_hero",
+  "--twins",
+  "split",
+  "--fps",
+  "60",
+  "--size",
+  "1920x1080",
+  "--out",
+  "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/runs/render-native/20261215T120221Z_760ab0a_184c/failover_split_0.25x.mp4"
+ ],
+ "started_utc": "2026-12-15T12:02:47Z",
+ "mujoco": "4.1.0",
+ "python": "3.12.3",
+ "git_sha": "760ab0ac6b78447db36e876f47ac2942db6470b4",
+ "git_dirty": false,
+ "host": {
+  "node": "ca",
+  "cpus": 48
+ },
+ "run_id": "20261215T115902Z_5bab255_50a0",
+ "source_kind": "plantlog",
+ "inputs": [
+  {
+   "path": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full/plantlog/plantlog_00000.npz",
+   "sha256": "bd806ff596f91a49ee6aed4b7ebc2ba0a9d81fb687c82807ad996bc9a759f865"
+  },
+  {
+   "path": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full/plantlog/plantlog_00001.npz",
+   "sha256": "046f01787a694275ec27722820e03e6e5b25271bc6c201ba1b1034d672536026"
+  },
+  {
+   "path": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full/manifest.json",
+   "sha256": "ce710f446bcda15e44016d1051a88592951f766432c7f9da8f05baca5d6542a8"
+  },
+  {
+   "path": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/render/fixtures/v1_mock_full/events.jsonl",
+   "sha256": "002fc80cd3b619341c8c3560dc7ac63c79a3b1b3482030e4e5b5beb293833610"
+  }
+ ],
+ "model_source": "planar2_v1",
+ "model_note": "geometry: planar2 v1 plant MJCF \u00b7 render-native staging",
+ "camera": "cam_hero",
+ "twins": "split",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 60.0,
+ "speed": 0.25,
+ "t0": 2.08,
+ "t1": 4.58,
+ "interp": "linear",
+ "label": "REPLAY of run 20261215T115902Z_5bab255_50a0 \u00b7 0.25x",
+ "labels_burned": [
+  "SIMULATED ROBOT PHYSICS (MuJoCo 4.1, planar 2-DOF v1 model) on Linux host",
+  "SCRIPTED REFERENCE POLICY (hand-written)",
+  "LINUX MOCK TARGET \u2014 NOT QNX"
+ ],
+ "quality": {
+  "tier": "high",
+  "msaa_samples": 8,
+  "shadowsize": 8192,
+  "haze": 0.15,
+  "offwidth": 960,
+  "offheight": 1080
+ },
+ "scene_flags": {
+  "shadow": true,
+  "reflection": true,
+  "skybox": true,
+  "haze": true
+ },
+ "frames_written": 601,
+ "states_shown_frames": {
+  "CBF_CLAMPED": 240,
+  "FAILOVER": 361
+ },
+ "render_stats": {
+  "frames": 601,
+  "render_s": 4.856,
+  "fx_geoms": 9444,
+  "ghost_geoms": 0
+ },
+ "render_fps_measured": 123.8,
+ "wall_s": 23.86,
+ "orientation_selftest": {
+  "ok": true,
+  "green_minus_red_bottom": 37.2,
+  "red_minus_green_top": 88.8,
+  "convention": "rows top-down (row 0 = top of image)"
+ },
+ "gpu_placement": {
+  "pid": 207368,
+  "gpus": [
+   {
+    "index": 0,
+    "bus_id": "03:00.0",
+    "uuid": "GPU-9681091d-029a-8e26-9042-695d2b3f4fb9",
+    "name": "Tesla P100-PCIE-16GB"
+   },
+   {
+    "index": 1,
+    "bus_id": "82:00.0",
+    "uuid": "GPU-7a0363f3-086f-bd7c-17b0-b47ab574ca90",
+    "name": "Tesla P100-PCIE-16GB"
+   }
+  ],
+  "found": [
+   {
+    "index": 1,
+    "bus_id": "82:00.0",
+    "uuid": "GPU-7a0363f3-086f-bd7c-17b0-b47ab574ca90",
+    "type": "G",
+    "mem_mib": 388
+   }
+  ],
+  "indices": [
+   1
+  ],
+  "query_compute_apps_own_rows": [],
+  "query_compute_apps_note": "EGL contexts are graphics (Type G) clients; --query-compute-apps does not list them (measured). Placement is asserted from `nvidia-smi -q -d PIDS`.",
+  "requested_egl_device": "1",
+  "mujoco_gl": "egl",
+  "gl": {
+   "vendor": "NVIDIA Corporation",
+   "renderer": "Tesla P100-PCIE-16GB/PCIe/SSE2",
+   "version": "4.6.0 NVIDIA 560.35.05"
+  },
+  "expected_index": 1,
+  "asserted": true
+ },
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "ffprobe": {
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 601,
+  "duration_s": 10.016667
+ },
+ "expected_duration_s": 10.017,
+ "output": {
+  "path": "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/runs/render-native/20261215T120221Z_760ab0a_184c/failover_split_0.25x.mp4",
+  "sha256": "0e8fc6ef33f15f2a8b686c5c9bf9ac19872e9d18fb8a2005fb9322571476c8c7",
+  "bytes": 978042
+ },
+ "ended_utc": "2026-12-15T12:02:47Z"
+}
