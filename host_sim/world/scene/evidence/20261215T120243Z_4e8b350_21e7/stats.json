@@ -1,0 +1,374 @@
+{
+  "checks": {
+    "textures_reproducible": {
+      "result": "PASS",
+      "mismatched": [],
+      "n": 15
+    },
+    "icu_bay_compiles_static": {
+      "result": "PASS",
+      "nq": 0,
+      "nmocap": 0
+    },
+    "icu_bay_names_prefixed": {
+      "result": "PASS",
+      "unprefixed": []
+    },
+    "icu_bay_cameras": {
+      "result": "PASS",
+      "got": [
+        "cam_hero",
+        "cam_bedside",
+        "cam_top",
+        "cam_door",
+        "cam_monitor",
+        "cam_wide"
+      ],
+      "want": [
+        "cam_hero",
+        "cam_bedside",
+        "cam_top",
+        "cam_door",
+        "cam_monitor",
+        "cam_wide"
+      ]
+    },
+    "icu_bay_offscreen_1920x1080": {
+      "result": "PASS"
+    },
+    "icu_bay_robot_mount_exact": {
+      "result": "PASS",
+      "pos_err_m": 0.0,
+      "quat_err": 1.6780316834455332e-09
+    },
+    "icu_bay_sites_within_0.10m": {
+      "result": "PASS"
+    },
+    "icu_bay_min_3_lights_with_shadow": {
+      "result": "PASS",
+      "nlight": 8
+    },
+    "icu_bay_real_masses": {
+      "result": "PASS",
+      "missing": [],
+      "mismatched": {},
+      "total_kg": 765.33
+    },
+    "icu_bay_reflective_materials": {
+      "result": "PASS",
+      "reflective": [
+        "scene_mat_linoleum",
+        "scene_mat_wood",
+        "scene_mat_steel",
+        "scene_mat_chrome",
+        "scene_mat_aluminium",
+        "scene_mat_mattress_vinyl",
+        "scene_mat_glass",
+        "scene_mat_bezel_black",
+        "scene_mat_counter_top"
+      ]
+    },
+    "icu_bay_textured_materials": {
+      "result": "PASS",
+      "textured": [
+        "scene_mat_linoleum",
+        "scene_mat_wall_paint",
+        "scene_mat_wall_accent",
+        "scene_mat_ceiling_tile",
+        "scene_mat_wood",
+        "scene_mat_steel",
+        "scene_mat_plastic_white",
+        "scene_mat_rubber",
+        "scene_mat_mattress_vinyl",
+        "scene_mat_blanket",
+        "scene_mat_curtain",
+        "scene_mat_night_city",
+        "scene_mat_clock_face",
+        "scene_mat_wall_guard",
+        "scene_monitor_screen",
+        "scene_us_screen"
+      ]
+    },
+    "icu_bay_material_scene_monitor_screen": {
+      "result": "PASS"
+    },
+    "icu_bay_material_scene_us_screen": {
+      "result": "PASS"
+    },
+    "icu_bay_free_objects_outside_reach_sphere": {
+      "result": "PASS",
+      "min_distance_m": {
+        "scene_window": 2.223820136611772,
+        "scene_sink": 2.7716601523274824,
+        "scene_chair": 1.7805897899291685,
+        "scene_curtain_a": 2.4167126432408135,
+        "scene_curtain_b": 3.306429115888006,
+        "scene_gas_panel": 2.471384385029456,
+        "scene_bin": 1.563404703052609,
+        "scene_sharps": 2.9447410752050858
+      },
+      "radius_m": 1.0
+    },
+    "empty_compiles_static": {
+      "result": "PASS",
+      "nq": 0,
+      "nmocap": 0
+    },
+    "empty_names_prefixed": {
+      "result": "PASS",
+      "unprefixed": []
+    },
+    "empty_cameras": {
+      "result": "PASS",
+      "got": [
+        "cam_hero",
+        "cam_top"
+      ],
+      "want": [
+        "cam_hero",
+        "cam_top"
+      ]
+    },
+    "empty_offscreen_1920x1080": {
+      "result": "PASS"
+    },
+    "empty_robot_mount_exact": {
+      "result": "PASS",
+      "pos_err_m": 0.0,
+      "quat_err": 1.6780316834455332e-09
+    },
+    "empty_sites_within_0.10m": {
+      "result": "PASS"
+    },
+    "robot_attach": {
+      "result": "PASS",
+      "source": "TEST DOUBLE: Menagerie gen3.xml @ /tmp/claude-1000/r3d/dl/mujoco_menagerie/kinova_gen3/gen3.xml (unmodified, commit c78175e250ba36b0c131b8886bdce64eb77bb22a per contract)"
+    },
+    "robot_home_no_scene_contact": {
+      "result": "PASS",
+      "contacts": [],
+      "min_clearance_m": 0.1588049968057531,
+      "pair": [
+        "<geom 547 of r_shoulder_link>",
+        "scene_cart_top"
+      ]
+    },
+    "robot_scan_path_no_scene_contact": {
+      "result": "PASS",
+      "samples": 520,
+      "contacts": 0,
+      "min_clearance_m": 0.1588049968057531,
+      "closest_pair": [
+        "<geom 547 of r_shoulder_link>",
+        "scene_cart_top"
+      ],
+      "windows": {
+        "RUQ": {
+          "orientation": "tool-down",
+          "ik_err_above_m": 6.730423942302306e-07,
+          "ik_err_contact_m": 8.671263122144476e-07,
+          "target_w": [
+            -0.12,
+            -0.1,
+            0.9
+          ]
+        },
+        "LUQ": {
+          "orientation": "tilted-45-toward-+y",
+          "ik_err_above_m": 5.5748810941946646e-05,
+          "ik_err_contact_m": 8.214160847615364e-06,
+          "target_w": [
+            -0.12,
+            0.1,
+            0.9
+          ]
+        },
+        "SUBX": {
+          "orientation": "tilted-45-toward-+y",
+          "ik_err_above_m": 1.7800257950022378e-05,
+          "ik_err_contact_m": 7.182156456279507e-06,
+          "target_w": [
+            -0.28,
+            0.0,
+            0.92
+          ]
+        },
+        "SUPRA": {
+          "orientation": "tool-down",
+          "ik_err_above_m": 2.889525757097465e-05,
+          "ik_err_contact_m": 1.788558923594632e-06,
+          "target_w": [
+            0.12,
+            0.0,
+            0.86
+          ]
+        }
+      },
+      "ik_converged": true,
+      "note": "TEST DOUBLE robot (Menagerie gen3) + ASSUMED window centres; robot-vs-scene only"
+    },
+    "cam_hero_native_egl_gt_30pct": {
+      "result": "PASS",
+      "MUJOCO_GL": "egl",
+      "MUJOCO_EGL_DEVICE_ID": "1",
+      "file": "cam_hero.jpg",
+      "non_background_fraction": 0.9659934413580247,
+      "render_s": 0.015082103998793173,
+      "mean_luma": 93.27418981481482
+    }
+  },
+  "variants": {
+    "icu_bay": {
+      "build_compile_s": 0.07612081700062845,
+      "nbody": 31,
+      "ngeom": 544,
+      "nlight": 8,
+      "ncam": 6,
+      "nmat": 50,
+      "ntex": 16,
+      "nmesh": 4,
+      "nq": 0,
+      "nmocap": 0,
+      "offscreen": [
+        1920,
+        1080
+      ],
+      "cameras": [
+        "cam_hero",
+        "cam_bedside",
+        "cam_top",
+        "cam_door",
+        "cam_monitor",
+        "cam_wide"
+      ],
+      "site_errors": {
+        "robot_mount": {
+          "pos_err_m": 0.0,
+          "quat_err": 1.6780316834455332e-09
+        },
+        "iv_pump": {
+          "pos_err_m": 0.0,
+          "quat_err": 0.0
+        },
+        "nurse_door": {
+          "pos_err_m": 0.0,
+          "quat_err": 0.0
+        },
+        "scene_site_monitor_screen": {
+          "pos_err_m": 0.0,
+          "quat_err": 1.1188630228279524e-16
+        },
+        "scene_site_us_screen": {
+          "pos_err_m": 0.0,
+          "quat_err": 1.1102230246251565e-16
+        },
+        "scene_site_window": {
+          "pos_err_m": 0.0,
+          "quat_err": 0.0
+        },
+        "scene_site_overhead_light": {
+          "pos_err_m": 0.0,
+          "quat_err": 0.0
+        },
+        "scene_site_gel_bottle": {
+          "pos_err_m": 0.0,
+          "quat_err": 0.0
+        }
+      },
+      "lights": [
+        "scene_light_overhead",
+        "scene_light_window",
+        "scene_light_monitor",
+        "scene_light_headwall",
+        "scene_light_corridor",
+        "scene_light_troffer_0",
+        "scene_light_troffer_1",
+        "scene_light_us_screen"
+      ],
+      "shadow_lights": [
+        "scene_light_overhead",
+        "scene_light_window"
+      ]
+    },
+    "empty": {
+      "build_compile_s": 0.0374261849992763,
+      "nbody": 1,
+      "ngeom": 1,
+      "nlight": 2,
+      "ncam": 2,
+      "nmat": 1,
+      "ntex": 2,
+      "nmesh": 0,
+      "nq": 0,
+      "nmocap": 0,
+      "offscreen": [
+        1920,
+        1080
+      ],
+      "cameras": [
+        "cam_hero",
+        "cam_top"
+      ],
+      "site_errors": {
+        "robot_mount": {
+          "pos_err_m": 0.0,
+          "quat_err": 1.6780316834455332e-09
+        }
+      },
+      "lights": [
+        "scene_light_overhead",
+        "scene_light_fill"
+      ],
+      "shadow_lights": [
+        "scene_light_overhead"
+      ]
+    }
+  },
+  "mj_step_s": {
+    "icu_bay+gen3": 5.7927952999307306e-05,
+    "empty+gen3": 2.8831958999944617e-05
+  },
+  "renders": {
+    "cam_hero": {
+      "file": "cam_hero.jpg",
+      "non_background_fraction": 0.9659934413580247,
+      "render_s": 0.015082103998793173,
+      "mean_luma": 93.27418981481482
+    },
+    "cam_bedside": {
+      "file": "cam_bedside.jpg",
+      "non_background_fraction": 0.9845987654320988,
+      "render_s": 0.007073344000673387,
+      "mean_luma": 82.49791811342592
+    },
+    "cam_top": {
+      "file": "cam_top.jpg",
+      "non_background_fraction": 0.9743851273148149,
+      "render_s": 0.007485171998268925,
+      "mean_luma": 102.32078591177984
+    },
+    "cam_door": {
+      "file": "cam_door.jpg",
+      "non_background_fraction": 0.9788618827160493,
+      "render_s": 0.007650815001397859,
+      "mean_luma": 74.1198013117284
+    },
+    "cam_monitor": {
+      "file": "cam_monitor.jpg",
+      "non_background_fraction": 0.9941078317901234,
+      "render_s": 0.0070147260012163315,
+      "mean_luma": 85.53894965277777
+    },
+    "cam_wide": {
+      "file": "cam_wide.jpg",
+      "non_background_fraction": 0.984852912808642,
+      "render_s": 0.007723030999841285,
+      "mean_luma": 75.38559429655349
+    }
+  },
+  "robot_source": "TEST DOUBLE: Menagerie gen3.xml @ /tmp/claude-1000/r3d/dl/mujoco_menagerie/kinova_gen3/gen3.xml (unmodified, commit c78175e250ba36b0c131b8886bdce64eb77bb22a per contract)",
+  "gpus": [
+    "0, Tesla P100-PCIE-16GB",
+    "1, Tesla P100-PCIE-16GB"
+  ]
+}
