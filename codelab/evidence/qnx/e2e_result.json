@@ -4,7 +4,7 @@
   "backend": "mujoco",
   "wall_s": 14.86,
   "metrics": {
-    "steps": 7254,
+    "steps": 7253,
     "qnx_violation_steps": 0,
     "raw_violation_steps": 2176,
     "raw_crashes": 16,
@@ -14,15 +14,15 @@
     "replies": 7245,
     "corrupt_sent": 5,
     "states_seen": {
-      "NOMINAL": 3584,
-      "CBF_CLAMPED": 1544,
-      "FAILOVER": 1504,
+      "NOMINAL": 3599,
+      "CBF_CLAMPED": 1540,
+      "FAILOVER": 1502,
       "WATCHDOG": 113,
-      "ESTOP": 508
+      "ESTOP": 498
     },
     "roles_seen": {
-      "PRIMARY": 5749,
-      "SHADOW": 1504
+      "PRIMARY": 5750,
+      "SHADOW": 1502
     },
     "failover_transitions": 1,
     "handback_transitions": 1
@@ -35,25 +35,25 @@
       "result": "5 corrupted packets"
     },
     {
-      "t": 2.004,
+      "t": 2.006,
       "action": "rogue",
       "arg": 3.0,
       "result": "rogue torque 3.0s"
     },
     {
-      "t": 7.502,
+      "t": 7.5,
       "action": "freeze",
       "arg": 0.25,
       "result": "freeze 0.25s"
     },
     {
-      "t": 11.004,
+      "t": 11.008,
       "action": "rogue",
       "arg": 1.5,
       "result": "rogue torque 1.5s"
     },
     {
-      "t": 3.0,
+      "t": 3.004,
       "action": "slay",
       "arg": null,
       "result": "slay -9 safety_supervisor: 1 process(es) signalled"
@@ -65,19 +65,19 @@
       "result": "1"
     },
     {
-      "t": 9.504,
+      "t": 9.508,
       "action": "estop",
       "arg": false,
       "result": "0"
     },
     {
-      "t": 10.502,
+      "t": 10.504,
       "action": "chaos",
       "arg": 2.5,
       "result": "chaos_hog started: 4 threads SCHED_RR prio 10 for 2 s"
     },
     {
-      "t": 13.008,
+      "t": 13.002,
       "action": "chaos",
       "arg": false,
       "result": "chaos stopped"
@@ -88,115 +88,7 @@
     "state": "WATCHDOG",
     "state_code": 3,
     "active_role": "PRIMARY",
-    "ticks": 117482,
-    "last_seq": 7251,
-    "estop": 0,
-    "q": [
-      0.0342,
-      -0.883
-    ],
-    "dq": [
-      -1.5254,
-      -0.3459
-    ],
-    "tau_ai": [
-      -1.579,
-      -0.605
-    ],
-    "tau_safe": [
-      6.864,
-      1.557
-    ],
-    "cbf_margin": [
-      2.0873,
-      1.0621
-    ],
-    "margin_pct": [
-      97.1,
-      54.5
-    ],
-    "clamp_mask": 0,
-    "clamp_events": 0,
-    "clamp_ticks": 0,
-    "watchdog_events": 0,
-    "estop_events": 0,
-    "failover_count": 0,
-    "crc_rejects": 0,
-    "limit_violations": 0,
-    "primary_pid": 21544979,
-    "primary_alive": true,
-    "primary_heartbeat_fresh": true,
-    "shadow_pid": 20201494,
-    "shadow_alive": true,
-    "shadow_active": false,
-    "lockstep_checks": 87766,
-    "lockstep_mismatch": 0,
-    "respawn_count": 4,
-    "events": [
-      {
-        "id": 60,
-        "t_ms": 6077544,
-        "code": 40,
-        "sev": "CRITICAL",
-        "msg": "ESTOP LATCHED via /dev/aegis/estop (client pid 21544981)"
-      },
-      {
-        "id": 61,
-        "t_ms": 6078550,
-        "code": 41,
-        "sev": "NOTICE",
-        "msg": "ESTOP RELEASED via /dev/aegis/estop (client pid 21561365)"
-      },
-      {
-        "id": 62,
-        "t_ms": 6078569,
-        "code": 20,
-        "sev": "NOTICE",
-        "msg": "CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-44.6,-21.4) -> tau_safe=(-18.0,-14.0) Nm"
-      },
-      {
-        "id": 63,
-        "t_ms": 6080060,
-        "code": 20,
-        "sev": "NOTICE",
-        "msg": "CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(13.5,12.5) Nm"
-      },
-      {
-        "id": 64,
-        "t_ms": 6083567,
-        "code": 30,
-        "sev": "WARNING",
-        "msg": "WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping"
-      },
-      {
-        "id": 65,
-        "t_ms": 6092178,
-        "code": 40,
-        "sev": "CRITICAL",
-        "msg": "ESTOP LATCHED via /dev/aegis/estop (client pid 21905429)"
-      },
-      {
-        "id": 66,
-        "t_ms": 6092181,
-        "code": 41,
-        "sev": "NOTICE",
-        "msg": "ESTOP RELEASED via /dev/aegis/estop (client pid 21905429)"
-      },
-      {
-        "id": 67,
-        "t_ms": 6092197,
-        "code": 100,
-        "sev": "NOTICE",
-        "msg": "CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 21930005)"
-      }
-    ]
-  },
-  "status_after": {
-    "platform": "QNX OS 8.0",
-    "state": "WATCHDOG",
-    "state_code": 3,
-    "active_role": "PRIMARY",
-    "ticks": 132303,
+    "ticks": 109684,
     "last_seq": 7254,
     "estop": 0,
     "q": [
@@ -224,75 +116,183 @@
       54.4
     ],
     "clamp_mask": 0,
+    "clamp_events": 0,
+    "clamp_ticks": 0,
+    "watchdog_events": 0,
+    "estop_events": 0,
+    "failover_count": 0,
+    "crc_rejects": 0,
+    "limit_violations": 0,
+    "primary_pid": 28549139,
+    "primary_alive": true,
+    "primary_heartbeat_fresh": true,
+    "shadow_pid": 27205654,
+    "shadow_alive": true,
+    "shadow_active": false,
+    "lockstep_checks": 77435,
+    "lockstep_mismatch": 0,
+    "respawn_count": 4,
+    "events": [
+      {
+        "id": 60,
+        "t_ms": 7425953,
+        "code": 41,
+        "sev": "NOTICE",
+        "msg": "ESTOP RELEASED via /dev/aegis/estop (client pid 28565525)"
+      },
+      {
+        "id": 61,
+        "t_ms": 7425958,
+        "code": 20,
+        "sev": "NOTICE",
+        "msg": "CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-48.0,-23.9) -> tau_safe=(-18.0,-14.0) Nm"
+      },
+      {
+        "id": 62,
+        "t_ms": 7427428,
+        "code": 20,
+        "sev": "NOTICE",
+        "msg": "CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(13.5,12.5) Nm"
+      },
+      {
+        "id": 63,
+        "t_ms": 7430935,
+        "code": 30,
+        "sev": "WARNING",
+        "msg": "WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping"
+      },
+      {
+        "id": 64,
+        "t_ms": 7439614,
+        "code": 40,
+        "sev": "CRITICAL",
+        "msg": "ESTOP LATCHED via /dev/aegis/estop (client pid 28827669)"
+      },
+      {
+        "id": 65,
+        "t_ms": 7439619,
+        "code": 41,
+        "sev": "NOTICE",
+        "msg": "ESTOP RELEASED via /dev/aegis/estop (client pid 28827669)"
+      },
+      {
+        "id": 66,
+        "t_ms": 7439629,
+        "code": 30,
+        "sev": "WARNING",
+        "msg": "WATCHDOG #3: AI policy stale > 25 ms -> safe-stop damping"
+      },
+      {
+        "id": 67,
+        "t_ms": 7439637,
+        "code": 100,
+        "sev": "NOTICE",
+        "msg": "CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 28852245)"
+      }
+    ]
+  },
+  "status_after": {
+    "platform": "QNX OS 8.0",
+    "state": "WATCHDOG",
+    "state_code": 3,
+    "active_role": "PRIMARY",
+    "ticks": 124502,
+    "last_seq": 7253,
+    "estop": 0,
+    "q": [
+      0.0281,
+      -0.8843
+    ],
+    "dq": [
+      -1.5307,
+      -0.338
+    ],
+    "tau_ai": [
+      -1.589,
+      -0.609
+    ],
+    "tau_safe": [
+      6.888,
+      1.521
+    ],
+    "cbf_margin": [
+      2.0805,
+      1.0609
+    ],
+    "margin_pct": [
+      96.8,
+      54.4
+    ],
+    "clamp_mask": 0,
     "clamp_events": 4,
-    "clamp_ticks": 5728,
+    "clamp_ticks": 5730,
     "watchdog_events": 2,
     "estop_events": 1,
     "failover_count": 1,
     "crc_rejects": 5,
     "limit_violations": 0,
-    "primary_pid": 21991443,
+    "primary_pid": 28913683,
     "primary_alive": true,
     "primary_heartbeat_fresh": true,
-    "shadow_pid": 20201494,
+    "shadow_pid": 27205654,
     "shadow_alive": true,
     "shadow_active": false,
-    "lockstep_checks": 99555,
+    "lockstep_checks": 89248,
     "lockstep_mismatch": 0,
     "respawn_count": 5,
     "events": [
       {
         "id": 72,
-        "t_ms": 6098603,
+        "t_ms": 7446013,
         "code": 220,
         "sev": "NOTICE",
-        "msg": "HANDOVER: clean safety_supervisor pid 21991443 is PRIMARY again"
+        "msg": "HANDOVER: clean safety_supervisor pid 28913683 is PRIMARY again"
       },
       {
         "id": 73,
-        "t_ms": 6098603,
+        "t_ms": 7446013,
         "code": 210,
         "sev": "NOTICE",
-        "msg": "safety_supervisor respawned (pid 21544979 -> 21991443)"
+        "msg": "safety_supervisor respawned (pid 28549139 -> 28913683)"
       },
       {
         "id": 74,
-        "t_ms": 6100094,
+        "t_ms": 7447504,
         "code": 30,
         "sev": "WARNING",
         "msg": "WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping"
       },
       {
         "id": 75,
-        "t_ms": 6101077,
+        "t_ms": 7448507,
         "code": 40,
         "sev": "CRITICAL",
-        "msg": "ESTOP LATCHED via /dev/aegis/estop (client pid 21991445)"
+        "msg": "ESTOP LATCHED via /dev/aegis/estop (client pid 28913685)"
       },
       {
         "id": 76,
-        "t_ms": 6102094,
+        "t_ms": 7449504,
         "code": 41,
         "sev": "NOTICE",
-        "msg": "ESTOP RELEASED via /dev/aegis/estop (client pid 22007829)"
+        "msg": "ESTOP RELEASED via /dev/aegis/estop (client pid 28930069)"
       },
       {
         "id": 77,
-        "t_ms": 6102110,
+        "t_ms": 7449520,
         "code": 20,
         "sev": "NOTICE",
-        "msg": "CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-45.8,-22.4) -> tau_safe=(-18.0,-14.0) Nm"
+        "msg": "CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-45.0,-21.8) -> tau_safe=(-18.0,-14.0) Nm"
       },
       {
         "id": 78,
-        "t_ms": 6103559,
+        "t_ms": 7450990,
         "code": 20,
         "sev": "NOTICE",
         "msg": "CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm"
       },
       {
         "id": 79,
-        "t_ms": 6107087,
+        "t_ms": 7454518,
         "code": 30,
         "sev": "WARNING",
         "msg": "WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping"
@@ -309,49 +309,49 @@
     },
     {
       "id": 2,
-      "t": 2.004,
+      "t": 2.006,
       "src": "host",
       "sev": "WARNING",
       "msg": "FAULT: rogue AI torque spike +80/60 Nm for 3.0 s"
     },
     {
       "id": 3,
-      "t": 2.008,
+      "t": 2.01,
       "src": "qnx",
       "sev": "NOTICE",
       "msg": "CBF_CLAMPED: unsafe AI torque filtered"
     },
     {
       "id": 4,
-      "t": 3.028,
+      "t": 3.022,
       "src": "target",
       "sev": "CRITICAL",
       "msg": "operator: slay -9 safety_supervisor"
     },
     {
       "id": 5,
-      "t": 3.034,
+      "t": 3.028,
       "src": "qnx",
       "sev": "CRITICAL",
       "msg": "N+1 FAILOVER: shadow_controller now driving the arm"
     },
     {
       "id": 6,
-      "t": 6.042,
+      "t": 6.032,
       "src": "qnx",
       "sev": "NOTICE",
       "msg": "Respawned safety_supervisor is PRIMARY again"
     },
     {
       "id": 7,
-      "t": 7.502,
+      "t": 7.5,
       "src": "host",
       "sev": "WARNING",
       "msg": "FAULT: AI inference freeze for 250 ms"
     },
     {
       "id": 8,
-      "t": 7.53,
+      "t": 7.528,
       "src": "qnx",
       "sev": "WARNING",
       "msg": "state -> WATCHDOG"
@@ -365,115 +365,115 @@
     },
     {
       "id": 10,
-      "t": 8.534,
+      "t": 8.536,
       "src": "target",
       "sev": "WARNING",
       "msg": "operator: /dev/aegis/estop <- 1"
     },
     {
       "id": 11,
-      "t": 9.548,
+      "t": 9.528,
       "src": "qnx",
       "sev": "NOTICE",
       "msg": "CBF_CLAMPED: unsafe AI torque filtered"
     },
     {
       "id": 12,
-      "t": 9.552,
+      "t": 9.532,
       "src": "target",
       "sev": "WARNING",
       "msg": "operator: /dev/aegis/estop <- 0"
     },
     {
       "id": 13,
-      "t": 10.526,
+      "t": 10.532,
       "src": "target",
       "sev": "WARNING",
       "msg": "operator: chaos_hog CPU storm ON"
     },
     {
       "id": 14,
-      "t": 11.004,
+      "t": 11.008,
       "src": "host",
       "sev": "WARNING",
       "msg": "FAULT: rogue AI torque spike +80/60 Nm for 1.5 s"
     },
     {
       "id": 15,
-      "t": 11.008,
+      "t": 11.012,
       "src": "qnx",
       "sev": "NOTICE",
       "msg": "CBF_CLAMPED: unsafe AI torque filtered"
     },
     {
       "id": 16,
-      "t": 13.026,
+      "t": 13.02,
       "src": "target",
       "sev": "WARNING",
       "msg": "operator: chaos_hog CPU storm OFF"
     }
   ],
   "slog2_tail": [
-    "Dec 15 10:36:41.289          aegis_shadow.20201494             failover     20  CBF_CLAMP #2 by SHADOW mask=0x11 tau_ai=(80.0,60.0) -> tau_safe=(0.0,-1.5)",
-    "Dec 15 10:36:41.294          aegis_resmgr.20176916                audit    200  N+1 FAILOVER #1: shadow pid 20201494 took control, primary pid 21180435 lost",
-    "Dec 15 10:36:41.294          aegis_resmgr.20176916                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.3) Nm",
-    "Dec 15 10:36:44.290          aegis_shadow.20201494             failover    210  posix_spawn: clean safety_supervisor pid=21544979 (respawn #4)",
-    "Dec 15 10:36:44.292         aegis_primary.21544979                 ctrl*     2  sched SCHED_SPORADIC prio=60 (requested SCHED_SPORADIC 60) runmask=0x1 ok",
-    "Dec 15 10:36:44.292         aegis_primary.21544979                 ctrl      1  safety_supervisor pid=21544979 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=QNX OS 8.0",
-    "Dec 15 10:36:44.292          aegis_shadow.20201494             failover    220  HANDOVER: control returned to clean primary pid=21544979 after holdover; shadow back to STANDBY",
-    "Dec 15 10:36:44.293         aegis_primary.21544979                 ctrl    220  PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)",
-    "Dec 15 10:36:44.297          aegis_resmgr.20176916                audit    220  HANDOVER: clean safety_supervisor pid 21544979 is PRIMARY again",
-    "Dec 15 10:36:44.297          aegis_resmgr.20176916                audit    210  safety_supervisor respawned (pid 21180435 -> 21544979)",
-    "Dec 15 10:36:45.793         aegis_primary.21544979                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged",
-    "Dec 15 10:36:45.809          aegis_resmgr.20176916                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping",
-    "Dec 15 10:36:46.020         aegis_primary.21544979                 ctrl     31  WATCHDOG cleared: policy fresh again",
-    "Dec 15 10:36:46.779          aegis_resmgr.20176916                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 21544981)",
-    "Dec 15 10:36:46.779         aegis_primary.21544979                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY",
-    "Dec 15 10:36:47.786          aegis_resmgr.20176916                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 21561365)",
-    "Dec 15 10:36:47.786         aegis_primary.21544979                 ctrl     20  CBF_CLAMP #3 by PRIMARY mask=0x44 tau_ai=(-47.1,-23.2) -> tau_safe=(-18.0,-14.0)",
-    "Dec 15 10:36:47.786         aegis_primary.21544979                 ctrl     41  ESTOP released",
-    "Dec 15 10:36:47.804          aegis_resmgr.20176916                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-44.6,-21.4) -> tau_safe=(-18.0,-14.0) Nm",
-    "Dec 15 10:36:49.275         aegis_primary.21544979                 ctrl     20  CBF_CLAMP #4 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)",
-    "Dec 15 10:36:49.295          aegis_resmgr.20176916                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(13.5,12.5) Nm",
-    "Dec 15 10:36:52.793         aegis_primary.21544979                 ctrl     30  WATCHDOG #2: AI policy stale > 25 ms, safe-stop damping engaged",
-    "Dec 15 10:36:52.802          aegis_resmgr.20176916                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping",
-    "Dec 15 10:37:01.413          aegis_resmgr.20176916                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 21905429)",
-    "Dec 15 10:37:01.414         aegis_primary.21544979                 ctrl     31  WATCHDOG cleared: policy fresh again",
-    "Dec 15 10:37:01.414         aegis_primary.21544979                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY",
-    "Dec 15 10:37:01.416          aegis_resmgr.20176916                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 21905429)",
-    "Dec 15 10:37:01.416         aegis_primary.21544979                 ctrl     30  WATCHDOG #3: AI policy stale > 25 ms, safe-stop damping engaged",
-    "Dec 15 10:37:01.416         aegis_primary.21544979                 ctrl     41  ESTOP released",
-    "Dec 15 10:37:01.432          aegis_resmgr.20176916                audit    100  CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 21930005)",
-    "Dec 15 10:37:01.432         aegis_primary.21544979                 ctrl     70  RESET_COUNTERS applied by PRIMARY",
-    "Dec 15 10:37:01.786         aegis_primary.21544979                 ctrl     31  WATCHDOG cleared: policy fresh again",
-    "Dec 15 10:37:02.794         aegis_primary.21544979                 ctrl     50  REJECT plant packet (len=56, bad magic/version/CRC32) total=1",
-    "Dec 15 10:37:02.798          aegis_resmgr.20176916                audit     50  CRC32/format rejects total=2",
-    "Dec 15 10:37:03.790         aegis_primary.21544979                 ctrl     20  CBF_CLAMP #1 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)",
-    "Dec 15 10:37:03.806          aegis_resmgr.20176916                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm",
-    "Dec 15 10:37:04.815          aegis_shadow.20201494             failover    200  PRIMARY LOST (pid=21544979 gone, heartbeat stale > 5 ms): N+1 shadow pid=20201494 PROMOTED, failover #1, CBF law unchanged, q=(2.160,1.955)",
-    "Dec 15 10:37:04.815          aegis_shadow.20201494             failover     20  CBF_CLAMP #2 by SHADOW mask=0x11 tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.3)",
-    "Dec 15 10:37:04.835          aegis_resmgr.20176916                audit    200  N+1 FAILOVER #1: shadow pid 20201494 took control, primary pid 21544979 lost",
-    "Dec 15 10:37:04.835          aegis_resmgr.20176916                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.0) Nm",
-    "Dec 15 10:37:07.818          aegis_shadow.20201494             failover    210  posix_spawn: clean safety_supervisor pid=21991443 (respawn #5)",
-    "Dec 15 10:37:07.821         aegis_primary.21991443                 ctrl*     2  sched SCHED_SPORADIC prio=60 (requested SCHED_SPORADIC 60) runmask=0x1 ok",
-    "Dec 15 10:37:07.821         aegis_primary.21991443                 ctrl      1  safety_supervisor pid=21991443 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=QNX OS 8.0",
-    "Dec 15 10:37:07.821          aegis_shadow.20201494             failover    220  HANDOVER: control returned to clean primary pid=21991443 after holdover; shadow back to STANDBY",
-    "Dec 15 10:37:07.822         aegis_primary.21991443                 ctrl    220  PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)",
-    "Dec 15 10:37:07.838          aegis_resmgr.20176916                audit    220  HANDOVER: clean safety_supervisor pid 21991443 is PRIMARY again",
-    "Dec 15 10:37:07.838          aegis_resmgr.20176916                audit    210  safety_supervisor respawned (pid 21544979 -> 21991443)",
-    "Dec 15 10:37:09.312         aegis_primary.21991443                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged",
-    "Dec 15 10:37:09.329          aegis_resmgr.20176916                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping",
-    "Dec 15 10:37:09.538         aegis_primary.21991443                 ctrl     31  WATCHDOG cleared: policy fresh again",
-    "Dec 15 10:37:10.312          aegis_resmgr.20176916                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 21991445)",
-    "Dec 15 10:37:10.313         aegis_primary.21991443                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY",
-    "Dec 15 10:37:11.330          aegis_resmgr.20176916                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 22007829)",
-    "Dec 15 10:37:11.330         aegis_primary.21991443                 ctrl     20  CBF_CLAMP #3 by PRIMARY mask=0x44 tau_ai=(-47.9,-23.8) -> tau_safe=(-18.0,-14.0)",
-    "Dec 15 10:37:11.330         aegis_primary.21991443                 ctrl     41  ESTOP released",
-    "Dec 15 10:37:11.345          aegis_resmgr.20176916                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-45.8,-22.4) -> tau_safe=(-18.0,-14.0) Nm",
-    "Dec 15 10:37:12.790         aegis_primary.21991443                 ctrl     20  CBF_CLAMP #4 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)",
-    "Dec 15 10:37:12.794          aegis_resmgr.20176916                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm",
-    "Dec 15 10:37:16.318         aegis_primary.21991443                 ctrl     30  WATCHDOG #2: AI policy stale > 25 ms, safe-stop damping engaged",
-    "Dec 15 10:37:16.322          aegis_resmgr.20176916                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping"
+    "Dec 15 10:59:08.662          aegis_resmgr.27181076                audit    200  N+1 FAILOVER #1: shadow pid 27205654 took control, primary pid 28184595 lost",
+    "Dec 15 10:59:08.662          aegis_resmgr.27181076                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.3) Nm",
+    "Dec 15 10:59:11.657          aegis_shadow.27205654             failover    210  posix_spawn: clean safety_supervisor pid=28549139 (respawn #4)",
+    "Dec 15 10:59:11.659         aegis_primary.28549139                 ctrl*     2  sched SCHED_SPORADIC prio=60 (requested SCHED_SPORADIC 60) runmask=0x1 ok",
+    "Dec 15 10:59:11.659         aegis_primary.28549139                 ctrl      1  safety_supervisor pid=28549139 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=QNX OS 8.0",
+    "Dec 15 10:59:11.659          aegis_shadow.27205654             failover    220  HANDOVER: control returned to clean primary pid=28549139 after holdover; shadow back to STANDBY",
+    "Dec 15 10:59:11.661         aegis_primary.28549139                 ctrl    220  PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)",
+    "Dec 15 10:59:11.665          aegis_resmgr.27181076                audit    220  HANDOVER: clean safety_supervisor pid 28549139 is PRIMARY again",
+    "Dec 15 10:59:11.665          aegis_resmgr.27181076                audit    210  safety_supervisor respawned (pid 28184595 -> 28549139)",
+    "Dec 15 10:59:13.165         aegis_primary.28549139                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged",
+    "Dec 15 10:59:13.177          aegis_resmgr.27181076                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping",
+    "Dec 15 10:59:13.392         aegis_primary.28549139                 ctrl     31  WATCHDOG cleared: policy fresh again",
+    "Dec 15 10:59:14.157          aegis_resmgr.27181076                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 28549141)",
+    "Dec 15 10:59:14.157         aegis_primary.28549139                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY",
+    "Dec 15 10:59:15.188          aegis_resmgr.27181076                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 28565525)",
+    "Dec 15 10:59:15.188         aegis_primary.28549139                 ctrl     20  CBF_CLAMP #3 by PRIMARY mask=0x44 tau_ai=(-48.3,-24.1) -> tau_safe=(-18.0,-14.0)",
+    "Dec 15 10:59:15.188         aegis_primary.28549139                 ctrl     41  ESTOP released",
+    "Dec 15 10:59:15.193          aegis_resmgr.27181076                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-48.0,-23.9) -> tau_safe=(-18.0,-14.0) Nm",
+    "Dec 15 10:59:16.642         aegis_primary.28549139                 ctrl     20  CBF_CLAMP #4 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)",
+    "Dec 15 10:59:16.663          aegis_resmgr.27181076                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(13.5,12.5) Nm",
+    "Dec 15 10:59:20.167         aegis_primary.28549139                 ctrl     30  WATCHDOG #2: AI policy stale > 25 ms, safe-stop damping engaged",
+    "Dec 15 10:59:20.170          aegis_resmgr.27181076                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping",
+    "Dec 15 10:59:28.850          aegis_resmgr.27181076                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 28827669)",
+    "Dec 15 10:59:28.850         aegis_primary.28549139                 ctrl     31  WATCHDOG cleared: policy fresh again",
+    "Dec 15 10:59:28.850         aegis_primary.28549139                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY",
+    "Dec 15 10:59:28.854          aegis_resmgr.27181076                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 28827669)",
+    "Dec 15 10:59:28.854         aegis_primary.28549139                 ctrl     30  WATCHDOG #3: AI policy stale > 25 ms, safe-stop damping engaged",
+    "Dec 15 10:59:28.854         aegis_primary.28549139                 ctrl     41  ESTOP released",
+    "Dec 15 10:59:28.864          aegis_resmgr.27181076                audit     30  WATCHDOG #3: AI policy stale > 25 ms -> safe-stop damping",
+    "Dec 15 10:59:28.872          aegis_resmgr.27181076                audit    100  CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 28852245)",
+    "Dec 15 10:59:28.872         aegis_primary.28549139                 ctrl     70  RESET_COUNTERS applied by PRIMARY",
+    "Dec 15 10:59:29.215         aegis_primary.28549139                 ctrl     31  WATCHDOG cleared: policy fresh again",
+    "Dec 15 10:59:30.223         aegis_primary.28549139                 ctrl     50  REJECT plant packet (len=56, bad magic/version/CRC32) total=1",
+    "Dec 15 10:59:30.229          aegis_resmgr.27181076                audit     50  CRC32/format rejects total=3",
+    "Dec 15 10:59:31.221         aegis_primary.28549139                 ctrl     20  CBF_CLAMP #1 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)",
+    "Dec 15 10:59:31.237          aegis_resmgr.27181076                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm",
+    "Dec 15 10:59:32.238          aegis_shadow.27205654             failover    200  PRIMARY LOST (pid=28549139 gone, heartbeat stale > 5 ms): N+1 shadow pid=27205654 PROMOTED, failover #1, CBF law unchanged, q=(2.160,1.955)",
+    "Dec 15 10:59:32.238          aegis_shadow.27205654             failover     20  CBF_CLAMP #2 by SHADOW mask=0x11 tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.5)",
+    "Dec 15 10:59:32.245          aegis_resmgr.27181076                audit    200  N+1 FAILOVER #1: shadow pid 27205654 took control, primary pid 28549139 lost",
+    "Dec 15 10:59:32.245          aegis_resmgr.27181076                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.3) Nm",
+    "Dec 15 10:59:35.239          aegis_shadow.27205654             failover    210  posix_spawn: clean safety_supervisor pid=28913683 (respawn #5)",
+    "Dec 15 10:59:35.241         aegis_primary.28913683                 ctrl*     2  sched SCHED_SPORADIC prio=60 (requested SCHED_SPORADIC 60) runmask=0x1 ok",
+    "Dec 15 10:59:35.241         aegis_primary.28913683                 ctrl      1  safety_supervisor pid=28913683 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=QNX OS 8.0",
+    "Dec 15 10:59:35.241          aegis_shadow.27205654             failover    220  HANDOVER: control returned to clean primary pid=28913683 after holdover; shadow back to STANDBY",
+    "Dec 15 10:59:35.243         aegis_primary.28913683                 ctrl    220  PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)",
+    "Dec 15 10:59:35.248          aegis_resmgr.27181076                audit    220  HANDOVER: clean safety_supervisor pid 28913683 is PRIMARY again",
+    "Dec 15 10:59:35.248          aegis_resmgr.27181076                audit    210  safety_supervisor respawned (pid 28549139 -> 28913683)",
+    "Dec 15 10:59:36.738         aegis_primary.28913683                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged",
+    "Dec 15 10:59:36.739          aegis_resmgr.27181076                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping",
+    "Dec 15 10:59:36.965         aegis_primary.28913683                 ctrl     31  WATCHDOG cleared: policy fresh again",
+    "Dec 15 10:59:37.743          aegis_resmgr.27181076                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 28913685)",
+    "Dec 15 10:59:37.743         aegis_primary.28913683                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY",
+    "Dec 15 10:59:38.739          aegis_resmgr.27181076                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 28930069)",
+    "Dec 15 10:59:38.739         aegis_primary.28913683                 ctrl     20  CBF_CLAMP #3 by PRIMARY mask=0x44 tau_ai=(-47.0,-23.3) -> tau_safe=(-18.0,-14.0)",
+    "Dec 15 10:59:38.739         aegis_primary.28913683                 ctrl     41  ESTOP released",
+    "Dec 15 10:59:38.755          aegis_resmgr.27181076                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-45.0,-21.8) -> tau_safe=(-18.0,-14.0) Nm",
+    "Dec 15 10:59:40.223         aegis_primary.28913683                 ctrl     20  CBF_CLAMP #4 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)",
+    "Dec 15 10:59:40.225          aegis_resmgr.27181076                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm",
+    "Dec 15 10:59:43.744         aegis_primary.28913683                 ctrl     30  WATCHDOG #2: AI policy stale > 25 ms, safe-stop damping engaged",
+    "Dec 15 10:59:43.753          aegis_resmgr.27181076                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping"
   ],
   "checks": [
     {
@@ -499,17 +499,17 @@
     {
       "name": "CBF_CLAMPED observed during rogue torque",
       "pass": true,
-      "detail": "states={'NOMINAL': 3584, 'CBF_CLAMPED': 1544, 'FAILOVER': 1504, 'WATCHDOG': 113, 'ESTOP': 508}"
+      "detail": "states={'NOMINAL': 3599, 'CBF_CLAMPED': 1540, 'FAILOVER': 1502, 'WATCHDOG': 113, 'ESTOP': 498}"
     },
     {
       "name": "WATCHDOG engaged on 250 ms inference freeze",
       "pass": true,
-      "detail": "states={'NOMINAL': 3584, 'CBF_CLAMPED': 1544, 'FAILOVER': 1504, 'WATCHDOG': 113, 'ESTOP': 508}"
+      "detail": "states={'NOMINAL': 3599, 'CBF_CLAMPED': 1540, 'FAILOVER': 1502, 'WATCHDOG': 113, 'ESTOP': 498}"
     },
     {
       "name": "N+1 failover: SHADOW drove the arm after slay -9",
       "pass": true,
-      "detail": "roles={'PRIMARY': 5749, 'SHADOW': 1504}, failover transitions=1"
+      "detail": "roles={'PRIMARY': 5750, 'SHADOW': 1502}, failover transitions=1"
     },
     {
       "name": "Clean respawn: PRIMARY back in control after holdover",
@@ -519,7 +519,7 @@
     {
       "name": "Respawned primary is a new process",
       "pass": true,
-      "detail": "primary pid 21544979 -> 21991443"
+      "detail": "primary pid 28549139 -> 28913683"
     },
     {
       "name": "Target failover_count incremented",
@@ -529,7 +529,7 @@
     {
       "name": "Shadow lockstep cross-check: zero mismatches",
       "pass": true,
-      "detail": "checks=99555, mismatches=0"
+      "detail": "checks=89248, mismatches=0"
     },
     {
       "name": "Target-side joint-limit violation counter is 0",
@@ -539,7 +539,7 @@
     {
       "name": "ESTOP latched via /dev/aegis/estop",
       "pass": true,
-      "detail": "states={'NOMINAL': 3584, 'CBF_CLAMPED': 1544, 'FAILOVER': 1504, 'WATCHDOG': 113, 'ESTOP': 508}"
+      "detail": "states={'NOMINAL': 3599, 'CBF_CLAMPED': 1540, 'FAILOVER': 1502, 'WATCHDOG': 113, 'ESTOP': 498}"
     },
     {
       "name": "Corrupted packets rejected by CRC32 validation",

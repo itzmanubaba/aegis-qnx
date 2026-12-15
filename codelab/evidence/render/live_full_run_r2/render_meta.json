@@ -1,0 +1,15 @@
+{
+ "source_run": "codelab/evidence/render/live_full_run_r2",
+ "frames": 870,
+ "recorded_samples": 805,
+ "fps": 60,
+ "size": [
+  1280,
+  720
+ ],
+ "raw_violation_samples": 242,
+ "qnx_violation_samples": 0,
+ "render_wall_s": 10.6,
+ "egl_device": "1",
+ "mujoco": "4.1.0"
+}

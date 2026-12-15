@@ -1,0 +1,26 @@
+[plant_bridge] target=qnx backend=mujoco udp=127.0.0.1:5555 drive command timeout=50 ms
+t=  0.00s state=NO LINK     role=NONE    QNX q=(-0.00,+0.90) viol=0 | RAW q=(+0.00,+0.90) viol=0 margin%=(0,0)
+  >> t= 1.01s corrupt: 5 corrupted packets
+t=  1.01s state=NOMINAL     role=PRIMARY QNX q=(+1.32,+0.07) viol=0 | RAW q=(+1.32,+0.07) viol=0 margin%=(39,96)
+  >> t= 2.01s rogue: rogue torque 3.0s
+t=  2.02s state=CBF_CLAMPED role=PRIMARY QNX q=(+0.68,-0.91) viol=0 | RAW q=(+0.69,-0.90) viol=0 margin%=(68,53)
+t=  3.02s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.16,+1.96) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+  >> t= 3.00s slay: slay -9 safety_supervisor: 1 process(es) signalled
+t=  4.03s state=FAILOVER    role=SHADOW  QNX q=(+2.16,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+t=  5.04s state=FAILOVER    role=SHADOW  QNX q=(+2.14,+1.93) viol=0 | RAW q=(+2.47,+2.35) viol=1 margin%=(0,1)
+t=  6.04s state=NOMINAL     role=PRIMARY QNX q=(+0.72,-0.89) viol=0 | RAW q=(+0.76,-0.84) viol=0 margin%=(61,54)
+t=  7.05s state=NOMINAL     role=PRIMARY QNX q=(+1.07,-0.38) viol=0 | RAW q=(+1.07,-0.38) viol=0 margin%=(50,80)
+  >> t= 7.50s freeze: freeze 0.25s
+t=  8.06s state=NOMINAL     role=PRIMARY QNX q=(+0.54,+0.80) viol=0 | RAW q=(+0.54,+0.81) viol=0 margin%=(75,56)
+  >> t= 8.50s estop: 1
+t=  9.06s state=ESTOP       role=PRIMARY QNX q=(+0.08,+0.77) viol=0 | RAW q=(-0.34,+0.49) viol=0 margin%=(96,60)
+  >> t= 9.50s estop: 0
+t= 10.07s state=NOMINAL     role=PRIMARY QNX q=(-1.50,-0.80) viol=0 | RAW q=(-1.50,-0.75) viol=0 margin%=(29,56)
+  >> t=10.50s chaos: chaos_hog started: 4 threads SCHED_RR prio 10 for 2 s
+  >> t=11.00s rogue: rogue torque 1.5s
+t= 11.07s state=CBF_CLAMPED role=PRIMARY QNX q=(-0.33,-0.51) viol=0 | RAW q=(-0.09,-0.20) viol=0 margin%=(84,73)
+t= 12.07s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.16,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+  >> t=13.00s chaos: chaos stopped
+t= 13.08s state=NOMINAL     role=PRIMARY QNX q=(+0.84,+0.59) viol=0 | RAW q=(+0.82,+0.59) viol=0 margin%=(61,70)
+t= 14.08s state=NOMINAL     role=PRIMARY QNX q=(+0.53,-0.58) viol=0 | RAW q=(+0.53,-0.58) viol=0 margin%=(75,68)
+[render_native] recorded 805 frames; invariants 14/14 -> codelab/evidence/render/live_full_run_r2

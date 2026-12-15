@@ -55,3 +55,7 @@ run 4: invariants=(14/14) | backend=mujoco | protected arm: violation steps=0, c
 run 5: invariants=(14/14) | backend=mujoco | protected arm: violation steps=0, closest approach to hard limit=0.0389 rad | drive_fallback_ticks=0 | raw arm violation steps=2176
 
 All 14 invariants: 5/5 runs (every run exited rc=0). The files at the top of this directory are from run 5.
+
+Integrator polish-r1 take (2026-12-15 ~11:00 UTC): see repeatability_2026-12-15_r2/summary.txt
+(generated from that directory's run<N>.e2e_result.json files). The files at the top of this
+directory are from run 5 of that take.

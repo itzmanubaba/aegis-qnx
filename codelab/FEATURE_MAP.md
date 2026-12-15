@@ -27,7 +27,7 @@ until it is mapped here.
 | `heroViol` | plant | protected-arm joint-limit violation ticks (the invariant: 0) |
 | `feed` | `slog2info` via `GET /api/target/slog` + host events | audit trail |
 
-## Headless capture (live QNX guest, 2026-12-15)
+## Headless capture (live QNX guest, 2026-12-15, re-captured in the polish-r1 pass)
 
 `scripts/capture_dashboard.py` presses each control with a pointer click and takes the screenshot only after the
 listed state was observed in `/api/state` ([`capture_log.json`](img/mega/capture_log.json)).

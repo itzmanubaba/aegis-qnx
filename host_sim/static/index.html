@@ -86,6 +86,8 @@
   .feed .t { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   .feed .src { color: var(--text-secondary); font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
   .feed .sev { font-weight: 600; }
+  .feed li.old { opacity: .5; }
+  .feed li.sep { display: block; padding: 4px 0; font-size: 11px; color: var(--text-secondary); text-align: center; border-bottom: 1px dashed var(--border); }
   canvas.chart { display: block; width: 100%; height: 150px; }
   .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; flex-wrap: wrap; }
   .legend .key { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
@@ -418,11 +420,22 @@ function setState(name) {
 }
 
 const seenEvents = new Set();
+let feedMaxT = -Infinity;
 function addEvents(list) {
   const feed = $("feed");
   for (const e of list) {
     if (seenEvents.has(e.id)) continue;
     seenEvents.add(e.id);
+    // Event times are sim time, which re-home resets to 0. Without a marker the new run's
+    // entries sit above larger timestamps from the old run and the feed reads out of order.
+    if (Number(e.t) + 1.0 < feedMaxT) {
+      for (const old of feed.children) old.classList.add("old");
+      const sep = document.createElement("li"); sep.className = "sep";
+      sep.textContent = "re-homed: sim clock restarted \u00b7 dimmed entries are from the previous run";
+      feed.prepend(sep);
+      feedMaxT = -Infinity;
+    }
+    feedMaxT = Math.max(feedMaxT, Number(e.t));
     const s = SEV[e.sev] || SEV.INFO;
     const li = document.createElement("li");
     const ico = document.createElement("span"); ico.textContent = s.ico; ico.style.color = s.color; ico.setAttribute("aria-hidden", "true");
@@ -492,9 +505,13 @@ function render(m) {
   $("heroViol").style.color = mt.qnx_violation_steps ? C.critical : C["text-primary"];
   $("heroCap").textContent = mt.qnx_violation_steps ? "✕ violation ticks" : "✔ zero violation ticks";
   $("rawViol").textContent = `Unprotected arm: ${fmt(mt.raw_violation_steps)} violation ticks · ${fmt(mt.raw_crashes)} hard-stop crashes`;
-  $("tClamp").textContent = fmt(st.clamp_events ?? m.clamp_events);
+  // Counters carried in every UDP reply are taken from the live telemetry while the link is up:
+  // the /dev/aegis/status poll lags by up to one poll period, which showed "N+1 failovers 0"
+  // under an "N+1 FAILOVER" banner in a live capture (2026-12-15).
+  const live = (k) => (m.link_ok && m[k] != null ? m[k] : (st[k] ?? m[k]));
+  $("tClamp").textContent = fmt(live("clamp_events"));
   $("tWd").textContent = fmt(st.watchdog_events);
-  $("tFo").textContent = fmt(st.failover_count ?? m.failover_count);
+  $("tFo").textContent = fmt(live("failover_count"));
   $("tResp").textContent = fmt(st.respawn_count);
   $("tCrc").textContent = fmt(st.crc_rejects);
   $("tLock").textContent = st.lockstep_checks != null ? `${fmt(st.lockstep_mismatch)} / ${fmt(st.lockstep_checks)}` : "–";

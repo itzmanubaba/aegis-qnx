@@ -448,10 +448,14 @@ every QNX run. On the original build, all 14 invariants held in 4 of 5 consecuti
 exceeded the drive's 100 ms command timeout, the simulated drive braked locally for 4 ticks, and the arm stayed inside its
 limits. The current build (fenced-handover fix, shared SSH channel) is listed separately in the same file. The latest
 take (2026-12-15, KVM, production thresholds, fresh deploy) passed 14/14 in 5 of 5 consecutive runs; per-run consoles are
-in [`evidence/qnx/repeatability_2026-12-15/`](evidence/qnx/repeatability_2026-12-15/).
+in [`evidence/qnx/repeatability_2026-12-15/`](evidence/qnx/repeatability_2026-12-15/). A second take the same day
+(polish-r1, ~11:00 UTC) also passed 14/14 in 5 of 5 runs:
+[`evidence/qnx/repeatability_2026-12-15_r2/summary.txt`](evidence/qnx/repeatability_2026-12-15_r2/summary.txt).
 
 If `deploy_and_run.sh` reports `sh: cannot create /data/aegis/...: Resource busy`, a process from the previous stack was
-still exiting when its binary was overwritten. The script now waits for `pidin` to show the old stack gone first.
+still exiting when its binary was overwritten. The script waits for `pidin` to show the old stack gone, and that
+was not always enough (it failed again on 2026-12-15 with `pidin` already clean), so `qnx_push` now writes
+`<binary>.new` and renames it over the old file.
 
 ### Timing profiles
 
@@ -577,7 +581,10 @@ sessions `slay -9` is pressed while `chaos_hog` is running, and in every session
 brake engaged briefly while the slay request was in flight (1, 20, 2 and 1 ticks of 2 ms). The verifier's scenario,
 which slays before the storm, had none in 5/5 runs. Looking at the screenshots also found five UI defects (banner over
 the arm at full reach, overlapping chart labels, stale chart history after re-homing, a clipped audit feed, cumulative
-counters not labelled as such); all five are fixed in `host_sim/static/index.html`.
+counters not labelled as such); all five are fixed in `host_sim/static/index.html`. The polish-r1 pass re-captured all
+ten (fallback ticks 0, 1 and 0 across its three sessions; the committed set has 0) and fixed two more: the failover
+tile lagged the banner by one status poll, and after re-homing the audit feed listed new entries above larger
+timestamps from the previous run (it now draws a divider and dims the old run).
 
 | | |
 |---|---|
@@ -587,15 +594,15 @@ To see the arms in 3D, record a run and replay it in MuJoCo:
 
 ```bash
 host_sim/.venv/bin/python host_sim/render_native.py record --target qnx --scenario full \
-    --port "$QNX_HOST_UDP_PORT" --drive-timeout-ms "$AEGIS_DRIVE_TIMEOUT_MS" --out codelab/evidence/render/live_full_run
+    --port "$QNX_HOST_UDP_PORT" --drive-timeout-ms "$AEGIS_DRIVE_TIMEOUT_MS" --out codelab/evidence/render/live_full_run_r2
 MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1 host_sim/.venv/bin/python host_sim/render_native.py render \
-    --run codelab/evidence/render/live_full_run
+    --run codelab/evidence/render/live_full_run_r2
 ```
 
 `record` is `plant_bridge.run()` unchanged, with the same timeline and the same invariant list (14/14 in the recorded
-run, [`result.json`](evidence/render/live_full_run/result.json)), plus a 60 Hz sampler of both arms. `render` replays
+run, [`result.json`](evidence/render/live_full_run_r2/result.json)), plus a 60 Hz sampler of both arms. `render` replays
 those joint angles offscreen on GPU 1 and burns in the recorded QNX state, role and torques:
-[`aegis_native_replay.mp4`](evidence/render/live_full_run/aegis_native_replay.mp4). It's labelled REPLAY in every
+[`aegis_native_replay.mp4`](evidence/render/live_full_run_r2/aegis_native_replay.mp4). It's labelled REPLAY in every
 frame, because it is one.
 
 ---

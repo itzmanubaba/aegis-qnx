@@ -78,7 +78,10 @@ qnx_ssh() {
 
 qnx_push() {
   local src="$1" dst="$2"
-  qnx_ssh "cat > '$dst' && chmod 755 '$dst'" < "$src"
+  # Write a sibling file and rename it over the target: a rename replaces the directory entry
+  # even while an exiting process still maps the old binary, where an in-place overwrite fails
+  # with "Resource busy" (ETXTBSY), as seen on a 2026-12-15 redeploy.
+  qnx_ssh "cat > '$dst.new' && chmod 755 '$dst.new' && mv -f '$dst.new' '$dst'" < "$src"
 }
 
 qnx_wait_ssh() {
