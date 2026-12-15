@@ -1,0 +1,512 @@
+Dec 15 11:28:29.297         aegis_primary.34127893                 ctrl*     2  sched SCHED_SPORADIC prio=60 (requested SCHED_SPORADIC 60) runmask=0x1 ok
+Dec 15 11:28:29.297         aegis_primary.34127893                 ctrl      1  safety_supervisor pid=34127893 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=QNX OS 8.0
+Dec 15 11:28:29.299         aegis_primary.34127893                 ctrl    220  PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)
+Dec 15 11:28:38.557         aegis_primary.34127893                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY
+Dec 15 11:28:39.265         aegis_primary.34127893                 ctrl     20  CBF_CLAMP #3 by PRIMARY mask=0x44 tau_ai=(-47.0,-16.4) -> tau_safe=(-18.0,-14.0)
+Dec 15 11:28:39.265         aegis_primary.34127893                 ctrl     41  ESTOP released
+Dec 15 11:28:39.333         aegis_primary.34127893                 ctrl     50  REJECT plant packet (len=56, bad magic/version/CRC32) total=1
+Dec 15 11:28:42.812         aegis_primary.34127893                 ctrl     70  RESET_COUNTERS applied by PRIMARY
+Dec 15 11:28:46.283         aegis_primary.34127893                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 15 11:30:40.534         aegis_primary.34127893                 ctrl     31  WATCHDOG cleared: policy fresh again
+Dec 15 11:30:41.916         aegis_primary.34127893                 ctrl     70  RESET_COUNTERS applied by PRIMARY
+Dec 15 11:30:45.111         aegis_primary.34127893                 ctrl     20  CBF_CLAMP #1 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)
+Dec 15 11:30:46.698         aegis_primary.34127893                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 15 11:30:46.924         aegis_primary.34127893                 ctrl     20  CBF_CLAMP #2 by PRIMARY mask=0x66 tau_ai=(-95.6,-39.3) -> tau_safe=(-18.0,-14.0)
+Dec 15 11:30:46.924         aegis_primary.34127893                 ctrl     31  WATCHDOG cleared: policy fresh again
+Dec 15 17:01:43.839         aegis_resmgr2.51081236                aegis*     0  aegis_resmgr2 pid 51081236: /dev/aegis/{status,params,audit,estop,estop_reset,cmd} shm /aegis_state (created, ESTOP latched) SCHED_FIFO prio 50, channel FIXED_PRIORITY, estop mode 600 gid 0
+Dec 15 17:01:51.268         aegis_resmgr2.51081236                aegis      0  MARK 61215T170150Z_a81308a_dirty_827a
+Dec 15 17:02:06.151          aegis_shadow.51355669                aegis*     0  aegis_shadow pid 51355669 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 17:02:06.153          aegis_shadow.51355669                aegis      0  standby: watching active pid 51351571 (epoch 3)
+Dec 15 17:02:14.395         aegis_primary.51351571                aegis*     0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1999 us, bad streak 0, have 1)
+Dec 15 17:02:14.407         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.433         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.485         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.511         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.567         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.593         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.603         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.629         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1997 us, bad streak 0, have 1)
+Dec 15 17:02:14.819         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.845         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.897         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.923         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.933         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.959         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.971         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:14.997         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.049         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.075         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.131         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.153         aegis_primary.51351571                aegis      0  rejects: policy_stale+243 
+Dec 15 17:02:15.157         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2004 us, bad streak 0, have 1)
+Dec 15 17:02:15.165         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.191         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.205         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.231         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 3995 us, bad streak 0, have 1)
+Dec 15 17:02:15.357         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.383         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.399         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.425         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1987 us, bad streak 0, have 1)
+Dec 15 17:02:15.437         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.463         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2001 us, bad streak 0, have 1)
+Dec 15 17:02:15.473         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.499         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.553         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.579         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2002 us, bad streak 0, have 1)
+Dec 15 17:02:15.593         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.619         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.671         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.697         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.753         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.779         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.913         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.939         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:15.993         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.019         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1999 us, bad streak 0, have 1)
+Dec 15 17:02:16.071         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.097         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1983 us, bad streak 0, have 1)
+Dec 15 17:02:16.155         aegis_primary.51351571                aegis      0  rejects: policy_stale+264 
+Dec 15 17:02:16.269         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.295         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2007 us, bad streak 0, have 1)
+Dec 15 17:02:16.431         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.457         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.467         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.493         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.547         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.573         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.745         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.771         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.943         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:16.969         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1994 us, bad streak 0, have 1)
+Dec 15 17:02:17.023         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.049         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.157         aegis_primary.51351571                aegis      0  rejects: policy_stale+310 
+Dec 15 17:02:17.167         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.193         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2010 us, bad streak 0, have 1)
+Dec 15 17:02:17.327         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.353         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.443         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.469         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1995 us, bad streak 0, have 1)
+Dec 15 17:02:17.565         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.591         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2012 us, bad streak 0, have 1)
+Dec 15 17:02:17.645         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.671         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.723         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.749         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.841         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:17.867         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.005         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.031         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2016 us, bad streak 0, have 1)
+Dec 15 17:02:18.039         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.065         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.117         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.143         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1998 us, bad streak 0, have 1)
+Dec 15 17:02:18.157         aegis_primary.51351571                aegis      0  rejects: policy_stale+268 
+Dec 15 17:02:18.435         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.461         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1994 us, bad streak 0, have 1)
+Dec 15 17:02:18.475         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.501         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1976 us, bad streak 0, have 1)
+Dec 15 17:02:18.633         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.659         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2001 us, bad streak 0, have 1)
+Dec 15 17:02:18.747         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.773         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.903         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.929         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.939         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:18.965         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.019         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.045         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.053         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.079         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2009 us, bad streak 0, have 1)
+Dec 15 17:02:19.131         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.157         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.157         aegis_primary.51351571                aegis      0  rejects: policy_stale+276 
+Dec 15 17:02:19.171         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.197         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.247         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.273         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2004 us, bad streak 0, have 1)
+Dec 15 17:02:19.287         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.313         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1996 us, bad streak 0, have 1)
+Dec 15 17:02:19.325         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.351         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.405         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.431         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.441         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.467         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2001 us, bad streak 0, have 1)
+Dec 15 17:02:19.627         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.653         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1995 us, bad streak 0, have 1)
+Dec 15 17:02:19.665         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.691         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.741         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.767         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2002 us, bad streak 0, have 1)
+Dec 15 17:02:19.779         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.805         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.817         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.843         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2001 us, bad streak 0, have 1)
+Dec 15 17:02:19.859         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.885         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.973         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:19.999         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.011         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.037         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.049         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.075         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.159         aegis_primary.51351571                aegis      0  rejects: policy_stale+260 
+Dec 15 17:02:20.165         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.191         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1999 us, bad streak 0, have 1)
+Dec 15 17:02:20.201         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.227         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.281         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.307         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2000 us, bad streak 0, have 1)
+Dec 15 17:02:20.359         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.385         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.395         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.421         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2005 us, bad streak 0, have 1)
+Dec 15 17:02:20.473         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.499         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.553         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.579         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.667         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.693         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.747         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.773         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.783         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.809         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.821         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.847         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.861         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.887         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.937         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.963         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:20.975         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.001         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.015         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.041         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.091         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.117         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1982 us, bad streak 0, have 1)
+Dec 15 17:02:21.131         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.157         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2006 us, bad streak 0, have 1)
+Dec 15 17:02:21.159         aegis_primary.51351571                aegis      0  rejects: policy_stale+246 
+Dec 15 17:02:21.171         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.197         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1995 us, bad streak 0, have 1)
+Dec 15 17:02:21.209         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.235         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.285         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.311         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.363         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.389         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1997 us, bad streak 0, have 1)
+Dec 15 17:02:21.401         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.427         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2000 us, bad streak 0, have 1)
+Dec 15 17:02:21.517         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.543         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2023 us, bad streak 0, have 1)
+Dec 15 17:02:21.557         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.583         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.593         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.619         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 2001 us, bad streak 0, have 1)
+Dec 15 17:02:21.709         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.735         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.749         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.775         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.785         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.811         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.925         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:21.951         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.041         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.067         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.119         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.145         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.155         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x100000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.161         aegis_primary.51351571                aegis      0  rejects: policy_stale+255 
+Dec 15 17:02:22.181         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x100400 stop SS2; state age 1999 us, bad streak 0, have 1)
+Dec 15 17:02:22.219         aegis_primary.51351571                aegis      0  state WATCHDOG -> SENSOR_FAULT (reasons 0x100400 stop STO_BRAKE; state age 11989 us, bad streak
+Dec 15 17:02:22.487         aegis_primary.51351571                aegis      0  state SENSOR_FAULT -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 17:02:22.493         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.519         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.571         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.597         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.687         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.713         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.765         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.791         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.881         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:22.907         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.075         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.101         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.153         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.163         aegis_primary.51351571                aegis      0  rejects: policy_stale+225 
+Dec 15 17:02:23.179         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.269         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.295         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)
+Dec 15 17:02:23.347         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.373         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.429         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.455         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.465         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.491         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.547         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.573         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1990 us, bad streak 0, have 1)
+Dec 15 17:02:23.585         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.611         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.627         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.653         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.743         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.769         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 1985 us, bad streak 0, have 1)
+Dec 15 17:02:23.825         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.851         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2017 us, bad streak 0, have 1)
+Dec 15 17:02:23.905         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.931         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:23.983         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.009         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.061         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.087         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.101         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.127         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)
+Dec 15 17:02:24.165         aegis_primary.51351571                aegis      0  rejects: policy_stale+277 
+Dec 15 17:02:24.327         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.353         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.365         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.391         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2005 us, bad streak 0, have 1)
+Dec 15 17:02:24.405         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.431         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.443         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.469         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.483         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.509         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.523         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.549         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2000 us, bad streak 0, have 1)
+Dec 15 17:02:24.641         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.667         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.721         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.747         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2008 us, bad streak 0, have 1)
+Dec 15 17:02:24.801         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:24.827         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 2017 us, bad streak 0, have 1)
+Dec 15 17:02:24.999         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.025         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.119         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.145         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.155         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.167         aegis_primary.51351571                aegis      0  rejects: policy_stale+268 
+Dec 15 17:02:25.181         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.359         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.385         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.437         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.463         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.555         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.581         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.631         aegis_primary.51351571                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x500000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.657         aegis_primary.51351571                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x500400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.711         aegis_primary.51351571                aegis      0  state WATCHDOG -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 11996 us, bad streak
+Dec 15 17:02:25.751          aegis_shadow.51355669                aegis      0  fenced active pid 51351571 with SIGKILL: active receiving but not driving
+Dec 15 17:02:25.751          aegis_shadow.51355669                aegis      0  PROMOTED: aegis_shadow pid 51355669 took over at epoch 4 (active receiving but not driving)
+Dec 15 17:02:25.751          aegis_shadow.51355669                aegis      0  adopted snapshot tick 13937 of pid 51351571 (state SENSOR_FAULT)
+Dec 15 17:02:25.753          aegis_shadow.51355669                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:02:25.754          aegis_shadow.51355669                aegis      0  state - -> SENSOR_FAULT (reasons 0x540400 stop STO_BRAKE; state age 1600 us, bad streak 0, have
+Dec 15 17:02:25.754          aegis_shadow.51355669                aegis      0  rejects: mac+120 peer+151 policy_mac+249 policy_stale+8809 
+Dec 15 17:02:25.859          aegis_shadow.51355669                aegis      0  state SENSOR_FAULT -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 17:02:25.915          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:25.941          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:26.041          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:26.067          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:26.255          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:26.281          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:26.611          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:26.637          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:26.693          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:26.719          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 1999 us, bad streak 0, have 1)
+Dec 15 17:02:26.755          aegis_shadow.51355669                aegis      0  rejects: policy_stale+279 
+Dec 15 17:02:26.757          aegis_shadow.51355669                aegis      0  posix_spawn aegis_primary pid 51359763 as standby (standby missing for 1 s)
+Dec 15 17:02:26.763         aegis_primary.51359763                aegis*     0  aegis_primary pid 51359763 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4
+Dec 15 17:02:26.765         aegis_primary.51359763                aegis      0  standby: watching active pid 51355669 (epoch 4)
+Dec 15 17:02:27.133          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.159          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.215          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.241          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.295          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.321          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.377          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.403          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.455          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.481          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.653          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.679          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 2003 us, bad streak 0, have 1)
+Dec 15 17:02:27.757          aegis_shadow.51355669                aegis      0  rejects: policy_stale+302 
+Dec 15 17:02:27.767          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.793          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.843          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.869          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.881          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.907          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.959          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:27.985          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.075          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.101          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.153          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.179          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.269          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.295          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.383          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.409          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.461          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.487          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.575          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.601          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.653          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.679          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.691          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.717          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.757          aegis_shadow.51355669                aegis      0  rejects: policy_stale+288 
+Dec 15 17:02:28.831          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.857          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.869          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.895          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 1996 us, bad streak 0, have 1)
+Dec 15 17:02:28.949          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:28.975          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 1999 us, bad streak 0, have 1)
+Dec 15 17:02:28.983          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:29.009          aegis_shadow.51355669                aegis      0  state RECOVERY -> WATCHDOG (reasons 0x540400 stop SS2; state age 1998 us, bad streak 0, have 1)
+Dec 15 17:02:29.063          aegis_shadow.51355669                aegis      0  state WATCHDOG -> RECOVERY (reasons 0x540000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 17:02:29.073          aegis_shadow.51355669                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x540000 stop STO_BRAKE; state age 10003 us, bad streak
+Dec 15 17:02:29.121         aegis_primary.51359763                aegis      0  fenced active pid 51355669 with SIGKILL: active receiving but not driving
+Dec 15 17:02:29.121         aegis_primary.51359763                aegis      0  PROMOTED: aegis_primary pid 51359763 took over at epoch 5 (active receiving but not driving)
+Dec 15 17:02:29.121         aegis_primary.51359763                aegis      0  adopted snapshot tick 11484 of pid 51355669 (state SENSOR_FAULT)
+Dec 15 17:02:29.123         aegis_primary.51359763                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:02:29.123         aegis_primary.51359763                aegis      0  state - -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 1722 us, bad streak 0, have
+Dec 15 17:02:29.123         aegis_primary.51359763                aegis      0  rejects: mac+120 peer+151 policy_mac+249 policy_stale+9764 
+Dec 15 17:02:30.126         aegis_primary.51359763                aegis      0  posix_spawn aegis_shadow pid 51363861 as standby (standby missing for 1 s)
+Dec 15 17:02:30.129          aegis_shadow.51363861                aegis*     0  aegis_shadow pid 51363861 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 17:02:30.132          aegis_shadow.51363861                aegis      0  standby: watching active pid 51359763 (epoch 5)
+Dec 15 17:04:52.336          aegis_shadow.51363861                aegis      0  fenced active pid 51359763 with SIGKILL: active receiving but not driving
+Dec 15 17:04:52.337          aegis_shadow.51363861                aegis      0  PROMOTED: aegis_shadow pid 51363861 took over at epoch 6 (active receiving but not driving)
+Dec 15 17:04:52.337          aegis_shadow.51363861                aegis      0  adopted snapshot tick 72778 of pid 51359763 (state SENSOR_FAULT)
+Dec 15 17:04:52.338          aegis_shadow.51363861                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:04:52.339          aegis_shadow.51363861                aegis      0  state - -> SENSOR_FAULT (reasons 0x540400 stop STO_BRAKE; state age 1184 us, bad streak 1, have
+Dec 15 17:04:52.339          aegis_shadow.51363861                aegis      0  rejects: mac+120 peer+151 nonfinite+1 policy_mac+249 policy_stale+9764 
+Dec 15 17:04:53.340          aegis_shadow.51363861                aegis      0  rejects: nonfinite+19 
+Dec 15 17:04:53.343          aegis_shadow.51363861                aegis      0  posix_spawn aegis_primary pid 51449875 as standby (standby missing for 1 s)
+Dec 15 17:04:53.350         aegis_primary.51449875                aegis*     0  aegis_primary pid 51449875 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4
+Dec 15 17:04:53.352         aegis_primary.51449875                aegis      0  standby: watching active pid 51363861 (epoch 6)
+Dec 15 17:04:53.658         aegis_primary.51449875                aegis      0  fenced active pid 51363861 with SIGKILL: active receiving but not driving
+Dec 15 17:04:53.658         aegis_primary.51449875                aegis      0  PROMOTED: aegis_primary pid 51449875 took over at epoch 7 (active receiving but not driving)
+Dec 15 17:04:53.658         aegis_primary.51449875                aegis      0  adopted snapshot tick 71755 of pid 51363861 (state SENSOR_FAULT)
+Dec 15 17:04:53.660         aegis_primary.51449875                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:04:53.660         aegis_primary.51449875                aegis      0  state - -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 1914 us, bad streak 27, hav
+Dec 15 17:04:53.660         aegis_primary.51449875                aegis      0  rejects: mac+120 peer+151 nonfinite+27 policy_mac+249 policy_stale+9764 
+Dec 15 17:04:54.662         aegis_primary.51449875                aegis      0  rejects: nonfinite+20 
+Dec 15 17:04:54.663         aegis_primary.51449875                aegis      0  posix_spawn aegis_shadow pid 51453973 as standby (standby missing for 1 s)
+Dec 15 17:04:54.667          aegis_shadow.51453973                aegis*     0  aegis_shadow pid 51453973 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 17:04:54.669          aegis_shadow.51453973                aegis      0  standby: watching active pid 51449875 (epoch 7)
+Dec 15 17:04:54.993          aegis_shadow.51453973                aegis      0  fenced active pid 51449875 with SIGKILL: active receiving but not driving
+Dec 15 17:04:54.993          aegis_shadow.51453973                aegis      0  PROMOTED: aegis_shadow pid 51453973 took over at epoch 8 (active receiving but not driving)
+Dec 15 17:04:54.993          aegis_shadow.51453973                aegis      0  adopted snapshot tick 821 of pid 51449875 (state SENSOR_FAULT)
+Dec 15 17:04:54.995          aegis_shadow.51453973                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:04:54.995          aegis_shadow.51453973                aegis      0  state - -> SENSOR_FAULT (reasons 0x540400 stop STO_BRAKE; state age 1797 us, bad streak 54, hav
+Dec 15 17:04:54.995          aegis_shadow.51453973                aegis      0  rejects: mac+120 peer+151 nonfinite+54 policy_mac+249 policy_stale+9764 
+Dec 15 17:04:55.997          aegis_shadow.51453973                aegis      0  rejects: nonfinite+19 
+Dec 15 17:04:55.998          aegis_shadow.51453973                aegis      0  posix_spawn aegis_primary pid 51458067 as standby (standby missing for 1 s)
+Dec 15 17:04:56.004         aegis_primary.51458067                aegis*     0  aegis_primary pid 51458067 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4
+Dec 15 17:04:56.006         aegis_primary.51458067                aegis      0  standby: watching active pid 51453973 (epoch 8)
+Dec 15 17:04:56.316         aegis_primary.51458067                aegis      0  fenced active pid 51453973 with SIGKILL: active receiving but not driving
+Dec 15 17:04:56.316         aegis_primary.51458067                aegis      0  PROMOTED: aegis_primary pid 51458067 took over at epoch 9 (active receiving but not driving)
+Dec 15 17:04:56.316         aegis_primary.51458067                aegis      0  adopted snapshot tick 824 of pid 51453973 (state SENSOR_FAULT)
+Dec 15 17:04:56.318         aegis_primary.51458067                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:04:56.318         aegis_primary.51458067                aegis      0  state - -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 1759 us, bad streak 80, hav
+Dec 15 17:04:56.318         aegis_primary.51458067                aegis      0  rejects: mac+120 peer+151 nonfinite+80 policy_mac+249 policy_stale+9764 
+Dec 15 17:04:57.320         aegis_primary.51458067                aegis      0  rejects: nonfinite+20 
+Dec 15 17:04:57.321         aegis_primary.51458067                aegis      0  posix_spawn aegis_shadow pid 51462165 as standby (standby missing for 1 s)
+Dec 15 17:04:57.326          aegis_shadow.51462165                aegis*     0  aegis_shadow pid 51462165 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 17:04:57.329          aegis_shadow.51462165                aegis      0  standby: watching active pid 51458067 (epoch 9)
+Dec 15 17:04:57.627          aegis_shadow.51462165                aegis      0  fenced active pid 51458067 with SIGKILL: active receiving but not driving
+Dec 15 17:04:57.627          aegis_shadow.51462165                aegis      0  PROMOTED: aegis_shadow pid 51462165 took over at epoch 10 (active receiving but not driving)
+Dec 15 17:04:57.627          aegis_shadow.51462165                aegis      0  adopted snapshot tick 811 of pid 51458067 (state SENSOR_FAULT)
+Dec 15 17:04:57.629          aegis_shadow.51462165                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:04:57.629          aegis_shadow.51462165                aegis      0  state - -> SENSOR_FAULT (reasons 0x540400 stop STO_BRAKE; state age 1762 us, bad streak 106, ha
+Dec 15 17:04:57.629          aegis_shadow.51462165                aegis      0  rejects: mac+120 peer+151 nonfinite+106 policy_mac+249 policy_stale+9764 
+Dec 15 17:04:58.629          aegis_shadow.51462165                aegis      0  rejects: nonfinite+20 
+Dec 15 17:04:58.630          aegis_shadow.51462165                aegis      0  posix_spawn aegis_primary pid 51466259 as standby (standby missing for 1 s)
+Dec 15 17:04:58.633         aegis_primary.51466259                aegis*     0  aegis_primary pid 51466259 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4
+Dec 15 17:04:58.636         aegis_primary.51466259                aegis      0  standby: watching active pid 51462165 (epoch 10)
+Dec 15 17:04:58.938         aegis_primary.51466259                aegis      0  fenced active pid 51462165 with SIGKILL: active receiving but not driving
+Dec 15 17:04:58.938         aegis_primary.51466259                aegis      0  PROMOTED: aegis_primary pid 51466259 took over at epoch 11 (active receiving but not driving)
+Dec 15 17:04:58.938         aegis_primary.51466259                aegis      0  adopted snapshot tick 805 of pid 51462165 (state SENSOR_FAULT)
+Dec 15 17:04:58.940         aegis_primary.51466259                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:04:58.940         aegis_primary.51466259                aegis      0  state - -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 1649 us, bad streak 132, ha
+Dec 15 17:04:58.940         aegis_primary.51466259                aegis      0  rejects: mac+120 peer+151 nonfinite+132 policy_mac+249 policy_stale+9764 
+Dec 15 17:04:59.942         aegis_primary.51466259                aegis      0  rejects: nonfinite+20 
+Dec 15 17:04:59.943         aegis_primary.51466259                aegis      0  posix_spawn aegis_shadow pid 51470357 as standby (standby missing for 1 s)
+Dec 15 17:04:59.948          aegis_shadow.51470357                aegis*     0  aegis_shadow pid 51470357 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 17:04:59.951          aegis_shadow.51470357                aegis      0  standby: watching active pid 51466259 (epoch 11)
+Dec 15 17:05:00.249          aegis_shadow.51470357                aegis      0  fenced active pid 51466259 with SIGKILL: active receiving but not driving
+Dec 15 17:05:00.249          aegis_shadow.51470357                aegis      0  PROMOTED: aegis_shadow pid 51470357 took over at epoch 12 (active receiving but not driving)
+Dec 15 17:05:00.249          aegis_shadow.51470357                aegis      0  adopted snapshot tick 807 of pid 51466259 (state SENSOR_FAULT)
+Dec 15 17:05:00.251          aegis_shadow.51470357                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:05:00.251          aegis_shadow.51470357                aegis      0  state - -> SENSOR_FAULT (reasons 0x540400 stop STO_BRAKE; state age 1789 us, bad streak 158, ha
+Dec 15 17:05:00.251          aegis_shadow.51470357                aegis      0  rejects: mac+120 peer+151 nonfinite+158 policy_mac+249 policy_stale+9764 
+Dec 15 17:05:01.251          aegis_shadow.51470357                aegis      0  rejects: nonfinite+20 
+Dec 15 17:05:01.252          aegis_shadow.51470357                aegis      0  posix_spawn aegis_primary pid 51474451 as standby (standby missing for 1 s)
+Dec 15 17:05:01.256         aegis_primary.51474451                aegis*     0  aegis_primary pid 51474451 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4
+Dec 15 17:05:01.259         aegis_primary.51474451                aegis      0  standby: watching active pid 51470357 (epoch 12)
+Dec 15 17:05:01.557         aegis_primary.51474451                aegis      0  fenced active pid 51470357 with SIGKILL: active receiving but not driving
+Dec 15 17:05:01.557         aegis_primary.51474451                aegis      0  PROMOTED: aegis_primary pid 51474451 took over at epoch 13 (active receiving but not driving)
+Dec 15 17:05:01.557         aegis_primary.51474451                aegis      0  adopted snapshot tick 803 of pid 51470357 (state SENSOR_FAULT)
+Dec 15 17:05:01.559         aegis_primary.51474451                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:05:01.559         aegis_primary.51474451                aegis      0  state - -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 1847 us, bad streak 184, ha
+Dec 15 17:05:01.559         aegis_primary.51474451                aegis      0  rejects: mac+120 peer+151 nonfinite+184 policy_mac+249 policy_stale+9764 
+Dec 15 17:05:02.559         aegis_primary.51474451                aegis      0  rejects: nonfinite+20 
+Dec 15 17:05:02.561         aegis_primary.51474451                aegis      0  posix_spawn aegis_shadow pid 51478549 as standby (standby missing for 1 s)
+Dec 15 17:05:02.565          aegis_shadow.51478549                aegis*     0  aegis_shadow pid 51478549 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 17:05:02.568          aegis_shadow.51478549                aegis      0  standby: watching active pid 51474451 (epoch 13)
+Dec 15 17:05:02.866          aegis_shadow.51478549                aegis      0  fenced active pid 51474451 with SIGKILL: active receiving but not driving
+Dec 15 17:05:02.866          aegis_shadow.51478549                aegis      0  PROMOTED: aegis_shadow pid 51478549 took over at epoch 14 (active receiving but not driving)
+Dec 15 17:05:02.866          aegis_shadow.51478549                aegis      0  adopted snapshot tick 804 of pid 51474451 (state SENSOR_FAULT)
+Dec 15 17:05:02.868          aegis_shadow.51478549                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:05:02.868          aegis_shadow.51478549                aegis      0  state - -> SENSOR_FAULT (reasons 0x540400 stop STO_BRAKE; state age 1765 us, bad streak 210, ha
+Dec 15 17:05:02.868          aegis_shadow.51478549                aegis      0  rejects: mac+120 peer+151 nonfinite+210 policy_mac+249 policy_stale+9764 
+Dec 15 17:05:03.870          aegis_shadow.51478549                aegis      0  rejects: nonfinite+20 
+Dec 15 17:05:03.871          aegis_shadow.51478549                aegis      0  posix_spawn aegis_primary pid 51482643 as standby (standby missing for 1 s)
+Dec 15 17:05:03.877         aegis_primary.51482643                aegis*     0  aegis_primary pid 51482643 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4
+Dec 15 17:05:03.879         aegis_primary.51482643                aegis      0  standby: watching active pid 51478549 (epoch 14)
+Dec 15 17:05:04.177         aegis_primary.51482643                aegis      0  fenced active pid 51478549 with SIGKILL: active receiving but not driving
+Dec 15 17:05:04.177         aegis_primary.51482643                aegis      0  PROMOTED: aegis_primary pid 51482643 took over at epoch 15 (active receiving but not driving)
+Dec 15 17:05:04.177         aegis_primary.51482643                aegis      0  adopted snapshot tick 805 of pid 51478549 (state SENSOR_FAULT)
+Dec 15 17:05:04.179         aegis_primary.51482643                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:05:04.179         aegis_primary.51482643                aegis      0  state - -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 1793 us, bad streak 236, ha
+Dec 15 17:05:04.179         aegis_primary.51482643                aegis      0  rejects: mac+120 peer+151 nonfinite+236 policy_mac+249 policy_stale+9764 
+Dec 15 17:05:05.179         aegis_primary.51482643                aegis      0  rejects: nonfinite+13 
+Dec 15 17:05:05.181         aegis_primary.51482643                aegis      0  posix_spawn aegis_shadow pid 51486741 as standby (standby missing for 1 s)
+Dec 15 17:05:05.186          aegis_shadow.51486741                aegis*     0  aegis_shadow pid 51486741 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 17:05:05.188          aegis_shadow.51486741                aegis      0  standby: watching active pid 51482643 (epoch 15)
+Dec 15 17:06:33.341          aegis_shadow.51486741                aegis      0  fenced active pid 51482643 with SIGKILL: active receiving but not driving
+Dec 15 17:06:33.341          aegis_shadow.51486741                aegis      0  PROMOTED: aegis_shadow pid 51486741 took over at epoch 16 (active receiving but not driving)
+Dec 15 17:06:33.341          aegis_shadow.51486741                aegis      0  adopted snapshot tick 44728 of pid 51482643 (state SENSOR_FAULT)
+Dec 15 17:06:33.343          aegis_shadow.51486741                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:06:33.343          aegis_shadow.51486741                aegis      0  state - -> SENSOR_FAULT (reasons 0x540400 stop STO_BRAKE; state age 1602 us, bad streak 0, have
+Dec 15 17:06:33.343          aegis_shadow.51486741                aegis      0  rejects: mac+120 peer+151 nonfinite+249 policy_mac+249 policy_stale+9764 
+Dec 15 17:06:34.345          aegis_shadow.51486741                aegis      0  posix_spawn aegis_primary pid 51490835 as standby (standby missing for 1 s)
+Dec 15 17:06:34.351         aegis_primary.51490835                aegis*     0  aegis_primary pid 51490835 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4
+Dec 15 17:06:34.354         aegis_primary.51490835                aegis      0  standby: watching active pid 51486741 (epoch 16)
+Dec 15 17:06:38.723         aegis_primary.51490835                aegis      0  fenced active pid 51486741 with SIGKILL: active receiving but not driving
+Dec 15 17:06:38.723         aegis_primary.51490835                aegis      0  PROMOTED: aegis_primary pid 51490835 took over at epoch 17 (active receiving but not driving)
+Dec 15 17:06:38.723         aegis_primary.51490835                aegis      0  adopted snapshot tick 46760 of pid 51486741 (state SENSOR_FAULT)
+Dec 15 17:06:38.725         aegis_primary.51490835                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:06:38.725         aegis_primary.51490835                aegis      0  state - -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 1796 us, bad streak 0, have
+Dec 15 17:06:38.725         aegis_primary.51490835                aegis      0  rejects: mac+120 peer+151 nonfinite+249 policy_mac+249 policy_stale+9764 
+Dec 15 17:06:39.727         aegis_primary.51490835                aegis      0  posix_spawn aegis_shadow pid 51494933 as standby (standby missing for 1 s)
+Dec 15 17:06:39.733          aegis_shadow.51494933                aegis*     0  aegis_shadow pid 51494933 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 17:06:39.735          aegis_shadow.51494933                aegis      0  standby: watching active pid 51490835 (epoch 17)
+Dec 15 17:06:40.527          aegis_shadow.51494933                aegis      0  fenced active pid 51490835 with SIGKILL: active receiving but not driving
+Dec 15 17:06:40.527          aegis_shadow.51494933                aegis      0  PROMOTED: aegis_shadow pid 51494933 took over at epoch 18 (active receiving but not driving)
+Dec 15 17:06:40.527          aegis_shadow.51494933                aegis      0  adopted snapshot tick 3083 of pid 51490835 (state SENSOR_FAULT)
+Dec 15 17:06:40.529          aegis_shadow.51494933                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:06:40.529          aegis_shadow.51494933                aegis      0  state - -> SENSOR_FAULT (reasons 0x540400 stop STO_BRAKE; state age 1723 us, bad streak 0, have
+Dec 15 17:06:40.529          aegis_shadow.51494933                aegis      0  rejects: mac+120 peer+151 nonfinite+249 policy_mac+249 policy_stale+9764 
+Dec 15 17:06:41.533          aegis_shadow.51494933                aegis      0  posix_spawn aegis_primary pid 51499027 as standby (standby missing for 1 s)
+Dec 15 17:06:41.539         aegis_primary.51499027                aegis*     0  aegis_primary pid 51499027 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a4
+Dec 15 17:06:41.541         aegis_primary.51499027                aegis      0  standby: watching active pid 51494933 (epoch 18)
+Dec 15 17:06:41.885         aegis_primary.51499027                aegis      0  fenced active pid 51494933 with SIGKILL: active receiving but not driving
+Dec 15 17:06:41.885         aegis_primary.51499027                aegis      0  PROMOTED: aegis_primary pid 51499027 took over at epoch 19 (active receiving but not driving)
+Dec 15 17:06:41.885         aegis_primary.51499027                aegis      0  adopted snapshot tick 1075 of pid 51494933 (state SENSOR_FAULT)
+Dec 15 17:06:41.887         aegis_primary.51499027                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 17:06:41.887         aegis_primary.51499027                aegis      0  state - -> SENSOR_FAULT (reasons 0x500400 stop STO_BRAKE; state age 1729 us, bad streak 0, have
+Dec 15 17:06:41.887         aegis_primary.51499027                aegis      0  rejects: mac+120 peer+151 nonfinite+249 policy_mac+249 policy_stale+9764 
+Dec 15 17:06:42.889         aegis_primary.51499027                aegis      0  posix_spawn aegis_shadow pid 51503125 as standby (standby missing for 1 s)
+Dec 15 17:06:42.895          aegis_shadow.51503125                aegis*     0  aegis_shadow pid 51503125 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 17:06:42.898          aegis_shadow.51503125                aegis      0  standby: watching active pid 51499027 (epoch 19)

@@ -238,7 +238,9 @@ static inline void aegis_ctrl_step(aegis_ctrl_t *c, uint64_t now) {
     s->active_role = c->role;
 
     if (!c->has_peer) {
-        s->state = AEGIS_STATE_INIT;
+        /* No plant yet: nothing is driven. A latched ESTOP is still reported as ESTOP, so an operator (and
+         * verify_e2e RESMGR1-03) sees the latch take effect before the first plant packet (integrator fix). */
+        s->state = AEGIS_LOAD(c->shm->estop_latched) ? AEGIS_STATE_ESTOP : AEGIS_STATE_INIT;
         aegis_snapshot_publish(c->shm, s);
         return;
     }

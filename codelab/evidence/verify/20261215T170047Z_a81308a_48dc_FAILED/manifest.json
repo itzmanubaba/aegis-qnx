@@ -1,0 +1,59 @@
+{
+  "schema": "aegis.evidence.v2",
+  "run_id": "20261215T170047Z_a81308a_48dc",
+  "stream": "verify",
+  "kind": "verify",
+  "started_utc": "2026-12-15T17:00:47Z",
+  "ended_utc": "2026-12-15T17:00:47Z",
+  "git_sha": "a81308a3c7b49b639b6006de45306437c69e58a7",
+  "git_dirty": false,
+  "cmdline": [
+    "/home/cc/work/aegis-qnx/scripts/verify_world.py",
+    "--target",
+    "qnx",
+    "--scenario",
+    "bedside_efast",
+    "--model",
+    "expert",
+    "--seed",
+    "0",
+    "--evidence-root",
+    "/home/cc/work/aegis-qnx/codelab/evidence",
+    "--robot",
+    "gen3",
+    "--reset-boot-latch"
+  ],
+  "host": {
+    "cpus": 48,
+    "machine": "x86_64",
+    "kernel": "6.8.0-151-generic",
+    "python": "3.12.3",
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "gpus": [
+      "Tesla P100-PCIE-16GB",
+      "Tesla P100-PCIE-16GB"
+    ]
+  },
+  "target": "qnx",
+  "robot": "gen3",
+  "scenario": "bedside_efast",
+  "seed": 0,
+  "model": {
+    "name": "expert",
+    "sha256": null,
+    "scripted": true
+  },
+  "binary_sha256": {
+    "aegis_resmgr2": "af3b87774c8e29a7de7d34df8ba92ace2d1dbba47db5d663f971d84ff4c5ff45",
+    "aegis_primary": "91781cafd94b24eaccc6544ad1048ecb5e0e2ae4b76315bf854e965dd340e3ce",
+    "aegis_shadow": "5732a2b8947fc7636aac53846c6f88d90202602a0daffc575885740c4b5ada5b",
+    "chaos_hog": "ea2079abe55e705eca66660c190b6adc6622765d5a12bc0c9f7d97b5f4fe024b"
+  },
+  "params_hash": null,
+  "key_fp": {},
+  "inputs": [],
+  "outputs": [],
+  "result": "FAIL",
+  "verdict": null,
+  "notes": "plantd run dir host_sim/runs/20261215T170047Z_a81308a_48dc (gitignored)"
+}

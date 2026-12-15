@@ -1,0 +1,5 @@
+52117524   1 data/aegis/aegis_resmgr       10f RECEIVE        1                           
+52117524   2 data/aegis/aegis_resmgr       35f NANOSLEEP                                  
+52129813   1 data/aegis/safety_supervisor  60s RECEIVE        1                           
+52142102   1 data/aegis/shadow_controller  59f RECEIVE        1                           
+52142102   2 data/aegis/shadow_controller  20f SEM            42965db904                  

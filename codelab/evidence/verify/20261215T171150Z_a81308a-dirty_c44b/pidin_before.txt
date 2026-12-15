@@ -1,0 +1,5 @@
+54149140   1 data/aegis/aegis_resmgr       10f RECEIVE        1                           
+54149140   2 data/aegis/aegis_resmgr       35f NANOSLEEP                                  
+54173718   1 data/aegis/shadow_controller  59f RECEIVE        1                           
+54173718   2 data/aegis/shadow_controller  20f REPLY          1                           
+58134549   1 data/aegis/safety_supervisor  60s RECEIVE        1                           

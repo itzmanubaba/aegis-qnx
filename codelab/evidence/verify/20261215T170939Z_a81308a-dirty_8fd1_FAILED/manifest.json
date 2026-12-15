@@ -1,0 +1,72 @@
+{
+  "schema": "aegis.evidence.v2",
+  "run_id": "20261215T170939Z_a81308a-dirty_8fd1",
+  "stream": "verify",
+  "kind": "verify",
+  "started_utc": "2026-12-15T17:09:39Z",
+  "ended_utc": "2026-12-15T17:09:42Z",
+  "git_sha": "a81308a3c7b49b639b6006de45306437c69e58a7",
+  "git_dirty": true,
+  "cmdline": [
+    "./scripts/verify_e2e.sh",
+    "--target",
+    "qnx",
+    "--scenario",
+    "v1-full"
+  ],
+  "host": {
+    "cpus": 48,
+    "machine": "x86_64",
+    "kernel": "6.8.0-151-generic",
+    "python": "3.12.3",
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "gpus": [
+      "Tesla P100-PCIE-16GB",
+      "Tesla P100-PCIE-16GB"
+    ]
+  },
+  "target": "qnx",
+  "robot": "planar2",
+  "scenario": "v1-full",
+  "seed": 0,
+  "model": null,
+  "binary_sha256": {
+    "aegis_resmgr": "f7ebbf5786742dbd6700f50d54d72310bfb944c9abb11be24fc57b82c9423563",
+    "safety_supervisor": "5259307f64c621842b60c4592ce9d5b77101a81893c4787bfe836ccb8710f2a5",
+    "shadow_controller": "f38bc8187dcb9fbf4ae6b859e23d7b94a602a78ada01bc55527bf5accb226963",
+    "chaos_hog": "ea2079abe55e705eca66660c190b6adc6622765d5a12bc0c9f7d97b5f4fe024b"
+  },
+  "params_hash": null,
+  "key_fp": {},
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "ls_dev_aegis.txt",
+      "sha256": "6b59f8812bff775ff7f99e19bb2aff866fcd277e74fe56a8fbebbcff07545647",
+      "bytes": 169
+    },
+    {
+      "path": "pidin_before.txt",
+      "sha256": "0d6830a9f8c034d23741fd6272a2cdc8d31e79b59f5e00ac5807b6cce5ca02c8",
+      "bytes": 455
+    },
+    {
+      "path": "running_args.txt",
+      "sha256": "e3cae5b00f3637017fa95657ccc1e01361e6879638b3dd73d5d5bb66815609fd",
+      "bytes": 240
+    },
+    {
+      "path": "status_before.json",
+      "sha256": "ac513308906d02a63e6fdabdb8583bcef44ffd316f0231748fd98cc2c3045cd1",
+      "bytes": 1202
+    },
+    {
+      "path": "uname.txt",
+      "sha256": "3e8bc0fa599b8429d85767f7c3be306f0dde68b8b9538b35fa168dae5ff0232e",
+      "bytes": 53
+    }
+  ],
+  "result": "FAIL",
+  "verdict": null,
+  "notes": "v1 path (2-DOF, CRC protocol). qnx"
+}

@@ -96,12 +96,16 @@ file "$BUILD_DIR"/* 2>/dev/null | sed 's/^/  /' || true
 
 echo "[2/5] Stopping any previous stack on the guest..."
 qnx_wait_ssh 30
-qnx_ssh "mkdir -p $QD; for p in chaos_hog aegis_shadow shadow_controller aegis_primary safety_supervisor aegis_resmgr2 aegis_resmgr; do slay -f \$p >/dev/null 2>&1; done; true"
+qnx_ssh "mkdir -p $QD; true"
 # slay only sends the signal: overwriting a binary whose process is still exiting fails with
 # "Resource busy" (ETXTBSY). Wait (bounded) until none of the stack's processes is left.
+# The primary and shadow respawn each other (N+1): killing them one after the other always leaves one alive to
+# respawn the other. Freeze every stack process first (SIGSTOP), then kill them; repeat until none is left.
+STACK_NAMES="chaos_hog aegis_shadow shadow_controller aegis_primary safety_supervisor aegis_resmgr2 aegis_resmgr"
 gone=0
 for _ in $(seq 1 50); do
   if ! qnx_ssh "pidin -F '%N' | grep -qE '$ALL_PROCS'"; then gone=1; break; fi
+  qnx_ssh "for p in $STACK_NAMES; do slay -f -s STOP \$p >/dev/null 2>&1; done; for p in $STACK_NAMES; do slay -f -s KILL \$p >/dev/null 2>&1; done; true"
   sleep 0.2
 done
 (( gone )) || { echo "ERROR: previous AEGIS processes still present after 10 s:" >&2; qnx_ssh "pidin -F '%a %N' | grep -E '$ALL_PROCS'" >&2 || true; exit 1; }

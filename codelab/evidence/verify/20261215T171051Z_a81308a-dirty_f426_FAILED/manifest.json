@@ -1,0 +1,117 @@
+{
+  "schema": "aegis.evidence.v2",
+  "run_id": "20261215T171051Z_a81308a-dirty_f426",
+  "stream": "verify",
+  "kind": "verify",
+  "started_utc": "2026-12-15T17:10:50Z",
+  "ended_utc": "2026-12-15T17:11:06Z",
+  "git_sha": "a81308a3c7b49b639b6006de45306437c69e58a7",
+  "git_dirty": true,
+  "cmdline": [
+    "./scripts/verify_e2e.sh",
+    "--target",
+    "qnx",
+    "--scenario",
+    "v1-full"
+  ],
+  "host": {
+    "cpus": 48,
+    "machine": "x86_64",
+    "kernel": "6.8.0-151-generic",
+    "python": "3.12.3",
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "gpus": [
+      "Tesla P100-PCIE-16GB",
+      "Tesla P100-PCIE-16GB"
+    ]
+  },
+  "target": "qnx",
+  "robot": "planar2",
+  "scenario": "v1-full",
+  "seed": 0,
+  "model": null,
+  "binary_sha256": {
+    "aegis_resmgr": "f7ebbf5786742dbd6700f50d54d72310bfb944c9abb11be24fc57b82c9423563",
+    "safety_supervisor": "619651a265069ada3e48381dccab8b5c744dc6a507aa15e89080afff493f57cc",
+    "shadow_controller": "a48d56f4ea00902fd610b9f9cfc3bfa2709dba2606a29e51682725650e9e265f",
+    "chaos_hog": "ea2079abe55e705eca66660c190b6adc6622765d5a12bc0c9f7d97b5f4fe024b"
+  },
+  "params_hash": null,
+  "key_fp": {},
+  "inputs": [],
+  "outputs": [
+    {
+      "path": ".slog2_before.txt",
+      "sha256": "665742b7cc178343bc027113766b2127f1957f9b413e6379a16ea73fd98693f8",
+      "bytes": 30001
+    },
+    {
+      "path": "e2e_console.txt",
+      "sha256": "4c062353b3ca050a9a1cbb44ea866d19ffa6721e5aa9d9c10e7b6927979dc530",
+      "bytes": 4126
+    },
+    {
+      "path": "e2e_result.json",
+      "sha256": "09a965bcbb4b8b7cf21265d24dec324752322c96ca2367f04803ea4e800f2b29",
+      "bytes": 22058
+    },
+    {
+      "path": "ls_dev_aegis.txt",
+      "sha256": "dcbfb643b66a9bef1f660b538fce3fca5c9c02dde360d737dac86442b4a605a5",
+      "bytes": 169
+    },
+    {
+      "path": "pidin_after.txt",
+      "sha256": "65dcc65054c294253a7829be538218d61749792440153f97046201c52c32316a",
+      "bytes": 455
+    },
+    {
+      "path": "pidin_before.txt",
+      "sha256": "7b76226290bcbc0181c92a9480d6a7452ca2902ebe83cc35068f5d2974135ff4",
+      "bytes": 455
+    },
+    {
+      "path": "pidin_storm.txt",
+      "sha256": "b85c2e064b47f8229e2dbc13a39bd3aac6ed58e32023aa3fdafbd19ca8bac3e1",
+      "bytes": 182
+    },
+    {
+      "path": "reset_counters.txt",
+      "sha256": "a76bf345cd17835ac48a96ce67fdbf53c4b1e6f21b335ace2d4d474532885af7",
+      "bytes": 18
+    },
+    {
+      "path": "running_args.txt",
+      "sha256": "054bc530fe38ea0757d910aebb7a6d95abdc52a5edf8ec0a0a217a4a267a3a92",
+      "bytes": 228
+    },
+    {
+      "path": "slog2info_all.txt",
+      "sha256": "c473787bc0f7a46da79a8631690994867035432d7e91d65db10b747495b59d2c",
+      "bytes": 32850
+    },
+    {
+      "path": "status_after.json",
+      "sha256": "04dded985a1c6e141dbb897ab6ed7867499386d02b1b37d9514b935a47de2a64",
+      "bytes": 1622
+    },
+    {
+      "path": "status_before.json",
+      "sha256": "de039fc88e475dbd37e5ecd8c1c1990bee33dd3510a068e5c8853ddab34a63c3",
+      "bytes": 1622
+    },
+    {
+      "path": "timing_profile.txt",
+      "sha256": "b6db20edfea90680fa5dc77d96c4a1f93c60ce57658391a812f6186ed29b7b7a",
+      "bytes": 105
+    },
+    {
+      "path": "uname.txt",
+      "sha256": "3e8bc0fa599b8429d85767f7c3be306f0dde68b8b9538b35fa168dae5ff0232e",
+      "bytes": 53
+    }
+  ],
+  "result": "FAIL",
+  "verdict": null,
+  "notes": "v1 path (2-DOF, CRC protocol). qnx"
+}

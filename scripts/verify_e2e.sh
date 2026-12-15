@@ -165,14 +165,12 @@ if [[ "$MODE" == "qnx" ]]; then
   echo "  timing profile: $AEGIS_TIMING_PROFILE (CBF latency budget ${AEGIS_LATENCY_MS} ms, shadow hang fence ${AEGIS_HANG_MS} ms, drive timeout ${AEGIS_DRIVE_TIMEOUT_MS} ms)"
   echo "$AEGIS_TIMING_PROFILE latency_ms=$AEGIS_LATENCY_MS hang_ms=$AEGIS_HANG_MS drive_timeout_ms=$AEGIS_DRIVE_TIMEOUT_MS (verifier environment; running argv in running_args.txt)" > "$EVID/timing_profile.txt"
   # pidin while the chaos storm runs (HONESTY2-05): the scenario's storm must show up as 10r threads.
-  (
-    end=$((SECONDS + 40))
-    while (( SECONDS < end )); do
-      { date -u +%H:%M:%S.%N | cut -c1-12; qnx_ssh "pidin | grep chaos_hog" 2>/dev/null || true; } >> "$EVID/pidin_storm.txt"
-      sleep 1
-    done
-  ) </dev/null >/dev/null 2>&1 &
-  SAMPLER_PID=$!
+  # The sampler runs ON THE GUEST at priority 30 (above the storm's 10r and sshd's 10): sampled from the host
+  # over ssh it was starved by the very storm it observes (no sample landed in the 2.5 s window; integrator fix).
+  # It stops by itself after 200 x 0.2 s; the file is fetched after the scenario.
+  printf -v QD '%q' "$QNX_BIN_DIR"
+  qnx_ssh "rm -f $QD/pidin_storm.txt; on -p 30r sh -c 'i=0; while [ \$i -lt 200 ]; do date; pidin | grep chaos_hog; sleep 0.2; i=\$((i+1)); done' </dev/null >$QD/pidin_storm.txt 2>&1 &"
+  SAMPLER_PID=""
 else
   echo "[1-4] Linux mock target (QNX API shim) -- TEST ONLY, not QNX evidence"
   make -C "$AEGIS_ROOT/qnx_target" host >/dev/null
@@ -198,6 +196,7 @@ pass "all functional safety invariants hold (zero joint-limit violations on the 
 
 echo "[6] slog2 audit trail (only lines new since step 4)"
 if [[ "$MODE" == "qnx" ]]; then
+  qnx_ssh "cat $QD/pidin_storm.txt" > "$EVID/pidin_storm.txt" || true
   qnx_ssh "slog2info 2>/dev/null | grep -E 'aegis_(primary|shadow|resmgr)'" > "$EVID/slog2info_all.txt" || true
   qnx_ssh "cat /dev/aegis/status" > "$EVID/status_after.json"
   qnx_ssh "pidin | grep -E 'aegis_resmgr|safety_supervisor|shadow_controller'" > "$EVID/pidin_after.txt" || true

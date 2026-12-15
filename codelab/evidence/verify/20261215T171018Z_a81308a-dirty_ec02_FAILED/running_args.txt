@@ -1,0 +1,6 @@
+     pid Arguments
+54161429 /data/aegis/safety_supervisor -S -c 0x1 -L 5 
+     pid Arguments
+54173718 /data/aegis/shadow_controller -c 0x2 -H 3000 -T 50 -L 5 -- -S -c 0x1 -L 5 
+     pid Arguments
+54149140 /data/aegis/aegis_resmgr -r -T 50 

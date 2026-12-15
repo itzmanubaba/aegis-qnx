@@ -1,0 +1,10 @@
+--- t=36.0
+42688532   1 data/aegis/aegis_resmgr2      50f RECEIVE        1                           
+42688532   2 data/aegis/aegis_resmgr2      45f NANOSLEEP                                  
+43118616   1 data/aegis/chaos_hog          10r NANOSLEEP                                  
+43118616   2 data/aegis/chaos_hog          10r READY                                      
+43118616   3 data/aegis/chaos_hog          10r READY                                      
+43118616   4 data/aegis/chaos_hog          10r READY                                      
+43118616   5 data/aegis/chaos_hog          10r READY                                      
+43151382   1 data/aegis/aegis_primary      60s RECEIVE        1                           
+

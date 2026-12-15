@@ -1,0 +1,4 @@
+total 0
+crw-rw-rw-  1 root root 0,   1 2026-12-15 17:10 cmd
+crw-rw-rw-  1 root root 0,   1 2026-12-15 17:11 estop
+cr--r--r--  1 root root 0,   1 2026-12-15 17:10 status
