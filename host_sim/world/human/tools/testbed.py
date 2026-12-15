@@ -160,7 +160,7 @@ def effective_mass_along(m, d, site_name: str, direction) -> float:
     jp = np.zeros((3, m.nv))
     mujoco.mj_jacSite(m, d, jp, None, sid)
     M = np.zeros((m.nv, m.nv))
-    mujoco.mj_fullM(m, M, d.qM)
+    mujoco.mj_fullM(m, d, M)
     n = np.asarray(direction, float) / np.linalg.norm(direction)
     Jn = n @ jp
     return float(1.0 / (Jn @ np.linalg.solve(M, Jn)))

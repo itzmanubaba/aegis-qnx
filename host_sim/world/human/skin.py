@@ -19,16 +19,27 @@ from __future__ import annotations
 
 # geom role -> (solref, solimp, friction). Negative solref = direct (stiffness, damping).
 SKIN_PARAMS = {
-    # abdomen: scanning surface; soft, stiffening toward ~25 mm (DESIGN VALUE)
-    "abdomen": dict(solref=(-1500.0, -60.0), solimp=(0.05, 0.995, 0.030, 0.35, 2.0), friction=(0.4, 0.005, 0.0001)),
-    # chest, pelvis (soft tissue over bone)
-    "soft": dict(solref=(-2500.0, -70.0), solimp=(0.10, 0.995, 0.020, 0.40, 2.0), friction=(0.5, 0.005, 0.0001)),
-    # limbs (muscle)
-    "firm": dict(solref=(-4000.0, -90.0), solimp=(0.20, 0.995, 0.015, 0.40, 2.0), friction=(0.6, 0.005, 0.0001)),
+    # abdomen: scanning surface. Tuned with tools/measure_skin.py (Gen3 + probe on RUQ) so that 8 N lands
+    # near 6 mm with a stiffening curve (~2 mm at 2 N, ~10 mm at 20 N). DESIGN VALUE.
+    "abdomen": dict(solref=(-600.0, -40.0), solimp=(0.18, 0.95, 0.050, 0.5, 2.0), friction=(0.4, 0.005, 0.0001)),
+    # pelvis front (SUPRA window), chest: soft tissue over bone, a little stiffer. DESIGN VALUE.
+    "soft": dict(solref=(-1000.0, -45.0), solimp=(0.22, 0.95, 0.040, 0.5, 2.0), friction=(0.5, 0.005, 0.0001)),
+    # limbs (muscle). DESIGN VALUE.
+    "firm": dict(solref=(-2500.0, -70.0), solimp=(0.30, 0.95, 0.030, 0.5, 2.0), friction=(0.6, 0.005, 0.0001)),
 }
 
 # (indentation_m, force_n). Filled from the measurement in tools/measure_skin.py; see
 # codelab/evidence/human/skin_force_curve.json for the raw run (window, arm configuration, settling).
-SKIN_FORCE_CURVE: list[tuple[float, float]] = []
+# Generated from 2026-12-15T12:05:44Z run (git 5e45606), configuration A, window RUQ, all points settled.
+SKIN_FORCE_CURVE: list[tuple[float, float]] = [
+    (0.00099, 0.975),
+    (0.00196, 1.954),
+    (0.00367, 3.913),
+    (0.00506, 5.873),
+    (0.00618, 7.828),
+    (0.0079, 11.746),
+    (0.00918, 15.689),
+    (0.01021, 19.643),
+]
 
 SKIN_CURVE_SOURCE = "codelab/evidence/human/skin_force_curve.json"
