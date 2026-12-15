@@ -1,0 +1,27 @@
+# Refinement anchors: every TLA+ action that models code must point at code that still exists.
+# model<TAB>action<TAB>status<TAB>file<TAB>regex (Python re, searched in the file)
+# status: live    = the code is on this branch; anchors.py fails if the file or pattern is missing
+#         pending = v2 code owned by qnx-core, not on this branch yet; reported, never silently passed.
+#                   The integrator flips pending -> live after the qnx-core merge (see REFINEMENT.md).
+#         retired = the code was deliberately removed (e.g. v1 sources after v2 replaces them).
+AegisFailover	PStart	live	qnx_target/src/safety_supervisor.c	aegis_other_instance\(
+AegisFailover	PStart	live	qnx_target/src/aegis_shm.h	static inline int32_t aegis_other_instance\(
+AegisFailover	PTop(handover wait)	live	qnx_target/src/safety_supervisor.c	shadow_holds = AEGIS_LOAD\(shm->port_owner\) == AEGIS_ROLE_SHADOW
+AegisFailover	PTop(bind)	live	qnx_target/src/safety_supervisor.c	aegis_ctrl_bind\(&ctrl\)
+AegisFailover	PTop(owner store)	live	qnx_target/src/safety_supervisor.c	AEGIS_STORE\(shm->port_owner, \(uint32_t\)AEGIS_ROLE_PRIMARY\)
+AegisFailover	PTop(ownership lost)	live	qnx_target/src/safety_supervisor.c	AEGIS_LOAD\(shm->port_owner\) != AEGIS_ROLE_PRIMARY
+AegisFailover	SStandby(handover timeout fence)	live	qnx_target/src/shadow_controller.c	kill\(\(pid_t\)ppid, SIGKILL\);\s*\n\s*fenced_pid = ppid;
+AegisFailover	SStandby(hang fence)	live	qnx_target/src/shadow_controller.c	kill\(\(pid_t\)ppid, SIGKILL\);\s*/\* fence a hung primary
+AegisFailover	SPromote	live	qnx_target/src/shadow_controller.c	AEGIS_STORE\(shm->port_owner, \(uint32_t\)AEGIS_ROLE_SHADOW\)
+AegisFailover	SActive(bind)	live	qnx_target/src/shadow_controller.c	ctrl\.sock < 0 && aegis_ctrl_bind\(&ctrl\) != 0
+AegisFailover	SAfterDrive(respawn)	live	qnx_target/src/shadow_controller.c	respawn_due && \(cur_ppid == fenced_pid \|\| !aegis_pid_alive\(cur_ppid\)\)
+AegisFailover	SAfterDrive(handover, fence-aware)	live	qnx_target/src/shadow_controller.c	handover_req\) && cur_ppid != fenced_pid && aegis_pid_alive\(cur_ppid\)
+AegisFailover	SAfterDrive(release)	live	qnx_target/src/shadow_controller.c	AEGIS_STORE\(shm->port_owner, \(uint32_t\)AEGIS_ROLE_NONE\)
+AegisSnapshot	v1 single-slot seqlock (NC)	live	shared/protocol.h	static inline void aegis_snapshot_publish\(
+AegisSnapshot	v1 reader (NC)	live	shared/protocol.h	static inline int aegis_snapshot_read\(
+AegisSnapshot	v1 promotion adopts unchecked read (FAILOVER1-03)	live	qnx_target/src/shadow_controller.c	\(void\)aegis_snapshot_read\(shm, &last\)
+AegisV2Failover	ACheck/ASend/SStep	pending	qnx_target/src	CONTRACT 4.9 ownership word CAS role<<56|epoch<<24|pid24
+AegisV2Failover	ASend(plant rule)	pending	host_sim	CONTRACT 3.9 plantd SAFE_CMD: epoch >= max_epoch_seen
+AegisV2Failover	ACheck(exit deadline)	pending	qnx_target/src	CONTRACT 4.9 cannot bind/send for 50 ms -> CRITICAL + exit
+AegisSnapshot	two-slot WBegin..WFlip, reader retry 3x	pending	shared	CONTRACT 4.9 two slots + atomic index flip
+AegisModes	Step	pending	qnx_target/src	CONTRACT 4.4/4.6/4.7 stops, watchdog, recovery, ESTOP RESET+ENABLE

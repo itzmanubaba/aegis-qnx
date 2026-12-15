@@ -1,0 +1,720 @@
+{
+ "schema": "aegis.formal.summary.v1",
+ "run_id": "20261215T123409Z_6b818dc_cb85",
+ "wording": "model-checked within the stated bounds (constants in each config); not a proof",
+ "configs": [
+  {
+   "config": "formal/AegisFailover_prefix.cfg",
+   "module": "formal/AegisFailover.tla",
+   "negative_control": false,
+   "expect": "Invariant NeverHandOverToFenced is violated",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisFailover_prefix.log",
+   "config_text": "\\* REGRESSION (v1): the pre-fix shadow handed the port back to a pid it had fenced.\n\\* EXPECT: Invariant NeverHandOverToFenced is violated\nCONSTANTS\n  MaxFaults = 3\n  MaxPid = 6\n  ExclusiveBind = TRUE\n  FenceAwareHandover = FALSE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoSplitBrain DriverHoldsPort NeverHandOverToFenced\nPROPERTIES AlwaysEventuallyDriven EventuallyPrimaryForGood\n",
+   "states_generated": 4549,
+   "distinct_states": 1894,
+   "depth": 15,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NeverHandOverToFenced is violated."
+   ],
+   "counterexample_states": 14,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisFailover_reuseaddr_NC.cfg",
+   "module": "formal/AegisFailover.tla",
+   "negative_control": true,
+   "expect": "Invariant NoSplitBrain is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisFailover_reuseaddr_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL (v1): non-exclusive bind of :5555 must produce split brain.\n\\* EXPECT: Invariant NoSplitBrain is violated\nCONSTANTS\n  MaxFaults = 3\n  MaxPid = 6\n  ExclusiveBind = FALSE\n  FenceAwareHandover = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoSplitBrain DriverHoldsPort NeverHandOverToFenced\nPROPERTIES AlwaysEventuallyDriven EventuallyPrimaryForGood\n",
+   "states_generated": 133,
+   "distinct_states": 78,
+   "depth": 6,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NoSplitBrain is violated."
+   ],
+   "counterexample_states": 5,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisFailover_shipped.cfg",
+   "module": "formal/AegisFailover.tla",
+   "negative_control": false,
+   "expect": "pass",
+   "verdict": "PASS",
+   "seconds": 6,
+   "log": "tlc/AegisFailover_shipped.log",
+   "config_text": "\\* Legacy v1 model (the aegis-v1-fallback code). Shipped v1 code: everything must hold.\n\\* EXPECT: pass\nCONSTANTS\n  MaxFaults = 3\n  MaxPid = 6\n  ExclusiveBind = TRUE\n  FenceAwareHandover = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoSplitBrain DriverHoldsPort NeverHandOverToFenced\nPROPERTIES AlwaysEventuallyDriven EventuallyPrimaryForGood\n",
+   "states_generated": 182813,
+   "distinct_states": 50686,
+   "depth": 42,
+   "tlc_version": "2.19",
+   "counterexample_states": 0,
+   "no_error": true
+  },
+  {
+   "config": "formal/AegisModes_estop1step_NC.cfg",
+   "module": "formal/AegisModes.tla",
+   "negative_control": true,
+   "expect": "Action property EstopReleaseNeedsResetEnable is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisModes_estop1step_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL: v1 single-write ESTOP release (RESMGR1-02, L-10). Must be violated.\n\\* EXPECT: Action property EstopReleaseNeedsResetEnable is violated\nCONSTANTS\n  WD = 3\n  Win = 2\n  PFClear = 3\n  RampTicks = 2\n  ResumeTicks = 3\n  NeedFresh = 5\n  UseBand = TRUE\n  TwoStepRelease = FALSE\n  SpecFresh = 5\n  SpecResume = 3\n  RecSet = {\"none\", \"fresh\", \"warming\", \"invalid\", \"nonfinite\", \"newsess\"}\n  HumSet = {\"clear\", \"slow\", \"near\", \"stop\", \"lost\"}\n  EncSet = {\"ok\", \"bad\"}\n  OpSet = {\"none\", \"latch\", \"reset\", \"enable\"}\nSPECIFICATION Spec\nINVARIANTS EstopLatchedAtBoot NoAuthorityWhileStopped EstopMeansSTO WatchdogHolds HumanStopHolds\nPROPERTIES EstopReleaseNeedsResetEnable NonfiniteNeverDrives NoJumpToFull\n           RampNeedsFresh NewSessionRecovers ProtectiveStopHysteresis\n",
+   "states_generated": 2897,
+   "distinct_states": 1088,
+   "depth": 5,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Action property EstopReleaseNeedsResetEnable is violated."
+   ],
+   "counterexample_states": 4,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisModes_live.cfg",
+   "module": "formal/AegisModes.tla",
+   "negative_control": false,
+   "expect": "pass",
+   "verdict": "PASS",
+   "seconds": 43,
+   "log": "tlc/AegisModes_live.log",
+   "config_text": "\\* Liveness under a reduced environment alphabet (full alphabet: 17M transitions, safety only in _shipped).\n\\* EXPECT: pass\nCONSTANTS\n  WD = 3\n  Win = 2\n  PFClear = 3\n  RampTicks = 2\n  ResumeTicks = 3\n  NeedFresh = 5\n  UseBand = TRUE\n  TwoStepRelease = TRUE\n  SpecFresh = 5\n  SpecResume = 3\n  RecSet = {\"none\", \"fresh\", \"nonfinite\", \"newsess\"}\n  HumSet = {\"clear\", \"near\", \"stop\"}\n  EncSet = {\"ok\", \"bad\"}\n  OpSet = {\"none\", \"latch\", \"reset\", \"enable\"}\nSPECIFICATION Spec\nPROPERTIES EventuallyFullAgain\n",
+   "states_generated": 3348769,
+   "distinct_states": 34883,
+   "depth": 15,
+   "tlc_version": "2.19",
+   "counterexample_states": 0,
+   "no_error": true
+  },
+  {
+   "config": "formal/AegisModes_nohyst_NC.cfg",
+   "module": "formal/AegisModes.tla",
+   "negative_control": true,
+   "expect": "Action property ProtectiveStopHysteresis is violated",
+   "verdict": "PASS",
+   "seconds": 5,
+   "log": "tlc/AegisModes_nohyst_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL: PROTECTIVE_STOP resumes inside the d_stop + 0.05 band (no hysteresis). Must be violated.\n\\* EXPECT: Action property ProtectiveStopHysteresis is violated\nCONSTANTS\n  WD = 3\n  Win = 2\n  PFClear = 3\n  RampTicks = 2\n  ResumeTicks = 3\n  NeedFresh = 5\n  UseBand = FALSE\n  TwoStepRelease = TRUE\n  SpecFresh = 5\n  SpecResume = 3\n  RecSet = {\"none\", \"fresh\", \"warming\", \"invalid\", \"nonfinite\", \"newsess\"}\n  HumSet = {\"clear\", \"slow\", \"near\", \"stop\", \"lost\"}\n  EncSet = {\"ok\", \"bad\"}\n  OpSet = {\"none\", \"latch\", \"reset\", \"enable\"}\nSPECIFICATION Spec\nINVARIANTS EstopLatchedAtBoot NoAuthorityWhileStopped EstopMeansSTO WatchdogHolds HumanStopHolds\nPROPERTIES EstopReleaseNeedsResetEnable NonfiniteNeverDrives NoJumpToFull\n           RampNeedsFresh NewSessionRecovers ProtectiveStopHysteresis\n",
+   "states_generated": 2700280,
+   "distinct_states": 39109,
+   "depth": 8,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Action property ProtectiveStopHysteresis is violated."
+   ],
+   "counterexample_states": 6,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisModes_onefresh_NC.cfg",
+   "module": "formal/AegisModes.tla",
+   "negative_control": true,
+   "expect": "Action property RampNeedsFresh is violated",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisModes_onefresh_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL: v1 behaviour, one fresh packet re-arms full authority (AI3-01). Must be violated.\n\\* EXPECT: Action property RampNeedsFresh is violated\nCONSTANTS\n  WD = 3\n  Win = 2\n  PFClear = 3\n  RampTicks = 2\n  ResumeTicks = 3\n  NeedFresh = 1\n  UseBand = TRUE\n  TwoStepRelease = TRUE\n  SpecFresh = 5\n  SpecResume = 3\n  RecSet = {\"none\", \"fresh\", \"warming\", \"invalid\", \"nonfinite\", \"newsess\"}\n  HumSet = {\"clear\", \"slow\", \"near\", \"stop\", \"lost\"}\n  EncSet = {\"ok\", \"bad\"}\n  OpSet = {\"none\", \"latch\", \"reset\", \"enable\"}\nSPECIFICATION Spec\nINVARIANTS EstopLatchedAtBoot NoAuthorityWhileStopped EstopMeansSTO WatchdogHolds HumanStopHolds\nPROPERTIES EstopReleaseNeedsResetEnable NonfiniteNeverDrives NoJumpToFull\n           RampNeedsFresh NewSessionRecovers ProtectiveStopHysteresis\n",
+   "states_generated": 126552,
+   "distinct_states": 5815,
+   "depth": 5,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Action property RampNeedsFresh is violated."
+   ],
+   "counterexample_states": 3,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisModes_shipped.cfg",
+   "module": "formal/AegisModes.tla",
+   "negative_control": false,
+   "expect": "pass",
+   "verdict": "PASS",
+   "seconds": 20,
+   "log": "tlc/AegisModes_shipped.log",
+   "config_text": "\\* v2 design (CONTRACT \u00a74.4, \u00a74.6): 5 fresh records, resume hysteresis band, two-step ESTOP release.\n\\* EXPECT: pass\nCONSTANTS\n  WD = 3\n  Win = 2\n  PFClear = 3\n  RampTicks = 2\n  ResumeTicks = 3\n  NeedFresh = 5\n  UseBand = TRUE\n  TwoStepRelease = TRUE\n  SpecFresh = 5\n  SpecResume = 3\n  RecSet = {\"none\", \"fresh\", \"warming\", \"invalid\", \"nonfinite\", \"newsess\"}\n  HumSet = {\"clear\", \"slow\", \"near\", \"stop\", \"lost\"}\n  EncSet = {\"ok\", \"bad\"}\n  OpSet = {\"none\", \"latch\", \"reset\", \"enable\"}\nSPECIFICATION Spec\nINVARIANTS EstopLatchedAtBoot NoAuthorityWhileStopped EstopMeansSTO WatchdogHolds HumanStopHolds\nPROPERTIES EstopReleaseNeedsResetEnable NonfiniteNeverDrives NoJumpToFull\n           RampNeedsFresh NewSessionRecovers ProtectiveStopHysteresis\n",
+   "states_generated": 16894081,
+   "distinct_states": 70392,
+   "depth": 15,
+   "tlc_version": "2.19",
+   "counterexample_states": 0,
+   "no_error": true
+  },
+  {
+   "config": "formal/AegisModes_vacuity.cfg",
+   "module": "formal/AegisModes.tla",
+   "negative_control": false,
+   "expect": "Temporal properties were violated",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisModes_vacuity.log",
+   "config_text": "\\* Sanity: the premise of EventuallyFullAgain is satisfiable, so that property is not vacuous.\n\\* EXPECT: Temporal properties were violated\nCONSTANTS\n  WD = 3\n  Win = 2\n  PFClear = 3\n  RampTicks = 2\n  ResumeTicks = 3\n  NeedFresh = 5\n  UseBand = TRUE\n  TwoStepRelease = TRUE\n  SpecFresh = 5\n  SpecResume = 3\n  RecSet = {\"none\", \"fresh\"}\n  HumSet = {\"clear\"}\n  EncSet = {\"ok\"}\n  OpSet = {\"none\", \"reset\", \"enable\"}\nSPECIFICATION Spec\nPROPERTIES PremiseNeverHolds\n",
+   "states_generated": 2863,
+   "distinct_states": 477,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Temporal properties were violated.",
+    "Error: The following behavior constitutes a counter-example:"
+   ],
+   "counterexample_states": 15,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisSession_nochallenge.cfg",
+   "module": "formal/AegisSession.tla",
+   "negative_control": false,
+   "expect": "Invariant NoAttackerPeer is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisSession_nochallenge.log",
+   "config_text": "\\* Monotonic stamps + address-bound sessions + inherited pin are NOT enough without the challenge: the attacker re-sends plantd's first packet of a NEW session from its own address first.\n\\* EXPECT: Invariant NoAttackerPeer is violated\nCONSTANTS\n  MaxSess = 3\n  MaxSeq = 2\n  Switch = 2\n  MaxRxRestarts = 1\n  Pinning = TRUE\n  ReplayCheck = TRUE\n  Monotonic = TRUE\n  AddrBound = TRUE\n  InheritPin = TRUE\n  AddrValid = FALSE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoAttackerPeer\n",
+   "states_generated": 151,
+   "distinct_states": 139,
+   "depth": 6,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NoAttackerPeer is violated."
+   ],
+   "counterexample_states": 3,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisSession_nopin_NC.cfg",
+   "module": "formal/AegisSession.tla",
+   "negative_control": true,
+   "expect": "Action property SwitchOnlyAfterSilence is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisSession_nopin_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL: no pinning (accept any authenticated session/address at once): the peer flips without silence.\n\\* EXPECT: Action property SwitchOnlyAfterSilence is violated\nCONSTANTS\n  MaxSess = 3\n  MaxSeq = 2\n  Switch = 2\n  MaxRxRestarts = 1\n  Pinning = FALSE\n  ReplayCheck = TRUE\n  Monotonic = TRUE\n  AddrBound = TRUE\n  InheritPin = TRUE\n  AddrValid = FALSE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoReplayAccept\nPROPERTIES SwitchOnlyAfterSilence\n",
+   "states_generated": 1011,
+   "distinct_states": 790,
+   "depth": 6,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Action property SwitchOnlyAfterSilence is violated."
+   ],
+   "counterexample_states": 5,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisSession_noreplay_NC.cfg",
+   "module": "formal/AegisSession.tla",
+   "negative_control": true,
+   "expect": "Invariant NoReplayAccept is violated",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisSession_noreplay_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL: no seq <= last check (v1 aegis_ctrl_drain, L-11): a captured packet is accepted twice.\n\\* EXPECT: Invariant NoReplayAccept is violated\nCONSTANTS\n  MaxSess = 3\n  MaxSeq = 2\n  Switch = 2\n  MaxRxRestarts = 1\n  Pinning = TRUE\n  ReplayCheck = FALSE\n  Monotonic = TRUE\n  AddrBound = TRUE\n  InheritPin = TRUE\n  AddrValid = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoReplayAccept\n",
+   "states_generated": 4414,
+   "distinct_states": 2152,
+   "depth": 8,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NoReplayAccept is violated."
+   ],
+   "counterexample_states": 5,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisSession_shipped.cfg",
+   "module": "formal/AegisSession.tla",
+   "negative_control": false,
+   "expect": "pass",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisSession_shipped.log",
+   "config_text": "\\* Recommended v2 receive rules: \u00a73.9 pin + replay window, plus monotonic session stamp, address-bound sessions, pin inherited on failover, return-routability challenge.\n\\* EXPECT: pass\nCONSTANTS\n  MaxSess = 3\n  MaxSeq = 2\n  Switch = 2\n  MaxRxRestarts = 1\n  Pinning = TRUE\n  ReplayCheck = TRUE\n  Monotonic = TRUE\n  AddrBound = TRUE\n  InheritPin = TRUE\n  AddrValid = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoReplayAccept NoSessionRollback NoAttackerPeer\nPROPERTIES SwitchOnlyAfterSilence\n",
+   "states_generated": 580286,
+   "distinct_states": 54072,
+   "depth": 25,
+   "tlc_version": "2.19",
+   "counterexample_states": 0,
+   "no_error": true
+  },
+  {
+   "config": "formal/AegisSession_switch_sanity.cfg",
+   "module": "formal/AegisSession.tla",
+   "negative_control": false,
+   "expect": "Invariant NeverSwitched is violated",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisSession_switch_sanity.log",
+   "config_text": "\\* Sanity: with all hardening on, a legitimate plantd restart is still followed (the model does not just freeze the pin).\n\\* EXPECT: Invariant NeverSwitched is violated\nCONSTANTS\n  MaxSess = 3\n  MaxSeq = 2\n  Switch = 2\n  MaxRxRestarts = 1\n  Pinning = TRUE\n  ReplayCheck = TRUE\n  Monotonic = TRUE\n  AddrBound = TRUE\n  InheritPin = TRUE\n  AddrValid = TRUE\nSPECIFICATION Spec\nINVARIANT NeverSwitched\n",
+   "states_generated": 182040,
+   "distinct_states": 23966,
+   "depth": 12,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NeverSwitched is violated."
+   ],
+   "counterexample_states": 11,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisSession_v2text_hijack.cfg",
+   "module": "formal/AegisSession.tla",
+   "negative_control": false,
+   "expect": "Invariant NoAttackerPeer is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisSession_v2text_hijack.log",
+   "config_text": "\\* FINDING: \u00a73.9 as written (no challenge): after 500 ms of plant silence a replayed authentic packet sent from the attacker's address re-pins the peer.\n\\* EXPECT: Invariant NoAttackerPeer is violated\nCONSTANTS\n  MaxSess = 3\n  MaxSeq = 2\n  Switch = 2\n  MaxRxRestarts = 1\n  Pinning = TRUE\n  ReplayCheck = TRUE\n  Monotonic = FALSE\n  AddrBound = FALSE\n  InheritPin = FALSE\n  AddrValid = FALSE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoAttackerPeer\n",
+   "states_generated": 139,
+   "distinct_states": 129,
+   "depth": 5,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NoAttackerPeer is violated."
+   ],
+   "counterexample_states": 4,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisSession_v2text_rollback.cfg",
+   "module": "formal/AegisSession.tla",
+   "negative_control": false,
+   "expect": "Invariant NoSessionRollback is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisSession_v2text_rollback.log",
+   "config_text": "\\* FINDING: \u00a73.9 as written (random session ids, no stamp, no challenge): a replayed packet of an older plant session is accepted after 500 ms of silence.\n\\* EXPECT: Invariant NoSessionRollback is violated\nCONSTANTS\n  MaxSess = 3\n  MaxSeq = 2\n  Switch = 2\n  MaxRxRestarts = 1\n  Pinning = TRUE\n  ReplayCheck = TRUE\n  Monotonic = FALSE\n  AddrBound = FALSE\n  InheritPin = FALSE\n  AddrValid = FALSE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoSessionRollback\n",
+   "states_generated": 6535,
+   "distinct_states": 2855,
+   "depth": 8,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NoSessionRollback is violated."
+   ],
+   "counterexample_states": 7,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisSession_v2text_rollback_silence.cfg",
+   "module": "formal/AegisSession.tla",
+   "negative_control": false,
+   "expect": "Invariant NoSessionRollback is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisSession_v2text_rollback_silence.log",
+   "config_text": "\\* FINDING: same as v2text_rollback but with NO receiver restart: the rollback needs only 500 ms of plant silence.\n\\* EXPECT: Invariant NoSessionRollback is violated\nCONSTANTS\n  MaxSess = 3\n  MaxSeq = 2\n  Switch = 2\n  MaxRxRestarts = 0\n  Pinning = TRUE\n  ReplayCheck = TRUE\n  Monotonic = FALSE\n  AddrBound = FALSE\n  InheritPin = FALSE\n  AddrValid = FALSE\nSPECIFICATION Spec\nINVARIANTS TypeOK NoSessionRollback\n",
+   "states_generated": 11005,
+   "distinct_states": 3208,
+   "depth": 10,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NoSessionRollback is violated."
+   ],
+   "counterexample_states": 9,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisSnapshot_shipped.cfg",
+   "module": "formal/AegisSnapshot.tla",
+   "negative_control": false,
+   "expect": "pass",
+   "verdict": "PASS",
+   "seconds": 3,
+   "log": "tlc/AegisSnapshot_shipped.log",
+   "config_text": "\\* v2 design: two slots + index flip, publish only after owning the port.\n\\* EXPECT: pass\nCONSTANTS\n  TwoSlot = TRUE\n  PublishAfterBind = TRUE\n  Pubs = 2\n  MaxRetries = 3\nSPECIFICATION Spec\nINVARIANT NoTornAccept\nPROPERTIES ReaderNeverBlocked QuiescentReadSucceeds\n",
+   "states_generated": 57902,
+   "distinct_states": 26235,
+   "depth": 37,
+   "tlc_version": "2.19",
+   "counterexample_states": 0,
+   "no_error": true
+  },
+  {
+   "config": "formal/AegisSnapshot_singleslot_NC.cfg",
+   "module": "formal/AegisSnapshot.tla",
+   "negative_control": true,
+   "expect": "Invariant NoTornAccept is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisSnapshot_singleslot_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL: v1 single-slot seqlock (shared/protocol.h): must show a torn read after a mid-publish kill (L-03).\n\\* EXPECT: Invariant NoTornAccept is violated\nCONSTANTS\n  TwoSlot = FALSE\n  PublishAfterBind = TRUE\n  Pubs = 2\n  MaxRetries = 3\nSPECIFICATION Spec\nINVARIANT NoTornAccept\nPROPERTIES ReaderNeverBlocked QuiescentReadSucceeds\n",
+   "states_generated": 1481,
+   "distinct_states": 867,
+   "depth": 13,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NoTornAccept is violated."
+   ],
+   "counterexample_states": 12,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisSnapshot_zombie_NC.cfg",
+   "module": "formal/AegisSnapshot.tla",
+   "negative_control": true,
+   "expect": "Invariant NoTornAccept is violated",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisSnapshot_zombie_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL: two slots, but the new writer publishes while the SIGKILLed one may still run (FAILOVER1-02).\n\\* EXPECT: Invariant NoTornAccept is violated\nCONSTANTS\n  TwoSlot = TRUE\n  PublishAfterBind = FALSE\n  Pubs = 2\n  MaxRetries = 3\nSPECIFICATION Spec\nINVARIANT NoTornAccept\nPROPERTIES ReaderNeverBlocked QuiescentReadSucceeds\n",
+   "states_generated": 27736,
+   "distinct_states": 11684,
+   "depth": 17,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NoTornAccept is violated."
+   ],
+   "counterexample_states": 15,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisV2Failover_1fault.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": false,
+   "expect": "pass",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisV2Failover_1fault.log",
+   "config_text": "\\* Single fault, fd passing: undriven at most Hang + 2 ticks (the per-fault figure to compare with I8).\n\\* EXPECT: pass\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 1\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 4\n  Fencing = TRUE\n  ExclusiveBind = FALSE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 3243,
+   "distinct_states": 1627,
+   "depth": 29,
+   "tlc_version": "2.19",
+   "counterexample_states": 0,
+   "no_error": true
+  },
+  {
+   "config": "formal/AegisV2Failover_1fault_tight.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": false,
+   "expect": "Invariant BoundedUndriven is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisV2Failover_1fault_tight.log",
+   "config_text": "\\* Tightness of _1fault: Hang + 1 fails.\n\\* EXPECT: Invariant BoundedUndriven is violated\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 1\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 3\n  Fencing = TRUE\n  ExclusiveBind = FALSE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 1017,
+   "distinct_states": 520,
+   "depth": 12,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant BoundedUndriven is violated."
+   ],
+   "counterexample_states": 10,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisV2Failover_exclbind.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": false,
+   "expect": "pass",
+   "verdict": "PASS",
+   "seconds": 9,
+   "log": "tlc/AegisV2Failover_exclbind.log",
+   "config_text": "\\* v2 design with an exclusive UDP bind (no SO_REUSEADDR, no fd passing): the undriven bound grows by the exit deadline.\n\\* EXPECT: pass\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 3\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 7\n  Fencing = TRUE\n  ExclusiveBind = TRUE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 429433,
+   "distinct_states": 149741,
+   "depth": 54,
+   "tlc_version": "2.19",
+   "counterexample_states": 0,
+   "no_error": true
+  },
+  {
+   "config": "formal/AegisV2Failover_exclbind_1fault.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": false,
+   "expect": "pass",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisV2Failover_exclbind_1fault.log",
+   "config_text": "\\* Single fault, exclusive bind: undriven at most Hang + 3 ticks (the promoter binds only after the dead owner is reaped).\n\\* EXPECT: pass\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 1\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 5\n  Fencing = TRUE\n  ExclusiveBind = TRUE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 3011,
+   "distinct_states": 1620,
+   "depth": 29,
+   "tlc_version": "2.19",
+   "counterexample_states": 0,
+   "no_error": true
+  },
+  {
+   "config": "formal/AegisV2Failover_exclbind_1fault_tight.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": false,
+   "expect": "Invariant BoundedUndriven is violated",
+   "verdict": "PASS",
+   "seconds": 1,
+   "log": "tlc/AegisV2Failover_exclbind_1fault_tight.log",
+   "config_text": "\\* Tightness of _exclbind_1fault: Hang + 2 fails.\n\\* EXPECT: Invariant BoundedUndriven is violated\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 1\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 4\n  Fencing = TRUE\n  ExclusiveBind = TRUE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 3007,
+   "distinct_states": 1617,
+   "depth": 29,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant BoundedUndriven is violated."
+   ],
+   "counterexample_states": 16,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisV2Failover_exclbind_tight.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": false,
+   "expect": "Invariant BoundedUndriven is violated",
+   "verdict": "PASS",
+   "seconds": 4,
+   "log": "tlc/AegisV2Failover_exclbind_tight.log",
+   "config_text": "\\* Tightness: UndrivenBound one tick below the value _exclbind proves must fail.\n\\* EXPECT: Invariant BoundedUndriven is violated\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 3\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 6\n  Fencing = TRUE\n  ExclusiveBind = TRUE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 131963,
+   "distinct_states": 49858,
+   "depth": 22,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant BoundedUndriven is violated."
+   ],
+   "counterexample_states": 21,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisV2Failover_hbliveness_NC.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": true,
+   "expect": "Invariant BoundedUndriven is violated",
+   "verdict": "PASS",
+   "seconds": 3,
+   "log": "tlc/AegisV2Failover_hbliveness_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL: v1 liveness = loop heartbeat written before bind, no bind/send exit deadline (L-04): undriven, unalarmed.\n\\* EXPECT: Invariant BoundedUndriven is violated\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 3\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 7\n  Fencing = TRUE\n  ExclusiveBind = TRUE\n  DrivingLiveness = FALSE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 110500,
+   "distinct_states": 42439,
+   "depth": 20,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant BoundedUndriven is violated."
+   ],
+   "counterexample_states": 18,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisV2Failover_nofencing_NC.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": true,
+   "expect": "Invariant NeverTwoDriversAccepted is violated",
+   "verdict": "PASS",
+   "seconds": 2,
+   "log": "tlc/AegisV2Failover_nofencing_NC.log",
+   "config_text": "\\* NEGATIVE CONTROL: the plant accepts any epoch (no fencing): a superseded controller's command is accepted after its successor's.\n\\* EXPECT: Invariant NeverTwoDriversAccepted is violated\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 3\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 6\n  Fencing = FALSE\n  ExclusiveBind = FALSE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 78435,
+   "distinct_states": 26908,
+   "depth": 17,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant NeverTwoDriversAccepted is violated."
+   ],
+   "counterexample_states": 17,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisV2Failover_shipped.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": false,
+   "expect": "pass",
+   "verdict": "PASS",
+   "seconds": 9,
+   "log": "tlc/AegisV2Failover_shipped.log",
+   "config_text": "\\* v2 design (CONTRACT \u00a73.9/\u00a74.9), socket handed over by fd passing (no port exclusivity at all): fencing is the only arbiter.\n\\* EXPECT: pass\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 3\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 6\n  Fencing = TRUE\n  ExclusiveBind = FALSE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 554709,
+   "distinct_states": 183468,
+   "depth": 54,
+   "tlc_version": "2.19",
+   "counterexample_states": 0,
+   "no_error": true
+  },
+  {
+   "config": "formal/AegisV2Failover_supervise.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": false,
+   "expect": "Invariant BoundedUndriven is violated",
+   "verdict": "PASS",
+   "seconds": 8,
+   "log": "tlc/AegisV2Failover_supervise.log",
+   "config_text": "\\* REGRESSION found by this model: a superseded-but-not-yet-reaped active may respawn/fence the standby unless it re-reads the ownership word first.\n\\* EXPECT: Invariant BoundedUndriven is violated\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 3\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 7\n  Fencing = TRUE\n  ExclusiveBind = TRUE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = FALSE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 503090,
+   "distinct_states": 188506,
+   "depth": 39,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant BoundedUndriven is violated."
+   ],
+   "counterexample_states": 38,
+   "no_error": false
+  },
+  {
+   "config": "formal/AegisV2Failover_tight.cfg",
+   "module": "formal/AegisV2Failover.tla",
+   "negative_control": false,
+   "expect": "Invariant BoundedUndriven is violated",
+   "verdict": "PASS",
+   "seconds": 6,
+   "log": "tlc/AegisV2Failover_tight.log",
+   "config_text": "\\* Tightness: UndrivenBound one tick below the value _shipped proves must fail.\n\\* EXPECT: Invariant BoundedUndriven is violated\nCONSTANTS\n  MaxCtl = 5\n  MaxFaults = 3\n  MaxHandbacks = 1\n  Hang = 2\n  ExitTicks = 3\n  UndrivenBound = 5\n  Fencing = TRUE\n  ExclusiveBind = FALSE\n  DrivingLiveness = TRUE\n  PromoteGrace = TRUE\n  SuperviseOnlyIfOwner = TRUE\nSPECIFICATION Spec\nINVARIANTS TypeOK NeverTwoDriversAccepted EpochUnique BoundedUndriven\nPROPERTIES EventuallyDrivenOrAlarmed\n",
+   "states_generated": 376064,
+   "distinct_states": 129091,
+   "depth": 32,
+   "tlc_version": "2.19",
+   "errors": [
+    "Error: Invariant BoundedUndriven is violated."
+   ],
+   "counterexample_states": 31,
+   "no_error": false
+  }
+ ],
+ "negative_controls": {
+  "total": 10,
+  "showed_hazard": 10
+ },
+ "bound_sweep": [
+  {
+   "faults": 1,
+   "exclusive_bind": false,
+   "hang": 2,
+   "exit_ticks": 3,
+   "undriven_bound": 3,
+   "result": "FAIL",
+   "distinct_states": "509"
+  },
+  {
+   "faults": 1,
+   "exclusive_bind": false,
+   "hang": 2,
+   "exit_ticks": 3,
+   "undriven_bound": 4,
+   "result": "PASS",
+   "distinct_states": "1627"
+  },
+  {
+   "faults": 1,
+   "exclusive_bind": false,
+   "hang": 3,
+   "exit_ticks": 3,
+   "undriven_bound": 4,
+   "result": "FAIL",
+   "distinct_states": "784"
+  },
+  {
+   "faults": 1,
+   "exclusive_bind": false,
+   "hang": 3,
+   "exit_ticks": 3,
+   "undriven_bound": 5,
+   "result": "PASS",
+   "distinct_states": "1772"
+  },
+  {
+   "faults": 1,
+   "exclusive_bind": true,
+   "hang": 2,
+   "exit_ticks": 3,
+   "undriven_bound": 4,
+   "result": "FAIL",
+   "distinct_states": "1617"
+  },
+  {
+   "faults": 1,
+   "exclusive_bind": true,
+   "hang": 2,
+   "exit_ticks": 3,
+   "undriven_bound": 5,
+   "result": "PASS",
+   "distinct_states": "1620"
+  },
+  {
+   "faults": 1,
+   "exclusive_bind": true,
+   "hang": 3,
+   "exit_ticks": 4,
+   "undriven_bound": 5,
+   "result": "FAIL",
+   "distinct_states": "1812"
+  },
+  {
+   "faults": 1,
+   "exclusive_bind": true,
+   "hang": 3,
+   "exit_ticks": 4,
+   "undriven_bound": 6,
+   "result": "PASS",
+   "distinct_states": "1815"
+  },
+  {
+   "faults": 3,
+   "exclusive_bind": false,
+   "hang": 2,
+   "exit_ticks": 3,
+   "undriven_bound": 5,
+   "result": "FAIL",
+   "distinct_states": "129333"
+  },
+  {
+   "faults": 3,
+   "exclusive_bind": false,
+   "hang": 2,
+   "exit_ticks": 3,
+   "undriven_bound": 6,
+   "result": "PASS",
+   "distinct_states": "183468"
+  },
+  {
+   "faults": 3,
+   "exclusive_bind": false,
+   "hang": 3,
+   "exit_ticks": 3,
+   "undriven_bound": 7,
+   "result": "FAIL",
+   "distinct_states": "178948"
+  },
+  {
+   "faults": 3,
+   "exclusive_bind": false,
+   "hang": 3,
+   "exit_ticks": 3,
+   "undriven_bound": 8,
+   "result": "PASS",
+   "distinct_states": "222042"
+  },
+  {
+   "faults": 3,
+   "exclusive_bind": true,
+   "hang": 2,
+   "exit_ticks": 3,
+   "undriven_bound": 6,
+   "result": "FAIL",
+   "distinct_states": "51653"
+  },
+  {
+   "faults": 3,
+   "exclusive_bind": true,
+   "hang": 2,
+   "exit_ticks": 3,
+   "undriven_bound": 7,
+   "result": "PASS",
+   "distinct_states": "149741"
+  },
+  {
+   "faults": 3,
+   "exclusive_bind": true,
+   "hang": 3,
+   "exit_ticks": 4,
+   "undriven_bound": 8,
+   "result": "FAIL",
+   "distinct_states": "82714"
+  },
+  {
+   "faults": 3,
+   "exclusive_bind": true,
+   "hang": 3,
+   "exit_ticks": 4,
+   "undriven_bound": 9,
+   "result": "PASS",
+   "distinct_states": "194488"
+  }
+ ],
+ "result": "PASS"
+}

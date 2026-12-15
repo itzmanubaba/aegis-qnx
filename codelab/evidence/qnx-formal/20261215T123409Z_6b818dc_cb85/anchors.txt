@@ -1,0 +1,22 @@
+ok       AegisFailover.PStart: qnx_target/src/safety_supervisor.c:133
+ok       AegisFailover.PStart: qnx_target/src/aegis_shm.h:129
+ok       AegisFailover.PTop(handover wait): qnx_target/src/safety_supervisor.c:180
+ok       AegisFailover.PTop(bind): qnx_target/src/safety_supervisor.c:185
+ok       AegisFailover.PTop(owner store): qnx_target/src/safety_supervisor.c:197
+ok       AegisFailover.PTop(ownership lost): qnx_target/src/safety_supervisor.c:206
+ok       AegisFailover.SStandby(handover timeout fence): qnx_target/src/shadow_controller.c:317
+ok       AegisFailover.SStandby(hang fence): qnx_target/src/shadow_controller.c:342
+ok       AegisFailover.SPromote: qnx_target/src/shadow_controller.c:359
+ok       AegisFailover.SActive(bind): qnx_target/src/shadow_controller.c:376
+ok       AegisFailover.SAfterDrive(respawn): qnx_target/src/shadow_controller.c:408
+ok       AegisFailover.SAfterDrive(handover, fence-aware): qnx_target/src/shadow_controller.c:417
+ok       AegisFailover.SAfterDrive(release): qnx_target/src/shadow_controller.c:422
+ok       AegisSnapshot.v1 single-slot seqlock (NC): shared/protocol.h:158
+ok       AegisSnapshot.v1 reader (NC): shared/protocol.h:167
+ok       AegisSnapshot.v1 promotion adopts unchecked read (FAILOVER1-03): qnx_target/src/shadow_controller.c:358
+pending  AegisV2Failover.ACheck/ASend/SStep: CONTRACT 4.9 ownership word CAS role<<56|epoch<<24|pid24
+pending  AegisV2Failover.ASend(plant rule): CONTRACT 3.9 plantd SAFE_CMD: epoch >= max_epoch_seen
+pending  AegisV2Failover.ACheck(exit deadline): CONTRACT 4.9 cannot bind/send for 50 ms -> CRITICAL + exit
+pending  AegisSnapshot.two-slot WBegin..WFlip, reader retry 3x: CONTRACT 4.9 two slots + atomic index flip
+pending  AegisModes.Step: CONTRACT 4.4/4.6/4.7 stops, watchdog, recovery, ESTOP RESET+ENABLE
+16/16 live anchors match, 5 pending (v2 code not on this branch)
