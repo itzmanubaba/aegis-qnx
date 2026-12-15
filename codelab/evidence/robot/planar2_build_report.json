@@ -1,0 +1,30 @@
+{
+ "seconds": 30.63537096977234,
+ "max_dbias_payload_nm": [
+  2.954640033764175,
+  2.0471840161634884
+ ],
+ "friction_bound_nm": [
+  0.7000000000000001,
+  0.525
+ ],
+ "max_abs_gravity_1kg_nm": [
+  4.731075468098089,
+  2.6960248336541532
+ ],
+ "Mjj_max_1kg": [
+  0.6571349994022477,
+  0.3431250000004201
+ ],
+ "dM_row_abs_sum_max_payload": [
+  0.3459799995025439,
+  0.23197999983445142
+ ],
+ "dM_times_a_brake_nm (inertial payload term, NOT in e_tau per contract formula)": [
+  2.4347408927293346,
+  2.864745187332579
+ ],
+ "a_brake_ge_2": true,
+ "digest": "00e5691330faa3e6",
+ "mujoco_version": "4.1.0"
+}
