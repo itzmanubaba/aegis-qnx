@@ -44,3 +44,25 @@ def test_vendored_equals_upstream_clone_when_available():
         if f.is_file() and f.name not in ("COMMIT", "MANIFEST.sha256"):
             up = UPSTREAM_CLONE / f.relative_to(MEN)
             assert sha(up) == sha(f), f
+
+
+def test_ms_human_700_vendored_and_loads():
+    """Tier B: the visual-only skeleton loads by absolute path (contract §2.5)."""
+    import mujoco
+
+    lic = MEN / "ms_human_700" / "LICENSE"
+    assert "Apache License" in lic.read_text()
+    m = mujoco.MjModel.from_xml_path(str((MEN / "ms_human_700" / "MS-Human-700.xml").resolve()))
+    assert m.nbody > 50 and m.nmesh > 100
+
+
+def test_third_party_md_is_generated_and_current():
+    import subprocess
+    import sys
+
+    r = subprocess.run([sys.executable, str(REPO / "third_party" / "gen_third_party.py"), "--check"])
+    assert r.returncode == 0
+    txt = (REPO / "THIRD_PARTY.md").read_text()
+    for s in ("c78175e250ba36b0c131b8886bdce64eb77bb22a", "Copyright (c) 2018, Kinova inc.", "BSD-3-Clause",
+              "Apache-2.0", "MS-Human-700"):
+        assert s in txt, s
