@@ -1,0 +1,136 @@
+Tue Dec 15 11:32:11 UTC 2026
+$ flock /tmp/aegis-net.lock make check   (after the audit-feed fix)
+python3 scripts/aegis_lint.py --self-test
+aegis_lint self-test: 8/8 rules fire on their bad sample
+python3 scripts/aegis_lint.py
+aegis_lint: 0 finding(s), 8 rules + shellcheck
+make -C qnx_target host test
+make[1]: Entering directory '/home/cc/work/aegis-qnx/qnx_target'
+mkdir -p build/linux-mock
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat linux_mock/mock_resmgr.c -o build/linux-mock/mock_resmgr -lm -lpthread
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/safety_supervisor.c -o build/linux-mock/safety_supervisor -lm -lpthread
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/shadow_controller.c -o build/linux-mock/shadow_controller -lm -lpthread
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat src/chaos_hog.c -o build/linux-mock/chaos_hog -lm -lpthread
+mkdir -p build/tests
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat tests/test_cbf.c -o build/tests/test_cbf -lm -lpthread
+gcc -D_GNU_SOURCE -O2 -Wall -Wextra -Werror -std=gnu11 -I../shared -Isrc -Icompat tests/test_dev.c -o build/tests/test_dev -lm -lpthread
+== build/tests/test_cbf
+[crc32] known-answer vectors + wire layout
+  reference plant packet CRC32 = 0xCDBDCF71
+[cbf] torque saturation
+[cbf] nominal pass-through (no intervention in the interior)
+[cbf] braking-distance margin clamping
+[cbf] barrier shape, NaN safety, determinism, feasibility
+[closed-loop] RK4 plant @500 Hz, 1-step command delay, random initial states
+  rogue +80/+60 Nm               trials=300  violations=0  closest approach to hard limit = 0.0443 rad
+  rogue -80/-60 Nm               trials=300  violations=0  closest approach to hard limit = 0.0443 rad
+  random bang-bang 120 Nm        trials=300  violations=0  closest approach to hard limit = 0.0576 rad
+  rogue + 12 ms failover hold    trials=300  violations=0  closest approach to hard limit = 0.0442 rad
+  policy freeze -> watchdog      trials=300  violations=0  closest approach to hard limit = 0.0444 rad
+  rogue + 6ms delay + hold@peak  trials=300  violations=0  closest approach to hard limit = 0.0456 rad
+[latency] latency-aware, delay-robust barrier vs stale state + held commands (rogue torque)
+  L=  5 ms | state  40 ms stale, holds <=  50 ms | violations=116166 (negative control)
+  L=  5 ms | state  20 ms stale, holds <=   0 ms | violations=0      closest approach=0.0480 rad
+  L= 30 ms | state  40 ms stale, holds <=   0 ms | violations=0      closest approach=0.0398 rad
+  L= 60 ms | state  50 ms stale, holds <=  50 ms | violations=0      closest approach=0.0318 rad
+  L= 80 ms | state  60 ms stale, holds <= 100 ms | violations=0      closest approach=0.0134 rad
+  L= 80 ms | state  80 ms stale, holds <=   0 ms | violations=0      closest approach=0.0106 rad
+
+60 checks passed, 0 failed
+== build/tests/test_dev
+[dev] estop / cmd parsing
+[dev] status JSON + audit monitor transitions
+[dev] NO ACTIVE CONTROLLER threshold tracks the hang fence (-T)
+[seqlock] 2M concurrent reads vs. a free-running (worst-case) writer
+  consistent=416719 torn=0 busy(retry-limit)=1583281
+[seqlock] 2M concurrent reads vs. a 100 kHz writer (100x the control rate)
+  consistent=1999962 torn=0 busy(retry-limit)=38
+
+47 checks passed, 0 failed
+make[1]: Leaving directory '/home/cc/work/aegis-qnx/qnx_target'
+cd host_sim && .venv/bin/python -m pytest -q tests
+.........................................                                [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/cc/work/aegis-qnx/host_sim/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 1 warning in 28.34s
+./scripts/verify_e2e.sh --mock
+=== AEGIS-QNX E2E verification (mock) 2026-12-15T11:32:48Z ===
+[1-4] Linux mock target (QNX API shim) -- TEST ONLY, not QNX evidence
+[5] Physics scenario: CRC faults, rogue torque + slay -9 failover, respawn, freeze, estop, chaos_hog
+[plant_bridge] target=mock backend=mujoco udp=127.0.0.1:5595 drive command timeout=50 ms
+t=  0.00s state=NO LINK     role=NONE    QNX q=(-0.00,+0.90) viol=0 | RAW q=(+0.00,+0.90) viol=0 margin%=(0,0)
+  >> t= 1.01s corrupt: 5 corrupted packets
+t=  1.01s state=NOMINAL     role=PRIMARY QNX q=(+1.32,+0.07) viol=0 | RAW q=(+1.32,+0.07) viol=0 margin%=(39,96)
+  >> t= 2.00s rogue: rogue torque 3.0s
+t=  2.01s state=CBF_CLAMPED role=PRIMARY QNX q=(+0.68,-0.91) viol=0 | RAW q=(+0.69,-0.90) viol=0 margin%=(68,53)
+t=  3.02s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.16,+1.96) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+  >> t= 3.00s slay: pkill -9 safety_supervisor rc=0 (mock stand-in for slay -9)
+t=  4.03s state=FAILOVER    role=SHADOW  QNX q=(+2.16,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+t=  5.04s state=FAILOVER    role=SHADOW  QNX q=(+2.14,+1.93) viol=0 | RAW q=(+2.47,+2.35) viol=1 margin%=(0,1)
+t=  6.04s state=FAILOVER    role=SHADOW  QNX q=(+0.72,-0.89) viol=0 | RAW q=(+0.75,-0.84) viol=0 margin%=(61,54)
+t=  7.05s state=NOMINAL     role=PRIMARY QNX q=(+1.07,-0.39) viol=0 | RAW q=(+1.07,-0.39) viol=0 margin%=(50,80)
+  >> t= 7.50s freeze: freeze 0.25s
+t=  8.06s state=NOMINAL     role=PRIMARY QNX q=(+0.54,+0.80) viol=0 | RAW q=(+0.54,+0.81) viol=0 margin%=(75,56)
+  >> t= 8.51s estop: estop <- 1
+t=  9.06s state=ESTOP       role=PRIMARY QNX q=(+0.08,+0.77) viol=0 | RAW q=(-0.34,+0.49) viol=0 margin%=(96,60)
+  >> t= 9.51s estop: estop <- 0
+t= 10.07s state=NOMINAL     role=PRIMARY QNX q=(-1.51,-0.81) viol=0 | RAW q=(-1.50,-0.76) viol=0 margin%=(29,56)
+  >> t=10.50s chaos: chaos_hog started (4 threads)
+  >> t=11.01s rogue: rogue torque 1.5s
+t= 11.08s state=CBF_CLAMPED role=PRIMARY QNX q=(-0.30,-0.48) viol=0 | RAW q=(+0.00,-0.08) viol=0 margin%=(85,75)
+t= 12.08s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.16,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+  >> t=13.01s chaos: chaos_hog stopped
+t= 13.09s state=NOMINAL     role=PRIMARY QNX q=(+0.84,+0.59) viol=0 | RAW q=(+0.82,+0.59) viol=0 margin%=(61,70)
+t= 14.10s state=NOMINAL     role=PRIMARY QNX q=(+0.52,-0.59) viol=0 | RAW q=(+0.52,-0.59) viol=0 margin%=(76,67)
+
+=== AEGIS-QNX functional safety invariants ===
+  [PASS] QNX-protected arm: zero joint-limit violations  (violation steps=0, closest approach to hard limit=0.0389 rad)
+  [PASS] QNX (primary or shadow) always in control: drive fallback never used  (drive_fallback_ticks=0)
+  [PASS] Plant received CRC-valid safe-torque replies  (replies=7245)
+  [PASS] Unprotected baseline arm DID violate limits (fault is real)  (raw violation steps=2176, hard-stop crashes=16)
+  [PASS] CBF_CLAMPED observed during rogue torque  (states={'NOMINAL': 3588, 'CBF_CLAMPED': 1554, 'FAILOVER': 1501, 'WATCHDOG': 113, 'ESTOP': 498})
+  [PASS] WATCHDOG engaged on 250 ms inference freeze  (states={'NOMINAL': 3588, 'CBF_CLAMPED': 1554, 'FAILOVER': 1501, 'WATCHDOG': 113, 'ESTOP': 498})
+  [PASS] N+1 failover: SHADOW drove the arm after slay -9  (roles={'PRIMARY': 5753, 'SHADOW': 1501}, failover transitions=1)
+  [PASS] Clean respawn: PRIMARY back in control after holdover  (handbacks=1, final role=PRIMARY)
+  [PASS] Respawned primary is a new process  (primary pid 110929 -> 111077)
+  [PASS] Target failover_count incremented  (0 -> 1)
+  [PASS] Shadow lockstep cross-check: zero mismatches  (checks=11783, mismatches=0)
+  [PASS] Target-side joint-limit violation counter is 0  (limit_violations=0)
+  [PASS] ESTOP latched via /dev/aegis/estop  (states={'NOMINAL': 3588, 'CBF_CLAMPED': 1554, 'FAILOVER': 1501, 'WATCHDOG': 113, 'ESTOP': 498})
+  [PASS] Corrupted packets rejected by CRC32 validation  (sent=5, target crc_rejects=5)
+=== ALL INVARIANTS HOLD (14/14) ===
+  [PASS] all functional safety invariants hold (zero joint-limit violations on the protected arm)
+[6] slog2 audit trail
+Dec 15 11:32:51.107 aegis_primary.ctrl 110929 NOTICE      20 CBF_CLAMP #1 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)
+Dec 15 11:32:51.137 aegis_resmgr.audit 110927 NOTICE      20 CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 11:32:52.150 aegis_shadow.failover 110931 CRITICAL   200 PRIMARY LOST (pid=110929 gone, heartbeat stale > 5 ms): N+1 shadow pid=110931 PROMOTED, failover #1, CBF law unchanged, q=(2.160,1.954)
+Dec 15 11:32:52.150 aegis_shadow.failover 110931 NOTICE      20 CBF_CLAMP #2 by SHADOW mask=0x11 tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.1)
+Dec 15 11:32:52.198 aegis_resmgr.audit 110927 NOTICE      20 CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.2,-0.8) Nm
+Dec 15 11:32:55.152 aegis_shadow.failover 110931 NOTICE     210 posix_spawn: clean safety_supervisor pid=111077 (respawn #1)
+Dec 15 11:32:55.153 aegis_shadow.failover 110931 NOTICE     220 HANDOVER: control returned to clean primary pid=111077 after holdover; shadow back to STANDBY
+Dec 15 11:32:55.191 aegis_resmgr.audit 110927 NOTICE     220 HANDOVER: clean safety_supervisor pid 111077 is PRIMARY again
+Dec 15 11:32:56.628 aegis_primary.ctrl 111077 WARNING     30 WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 15 11:32:56.655 aegis_resmgr.audit 110927 WARNING     30 WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 11:32:56.855 aegis_primary.ctrl 111077 NOTICE      31 WATCHDOG cleared: policy fresh again
+Dec 15 11:32:57.610 aegis_resmgr.audit 110927 CRITICAL    40 ESTOP LATCHED via estop
+Dec 15 11:32:57.610 aegis_primary.ctrl 111077 CRITICAL    40 ESTOP latched: safe-stop damping by PRIMARY
+Dec 15 11:32:58.606 aegis_resmgr.audit 110927 NOTICE      41 ESTOP RELEASED via estop
+Dec 15 11:32:58.607 aegis_primary.ctrl 111077 NOTICE      20 CBF_CLAMP #3 by PRIMARY mask=0x44 tau_ai=(-46.5,-22.7) -> tau_safe=(-18.0,-14.0)
+Dec 15 11:32:58.607 aegis_primary.ctrl 111077 NOTICE      41 ESTOP released
+Dec 15 11:32:58.657 aegis_resmgr.audit 110927 NOTICE      20 CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-36.8,-16.1) -> tau_safe=(-18.0,-8.9) Nm
+Dec 15 11:33:00.109 aegis_primary.ctrl 111077 NOTICE      20 CBF_CLAMP #4 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)
+Dec 15 11:33:00.115 aegis_resmgr.audit 110927 NOTICE      20 CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 11:33:03.637 aegis_primary.ctrl 111077 WARNING     30 WATCHDOG #2: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 15 11:33:03.648 aegis_resmgr.audit 110927 WARNING     30 WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
+  [PASS] slog2 audit trail records failover (SLOG2_CRITICAL), respawn, handover, watchdog, estop
+=== AEGIS-QNX E2E VERIFICATION PASSED (mock) -- evidence in codelab/evidence/mock ===
+./formal/check.sh
+PASS  shipped: all invariants and liveness properties hold (50686 distinct states found)
+PASS  reuseaddr: TLC finds the expected counterexample (Invariant NoSplitBrain is violated)
+PASS  prefix: TLC finds the expected counterexample (Invariant NeverHandOverToFenced is violated)
+exit=0
+Tue Dec 15 11:33:14 UTC 2026

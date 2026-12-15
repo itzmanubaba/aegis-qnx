@@ -450,7 +450,16 @@ limits. The current build (fenced-handover fix, shared SSH channel) is listed se
 take (2026-12-15, KVM, production thresholds, fresh deploy) passed 14/14 in 5 of 5 consecutive runs; per-run consoles are
 in [`evidence/qnx/repeatability_2026-12-15/`](evidence/qnx/repeatability_2026-12-15/). A second take the same day
 (polish-r1, ~11:00 UTC) also passed 14/14 in 5 of 5 runs:
-[`evidence/qnx/repeatability_2026-12-15_r2/summary.txt`](evidence/qnx/repeatability_2026-12-15_r2/summary.txt).
+[`evidence/qnx/repeatability_2026-12-15_r2/summary.txt`](evidence/qnx/repeatability_2026-12-15_r2/summary.txt). A
+third (polish-r2, ~11:30 UTC, deploy succeeded first time) passed 14/14 in 5 of 5 runs as well:
+[`evidence/qnx/repeatability_2026-12-15_r3/summary.txt`](evidence/qnx/repeatability_2026-12-15_r3/summary.txt).
+
+The Linux mock is less steady than the guest. In the polish-r2 take the first two `make check` attempts each failed one
+mock check: the mock primary's heartbeat went stale for more than 50 ms, the shadow fenced it, and the plant braked
+locally (6 and 61 ticks; the protected arm stayed inside its limits). The next two attempts and every targeted re-run
+passed ([`flake_reruns.txt`](evidence/host/make_check_2026-12-15_r3/flake_reruns.txt)). The cause is not identified. If
+you hit it, the slog shows `primary pid=... hung (heartbeat stale > 50 ms): fenced with SIGKILL`; re-run before
+suspecting the code, and do not raise the thresholds to hide it.
 
 If `deploy_and_run.sh` reports `sh: cannot create /data/aegis/...: Resource busy`, a process from the previous stack was
 still exiting when its binary was overwritten. The script waits for `pidin` to show the old stack gone, and that
@@ -584,7 +593,12 @@ the arm at full reach, overlapping chart labels, stale chart history after re-ho
 counters not labelled as such); all five are fixed in `host_sim/static/index.html`. The polish-r1 pass re-captured all
 ten (fallback ticks 0, 1 and 0 across its three sessions; the committed set has 0) and fixed two more: the failover
 tile lagged the banner by one status poll, and after re-homing the audit feed listed new entries above larger
-timestamps from the previous run (it now draws a divider and dims the old run).
+timestamps from the previous run (it now draws a divider and dims the old run). The polish-r2 pass re-captured all
+ten (fallback ticks 1, then 0 in the committed session) and fixed two more feed defects. Entries already in the target's
+audit ring when the dashboard connected were stamped with this session's sim time (`0.02s`). They now read
+`earlier`, are dimmed, and sit below a "dashboard connected" divider, and every event carries its re-home epoch. Also,
+the `slay -9` operator line is stamped when the button is pressed, but under `chaos_hog` the SSH command took 5.8 s
+to arrive, so the feed read like a 5.6 s failover. Actions slower than 1 s now log when they reached the target.
 
 | | |
 |---|---|
@@ -594,15 +608,15 @@ To see the arms in 3D, record a run and replay it in MuJoCo:
 
 ```bash
 host_sim/.venv/bin/python host_sim/render_native.py record --target qnx --scenario full \
-    --port "$QNX_HOST_UDP_PORT" --drive-timeout-ms "$AEGIS_DRIVE_TIMEOUT_MS" --out codelab/evidence/render/live_full_run_r2
+    --port "$QNX_HOST_UDP_PORT" --drive-timeout-ms "$AEGIS_DRIVE_TIMEOUT_MS" --out codelab/evidence/render/live_full_run_r3
 MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1 host_sim/.venv/bin/python host_sim/render_native.py render \
-    --run codelab/evidence/render/live_full_run_r2
+    --run codelab/evidence/render/live_full_run_r3
 ```
 
 `record` is `plant_bridge.run()` unchanged, with the same timeline and the same invariant list (14/14 in the recorded
-run, [`result.json`](evidence/render/live_full_run_r2/result.json)), plus a 60 Hz sampler of both arms. `render` replays
+run, [`result.json`](evidence/render/live_full_run_r3/result.json)), plus a 60 Hz sampler of both arms. `render` replays
 those joint angles offscreen on GPU 1 and burns in the recorded QNX state, role and torques:
-[`aegis_native_replay.mp4`](evidence/render/live_full_run_r2/aegis_native_replay.mp4). It's labelled REPLAY in every
+[`aegis_native_replay.mp4`](evidence/render/live_full_run_r3/aegis_native_replay.mp4). It's labelled REPLAY in every
 frame, because it is one.
 
 ---

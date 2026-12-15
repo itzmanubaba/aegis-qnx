@@ -420,26 +420,32 @@ function setState(name) {
 }
 
 const seenEvents = new Set();
-let feedMaxT = -Infinity;
+let feedRun = -Infinity;
 function addEvents(list) {
   const feed = $("feed");
   for (const e of list) {
     if (seenEvents.has(e.id)) continue;
     seenEvents.add(e.id);
-    // Event times are sim time, which re-home resets to 0. Without a marker the new run's
-    // entries sit above larger timestamps from the old run and the feed reads out of order.
-    if (Number(e.t) + 1.0 < feedMaxT) {
+    // Each event carries the run (re-home epoch) it belongs to; run -1 = already in the
+    // target's audit ring when this dashboard connected (no sim time). Sim time restarts at
+    // 0 on re-home, so a separator marks each new run and the older entries are dimmed.
+    const run = e.run ?? 0;
+    if (run > feedRun && feedRun !== -Infinity) {
       for (const old of feed.children) old.classList.add("old");
       const sep = document.createElement("li"); sep.className = "sep";
-      sep.textContent = "re-homed: sim clock restarted \u00b7 dimmed entries are from the previous run";
+      sep.textContent = feedRun < 0
+        ? "dashboard connected \u00b7 dimmed entries were already in the target's audit ring"
+        : "re-homed: sim clock restarted \u00b7 dimmed entries are from the previous run";
       feed.prepend(sep);
-      feedMaxT = -Infinity;
     }
-    feedMaxT = Math.max(feedMaxT, Number(e.t));
+    feedRun = Math.max(feedRun, run);
     const s = SEV[e.sev] || SEV.INFO;
     const li = document.createElement("li");
+    if (run < feedRun || run < 0) li.classList.add("old");
     const ico = document.createElement("span"); ico.textContent = s.ico; ico.style.color = s.color; ico.setAttribute("aria-hidden", "true");
-    const t = document.createElement("span"); t.className = "t"; t.textContent = `${Number(e.t).toFixed(2)}s`;
+    const t = document.createElement("span"); t.className = "t";
+    t.textContent = e.t == null ? "earlier" : `${Number(e.t).toFixed(2)}s`;
+    if (e.t == null) t.title = "logged on the target before this dashboard session";
     const src = document.createElement("span"); src.className = "src"; src.textContent = e.src;
     const msg = document.createElement("span");
     const sev = document.createElement("span"); sev.className = "sev"; sev.textContent = e.sev + " ";

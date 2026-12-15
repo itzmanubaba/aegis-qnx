@@ -1,0 +1,40 @@
+# Re-run loops after the two failed make check attempts (generated from the raw outputs in this scratch session)
+## verify_e2e.sh --mock x6
+run1: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (14/14) ===
+run2: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (14/14) ===
+run3: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (14/14) ===
+run4: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (14/14) ===
+run5: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (14/14) ===
+run6: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (14/14) ===
+## pytest host_sim/tests x6
+run1: 40 passed, 1 warning in 28.23s
+run2: 40 passed, 1 warning in 28.26s
+run3: 40 passed, 1 warning in 28.30s
+run4: 40 passed, 1 warning in 28.28s
+run5: 40 passed, 1 warning in 28.32s
+run6: 40 passed, 1 warning in 28.20s
+## plant_bridge.py --scenario failover (mock, isolated AEGIS_MOCK_DIR) x15, idle host
+run1: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run2: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run3: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run4: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run5: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run6: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run7: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run8: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run9: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run10: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run11: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run12: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run13: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run14: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run15: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+## same x8 while a disk/journal stressor (dd conv=fsync loop + sync loop on the root ext4) ran; append-write probe max latency under that stressor: 111.08 ms (1 of 7177 writes >40 ms)
+run1: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run2: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run3: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run4: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run5: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run6: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run7: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0
+run8: drive_fallback_ticks=0 === ALL INVARIANTS HOLD (11/11) === fence_lines=0

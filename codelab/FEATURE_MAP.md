@@ -25,9 +25,9 @@ until it is mapped here.
 | `rolePrimary`, `roleShadow` | QNX reply packet `role` + `/dev/aegis/status` | which QNX controller drives the arm |
 | `m0`, `m1` | plant state vs CBF envelope | joint safety margin remaining |
 | `heroViol` | plant | protected-arm joint-limit violation ticks (the invariant: 0) |
-| `feed` | `slog2info` via `GET /api/target/slog` + host events | audit trail |
+| `feed` | resmgr audit ring in `/dev/aegis/status` (polled every 0.5 s; entries already there at connect are shown as `earlier`, dimmed) + host/operator events, each tagged with its re-home epoch; target actions slower than 1 s add a "reached the target" line | audit trail |
 
-## Headless capture (live QNX guest, 2026-12-15, re-captured in the polish-r1 pass)
+## Headless capture (live QNX guest, 2026-12-15, re-captured in the polish-r2 pass)
 
 `scripts/capture_dashboard.py` presses each control with a pointer click and takes the screenshot only after the
 listed state was observed in `/api/state` ([`capture_log.json`](img/mega/capture_log.json)).

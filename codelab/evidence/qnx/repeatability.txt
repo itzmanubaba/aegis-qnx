@@ -59,3 +59,7 @@ All 14 invariants: 5/5 runs (every run exited rc=0). The files at the top of thi
 Integrator polish-r1 take (2026-12-15 ~11:00 UTC): see repeatability_2026-12-15_r2/summary.txt
 (generated from that directory's run<N>.e2e_result.json files). The files at the top of this
 directory are from run 5 of that take.
+
+Integrator polish-r2 take (2026-12-15 ~11:30 UTC): see repeatability_2026-12-15_r3/summary.txt
+(generated from that directory's run<N>.e2e_result.json files). The files at the top of this
+directory are from run 5 of that take.

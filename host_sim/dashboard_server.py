@@ -21,6 +21,7 @@ import contextlib
 import os
 import sys
 import threading
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -34,6 +35,7 @@ from bridge import PlantBridge  # noqa: E402
 from target import BaseTarget, MockLocalTarget, TargetError, make_target  # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
+SLOW_ACTION_S = 1.0          # target actions slower than this get a "reached the target" feed entry
 STATUS_KEYS = ("platform", "state", "active_role", "ticks", "estop", "clamp_events", "clamp_ticks",
                "watchdog_events", "estop_events", "failover_count", "crc_rejects", "limit_violations",
                "primary_pid", "primary_alive", "shadow_pid", "shadow_alive", "shadow_active",
@@ -58,6 +60,7 @@ class AppState:
         self._stop = threading.Event()
         self._poller: threading.Thread | None = None
         self.action_lock = threading.Lock()
+        self._audit_primed = False
 
     def start(self) -> None:
         if self.start_mock:
@@ -96,10 +99,14 @@ class AppState:
             return
         if events[-1]["id"] < self.last_audit_id:     # resmgr restarted: ring ids restarted
             self.last_audit_id = 0
+        # The first ring we read holds entries the target logged before this dashboard
+        # connected (e.g. a previous verify run). They carry no sim time of this session.
+        prior = not self._audit_primed
+        self._audit_primed = True
         for e in events:
             if e["id"] > self.last_audit_id:
                 self.last_audit_id = e["id"]
-                self.bridge.add_event("slog2", e.get("sev", "INFO"), e.get("msg", ""))
+                self.bridge.add_event("slog2", e.get("sev", "INFO"), e.get("msg", ""), prior=prior)
 
     def telemetry(self) -> dict:
         snap = self.bridge.snapshot()
@@ -177,12 +184,22 @@ def create_app(state: AppState) -> FastAPI:
             with state.action_lock:
                 return fn(*args)
 
+        chaos_was_on = bool(state.target.chaos_on)
+        t0 = time.monotonic()
         try:
             out = await asyncio.to_thread(run)
         except TargetError as exc:
             state.bridge.add_event("target", "ERROR", f"{name} failed: {exc}")
             return JSONResponse({"ok": False, "action": name, "error": str(exc)}, status_code=502)
-        return {"ok": True, "action": name, "output": out}
+        dt = time.monotonic() - t0
+        if dt >= SLOW_ACTION_S:
+            # The operator line is stamped when the button is pressed; say when the command
+            # actually reached the target, or the feed suggests a slow failover instead of a
+            # slow SSH session (e.g. sshd starved by the chaos_hog storm).
+            why = " (chaos_hog storm running on the target)" if chaos_was_on else ""
+            state.bridge.add_event("target", "NOTICE",
+                                   f"{name}: command reached the target after a {dt:.1f} s round trip{why}")
+        return {"ok": True, "action": name, "output": out, "elapsed_s": round(dt, 3)}
 
     @app.post("/api/target/slay")
     async def target_slay() -> dict:

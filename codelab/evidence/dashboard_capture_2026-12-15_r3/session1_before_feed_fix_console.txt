@@ -1,0 +1,11 @@
+  codelab/img/mega/01_nominal.png
+  codelab/img/mega/02_rogue_torque_cbf_clamped.png
+  codelab/img/mega/03_inference_freeze_watchdog.png
+  codelab/img/mega/04_chaos_hog_storm_on.png
+  codelab/img/mega/05_slay9_n1_failover_shadow.png
+  codelab/img/mega/06_primary_respawned.png
+  codelab/img/mega/07_estop_latched.png
+  codelab/img/mega/08_crc_rejects.png
+  codelab/img/mega/09_respawn_command.png
+  codelab/img/mega/10_reset_rehomed.png
+capture: 10 screenshots; protected-arm violation steps=0, drive_fallback_ticks=1, console errors=0

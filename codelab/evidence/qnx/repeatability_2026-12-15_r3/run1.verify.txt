@@ -1,0 +1,95 @@
+=== AEGIS-QNX E2E verification (qnx) 2026-12-15T11:25:53Z ===
+[1] QNX OS version
+  QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+  [PASS] target runs QNX
+[2] Safety stack processes (pidin: thread priority + scheduling policy)
+31870996   1 data/aegis/aegis_resmgr       10f RECEIVE        1                           
+31870996   2 data/aegis/aegis_resmgr       35f NANOSLEEP                                  
+31883285   1 data/aegis/safety_supervisor  60s RECEIVE        1                           
+31895574   1 data/aegis/shadow_controller  59f RECEIVE        1                           
+31895574   2 data/aegis/shadow_controller  20f SEM            416ead6904                  
+  [PASS] aegis_resmgr + safety_supervisor + shadow_controller running
+[3] /dev/aegis/status (native resource manager)
+total 0
+crw-rw-rw-  1 root root 0,   1 2026-12-15 11:25 cmd
+crw-rw-rw-  1 root root 0,   1 2026-12-15 11:25 estop
+cr--r--r--  1 root root 0,   1 2026-12-15 11:25 status
+{"platform":"QNX OS 8.0","state":"INIT","state_code":0,"active_role":"PRIMARY","ticks":13158,"last_seq":0,"estop":0,"q":[0.0000,0.0000],"dq":[0.0000,0.0000],"tau_ai":[0.000,0.000],"tau_safe":[0.000,0.000],"cbf_margin":[0.0000,0.0000],"margin_pct":[0.0,0.0],"clamp_mask":0,"clamp_events":0,"clamp_ticks":0,"watchdog_events":0,"estop_events":0,"failover_count":0,"crc_rejects":0,"limit_violations":0,"primary_pid":31883285,"primary_alive":true,"primary_heartbeat_fresh":true,"shadow_pid":31895574,"shadow_alive":true,"shadow_active":false,"lockstep_checks":0,"lockstep_mismatch":0,"respawn_count":0,"events":[{"id":1,"t_ms":9009673,"code":1,"sev":"INFO","msg":"aegis_resmgr online: /dev/aegis/{status,estop,cmd} (client pid 31870996)"}]}
+  [PASS] status JSON valid, PRIMARY in control, N+1 shadow armed
+[4] /dev/aegis/estop latch + release
+  read-back: 1 0 
+  [PASS] estop latches and releases through the resource manager
+OK RESET_COUNTERS
+  timing profile: kvm (CBF latency budget 5 ms, shadow hang fence 50 ms, drive timeout 50 ms)
+[5] Physics scenario: CRC faults, rogue torque + slay -9 failover, respawn, freeze, estop, chaos_hog
+[plant_bridge] target=qnx backend=mujoco udp=127.0.0.1:5555 drive command timeout=50 ms
+t=  0.00s state=NO LINK     role=NONE    QNX q=(-0.00,+0.90) viol=0 | RAW q=(+0.00,+0.90) viol=0 margin%=(0,0)
+  >> t= 1.01s corrupt: 5 corrupted packets
+t=  1.01s state=NOMINAL     role=PRIMARY QNX q=(+1.32,+0.07) viol=0 | RAW q=(+1.32,+0.07) viol=0 margin%=(39,96)
+  >> t= 2.00s rogue: rogue torque 3.0s
+t=  2.01s state=CBF_CLAMPED role=PRIMARY QNX q=(+0.68,-0.91) viol=0 | RAW q=(+0.69,-0.90) viol=0 margin%=(68,53)
+t=  3.02s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.16,+1.96) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+  >> t= 3.00s slay: slay -9 safety_supervisor: 1 process(es) signalled
+t=  4.03s state=FAILOVER    role=SHADOW  QNX q=(+2.16,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+t=  5.04s state=FAILOVER    role=SHADOW  QNX q=(+2.14,+1.93) viol=0 | RAW q=(+2.47,+2.35) viol=1 margin%=(0,1)
+t=  6.04s state=NOMINAL     role=PRIMARY QNX q=(+0.72,-0.89) viol=0 | RAW q=(+0.75,-0.84) viol=0 margin%=(61,54)
+t=  7.05s state=NOMINAL     role=PRIMARY QNX q=(+1.07,-0.39) viol=0 | RAW q=(+1.07,-0.39) viol=0 margin%=(50,80)
+  >> t= 7.50s freeze: freeze 0.25s
+t=  8.06s state=NOMINAL     role=PRIMARY QNX q=(+0.54,+0.80) viol=0 | RAW q=(+0.54,+0.81) viol=0 margin%=(75,56)
+  >> t= 8.51s estop: 1
+t=  9.06s state=ESTOP       role=PRIMARY QNX q=(+0.07,+0.77) viol=0 | RAW q=(-0.34,+0.49) viol=0 margin%=(97,60)
+  >> t= 9.50s estop: 0
+t= 10.07s state=NOMINAL     role=PRIMARY QNX q=(-1.50,-0.81) viol=0 | RAW q=(-1.50,-0.76) viol=0 margin%=(29,56)
+  >> t=10.50s chaos: chaos_hog started: 4 threads SCHED_RR prio 10 for 2 s
+  >> t=11.01s rogue: rogue torque 1.5s
+t= 11.08s state=CBF_CLAMPED role=PRIMARY QNX q=(-0.30,-0.48) viol=0 | RAW q=(+0.00,-0.08) viol=0 margin%=(85,75)
+t= 12.08s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.16,+1.95) viol=0 | RAW q=(+2.65,+2.45) viol=1 margin%=(0,0)
+  >> t=13.01s chaos: chaos stopped
+t= 13.09s state=NOMINAL     role=PRIMARY QNX q=(+0.84,+0.59) viol=0 | RAW q=(+0.82,+0.59) viol=0 margin%=(61,70)
+t= 14.10s state=NOMINAL     role=PRIMARY QNX q=(+0.52,-0.59) viol=0 | RAW q=(+0.52,-0.59) viol=0 margin%=(76,67)
+
+=== AEGIS-QNX functional safety invariants ===
+  [PASS] QNX-protected arm: zero joint-limit violations  (violation steps=0, closest approach to hard limit=0.0389 rad)
+  [PASS] QNX (primary or shadow) always in control: drive fallback never used  (drive_fallback_ticks=0)
+  [PASS] Plant received CRC-valid safe-torque replies  (replies=7245)
+  [PASS] Unprotected baseline arm DID violate limits (fault is real)  (raw violation steps=2176, hard-stop crashes=16)
+  [PASS] CBF_CLAMPED observed during rogue torque  (states={'NOMINAL': 3596, 'CBF_CLAMPED': 1544, 'FAILOVER': 1503, 'WATCHDOG': 113, 'ESTOP': 498})
+  [PASS] WATCHDOG engaged on 250 ms inference freeze  (states={'NOMINAL': 3596, 'CBF_CLAMPED': 1544, 'FAILOVER': 1503, 'WATCHDOG': 113, 'ESTOP': 498})
+  [PASS] N+1 failover: SHADOW drove the arm after slay -9  (roles={'PRIMARY': 5751, 'SHADOW': 1503}, failover transitions=1)
+  [PASS] Clean respawn: PRIMARY back in control after holdover  (handbacks=1, final role=PRIMARY)
+  [PASS] Respawned primary is a new process  (primary pid 31883285 -> 32145427)
+  [PASS] Target failover_count incremented  (0 -> 1)
+  [PASS] Shadow lockstep cross-check: zero mismatches  (checks=11580, mismatches=0)
+  [PASS] Target-side joint-limit violation counter is 0  (limit_violations=0)
+  [PASS] ESTOP latched via /dev/aegis/estop  (states={'NOMINAL': 3596, 'CBF_CLAMPED': 1544, 'FAILOVER': 1503, 'WATCHDOG': 113, 'ESTOP': 498})
+  [PASS] Corrupted packets rejected by CRC32 validation  (sent=5, target crc_rejects=5)
+=== ALL INVARIANTS HOLD (14/14) ===
+  [PASS] all functional safety invariants hold (zero joint-limit violations on the protected arm)
+[6] slog2 audit trail
+Dec 15 11:06:38.217         aegis_primary.31227923                 ctrl     30  WATCHDOG #4: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 15 11:06:38.220          aegis_resmgr.27181076                audit     30  WATCHDOG #4: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 11:25:53.128          aegis_resmgr.31870996                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 32059411)
+Dec 15 11:25:53.133          aegis_resmgr.31870996                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 32059411)
+Dec 15 11:25:55.486         aegis_primary.31883285                 ctrl     20  CBF_CLAMP #1 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)
+Dec 15 11:25:55.497          aegis_resmgr.31870996                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 11:25:56.510          aegis_shadow.31895574             failover    200  PRIMARY LOST (pid=31883285 gone, heartbeat stale > 5 ms): N+1 shadow pid=31895574 PROMOTED, failover #1, CBF law unchanged, q=(2.160,1.955)
+Dec 15 11:25:56.511          aegis_shadow.31895574             failover     20  CBF_CLAMP #2 by SHADOW mask=0x11 tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.3)
+Dec 15 11:25:56.526          aegis_resmgr.31870996                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.1) Nm
+Dec 15 11:25:59.512          aegis_shadow.31895574             failover    210  posix_spawn: clean safety_supervisor pid=32145427 (respawn #1)
+Dec 15 11:25:59.516          aegis_shadow.31895574             failover    220  HANDOVER: control returned to clean primary pid=32145427 after holdover; shadow back to STANDBY
+Dec 15 11:25:59.529          aegis_resmgr.31870996                audit    220  HANDOVER: clean safety_supervisor pid 32145427 is PRIMARY again
+Dec 15 11:26:01.008         aegis_primary.32145427                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 15 11:26:01.020          aegis_resmgr.31870996                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 11:26:01.234         aegis_primary.32145427                 ctrl     31  WATCHDOG cleared: policy fresh again
+Dec 15 11:26:02.007          aegis_resmgr.31870996                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 32145429)
+Dec 15 11:26:02.007         aegis_primary.32145427                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY
+Dec 15 11:26:03.004          aegis_resmgr.31870996                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 32161813)
+Dec 15 11:26:03.004         aegis_primary.32145427                 ctrl     20  CBF_CLAMP #3 by PRIMARY mask=0x44 tau_ai=(-47.0,-23.2) -> tau_safe=(-18.0,-14.0)
+Dec 15 11:26:03.004         aegis_primary.32145427                 ctrl     41  ESTOP released
+Dec 15 11:26:03.015          aegis_resmgr.31870996                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-45.6,-22.3) -> tau_safe=(-18.0,-14.0) Nm
+Dec 15 11:26:04.488         aegis_primary.32145427                 ctrl     20  CBF_CLAMP #4 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)
+Dec 15 11:26:04.506          aegis_resmgr.31870996                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(15.3,14.0) Nm
+Dec 15 11:26:08.015         aegis_primary.32145427                 ctrl     30  WATCHDOG #2: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 15 11:26:08.034          aegis_resmgr.31870996                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
+  [PASS] slog2 audit trail records failover (SLOG2_CRITICAL), respawn, handover, watchdog, estop
+=== AEGIS-QNX E2E VERIFICATION PASSED (qnx) -- evidence in codelab/evidence/qnx ===

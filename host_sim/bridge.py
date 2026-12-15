@@ -59,6 +59,9 @@ class PlantBridge:
             self.pol_r = PolicyChannel()
             self.faults = FaultInjector()
             self.n = 0
+            # Audit-feed epoch: bumped on every re-home so the UI can separate runs exactly
+            # (sim time restarts at 0, so timestamps alone cannot).
+            self.run_epoch = getattr(self, "run_epoch", -1) + 1
             # The sequence number belongs to the UDP link, not the simulation: rewinding it on a
             # re-home would make every fresh reply look older than one still in flight.
             self.seq = getattr(self, "seq", 0)
@@ -95,10 +98,13 @@ class PlantBridge:
             self._prev_role = None
             self._last_clamp_ev = -10.0
 
-    def add_event(self, src: str, sev: str, msg: str) -> None:
+    def add_event(self, src: str, sev: str, msg: str, prior: bool = False) -> None:
+        """prior=True: the entry was recorded on the target before this session (no sim time)."""
         with self.lock:
             self.event_id += 1
-            self.events.append({"id": self.event_id, "t": round(self.sim_t, 3), "src": src, "sev": sev, "msg": msg})
+            self.events.append({"id": self.event_id, "t": None if prior else round(self.sim_t, 3),
+                                "src": src, "sev": sev, "msg": msg,
+                                "run": -1 if prior else self.run_epoch})
 
     # ------------------------------------------------------------------ faults
     def inject_rogue(self, duration: float = 1.5) -> None:

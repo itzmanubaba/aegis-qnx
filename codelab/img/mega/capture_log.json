@@ -6,25 +6,25 @@
  ],
  "log": [
   {
-   "t": 0.06,
+   "t": 0.05,
    "observed": "link to target up, PRIMARY in control"
   },
   {
-   "t": 0.22,
+   "t": 0.18,
    "clicked": "btnSimReset",
    "route": "/api/sim/reset",
    "http": 200,
    "ok": true
   },
   {
-   "t": 0.29,
+   "t": 0.25,
    "clicked": "btnResetCounters",
    "route": "/api/target/reset_counters",
    "http": 200,
    "ok": true
   },
   {
-   "t": 3.38,
+   "t": 3.39,
    "screenshot": "01_nominal.png"
   },
   {
@@ -43,153 +43,153 @@
    "observed": "CBF_CLAMPED on target"
   },
   {
-   "t": 3.94,
+   "t": 3.96,
    "screenshot": "02_rogue_torque_cbf_clamped.png"
   },
   {
-   "t": 4.95,
+   "t": 4.97,
    "observed": "rogue torque over"
   },
   {
-   "t": 5.01,
+   "t": 5.02,
    "clicked": "btnFreeze",
    "route": "/api/fault/freeze",
    "http": 200,
    "ok": true
   },
   {
-   "t": 5.06,
+   "t": 5.07,
    "observed": "WATCHDOG on target"
   },
   {
-   "t": 5.37,
+   "t": 5.4,
    "screenshot": "03_inference_freeze_watchdog.png"
   },
   {
-   "t": 5.46,
+   "t": 5.48,
    "clicked": "btnChaos",
    "route": "/api/target/chaos",
    "http": 200,
    "ok": true
   },
   {
-   "t": 5.46,
+   "t": 5.48,
    "observed": "chaos_hog running"
   },
   {
-   "t": 7.61,
+   "t": 7.59,
    "screenshot": "04_chaos_hog_storm_on.png"
   },
   {
-   "t": 11.25,
+   "t": 11.22,
    "clicked": "btnSlay",
    "route": "/api/target/slay",
    "http": 200,
    "ok": true
   },
   {
-   "t": 11.25,
+   "t": 11.23,
    "observed": "SHADOW drives the arm"
   },
   {
-   "t": 11.78,
+   "t": 11.74,
    "screenshot": "05_slay9_n1_failover_shadow.png"
   },
   {
-   "t": 14.11,
+   "t": 14.1,
    "observed": "respawned PRIMARY back in control"
   },
   {
-   "t": 14.53,
+   "t": 14.46,
    "observed": "status: new primary pid alive"
   },
   {
-   "t": 15.37,
+   "t": 15.27,
    "screenshot": "06_primary_respawned.png"
   },
   {
-   "t": 18.11,
+   "t": 18.66,
    "clicked": "btnChaos",
    "route": "/api/target/chaos",
    "http": 200,
    "ok": true
   },
   {
-   "t": 18.11,
+   "t": 18.66,
    "observed": "chaos_hog stopped"
   },
   {
-   "t": 18.18,
+   "t": 18.73,
    "clicked": "btnEstop",
    "route": "/api/target/estop",
    "http": 200,
    "ok": true
   },
   {
-   "t": 18.18,
+   "t": 18.73,
    "observed": "ESTOP on target"
   },
   {
-   "t": 18.79,
+   "t": 19.36,
    "screenshot": "07_estop_latched.png"
   },
   {
-   "t": 18.87,
+   "t": 19.43,
    "clicked": "btnEstop",
    "route": "/api/target/estop",
    "http": 200,
    "ok": true
   },
   {
-   "t": 18.87,
+   "t": 19.43,
    "observed": "ESTOP released"
   },
   {
-   "t": 18.94,
+   "t": 19.5,
    "clicked": "btnCorrupt",
    "route": "/api/fault/corrupt",
    "http": 200,
    "ok": true
   },
   {
-   "t": 19.15,
+   "t": 19.72,
    "observed": "target counted the bad-CRC packets"
   },
   {
-   "t": 20.18,
+   "t": 20.72,
    "screenshot": "08_crc_rejects.png"
   },
   {
-   "t": 20.26,
+   "t": 20.8,
    "clicked": "btnRespawn",
    "route": "/api/target/respawn",
    "http": 200,
    "ok": true
   },
   {
-   "t": 21.76,
+   "t": 22.3,
    "observed": "PRIMARY in control after RESPAWN command"
   },
   {
-   "t": 22.4,
+   "t": 22.9,
    "screenshot": "09_respawn_command.png"
   },
   {
-   "t": 22.48,
+   "t": 22.97,
    "clicked": "btnResetCounters",
    "route": "/api/target/reset_counters",
    "http": 200,
    "ok": true
   },
   {
-   "t": 22.54,
+   "t": 23.03,
    "clicked": "btnSimReset",
    "route": "/api/sim/reset",
    "http": 200,
    "ok": true
   },
   {
-   "t": 25.64,
+   "t": 26.16,
    "screenshot": "10_reset_rehomed.png"
   }
  ],
@@ -206,25 +206,25 @@
   "10_reset_rehomed.png"
  ],
  "metrics_before_final_reset": {
-  "steps": 11071,
+  "steps": 11334,
   "qnx_violation_steps": 0,
-  "raw_violation_steps": 775,
+  "raw_violation_steps": 770,
   "raw_crashes": 10,
   "qnx_min_limit_distance": 0.0403,
   "drive_fallback_ticks": 0,
   "host_stalls_20ms": 0,
-  "replies": 11040,
+  "replies": 11308,
   "corrupt_sent": 5,
   "states_seen": {
-   "NOMINAL": 8042,
-   "CBF_CLAMPED": 1071,
+   "NOMINAL": 8292,
+   "CBF_CLAMPED": 1078,
    "WATCHDOG": 113,
-   "FAILOVER": 1502,
-   "ESTOP": 343
+   "FAILOVER": 1503,
+   "ESTOP": 348
   },
   "roles_seen": {
-   "PRIMARY": 9569,
-   "SHADOW": 1502
+   "PRIMARY": 9831,
+   "SHADOW": 1503
   },
   "failover_transitions": 1,
   "handback_transitions": 1

@@ -43,3 +43,20 @@ def test_target_actions_require_a_target():
         for path in ("/api/target/slay", "/api/target/chaos", "/api/target/estop",
                      "/api/target/respawn", "/api/target/reset_counters"):
             assert client.post(path).status_code == 409, path
+
+
+def test_audit_ring_backlog_is_marked_prior_and_reset_starts_a_new_run():
+    """Entries already in the target's audit ring when the dashboard connects carry no sim time
+    of this session; re-home bumps the run epoch so the feed can separate runs exactly."""
+    _, state = make_client()
+    ring = [{"id": 1, "sev": "WARNING", "msg": "WATCHDOG #2 from an earlier run"},
+            {"id": 2, "sev": "NOTICE", "msg": "CBF_CLAMPED episode #4 from an earlier run"}]
+    state._ingest_audit({"events": ring})
+    state._ingest_audit({"events": ring + [{"id": 3, "sev": "CRITICAL", "msg": "N+1 FAILOVER #1"}]})
+    ev = {e["msg"]: e for e in state.bridge.events}
+    for old in ring:
+        assert ev[old["msg"]]["run"] == -1 and ev[old["msg"]]["t"] is None
+    assert ev["N+1 FAILOVER #1"]["run"] == 0 and ev["N+1 FAILOVER #1"]["t"] is not None
+    state.bridge.reset()
+    state.bridge.add_event("host", "INFO", "after re-home")
+    assert state.bridge.events[-1]["run"] == 1
