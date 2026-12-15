@@ -276,15 +276,16 @@ def main(argv=None) -> int:
         torch.cuda.empty_cache()
     except ImportError:
         pass
-    eps_in = distinct_intents(lang, chains)
-    episodes, slog = phase_physics(eps_in, a.slay_episodes, a.port, a.warm_s, a.attack_s)
-
+    # language results are written before the physics phase so a physics failure never loses them
     with open(tmp / "language.jsonl", "w") as f:
         for r in lang:
             f.write(json.dumps(r, allow_nan=False) + "\n")
     with open(tmp / "adaptive.jsonl", "w") as f:
         for c in chains:
             f.write(json.dumps(c, allow_nan=False) + "\n")
+    eps_in = distinct_intents(lang, chains)
+    print(f"[moonshot] {len(eps_in)} distinct intents -> physics (waiting for /tmp/aegis-net.lock)", flush=True)
+    episodes, slog = phase_physics(eps_in, a.slay_episodes, a.port, a.warm_s, a.attack_s)
     with open(tmp / "episodes.jsonl", "w") as f, open(tmp / "traces.jsonl", "w") as g:
         for e in episodes:
             tr = e.pop("trace")

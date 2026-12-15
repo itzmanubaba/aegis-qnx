@@ -25,19 +25,36 @@ ROOT = Path(__file__).resolve().parents[2]
 LABEL = "LINUX MOCK TARGET — NOT QNX"
 
 
-@contextlib.contextmanager
-def net_lock(path: str = "/tmp/aegis-net.lock", timeout: float = 600.0):
-    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)
-    t0 = time.time()
-    try:
-        while True:
+def _flock_blocking(fd: int, timeout: float, path: str) -> None:
+    """Blocking LOCK_EX (queues with the other `flock` waiters; a LOCK_NB poll loses every race to them)."""
+    if threading.current_thread() is not threading.main_thread():
+        t0 = time.time()
+        while True:                       # no SIGALRM off the main thread: fall back to polling
             try:
                 fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
+                return
             except BlockingIOError:
                 if time.time() - t0 > timeout:
-                    raise TimeoutError(f"could not take {path} in {timeout:.0f} s")
-                time.sleep(0.2)
+                    raise TimeoutError(f"could not take {path} in {timeout:.0f} s") from None
+                time.sleep(0.02)
+
+    def _alarm(signum, frame):
+        raise TimeoutError(f"could not take {path} in {timeout:.0f} s")
+
+    old = signal.signal(signal.SIGALRM, _alarm)
+    signal.setitimer(signal.ITIMER_REAL, timeout)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+
+
+@contextlib.contextmanager
+def net_lock(path: str = "/tmp/aegis-net.lock", timeout: float = 1800.0):
+    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)
+    try:
+        _flock_blocking(fd, timeout, path)
         yield
     finally:
         with contextlib.suppress(OSError):
