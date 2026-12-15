@@ -1,0 +1,158 @@
+{
+ "schema": "aegis.render3d.meshes.v1",
+ "robot": "gen3",
+ "source": {
+  "repo": "google-deepmind/mujoco_menagerie",
+  "commit": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+  "path": "kinova_gen3/gen3.xml",
+  "license": "BSD-3-Clause",
+  "copyright": "Copyright (c) 2018, Kinova inc."
+ },
+ "frame": "compiled MjModel mesh frame (matches MjModel.geom_pos/geom_quat)",
+ "meshes": {
+  "base_link": {
+   "url": "/static/assets/meshes/gen3/base_link.glb",
+   "triangles": 3676,
+   "vertices": 3584,
+   "bytes": 148888,
+   "sha256": "b51ced048849e77d5b37e5c149ffe32f48310b4847a3c78c8f42334f6cf41bc2",
+   "mesh_pos": [
+    -0.0021478829529723437,
+    -0.0007742598514366066,
+    0.08523241174755983
+   ],
+   "mesh_quat": [
+    0.706987337677461,
+    0.021388624657403835,
+    0.003702837726346133,
+    0.7068930046985712
+   ]
+  },
+  "shoulder_link": {
+   "url": "/static/assets/meshes/gen3/shoulder_link.glb",
+   "triangles": 9538,
+   "vertices": 6072,
+   "bytes": 307900,
+   "sha256": "f897a56a2b8bfea2f0a45d2174a0fa21134925b204f97b45cb1f1e5e8b33e9fd",
+   "mesh_pos": [
+    -1.9560079662755143e-06,
+    -0.00967818833309667,
+    -0.08764766548581092
+   ],
+   "mesh_quat": [
+    0.7058808981837812,
+    -0.04244640731352462,
+    0.04239073783502691,
+    0.7057857220369621
+   ]
+  },
+  "half_arm_1_link": {
+   "url": "/static/assets/meshes/gen3/half_arm_1_link.glb",
+   "triangles": 10282,
+   "vertices": 6904,
+   "bytes": 340848,
+   "sha256": "b3f767eccf493e6eb6a124bb7510b39e0e1e4a92be0368880402ee26fbac03b5",
+   "mesh_pos": [
+    6.608572785283004e-06,
+    -0.09745946115697028,
+    -0.017291540304608943
+   ],
+   "mesh_quat": [
+    0.5265394115363666,
+    0.47175411649246785,
+    -0.47193720227603037,
+    0.5267633043210431
+   ]
+  },
+  "half_arm_2_link": {
+   "url": "/static/assets/meshes/gen3/half_arm_2_link.glb",
+   "triangles": 9782,
+   "vertices": 6692,
+   "bytes": 326976,
+   "sha256": "60be0d38cfe8fef39579258a108be41891bfe2934d80d32318358c3e39e6d69f",
+   "mesh_pos": [
+    4.84887242950375e-06,
+    -0.010638789091117587,
+    -0.1335545018142829
+   ],
+   "mesh_quat": [
+    0.7066142095460154,
+    -0.023522559356164523,
+    0.02354284795168118,
+    0.7068159466079705
+   ]
+  },
+  "forearm_link": {
+   "url": "/static/assets/meshes/gen3/forearm_link.glb",
+   "triangles": 9124,
+   "vertices": 6397,
+   "bytes": 308672,
+   "sha256": "59fbf8c6145148d5fd3e9f7030a28869bb9a4920d2f910c7b6219becd0b57f48",
+   "mesh_pos": [
+    -6.882812779639499e-07,
+    -0.07861766819815327,
+    -0.01945912508562675
+   ],
+   "mesh_quat": [
+    0.5261754695988585,
+    0.47229518725558084,
+    -0.472366238044284,
+    0.5262573215106183
+   ]
+  },
+  "spherical_wrist_1_link": {
+   "url": "/static/assets/meshes/gen3/spherical_wrist_1_link.glb",
+   "triangles": 10928,
+   "vertices": 7388,
+   "bytes": 364132,
+   "sha256": "52a2bc75caa54b92fd7a8ce8857dc182c375769708cca4134880bd31853bf07f",
+   "mesh_pos": [
+    6.095730540970827e-07,
+    -0.012245491569031226,
+    -0.07415962428311107
+   ],
+   "mesh_quat": [
+    0.7024933397744404,
+    -0.08107773741412364,
+    0.08108337744010424,
+    0.7023923362133633
+   ]
+  },
+  "spherical_wrist_2_link": {
+   "url": "/static/assets/meshes/gen3/spherical_wrist_2_link.glb",
+   "triangles": 10338,
+   "vertices": 7097,
+   "bytes": 346544,
+   "sha256": "47352f8cdd690a3804461c32bf315b9c6d19829165724b8df6f211a2ce54a918",
+   "mesh_pos": [
+    -4.911732277871192e-07,
+    -0.04312729801217445,
+    -0.01233118378029975
+   ],
+   "mesh_quat": [
+    0.5674980711388516,
+    0.4218363892004626,
+    -0.42183714355459623,
+    0.5674975104066099
+   ]
+  },
+  "bracelet_with_vision_link": {
+   "url": "/static/assets/meshes/gen3/bracelet_with_vision_link.glb",
+   "triangles": 23280,
+   "vertices": 15121,
+   "bytes": 772536,
+   "sha256": "3028f394a8e662963478709f14d7167efef87ee97c49a92ea779700ce73c7469",
+   "mesh_pos": [
+    2.6682595644964953e-06,
+    -0.014812004897935663,
+    -0.03729876162316329
+   ],
+   "mesh_quat": [
+    0.4195376484076989,
+    0.5689932848447514,
+    -0.5691102792514386,
+    0.41993844003671543
+   ]
+  }
+ }
+}
