@@ -42,7 +42,7 @@ human data.
       phase-locked to distance travelled; it adds pelvis bob, sway and yaw, opposite arm swing and leg IK.
     - stop and reach: stops at (−0.10, −1.05) and turns. She then steps in beside the cart (right foot, then
       left, along a bowed path) and leans over the bed edge. The right hand follows an arc-length path up and
-      over the robot's forearm to the IV-pump peak. The elbow swivels out and up. The left hand braces toward
+      over the robot's forearm to the IV-pump peak. The elbow swivels inward and up (an outward swing hit the robot in an earlier tuning run). The left hand braces toward
       the mattress edge.
     - finish: holds 2.5 s with small eased hand motions, retracts, turns and walks out.
   - `fast_lean`: the same reach at 2× speed.
@@ -103,8 +103,8 @@ All Python ran from `/home/cc/work/aegis-qnx/host_sim/.venv/bin/python`. Measure
    Other windows and indenters:
    - SUPRA: 4.23 mm at 8 N.
    - SUBX and LUQ: the probe did not reach the window (IK residual 0.035 m and 0.065 m), so the probe pressed
-     nearby skin. At low forces SUBX passes the settled check and LUQ is near 6.3 mm at 8 N. LUQ is flagged
-     `UNSETTLED` at 16 and 20 N.
+     nearby skin. SUBX: all 8 points settled, 6.29 mm at 8 N. LUQ: 6.34 mm at 8 N; flagged `UNSETTLED` at 16
+     and 20 N.
    - Rigid indenters at 8 N: 0.25 kg gives 18.3 mm, 1 kg gives 11.7 mm, 3 kg gives 6.8 mm. This shows the
      mass dependence of MuJoCo soft contacts; see requests.
 3. Proximity:
