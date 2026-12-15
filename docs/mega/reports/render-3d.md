@@ -158,9 +158,9 @@ Measured, in `codelab/evidence/render-3d/`:
   | Tier | Split | FPS | Draw calls | Triangles |
   |---|---|---|---|---|
   | high | split | **152.4** | 802 | 1.54 M |
-  | medium | split | 223.1 | — | — |
-  | low | split | 279.9 | — | — |
-  | high | single | 211.6 | — | — |
+  | medium | split | 223.1 | 452 | 0.78 M |
+  | low | split | 279.9 | 258 | 0.28 M |
+  | high | single | 211.6 | 409 | 0.77 M |
 
   The GPU is shared with other agents, so FPS varies between runs. Earlier runs of the same test measured
   high-split at 83.8 and 145.6 fps. Every run was at or above the 50 fps acceptance bar.
