@@ -1,0 +1,85 @@
+{
+  "schema": "aegis.evidence.v2",
+  "run_id": "20261215T120243Z_4e8b350_21e7",
+  "stream": "scene",
+  "git_sha": "4e8b35095a0be2ae9a72a2d6345567da1acd5b53",
+  "git_dirty": false,
+  "cmdline": "python -m world.scene.render_check --all-cameras",
+  "env": {
+    "MUJOCO_GL": "egl",
+    "MUJOCO_EGL_DEVICE_ID": "1"
+  },
+  "host": {
+    "hostname_sha8": "69590970",
+    "python": "3.12.3",
+    "mujoco": "4.1.0"
+  },
+  "started_utc": "2026-12-15T12:02:43+00:00",
+  "wall_s": 17.576,
+  "simulated": true,
+  "label": "SIMULATED ICU bay (MuJoCo render). Not a photograph. Not certified. Not a medical device.",
+  "outputs": [
+    {
+      "path": "cam_bedside.jpg",
+      "sha256": "61066b659e11e2d26032912106df736526ea74c03e0380dac29506d88e0dfbad",
+      "bytes": 206021
+    },
+    {
+      "path": "cam_door.jpg",
+      "sha256": "6218f46e3d5de111a219984d9b24d9297a2da9d1078d5de70e809c105681d452",
+      "bytes": 226905
+    },
+    {
+      "path": "cam_hero.jpg",
+      "sha256": "d761124e6f9353597286c886a7b99a5c76df86a261bf6524611a2ad4d23479c3",
+      "bytes": 236373
+    },
+    {
+      "path": "cam_monitor.jpg",
+      "sha256": "49f0997cb26ec6a519b8e75e64aee3ac767de9ce6059f5ad593edd83c1f870a0",
+      "bytes": 208347
+    },
+    {
+      "path": "cam_top.jpg",
+      "sha256": "32ad5256867d6b545953ca38549994213f76d11bc211884635628dd3ca876094",
+      "bytes": 259791
+    },
+    {
+      "path": "cam_wide.jpg",
+      "sha256": "5471cbe98260fc7b6c3e1cb0a94b826c484c476460aa34aca8cf4433423c961a",
+      "bytes": 228895
+    },
+    {
+      "path": "stats.json",
+      "sha256": "fccb14d2f3136907d1663b04eb24ed728716bc5f6c34c5f51c011ffa043b1d3f",
+      "bytes": 9426
+    }
+  ],
+  "checks": {
+    "textures_reproducible": "PASS",
+    "icu_bay_compiles_static": "PASS",
+    "icu_bay_names_prefixed": "PASS",
+    "icu_bay_cameras": "PASS",
+    "icu_bay_offscreen_1920x1080": "PASS",
+    "icu_bay_robot_mount_exact": "PASS",
+    "icu_bay_sites_within_0.10m": "PASS",
+    "icu_bay_min_3_lights_with_shadow": "PASS",
+    "icu_bay_real_masses": "PASS",
+    "icu_bay_reflective_materials": "PASS",
+    "icu_bay_textured_materials": "PASS",
+    "icu_bay_material_scene_monitor_screen": "PASS",
+    "icu_bay_material_scene_us_screen": "PASS",
+    "icu_bay_free_objects_outside_reach_sphere": "PASS",
+    "empty_compiles_static": "PASS",
+    "empty_names_prefixed": "PASS",
+    "empty_cameras": "PASS",
+    "empty_offscreen_1920x1080": "PASS",
+    "empty_robot_mount_exact": "PASS",
+    "empty_sites_within_0.10m": "PASS",
+    "robot_attach": "PASS",
+    "robot_home_no_scene_contact": "PASS",
+    "robot_scan_path_no_scene_contact": "PASS",
+    "cam_hero_native_egl_gt_30pct": "PASS"
+  },
+  "result": "PASS"
+}
