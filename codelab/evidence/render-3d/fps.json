@@ -1,0 +1,51 @@
+{
+  "viewport": "canvas 1920x1080 (browser window 1920x1106 incl. 26 px harness status bar)",
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.3.280 (NVIDIA Tesla P100-PCIE-16GB (0x000015F8)), NVIDIA)",
+  "method": "requestAnimationFrame count over 6 s during 1x replay of the fixture, vsync off",
+  "results": {
+    "high_split": {
+      "fps": 152.4,
+      "frames": 915,
+      "seconds": 6.01,
+      "drawCalls": 802,
+      "triangles": 1538678,
+      "size": {
+        "w": 1920,
+        "h": 1080
+      }
+    },
+    "medium_split": {
+      "fps": 223.1,
+      "frames": 1339,
+      "seconds": 6.0,
+      "drawCalls": 452,
+      "triangles": 779418,
+      "size": {
+        "w": 1920,
+        "h": 1080
+      }
+    },
+    "low_split": {
+      "fps": 279.9,
+      "frames": 1680,
+      "seconds": 6.0,
+      "drawCalls": 258,
+      "triangles": 276480,
+      "size": {
+        "w": 1920,
+        "h": 1080
+      }
+    },
+    "high_single": {
+      "fps": 211.6,
+      "frames": 1270,
+      "seconds": 6.0,
+      "drawCalls": 409,
+      "triangles": 768542,
+      "size": {
+        "w": 1920,
+        "h": 1080
+      }
+    }
+  }
+}
