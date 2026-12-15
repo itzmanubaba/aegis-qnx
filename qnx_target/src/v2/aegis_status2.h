@@ -238,6 +238,21 @@ static inline size_t aegis_status_render_snap(char *buf, size_t cap, const aegis
     aegis_json_ku64(j, "send_errors", sn->send_errors);
     aegis_json_ku64(j, "respawns", m ? atomic_load(&m->respawns) : 0);
     aegis_json_end_obj(j);
+    {
+        static const uint64_t edges[7] = AEGIS_HIST_EDGES_US;
+        aegis_json_obj(j, "timing");
+        aegis_json_arr(j, "edges_us");
+        for (int b = 0; b < 7; ++b) aegis_json_au64(j, edges[b]);
+        aegis_json_end_arr(j);
+        aegis_json_arr(j, "release_lateness_hist");
+        for (int b = 0; b < 8; ++b) aegis_json_au64(j, sn->lat_hist[b]);
+        aegis_json_end_arr(j);
+        aegis_json_arr(j, "exec_time_hist");
+        for (int b = 0; b < 8; ++b) aegis_json_au64(j, sn->exec_hist[b]);
+        aegis_json_end_arr(j);
+        aegis_json_ku64(j, "exec_max_us", sn->exec_max_us);
+        aegis_json_end_obj(j);
+    }
 
     aegis_json_obj(j, "rejects");
     for (int k = 0; k < AEGIS_REJ_COUNT; ++k) aegis_json_ku64(j, aegis_v2_reject_name(k), rx->rejects[k]);

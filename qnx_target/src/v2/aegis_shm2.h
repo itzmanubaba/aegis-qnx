@@ -42,6 +42,7 @@
 #define AEGIS_CTL_ACTIVE    1u
 #define AEGIS_CTL_STANDBY   2u
 
+#define AEGIS_HIST_EDGES_US { 10, 25, 50, 100, 250, 500, 1000 }
 #define AEGIS_ESTOP_SRC_NONE      0u
 #define AEGIS_ESTOP_SRC_BOOT      1u
 #define AEGIS_ESTOP_SRC_DEV       2u   /* /dev/aegis/estop */
@@ -93,6 +94,10 @@ typedef struct {
     uint8_t  bypass;            /* mock --shield bypass (NC-2): no filter */
     char     pad[3];
     aegis_params_block_t params;  /* the active controller's canonical params (hash source) */
+    /* per-tick timing histograms (Tier B), bucket upper edges AEGIS_HIST_EDGES_US, last bucket open-ended */
+    uint64_t lat_hist[8];         /* release lateness of the 2 ms pulse vs the expected period */
+    uint64_t exec_hist[8];        /* pulse receipt -> snapshot published */
+    uint64_t exec_max_us;
 } aegis_snap2_t;
 
 typedef struct {

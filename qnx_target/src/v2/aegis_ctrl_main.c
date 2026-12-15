@@ -83,6 +83,13 @@ static aegis_rx_t         g_rx;
 static uint8_t            g_kcmd[32];
 static char               g_fp[4][9];
 static char               g_params_hash[17];
+static uint64_t           g_lat_hist[8], g_exec_hist[8], g_exec_max_us;
+static int hist_bucket(uint64_t us) {
+    static const uint64_t e[7] = AEGIS_HIST_EDGES_US;
+    int b = 0;
+    while (b < 7 && us > e[b]) b++;
+    return b;
+}
 static int                g_sock = -1;
 static struct sockaddr_in g_bind;
 static int                g_bypass;
@@ -263,6 +270,9 @@ static void publish(uint64_t now, uint64_t tick, const aegis_shield_t *pre, cons
     s->deadline_misses = misses;
     s->max_jitter_us = jitter_us;
     s->overruns = overruns;
+    memcpy(s->lat_hist, g_lat_hist, sizeof(s->lat_hist));
+    memcpy(s->exec_hist, g_exec_hist, sizeof(s->exec_hist));
+    s->exec_max_us = g_exec_max_us;
     s->send_errors = send_err;
     memcpy(s->params_hash, g_params_hash, sizeof(s->params_hash));
     if (g_rx.pinned) {
@@ -634,6 +644,7 @@ int main(int argc, char **argv) {
         const int64_t late = (int64_t)(now - t_next);
         const uint64_t ajit = (uint64_t)(late < 0 ? -late : late) / 1000;
         if (tick > 10 && ajit > max_jit_us) max_jit_us = ajit;
+        if (tick > 10) g_lat_hist[hist_bucket(late > 0 ? (uint64_t)late / 1000 : 0)]++;
         if (late > (int64_t)AEGIS_P2_DEADLINE_MISS_US * 1000) misses++;
         t_next += TICK_NS;
         if (now > t_next + TICK_NS) {          /* coalesced pulses: resynchronise, count overruns */
@@ -779,6 +790,9 @@ int main(int argc, char **argv) {
             memset(rej_last, 0, sizeof(rej_last));
             g_rx.rx_ok = 0;
             replies = misses = max_jit_us = overruns = send_err = 0;
+            memset(g_lat_hist, 0, sizeof(g_lat_hist));
+            memset(g_exec_hist, 0, sizeof(g_exec_hist));
+            g_exec_max_us = 0;
             atomic_store(&g_shm->failover_count, 0);
             atomic_store(&g_shm->estop_events, 0);
             atomic_store(&g_shm->lockstep_checks, 0);
@@ -822,6 +836,11 @@ int main(int argc, char **argv) {
             }
         }
         publish(now, tick, &pre, &in, &out, replies, misses, max_jit_us, overruns, send_err, epoch);
+        {
+            const uint64_t ex = (aegis_now_ns() - now) / 1000;
+            g_exec_hist[hist_bucket(ex)]++;
+            if (ex > g_exec_max_us) g_exec_max_us = ex;
+        }
         /* audit: state transitions, rate-limited reject summaries */
         if (out.state != last_state) {
             ev(out.state >= AEGIS_ST_WATCHDOG && out.state != AEGIS_ST_FAILOVER && out.state != AEGIS_ST_HUMAN_SLOW ? AEGIS_LVL_WARN : AEGIS_LVL_INFO,
