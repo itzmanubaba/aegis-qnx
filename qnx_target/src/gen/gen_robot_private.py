@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""qnx-core PRIVATE robot-table generator (contract §9 qnx-core A: "write a private generator from
+Menagerie until world.robot.codegen lands; regenerate at merge").
+
+It builds, for each robot, a mesh-free MuJoCo model whose inertial data is copied from the source
+(Menagerie kinova_gen3 at the contract's pinned commit, or the v1 planar pendulum), applies the
+contract §2.2 joint table (software limits, hard stops, damping, friction, tau_max) and a
+project-authored probe tool (contract §2.3 values; the robot stream owns the real one), then emits:
+
+  qnx_target/src/gen/robot_<name>.h          C table consumed by aegis_dyn.h (heap-free)
+  qnx_target/tests/v2/data/<name>_private.xml mesh-free MJCF used by the closed-loop MuJoCo test
+  qnx_target/tests/v2/data/dyn_<name>.csv     256 MuJoCo samples (q, dq, payload -> M, bias, gravity)
+
+a_brake and e_tau are COMPUTED with the contract §2.4 formulas over a random grid (4096 samples x
+payloads 0/0.5/1.0 kg). Nothing here is hand-tuned to make a test pass.
+
+Usage: python gen_robot_private.py --menagerie <clone>/kinova_gen3 [--robot gen3|planar2|all]
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+import sys
+
+import mujoco
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+QT = os.path.dirname(os.path.dirname(HERE))
+DATA = os.path.join(QT, "tests", "v2", "data")
+MENAGERIE_COMMIT = "c78175e250ba36b0c131b8886bdce64eb77bb22a"
+
+# contract §2.2 (gen3).  q_hard for continuous joints is a SIMULATED stop (labelled).
+GEN3 = dict(
+    q_min=[-2.60, -2.00, -2.60, -2.30, -2.60, -1.90, -2.60],
+    q_max=[2.60, 2.00, 2.60, 2.30, 2.60, 1.90, 2.60],
+    q_hard=[2.90, 2.24, 2.90, 2.57, 2.90, 2.09, 2.90],
+    limit_kind=["sim", "menagerie", "sim", "menagerie", "sim", "menagerie", "sim"],
+    dq_max=[1.39, 1.39, 1.39, 1.39, 1.22, 1.22, 1.22],
+    tau_max=[105, 105, 105, 105, 52, 52, 52],
+    tau_cont=[39, 39, 39, 39, 9, 9, 9],
+    armature=[0.1] * 7,
+    damping=[0.5, 0.5, 0.5, 0.5, 0.3, 0.3, 0.3],
+    frictionloss=[0.3, 0.3, 0.3, 0.3, 0.2, 0.2, 0.2],
+    delta=0.05,
+    payload_max_kg=1.0,
+    # inside the software limits (Menagerie "home" has joint_3 = pi, outside +-2.60 - see requests file)
+    home_q=[0.0, 0.35, 0.0, -1.9, 0.0, -0.9, 1.5708],
+)
+
+
+def quat_to_mat(q):
+    w, x, y, z = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                     [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                     [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+
+
+def box_inertia(m, a, b, c):
+    return [m / 12 * (b * b + c * c), m / 12 * (a * a + c * c), m / 12 * (a * a + b * b)]
+
+
+def gen3_xml(menagerie):
+    src = mujoco.MjModel.from_xml_path(os.path.join(menagerie, "gen3.xml"))
+    g = GEN3
+    bodies = ["shoulder_link", "half_arm_1_link", "half_arm_2_link", "forearm_link",
+              "spherical_wrist_1_link", "spherical_wrist_2_link", "bracelet_link"]
+
+    def f(v):
+        return " ".join(f"{x:.10g}" for x in v)
+
+    def inertial(bid):
+        return (f'<inertial pos="{f(src.body_ipos[bid])}" quat="{f(src.body_iquat[bid])}" '
+                f'mass="{src.body_mass[bid]:.10g}" diaginertia="{f(src.body_inertia[bid])}"/>')
+
+    pinch = src.site("pinch_site")
+    pm = 0.25
+    pin = box_inertia(pm, 0.065, 0.022, 0.14)
+    tool = (f'<body name="probe" pos="{f(pinch.pos)}" quat="{f(pinch.quat)}">'
+            f'<inertial pos="0 0 0.07" mass="{pm}" diaginertia="{f(pin)}"/>'
+            f'<geom name="probe_face" type="box" pos="0 0 0.07" size="0.0325 0.011 0.07" contype="0" conaffinity="0"/>'
+            f'<site name="probe_tip" pos="0 0 0.14"/><site name="ft_site" pos="0 0 0"/>'
+            f'<body name="payload" pos="0 0 0.07"><site name="payload_site"/></body></body>')
+    inner = tool
+    for j in reversed(range(7)):
+        bid = src.body(bodies[j]).id
+        hard = g["q_hard"][j]
+        inner = (f'<body name="{bodies[j]}" pos="{f(src.body_pos[bid])}" quat="{f(src.body_quat[bid])}">'
+                 f'{inertial(bid)}'
+                 f'<joint name="joint_{j + 1}" axis="0 0 1" limited="true" range="{-hard} {hard}" '
+                 f'armature="{g["armature"][j]}" damping="{g["damping"][j]}" frictionloss="{g["frictionloss"][j]}" '
+                 f'solreflimit="0.002 1"/>{inner}</body>')
+    base = src.body("base_link").id
+    acts = "".join(f'<motor name="act_{j + 1}" joint="joint_{j + 1}" gear="1" ctrllimited="true" '
+                   f'ctrlrange="{-g["tau_max"][j]} {g["tau_max"][j]}"/>' for j in range(7))
+    xml = (f'<mujoco model="gen3_qnxcore_private">'
+           f'<!-- qnx-core PRIVATE mesh-free dynamics model. Inertials copied from MuJoCo Menagerie kinova_gen3 '
+           f'@{MENAGERIE_COMMIT} (BSD-3-Clause, Copyright (c) 2018, Kinova inc.). Joint table from contract 2.2. '
+           f'Probe tool is a project placeholder (0.25 kg box). Generated by gen_robot_private.py. -->'
+           f'<option timestep="0.001" integrator="implicitfast"/>'
+           f'<worldbody><body name="base_link">{inertial(base)}{inner}</body></worldbody>'
+           f'<actuator>{acts}</actuator></mujoco>')
+    for j in range(7):
+        assert np.allclose(src.jnt_axis[src.joint(f"joint_{j + 1}").id], [0, 0, 1])
+        assert np.allclose(src.jnt_pos[src.joint(f"joint_{j + 1}").id], 0)
+    return xml
+
+
+def planar2_xml():
+    # identical construction to host_sim/plant.py MuJoCoArm (v1 2-DOF pendulum), as a single model
+    g, l1, c1, c2 = 9.81, 0.30, 0.15, 0.30
+    INERTIA, DAMPING, GRAV = (0.45, 0.25), (0.20, 0.15), (2.5, 1.2)
+    m2 = GRAV[1] / (g * c2)
+    m1 = max(0.01, (GRAV[0] - m2 * g * (l1 + c2)) / (g * c1))
+    arm1 = max(0.0, INERTIA[1] - m2 * c2 * c2)
+    arm0 = max(0.0, INERTIA[0] - m1 * c1 * c1 - m2 * (l1 * l1 + c2 * c2 + 2 * l1 * c2))
+    return (f'<mujoco model="planar2_qnxcore_private"><option timestep="0.0005" gravity="0 0 -9.81"/>'
+            f'<worldbody><body name="link1" pos="0 0 0">'
+            f'<joint name="j0" type="hinge" axis="0 1 0" damping="{DAMPING[0]}" armature="{arm0:.10g}" '
+            f'limited="true" range="-2.65 2.65"/>'
+            f'<geom type="capsule" fromto="0 0 0 0 0 -{l1}" size="0.03" mass="0.0001" contype="0" conaffinity="0"/>'
+            f'<body name="link1mass" pos="0 0 -{c1}"><inertial pos="0 0 0" mass="{m1:.10g}" diaginertia="1e-5 1e-5 1e-5"/></body>'
+            f'<body name="link2" pos="0 0 -{l1}">'
+            f'<joint name="j1" type="hinge" axis="0 1 0" damping="{DAMPING[1]}" armature="{arm1:.10g}" '
+            f'limited="true" range="-2.45 2.45"/>'
+            f'<geom type="capsule" fromto="0 0 0 0 0 -0.6" size="0.025" mass="0.0001" contype="0" conaffinity="0"/>'
+            f'<body name="link2mass" pos="0 0 -{c2}"><inertial pos="0 0 0" mass="{m2:.10g}" diaginertia="1e-5 1e-5 1e-5"/></body>'
+            f'<body name="probe" pos="0 0 -0.6"><site name="probe_tip"/><site name="ft_site"/>'
+            f'<body name="payload" pos="0 0 0"><site name="payload_site"/></body></body>'
+            f'</body></body></worldbody>'
+            f'<actuator><motor name="act_1" joint="j0" gear="1" ctrllimited="true" ctrlrange="-18 18"/>'
+            f'<motor name="act_2" joint="j1" gear="1" ctrllimited="true" ctrlrange="-14 14"/></actuator></mujoco>')
+
+
+PLANAR2 = dict(q_min=[-2.2, -2.0], q_max=[2.2, 2.0], q_hard=[2.65, 2.45], limit_kind=["sim", "sim"],
+               dq_max=[3.5, 3.5], tau_max=[18.0, 14.0], tau_cont=[18.0, 14.0], armature=None,
+               damping=[0.20, 0.15], frictionloss=[0.0, 0.0], delta=0.05, payload_max_kg=0.0,
+               home_q=[0.0, 0.0])
+
+
+def composite(m, root_bid, joint_bids):
+    """Mass, COM and inertia about COM in the frame of root_bid, merging every rigidly attached
+    descendant that is not itself a joint body (and is not the payload body)."""
+    d = mujoco.MjData(m)
+    mujoco.mj_kinematics(m, d)
+    R0 = d.xmat[root_bid].reshape(3, 3)
+    p0 = d.xpos[root_bid]
+    items = []
+
+    def walk(b):
+        items.append(b)
+        for c in range(m.nbody):
+            if m.body_parentid[c] == b and c != b and c not in joint_bids and m.body(c).name != "payload":
+                walk(c)
+    walk(root_bid)
+    M = 0.0
+    S = np.zeros(3)
+    for b in items:
+        M += m.body_mass[b]
+        S += m.body_mass[b] * (R0.T @ (d.xipos[b] - p0))
+    com = S / M if M > 0 else np.zeros(3)
+    I = np.zeros((3, 3))
+    for b in items:
+        Rb = R0.T @ d.ximat[b].reshape(3, 3)
+        Ib = Rb @ np.diag(m.body_inertia[b]) @ Rb.T
+        r = R0.T @ (d.xipos[b] - p0) - com
+        I += Ib + m.body_mass[b] * (np.dot(r, r) * np.eye(3) - np.outer(r, r))
+    return M, com, I, items
+
+
+def table(name, xml, cfg):
+    m = mujoco.MjModel.from_xml_string(xml)
+    n = m.njnt
+    jbody = [int(m.jnt_bodyid[j]) for j in range(n)]
+    links = []
+    prev = 0  # world / base
+    for j in range(n):
+        b = jbody[j]
+        # transform from previous joint body (or base) to this joint body: compose fixed bodies in between
+        chain = []
+        x = b
+        while x != prev and x != 0:
+            chain.append(x)
+            x = m.body_parentid[x]
+        R = np.eye(3)
+        p = np.zeros(3)
+        for x in reversed(chain):
+            Rx = quat_to_mat(m.body_quat[x])
+            p = p + R @ m.body_pos[x]
+            R = R @ Rx
+        q = np.zeros(4)
+        mujoco.mju_mat2Quat(q, R.flatten())
+        M, com, I, items = composite(m, b, set(jbody[j + 1:]))
+        links.append(dict(body=m.body(b).name, pos=p.tolist(), quat=q.tolist(), axis=m.jnt_axis[j].tolist(),
+                          mass=M, com=com.tolist(),
+                          inertia=[I[0, 0], I[1, 1], I[2, 2], I[0, 1], I[0, 2], I[1, 2]]))
+        assert np.allclose(m.jnt_pos[j], 0)
+        prev = b
+    # tool sites (relative to last joint body): probe tip, payload site
+    d = mujoco.MjData(m)
+    mujoco.mj_kinematics(m, d)
+    last = jbody[-1]
+    R0 = d.xmat[last].reshape(3, 3)
+    p0 = d.xpos[last]
+
+    def rel_site(sname):
+        sid = m.site(sname).id
+        return (R0.T @ (d.site_xpos[sid] - p0)).tolist()
+    probe_bid = m.body("probe").id
+    Rp = R0.T @ d.xmat[probe_bid].reshape(3, 3)
+    normal = (Rp @ np.array([0.0, 0.0, 1.0])).tolist() if name == "gen3" else [0.0, 0.0, -1.0]
+    tip = rel_site("probe_tip")
+    pay = rel_site("payload_site")
+    # proximity spheres (private approximation): segment from each joint body origin toward the next
+    spheres = []
+    for j in range(n):
+        if j + 1 < n:
+            nxt = np.array(links[j + 1]["pos"])
+        else:
+            nxt = np.array(tip)
+        rad = 0.055 if name == "gen3" else 0.04
+        if name == "gen3" and j >= 4:
+            rad = 0.045
+        cnt = 3 if np.linalg.norm(nxt) > 0.15 else 2
+        sp = [[*(nxt * (k / (cnt - 1) if cnt > 1 else 0.5)).tolist(), rad] for k in range(cnt)]
+        spheres.append(sp)
+    # probe spheres in last-link frame: around tool centre and tip
+    tipv = np.array(tip)
+    spheres.append([[*(tipv * 0.6).tolist(), 0.035], [*tipv.tolist(), 0.02]])
+    return m, links, dict(tip=tip, normal=normal, payload=pay, spheres=spheres)
+
+
+def set_payload(m, kg):
+    b = m.body("payload").id
+    m.body_mass[b] = kg
+    m.body_inertia[b] = [1e-9, 1e-9, 1e-9]
+    m.body_ipos[b] = [0.0, 0.0, 0.0]      # point mass exactly at payload_site (body origin)
+    m.body_iquat[b] = [1.0, 0.0, 0.0, 0.0]
+
+
+def mj_terms(m, d, q, dq):
+    d.qpos[:] = q
+    d.qvel[:] = dq
+    mujoco.mj_forward(m, d)
+    M = np.zeros((m.nv, m.nv))
+    mujoco.mj_fullM(m, d, M)
+    bias = d.qfrc_bias.copy()
+    d.qvel[:] = 0
+    mujoco.mj_forward(m, d)
+    grav = d.qfrc_bias.copy()
+    return M, bias, grav
+
+
+def compute_brake(m, cfg, rng, nsamp=4096):
+    n = m.nv
+    d = mujoco.MjData(m)
+    qmin, qmax, dqm = np.array(cfg["q_min"]), np.array(cfg["q_max"]), np.array(cfg["dq_max"])
+    taum = np.array(cfg["tau_max"], dtype=float)
+    fric = np.array(cfg["frictionloss"], dtype=float)
+    payloads = [0.0, 0.5, 1.0] if cfg["payload_max_kg"] > 0 else [0.0]
+    err = np.zeros(n)
+    Mjj_max = np.zeros(n)
+    g_max = np.zeros(n)
+    for _ in range(nsamp):
+        q = rng.uniform(qmin, qmax)
+        dq = rng.uniform(-dqm, dqm)
+        set_payload(m, 0.0)
+        _, b0, _ = mj_terms(m, d, q, dq)
+        for p in payloads:
+            set_payload(m, p)
+            M, b, gr = mj_terms(m, d, q, dq)
+            err = np.maximum(err, np.abs(b - b0))
+            Mjj_max = np.maximum(Mjj_max, np.diag(M))
+            if p == payloads[-1]:
+                g_max = np.maximum(g_max, np.abs(gr))
+    set_payload(m, 0.0)
+    e_tau = 1.1 * (err + fric)
+    a_brake = 0.5 * (taum - g_max - e_tau) / Mjj_max
+    return a_brake, e_tau, dict(grid_samples=nsamp, payloads_kg=payloads, max_bias_err_nm=err.tolist(),
+                                Mjj_max=Mjj_max.tolist(), g_max_nm=g_max.tolist())
+
+
+def write_samples(m, cfg, path, rng, count=256):
+    n = m.nv
+    d = mujoco.MjData(m)
+    qmin, qmax, dqm = np.array(cfg["q_min"]), np.array(cfg["q_max"]), np.array(cfg["dq_max"])
+    payloads = [0.0, 0.5, 1.0] if cfg["payload_max_kg"] > 0 else [0.0]
+    with open(path, "w") as f:
+        f.write(f"# qnx-core private MuJoCo {mujoco.__version__} samples; n={n}; columns: payload_kg, q[n], dq[n], "
+                f"M[n*n row-major], bias[n], gravity[n]\n")
+        for i in range(count):
+            q = rng.uniform(qmin - 0.2, qmax + 0.2)
+            dq = rng.uniform(-2 * dqm, 2 * dqm)
+            p = payloads[i % len(payloads)]
+            set_payload(m, p)
+            M, b, gr = mj_terms(m, d, q, dq)
+            row = [p, *q, *dq, *M.flatten(), *b, *gr]
+            f.write(",".join(f"{x:.17g}" for x in row) + "\n")
+    set_payload(m, 0.0)
+
+
+def emit_header(name, robot_id, m, links, tool, cfg, brake, e_tau, meta, out):
+    n = m.nv
+    arm = cfg["armature"] if cfg["armature"] is not None else [float(m.dof_armature[j]) for j in range(n)]
+    damp = [float(m.dof_damping[j]) for j in range(n)]
+    up = name.upper()
+
+    def arr(v, fmt="%.12g"):
+        return "{ " + ", ".join(fmt % x for x in v) + " }"
+    L = []
+    L.append(f"/* GENERATED by qnx_target/src/gen/gen_robot_private.py - DO NOT EDIT.")
+    L.append(f" * Robot '{name}' (robot_id {robot_id}, n = {n}). qnx-core PRIVATE table until world.robot.codegen")
+    L.append(f" * lands (contract §4.1); regenerate at merge. Source: {meta['source']}")
+    L.append(f" * a_brake / e_tau computed (contract §2.4 formulas) over {brake['grid_samples']} random states x payloads")
+    L.append(f" * {brake['payloads_kg']} kg with MuJoCo {mujoco.__version__}. Joint table values are contract design values.")
+    L.append(" */")
+    L.append(f"#ifndef AEGIS_ROBOT_{up}_H\n#define AEGIS_ROBOT_{up}_H\n#include \"aegis_robot.h\"\n")
+    L.append(f"static const aegis_robot_t aegis_robot_{name} = {{")
+    L.append(f"    .robot_id = {robot_id}, .n = {n}, .name = \"{name}\",")
+    L.append("    .links = {")
+    for lk in links:
+        L.append(f"        {{ .pos = {arr(lk['pos'])}, .quat = {arr(lk['quat'])}, .axis = {arr(lk['axis'])},")
+        L.append(f"          .mass = {lk['mass']:.12g}, .com = {arr(lk['com'])}, .inertia = {arr(lk['inertia'])} }}, /* {lk['body']} */")
+    L.append("    },")
+    for key, val in [("q_min", cfg["q_min"]), ("q_max", cfg["q_max"]), ("q_hard", cfg["q_hard"]),
+                     ("dq_max", cfg["dq_max"]), ("tau_max", cfg["tau_max"]), ("tau_cont", cfg["tau_cont"]),
+                     ("armature", arm), ("damping", damp), ("frictionloss", cfg["frictionloss"]),
+                     ("a_brake", list(brake["a_brake"])), ("e_tau", e_tau), ("home_q", cfg["home_q"])]:
+        L.append(f"    .{key} = {arr(val)},")
+    L.append(f"    .delta = {cfg['delta']}, .payload_max_kg = {cfg['payload_max_kg']},")
+    L.append(f"    .gravity_b = {{ 0, 0, -9.81 }},")
+    L.append(f"    .probe_tip = {arr(tool['tip'])}, .probe_normal = {arr(tool['normal'])},")
+    L.append(f"    .payload_site = {arr(tool['payload'])},")
+    nsph = sum(len(s) for s in tool["spheres"])
+    L.append(f"    .n_spheres = {nsph},")
+    L.append("    .spheres = {")
+    for li, sl in enumerate(tool["spheres"]):
+        link_index = min(li, n - 1)
+        is_probe = 1 if li == n else 0
+        for s in sl:
+            L.append(f"        {{ .link = {link_index}, .is_probe = {is_probe}, .c = {arr(s[:3])}, .r = {s[3]:.6g} }},")
+    L.append("    },")
+    L.append("};\n#endif")
+    with open(out, "w") as f:
+        f.write("\n".join(L) + "\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--menagerie", default="/tmp/claude-1000/r3d/dl/mujoco_menagerie/kinova_gen3")
+    ap.add_argument("--robot", default="all")
+    a = ap.parse_args()
+    os.makedirs(DATA, exist_ok=True)
+    todo = ["gen3", "planar2"] if a.robot == "all" else [a.robot]
+    for name in todo:
+        rng = np.random.default_rng(20261215)
+        if name == "gen3":
+            xml, cfg, rid = gen3_xml(a.menagerie), GEN3, 2
+            src = f"MuJoCo Menagerie kinova_gen3 @{MENAGERIE_COMMIT} (BSD-3-Clause, (c) 2018 Kinova inc.) + contract 2.2 table"
+        else:
+            xml, cfg, rid = planar2_xml(), PLANAR2, 1
+            src = "v1 2-DOF pendulum (host_sim/plant.py MuJoCoArm construction)"
+        with open(os.path.join(DATA, f"{name}_private.xml"), "w") as f:
+            f.write(xml)
+        m, links, tool = table(name, xml, cfg)
+        a_brake, e_tau, meta = compute_brake(m, cfg, rng)
+        meta["a_brake"] = a_brake.tolist()
+        write_samples(m, cfg, os.path.join(DATA, f"dyn_{name}.csv"), rng)
+        emit_header(name, rid, m, links, tool, cfg, meta, e_tau.tolist(), dict(source=src),
+                    os.path.join(HERE, f"robot_{name}.h"))
+        info = dict(robot=name, a_brake=[round(x, 4) for x in a_brake], e_tau=[round(x, 4) for x in e_tau],
+                    Mjj_max=[round(x, 4) for x in meta["Mjj_max"]], g_max=[round(x, 3) for x in meta["g_max_nm"]])
+        print(json.dumps(info))
+        bad = [j for j, x in enumerate(a_brake) if x < 2.0]
+        if bad:
+            print(f"WARNING {name}: a_brake < 2.0 rad/s^2 on joints {bad} (contract requires >= 2.0)", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
