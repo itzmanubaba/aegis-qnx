@@ -36,6 +36,7 @@ case "${1:-status}" in
       echo "[qnx_vm] removing stale pidfile $PIDFILE (pid $(cat "$PIDFILE" 2>/dev/null) is not this VM's QEMU)"
       rm -f "$PIDFILE"
     fi
+    BOOT_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"; BOOT_T0=$SECONDS; FRESH=0
     LOG="$QNX_VM_DIR/qemu-console-$(date -u +%Y%m%dT%H%M%SZ).log"
     if has_session || qemu_pid >/dev/null; then
       echo "[qnx_vm] already running (tmux -L $TMUX_SOCK session $SESSION, qemu pid $(qemu_pid || echo '?'))"
@@ -44,6 +45,7 @@ case "${1:-status}" in
       printf -v run_cmd 'set -o pipefail; %q 2>&1 | tee -a %q' "$QNX_VM_DIR/run_headless.sh" "$LOG"
       "${TM[@]}" new-session -d -s "$SESSION" "bash -c $(printf '%q' "$run_cmd")"
       ln -sfn "$(basename "$LOG")" "$QNX_VM_DIR/qemu-console.log"
+      FRESH=1
       echo "[qnx_vm] booting in tmux -L $TMUX_SOCK session '$SESSION' (console log: $LOG)"
     fi
     echo "[qnx_vm] waiting for ssh on $QNX_SSH_HOST:$QNX_SSH_PORT ..."
@@ -60,6 +62,14 @@ case "${1:-status}" in
       fi
       sleep 3
     done
+    # Capture hook (DEMO1-07): a fresh boot leaves its console log plus a sidecar with the measured
+    # time-to-ssh, so a demo boot beat can show the real log of a real boot (never a re-enacted one).
+    if (( FRESH )); then
+      printf '{"schema":"aegis.boot.v1","boot_started_utc":"%s","ssh_up_utc":"%s","seconds_to_ssh":%d,"console_log":"%s","uname":"%s"}\n' \
+        "$BOOT_UTC" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" $((SECONDS - BOOT_T0)) "$(basename "$LOG")" \
+        "$(qnx_ssh_probe 'uname -a' 2>/dev/null | tr -d '"\\\r\n' || true)" > "${LOG%.log}.boot.json"
+      echo "[qnx_vm] up after $((SECONDS - BOOT_T0)) s; boot record ${LOG%.log}.boot.json"
+    fi
     ;;
   status)
     if qnx_ssh_probe "uname -a" 2>/dev/null; then exit 0; fi

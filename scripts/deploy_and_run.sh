@@ -60,11 +60,14 @@ else
   # shellcheck disable=SC2206
   PRIMARY_ARGS=(${AEGIS_PRIMARY_ARGS:--S -c 0x1 -L $AEGIS_LATENCY_MS})
   if [[ "${QNX_VM_CORES:-2}" -ge 2 ]]; then SHADOW_MASK=0x2; else SHADOW_MASK=0x1; fi
-  # shellcheck disable=SC2206
-  SHADOW_ARGS=(${AEGIS_SHADOW_ARGS:--c $SHADOW_MASK -H 3000 -T $AEGIS_HANG_MS -L $AEGIS_LATENCY_MS})
-  START_RESMGR="$(q "$D/aegis_resmgr" -r -T "$AEGIS_HANG_MS")"
+  # The resmgr's NO ACTIVE CONTROLLER threshold and the shadow's hang fence are the same value (-T).
+  SHADOW_ARGS="${AEGIS_SHADOW_ARGS:--c $SHADOW_MASK -H 3000 -T $AEGIS_HANG_MS -L $AEGIS_LATENCY_MS}"
+  read -r -a SHADOW_ARR <<<"$SHADOW_ARGS"
+  [[ "$AEGIS_HANG_MS" =~ ^[0-9]+$ ]] || { echo "ERROR: AEGIS_HANG_MS must be an integer" >&2; exit 2; }
+  # shellcheck disable=SC2086 # validated integer (line above)
+  START_RESMGR="$(q "$D"/aegis_resmgr -r -T $AEGIS_HANG_MS)"
   START_PRIMARY="$(q "$D/safety_supervisor" "${PRIMARY_ARGS[@]}")"
-  START_SHADOW="$(q "$D/shadow_controller" "${SHADOW_ARGS[@]}" -- "${PRIMARY_ARGS[@]}")"
+  START_SHADOW="$(q "$D/shadow_controller" "${SHADOW_ARR[@]}" -- "${PRIMARY_ARGS[@]}")"
   STACK_DESC="v1 stack (timing profile: $AEGIS_TIMING_PROFILE, CBF latency budget ${AEGIS_LATENCY_MS} ms, hang fence ${AEGIS_HANG_MS} ms)"
 fi
 if (( PRINT_ONLY )); then

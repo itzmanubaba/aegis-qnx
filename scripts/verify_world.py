@@ -615,5 +615,38 @@ def main(argv: list[str]) -> int:
     return rc
 
 
+def mock_serve(argv: list[str]) -> int:
+    """`verify_world.py mock-serve --robot R --key-dir K --run-dir RUN`: run the qnx-core mock until SIGTERM and
+    publish where it listens in RUN/target.json (used by scripts/world_demo.sh)."""
+    ap = argparse.ArgumentParser(prog="verify_world.py mock-serve")
+    ap.add_argument("--robot", required=True, choices=("gen3", "planar2"))
+    ap.add_argument("--key-dir", required=True, type=Path)
+    ap.add_argument("--run-dir", required=True, type=Path)
+    a = ap.parse_args(argv)
+    missing = [m for m in preflight("mock") if "qnx-core" in m]
+    if missing:
+        log("missing: " + "; ".join(missing))
+        return EXIT_MISSING
+    t = MockTarget(a.key_dir, a.robot, a.run_dir)
+    stop = []
+    signal.signal(signal.SIGTERM, lambda *_: stop.append(1))
+    try:
+        t.start()
+        info = {"kind": "linux-mock", "label": "LINUX MOCK TARGET — NOT QNX", "addr": t.addr,
+                "dev_dir": str(t.mock_dir / "dev/aegis"), "slog": str(t.mock_dir / "slog2.log"),
+                "shm_name": t.env["AEGIS_SHM_NAME"], "pids": [p.pid for p in t.procs]}
+        tmp = a.run_dir / ".target.json.tmp"
+        tmp.write_text(json.dumps(info, indent=1) + "\n")
+        os.replace(tmp, a.run_dir / "target.json")
+        log(f"mock target on {t.addr} (LINUX MOCK TARGET — NOT QNX)")
+        while not stop:
+            time.sleep(0.2)
+    finally:
+        t.stop()
+    return 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["mock-serve"]:
+        sys.exit(mock_serve(sys.argv[2:]))
     sys.exit(main(sys.argv[1:]))

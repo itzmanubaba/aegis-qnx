@@ -12,3 +12,11 @@ demo/out/
 *_TTrace_*.bin
 *_TTrace_*.tla
 host_sim/MUJOCO_LOG.TXT
+host_sim/.venv-gpu/
+# Run directories (plantd/brain/dashboard; big binaries stay here, referenced by sha256 in manifests)
+host_sim/runs/
+# AEGIS keys never enter the repo (contract §3.2; lint rule no-tracked-keys)
+*.key
+# Evidence runs in progress (renamed to <run_id> or <run_id>_FAILED when they end)
+codelab/evidence/**/.tmp_*
+.latest.tmp
