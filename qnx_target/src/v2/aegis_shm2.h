@@ -89,6 +89,10 @@ typedef struct {
     uint64_t send_errors;
     char     params_hash[17];
     char     peer[31];
+    char     key_fp[4][9];      /* plant, policy, cmd, estop fingerprints */
+    uint8_t  bypass;            /* mock --shield bypass (NC-2): no filter */
+    char     pad[3];
+    aegis_params_block_t params;  /* the active controller's canonical params (hash source) */
 } aegis_snap2_t;
 
 typedef struct {
