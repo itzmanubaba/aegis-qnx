@@ -1,0 +1,10 @@
+{
+  "bytes": 144,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 1,
+  "harness": "fuzz_v1_rx",
+  "message": "non-finite plant state q=(-nan,-nan) dq=(3.00922,8.44425e+14) accepted; state=NOMINAL tau_safe=(0,0)",
+  "mute": "",
+  "sha256": "b2608d13666a698cf4438978a51c325c62478c840a8b41538ad5f2c36799dfc1",
+  "signature": "ORACLE:RX-NONFINITE"
+}

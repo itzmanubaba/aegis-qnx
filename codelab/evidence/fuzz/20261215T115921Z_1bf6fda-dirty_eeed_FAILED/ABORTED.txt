@@ -1,0 +1,5 @@
+Campaign aborted by the fuzz stream at about 12:18 UTC, during crash triage of the first harness (fuzz_v1_rx).
+Reason: driver defect. Each of the 1448 crash artifacts was replayed serially. The replay driver aborted with
+SIGABRT, which made the kernel invoke apport, about 1 s per artifact. No results were produced. The fix is in
+the next commit: SIGABRT handler + _exit in replay_main.c, RLIMIT_CORE=0, parallel triage. The campaign was then
+re-run. Nothing in this directory is a result.

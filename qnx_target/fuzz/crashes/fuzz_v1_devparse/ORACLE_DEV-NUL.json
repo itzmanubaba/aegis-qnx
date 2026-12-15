@@ -1,0 +1,10 @@
+{
+  "bytes": 3,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 1,
+  "harness": "fuzz_v1_devparse",
+  "message": "estop write of 2 bytes containing NUL accepted as 1",
+  "mute": "",
+  "sha256": "8c20251e5c5f1fe77cd44013932d7fa76d7f32c9cfd3711ad9dd87c974270467",
+  "signature": "ORACLE:DEV-NUL"
+}

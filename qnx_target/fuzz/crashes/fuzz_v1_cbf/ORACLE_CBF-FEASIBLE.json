@@ -1,0 +1,10 @@
+{
+  "bytes": 32,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 1,
+  "harness": "fuzz_v1_cbf",
+  "message": "aegis_cbf_feasible accepted param #1 = 0",
+  "mute": "",
+  "sha256": "c5c33ad32d80ec9661f2e1a688b36e0a1ad0b06fe4d1b45ac66087a314ead13c",
+  "signature": "ORACLE:CBF-FEASIBLE"
+}

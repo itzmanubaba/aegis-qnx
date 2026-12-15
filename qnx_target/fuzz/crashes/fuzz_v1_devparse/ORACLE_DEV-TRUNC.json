@@ -1,0 +1,10 @@
+{
+  "bytes": 65,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 2,
+  "harness": "fuzz_v1_devparse",
+  "message": "cmd write of 64 bytes accepted as 2 after parsing only 63 bytes",
+  "mute": "DEV-MOCKDIFF,DEV-NUL",
+  "sha256": "e0dd39674466e6d20b087ed1be20e552c5ebc995d2ba6af29c4f0a2518f134f7",
+  "signature": "ORACLE:DEV-TRUNC"
+}

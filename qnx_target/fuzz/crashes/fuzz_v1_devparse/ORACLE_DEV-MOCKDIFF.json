@@ -1,0 +1,10 @@
+{
+  "bytes": 4,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 1,
+  "harness": "fuzz_v1_devparse",
+  "message": "estop write: QNX applies nothing/EINVAL -1, Linux mock applies 1 action(s) (first 0)",
+  "mute": "",
+  "sha256": "978dfa0cd2131471768ad5d8c6ce0c0b6f5573c02dbb4a640927fa7ae85e6eb2",
+  "signature": "ORACLE:DEV-MOCKDIFF"
+}

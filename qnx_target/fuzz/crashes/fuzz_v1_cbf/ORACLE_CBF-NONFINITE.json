@@ -1,0 +1,10 @@
+{
+  "bytes": 5,
+  "first_seen_run": "20261215T123313Z_9cdac98_f4a1",
+  "found_in_round": 1,
+  "harness": "fuzz_v1_cbf",
+  "message": "non-finite state q=(-nan,-3.2) dq=(-12,-12): AI torque (-100,-100) passed as (-18,-14) mask=0x44",
+  "mute": "",
+  "sha256": "954b475009c0e99e08c77dfb4a92a7cae51d76bde52a97cb56fd58cd3e1950f5",
+  "signature": "ORACLE:CBF-NONFINITE"
+}
