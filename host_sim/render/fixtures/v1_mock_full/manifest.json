@@ -1,0 +1,69 @@
+{
+ "schema": "aegis.world.manifest.v1",
+ "run_id": "20261215T115902Z_5bab255_50a0",
+ "source": "simulated",
+ "scenario": "v1_full",
+ "scene": "render-native planar2 staging",
+ "robot": {
+  "name": "planar2",
+  "n": 2,
+  "joint_names": [
+   "j0",
+   "j1"
+  ],
+  "q_min": [
+   -2.2,
+   -2.0
+  ],
+  "q_max": [
+   2.2,
+   2.0
+  ],
+  "q_hard_min": [
+   -2.6500000000000004,
+   -2.45
+  ],
+  "q_hard_max": [
+   2.6500000000000004,
+   2.45
+  ],
+  "tau_max": [
+   18.0,
+   14.0
+  ]
+ },
+ "labels": {
+  "robot": "SIMULATED ROBOT PHYSICS (MuJoCo 4.1, planar 2-DOF v1 model) on Linux host",
+  "policy": "SCRIPTED REFERENCE POLICY (hand-written)",
+  "target": "LINUX MOCK TARGET \u2014 NOT QNX"
+ },
+ "capture": {
+  "tool": "render.native capture-v1",
+  "cmdline": [
+   "python",
+   "-m",
+   "render.native",
+   "capture-v1",
+   "--target",
+   "mock",
+   "--scenario",
+   "full",
+   "--out",
+   "render/fixtures/v1_mock_full"
+  ],
+  "started_utc": "2026-12-15T11:59:02Z",
+  "ended_utc": "2026-12-15T11:59:19Z",
+  "target": "mock",
+  "target_label_v1": "Linux mock target (QNX API shim, test only)",
+  "backend": "mujoco",
+  "sample_hz": 100.0,
+  "samples": 1450,
+  "dt_median_s": 0.009999999999999787,
+  "dt_max_s": 0.01200000000000001,
+  "twins": {
+   "P": "bridge.qnx_arm (QNX-protected)",
+   "U": "bridge.raw_arm (unprotected, hard stops 0.45 rad past the software limit)"
+  },
+  "invariants": "14/14 plant_bridge checks passed"
+ }
+}

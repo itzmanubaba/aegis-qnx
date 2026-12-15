@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import signal
 import socket
 import sys
 import time
@@ -69,6 +70,8 @@ def _prepare(args) -> tuple[Track, object, dict]:
 # ----------------------------------------------------------------------------- replay
 def replay(args, argv) -> int:
     t_wall = time.monotonic()
+    if args.label is not None and not args.label.startswith("REPLAY"):
+        raise SystemExit("--label for a replay must start with 'REPLAY' (§0.6: never present a replay as live)")
     track, rw, selftest = _prepare(args)
     w, h = _size(args.size)
     t0 = track.t0 if args.t0 is None else max(track.t0, args.t0)
@@ -229,6 +232,10 @@ def live(args, argv) -> int:
     written = 0
     rx = {"datagrams": 0, "pose": 0, "telem": 0, "bad": 0, "max_per_cycle": 0}
     print(f"[render.native] live: listening on {sock_path}; cameras {cams} -> {out_dir}", flush=True)
+
+    def _term(signum, frame):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, _term)
     try:
         while True:
             now = time.monotonic()
