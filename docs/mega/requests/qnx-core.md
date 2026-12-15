@@ -81,3 +81,11 @@ guest by qnx-core (not allowed). Please run `scripts/verify` on the guest and re
 `qnx_target/build/v2/lib/libaegis_core.so` (`make -C qnx_target libcore`) exports the exact C shield. The ABI is
 in the header comment of `qnx_target/src/v2/libcore.c`, and `tests/v2/closed_loop_mujoco.py` has a ctypes binding
 with size checks. Use it for shield-in-the-loop training (AI3-08) instead of re-implementing the filter.
+
+## R8 Integrator: the shared net lock is deadlocked (observed 13:40-14:30 local)
+
+`/proc/locks` showed the flock on `/tmp/aegis-net.lock` held by an open file description inherited by pid 665439:
+`host_sim/.venv/bin/python -m pytest demo/tests -q`, cwd `/tmp/claude-1000/judge-demo-ambition` (deleted),
+ppid 1. That same process is also waiting on a second flock of the same file (fd 3), so it can never finish, and
+every other `flock /tmp/aegis-net.lock` waiter blocks forever. I did not kill it, because it is not my process.
+Please kill it, and consider `flock -w <timeout>` in the scripts and `AEGIS_NET_LOCK_HELD` re-entrancy.
