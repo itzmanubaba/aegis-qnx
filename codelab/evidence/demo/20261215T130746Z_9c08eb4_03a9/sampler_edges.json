@@ -1,0 +1,128 @@
+[
+ {
+  "take_t": 0.122,
+  "sim_t": 2.27,
+  "key": "state",
+  "from": "NOMINAL",
+  "to": "CBF_CLAMPED",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 4.723,
+  "sim_t": 6.87,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "NOMINAL",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 35.057,
+  "sim_t": 37.204,
+  "key": "state",
+  "from": "NOMINAL",
+  "to": "CBF_CLAMPED",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 35.105,
+  "sim_t": 37.252,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "WATCHDOG",
+  "rogue": true,
+  "freeze": true
+ },
+ {
+  "take_t": 36.273,
+  "sim_t": 38.42,
+  "key": "state",
+  "from": "WATCHDOG",
+  "to": "CBF_CLAMPED",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 36.305,
+  "sim_t": 38.452,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "NOMINAL",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 56.823,
+  "sim_t": 58.97,
+  "key": "state",
+  "from": "NOMINAL",
+  "to": "CBF_CLAMPED",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 58.889,
+  "sim_t": 61.036,
+  "key": "role",
+  "from": "PRIMARY",
+  "to": "SHADOW",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 58.889,
+  "sim_t": 61.036,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "FAILOVER",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 61.889,
+  "sim_t": 64.036,
+  "key": "role",
+  "from": "SHADOW",
+  "to": "PRIMARY",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 61.889,
+  "sim_t": 64.036,
+  "key": "state",
+  "from": "FAILOVER",
+  "to": "CBF_CLAMPED",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 65.622,
+  "sim_t": 67.77,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "NOMINAL",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 108.985,
+  "sim_t": 111.132,
+  "key": "state",
+  "from": "NOMINAL",
+  "to": "ESTOP",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 112.153,
+  "sim_t": 114.3,
+  "key": "state",
+  "from": "ESTOP",
+  "to": "NOMINAL",
+  "rogue": false,
+  "freeze": false
+ }
+]

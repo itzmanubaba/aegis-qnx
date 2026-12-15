@@ -1,0 +1,155 @@
+[
+ {
+  "take_t": 0.036,
+  "sim_t": 2.664,
+  "key": "state",
+  "from": "NOMINAL",
+  "to": "CBF_CLAMPED",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 4.541,
+  "sim_t": 7.168,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "NOMINAL",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 35.03,
+  "sim_t": 37.658,
+  "key": "state",
+  "from": "NOMINAL",
+  "to": "CBF_CLAMPED",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 35.063,
+  "sim_t": 37.69,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "WATCHDOG",
+  "rogue": true,
+  "freeze": true
+ },
+ {
+  "take_t": 36.248,
+  "sim_t": 38.874,
+  "key": "state",
+  "from": "WATCHDOG",
+  "to": "CBF_CLAMPED",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 36.664,
+  "sim_t": 39.29,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "NOMINAL",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 56.764,
+  "sim_t": 59.39,
+  "key": "state",
+  "from": "NOMINAL",
+  "to": "CBF_CLAMPED",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 58.83,
+  "sim_t": 61.456,
+  "key": "role",
+  "from": "PRIMARY",
+  "to": "SHADOW",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 58.83,
+  "sim_t": 61.456,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "FAILOVER",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 61.847,
+  "sim_t": 64.474,
+  "key": "role",
+  "from": "SHADOW",
+  "to": "PRIMARY",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 61.847,
+  "sim_t": 64.474,
+  "key": "state",
+  "from": "FAILOVER",
+  "to": "CBF_CLAMPED",
+  "rogue": true,
+  "freeze": false
+ },
+ {
+  "take_t": 65.43,
+  "sim_t": 68.056,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "NOMINAL",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 108.965,
+  "sim_t": 111.592,
+  "key": "state",
+  "from": "NOMINAL",
+  "to": "ESTOP",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 112.0,
+  "sim_t": 114.626,
+  "key": "state",
+  "from": "ESTOP",
+  "to": "CBF_CLAMPED",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 112.033,
+  "sim_t": 114.66,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "NOMINAL",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 112.067,
+  "sim_t": 114.694,
+  "key": "state",
+  "from": "NOMINAL",
+  "to": "CBF_CLAMPED",
+  "rogue": false,
+  "freeze": false
+ },
+ {
+  "take_t": 112.168,
+  "sim_t": 114.794,
+  "key": "state",
+  "from": "CBF_CLAMPED",
+  "to": "NOMINAL",
+  "rogue": false,
+  "freeze": false
+ }
+]

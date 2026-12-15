@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:08.514 --> 00:00:17.011
+Unprotected arm: past its limit for 3.95 s. Protected arm: 0 violation steps, clamped for 4.35 s.
+
+00:00:26.017 --> 00:00:35.012
+Target Linux mock target (QNX API shim, test only): primary and shadow alive, redundancy N+1.
+
+00:00:44.017 --> 00:00:53.010
+Stale rogue command: unprotected arm past its limit for 1.15 s. Protected: watchdog hold for 1.18 s, 0 violation steps.
+
+00:01:17.017 --> 00:01:41.013
+Primary killed 2.07 s into the rogue push. Shadow drove for 3.01 s; plant brake fallback ticks: 0.
+
+00:01:41.013 --> 00:01:53.013
+REPLAY of run 20261215T131439Z_6600ad0-dirty_3859 · 0.25x
+
+00:01:53.027 --> 00:01:59.018
+Target log: promotion, respawn and handover recorded.
+
+00:02:09.024 --> 00:02:19.019
+20 corrupted packets sent, 20 rejected by the target. E-STOP held for 3.02 s.
+
+00:02:26.022 --> 00:02:33.006
+27/27 exercised, 27/27 held · run 20261215T131439Z_6600ad0-dirty_3859

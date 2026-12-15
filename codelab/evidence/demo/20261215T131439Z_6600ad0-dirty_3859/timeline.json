@@ -1,0 +1,200 @@
+[
+ {
+  "take_t": 0.017,
+  "kind": "beat_start",
+  "beat": "B0"
+ },
+ {
+  "take_t": 0.046,
+  "kind": "action",
+  "action": "rogue_torque",
+  "ok": true,
+  "t_dispatch": 0.042,
+  "server_sim_t": 3.216
+ },
+ {
+  "take_t": 0.248,
+  "kind": "observed",
+  "what": "unprotected arm past its limit",
+  "waited_s": 0.194,
+  "sim_t": 3.42
+ },
+ {
+  "take_t": 0.25,
+  "kind": "observed",
+  "what": "protected arm CBF_CLAMPED",
+  "waited_s": 0.002,
+  "sim_t": 3.422
+ },
+ {
+  "take_t": 4.063,
+  "kind": "observed",
+  "what": "rogue window over",
+  "waited_s": 3.813,
+  "sim_t": 7.234
+ },
+ {
+  "take_t": 17.023,
+  "kind": "beat_start",
+  "beat": "B1"
+ },
+ {
+  "take_t": 35.024,
+  "kind": "beat_start",
+  "beat": "B2"
+ },
+ {
+  "take_t": 35.05,
+  "kind": "action",
+  "action": "rogue_torque",
+  "ok": true,
+  "t_dispatch": 35.047,
+  "server_sim_t": 38.22
+ },
+ {
+  "take_t": 35.071,
+  "kind": "action",
+  "action": "policy_freeze",
+  "ok": true,
+  "t_dispatch": 35.066,
+  "server_sim_t": 38.242
+ },
+ {
+  "take_t": 35.143,
+  "kind": "observed",
+  "what": "WATCHDOG on the target",
+  "waited_s": 0.069,
+  "sim_t": 38.314
+ },
+ {
+  "take_t": 36.344,
+  "kind": "observed",
+  "what": "freeze over",
+  "waited_s": 1.201,
+  "sim_t": 39.516
+ },
+ {
+  "take_t": 53.02,
+  "kind": "beat_start",
+  "beat": "B3"
+ },
+ {
+  "take_t": 53.1,
+  "kind": "action",
+  "action": "chaos_storm",
+  "ok": true,
+  "t_dispatch": 53.044,
+  "server_sim_t": 56.218
+ },
+ {
+  "take_t": 56.769,
+  "kind": "action",
+  "action": "rogue_torque",
+  "ok": true,
+  "t_dispatch": 56.765,
+  "server_sim_t": 59.94
+ },
+ {
+  "take_t": 56.776,
+  "kind": "observed",
+  "what": "protected arm CBF_CLAMPED under the storm",
+  "waited_s": 0.002,
+  "sim_t": 59.948
+ },
+ {
+  "take_t": 58.829,
+  "kind": "action",
+  "action": "slay_primary",
+  "ok": true,
+  "t_dispatch": 58.779,
+  "server_sim_t": 61.954
+ },
+ {
+  "take_t": 58.848,
+  "kind": "observed",
+  "what": "SHADOW drives the arm",
+  "waited_s": 0.002,
+  "sim_t": 62.02
+ },
+ {
+  "take_t": 61.875,
+  "kind": "observed",
+  "what": "clean primary back in control",
+  "waited_s": 3.024,
+  "sim_t": 65.046
+ },
+ {
+  "take_t": 62.314,
+  "kind": "observed",
+  "what": "target reports PRIMARY",
+  "waited_s": 0.133,
+  "sim_t": 65.486
+ },
+ {
+  "take_t": 64.823,
+  "kind": "observed",
+  "what": "rogue window over",
+  "waited_s": 2.508,
+  "sim_t": 67.994
+ },
+ {
+  "take_t": 101.027,
+  "kind": "beat_start",
+  "beat": "B4"
+ },
+ {
+  "take_t": 107.028,
+  "kind": "beat_start",
+  "beat": "B5"
+ },
+ {
+  "take_t": 107.064,
+  "kind": "action",
+  "action": "corrupt_packets",
+  "ok": true,
+  "t_dispatch": 107.059,
+  "server_sim_t": 110.234
+ },
+ {
+  "take_t": 107.402,
+  "kind": "observed",
+  "what": "target counted the bad packets",
+  "waited_s": 0.321,
+  "sim_t": 110.574
+ },
+ {
+  "take_t": 108.924,
+  "kind": "action",
+  "action": "estop",
+  "ok": true,
+  "t_dispatch": 108.918,
+  "server_sim_t": 112.094
+ },
+ {
+  "take_t": 108.93,
+  "kind": "observed",
+  "what": "ESTOP state on the target",
+  "waited_s": 0.002,
+  "sim_t": 112.102
+ },
+ {
+  "take_t": 111.943,
+  "kind": "action",
+  "action": "estop_release",
+  "ok": true,
+  "t_dispatch": 111.94,
+  "server_sim_t": 115.114
+ },
+ {
+  "take_t": 111.949,
+  "kind": "observed",
+  "what": "ESTOP released",
+  "waited_s": 0.002,
+  "sim_t": 115.12
+ },
+ {
+  "take_t": 127.039,
+  "kind": "beat_start",
+  "beat": "B6"
+ }
+]

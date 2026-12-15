@@ -1,7 +1,7 @@
 """`{{verdict.<path>|filter}}` placeholders: the only way a number enters captions or narration.
 
 Static template text must not contain digits (``static_digits``); every value comes from the
-verdict dict (or another explicitly passed context), and ``numbers_not_in`` proves after rendering
+verdict dict (or another explicitly passed context), and ``numbers_not_in`` checks after rendering
 that each number on screen is a value of the verdict.
 """
 from __future__ import annotations

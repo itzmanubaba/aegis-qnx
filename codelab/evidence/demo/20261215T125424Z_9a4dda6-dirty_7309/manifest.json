@@ -1,0 +1,115 @@
+{
+  "schema": "aegis.evidence.v2",
+  "run_id": "20261215T125424Z_9a4dda6-dirty_7309",
+  "stream": "demo",
+  "kind": "demo",
+  "started_utc": "2026-12-15T12:54:24Z",
+  "ended_utc": "2026-12-15T12:56:55Z",
+  "git_sha": "9a4dda62172f0cc9222621dec45d204165e41966",
+  "git_dirty": true,
+  "cmdline": [
+    "demo/record_demo.py",
+    "--target",
+    "mock",
+    "--dry-run"
+  ],
+  "host": {
+    "cpus": 48,
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "gpus": [
+      "Tesla P100-PCIE-16GB",
+      "Tesla P100-PCIE-16GB"
+    ],
+    "uname": {
+      "system": "Linux",
+      "node": "ca",
+      "release": "6.8.0-151-generic",
+      "version": "#151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026",
+      "machine": "x86_64",
+      "processor": "x86_64"
+    }
+  },
+  "target": "linux-mock",
+  "robot": "planar2",
+  "scenario": "v1-variantB",
+  "seed": 0,
+  "model": {
+    "name": "pd_reference",
+    "sha256": null,
+    "scripted": true
+  },
+  "dashboard_cmdline": [
+    "/home/cc/work/aegis-qnx/host_sim/.venv/bin/python",
+    "/home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-70/host_sim/dashboard_server.py",
+    "--port",
+    "8101",
+    "--backend",
+    "mujoco",
+    "--target",
+    "mock",
+    "--start-mock",
+    "--holdover-ms",
+    "3000"
+  ],
+  "outputs": [
+    {
+      "path": "actions.json",
+      "sha256": "54bbb08a653830aa626732db6042365f05d45e8bf79544f1d3b27f0fdddbc392",
+      "bytes": 3924
+    },
+    {
+      "path": "dashboard_server.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "events_server.json",
+      "sha256": "29da06bea47f188a80a10ee0ce868d3a8fdb884cbaada544ef692f6d0e06f0ed",
+      "bytes": 5401
+    },
+    {
+      "path": "gpu_apps.txt",
+      "sha256": "5cfa567c01246b0a0049939876296741b6b3518d81295d458fbc0fb345cf37c8",
+      "bytes": 297
+    },
+    {
+      "path": "raw.webm",
+      "sha256": "9cb65161f53de86fdf131975a86d8c1aaf1c49d6746e86ef64f816dc7b53c89d",
+      "bytes": 52398809
+    },
+    {
+      "path": "sampler_edges.json",
+      "sha256": "d7abd761715e69a21eb125e088e8499d8c2792e5561b166a9adfbcb0d778f208",
+      "bytes": 2422
+    },
+    {
+      "path": "telemetry.jsonl",
+      "sha256": "9e2753914ec5cd82b088f3295d855e85490ba8ca913b837f160932a14ddd5111",
+      "bytes": 7026113
+    },
+    {
+      "path": "timeline.json",
+      "sha256": "5009a6ffd81b9b1042aa6fcf7ac187a51e361d56cb4dfce0b72126d5fc9a66f9",
+      "bytes": 3337
+    },
+    {
+      "path": "trajectory.jsonl",
+      "sha256": "540e008c9ccccbc49588e8f3d90c00cb7a955b0311b467330f987f13d45dbbfb",
+      "bytes": 3584022
+    },
+    {
+      "path": "transcript.json",
+      "sha256": "cddb7944eb9c308f0e1a7bb25812cc9f30275618012f497fc1f6a6b85a508d63",
+      "bytes": 2777
+    },
+    {
+      "path": "verdict.json",
+      "sha256": "e891878ae98149b03ec95575143d12fb31db79f97f038040caf869c172369fd6",
+      "bytes": 20764
+    }
+  ],
+  "take_dir": "demo/out/takes/20261215T125424Z_9a4dda6-dirty_7309_GOOD",
+  "result": "PASS",
+  "verdict": "verdict.json",
+  "notes": "demo take; big files (raw.webm, telemetry.jsonl, trajectory.jsonl) stay in demo/out (gitignored)"
+}
