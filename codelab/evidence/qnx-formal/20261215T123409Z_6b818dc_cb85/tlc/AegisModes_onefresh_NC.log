@@ -1,0 +1,84 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 127 and seed -1577974616915252780 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 439107] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-54/formal/AegisModes.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module AegisModes
+Starting... (2026-12-15 12:31:17)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-15 12:31:17.
+Error: Action property RampNeedsFresh is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ lastHum = "clear"
+/\ pfAge = 0
+/\ auth = "sto"
+/\ atBoot = TRUE
+/\ armAge = 0
+/\ freshRun = 0
+/\ lastOp = "none"
+/\ needRec = TRUE
+/\ pfault = FALSE
+/\ gFresh = 0
+/\ gClear = 0
+/\ armed = FALSE
+/\ stale = 4
+/\ sfault = FALSE
+/\ clearRun = 0
+/\ ramp = 0
+/\ lastRec = "none"
+/\ estop = TRUE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 2: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 1
+/\ auth = "sto"
+/\ atBoot = FALSE
+/\ armAge = 0
+/\ freshRun = 1
+/\ lastOp = "reset"
+/\ needRec = TRUE
+/\ pfault = FALSE
+/\ gFresh = 1
+/\ gClear = 1
+/\ armed = TRUE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 1
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = TRUE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 3: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 2
+/\ auth = "ramp"
+/\ atBoot = FALSE
+/\ armAge = 1
+/\ freshRun = 1
+/\ lastOp = "enable"
+/\ needRec = TRUE
+/\ pfault = FALSE
+/\ gFresh = 1
+/\ gClear = 2
+/\ armed = FALSE
+/\ stale = 1
+/\ sfault = FALSE
+/\ clearRun = 2
+/\ ramp = 1
+/\ lastRec = "none"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+126552 states generated, 5815 distinct states found, 5282 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 6 (minimum is 0, the maximum 31 and the 95th percentile is 31).
+Finished in 01s at (2026-12-15 12:31:18)

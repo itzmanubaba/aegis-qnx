@@ -1,0 +1,829 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 44 and seed -2132541563098793168 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 449753] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-54/formal/AegisV2Failover.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AegisV2Failover
+Starting... (2026-12-15 12:32:39)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-15 12:32:39.
+Checking temporal properties for the current state space with 83900 total distinct states at (2026-12-15 12:32:42)
+Finished checking temporal properties in 01s at 2026-12-15 12:32:43
+Progress(27) at 2026-12-15 12:32:43: 265,907 states generated (265,907 s/min), 91,708 distinct states found (91,708 ds/min), 7,801 states left on queue.
+Error: Invariant BoundedUndriven is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 1
+/\ hbReq = FALSE
+/\ wEpoch = 1
+/\ bound = {1}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 0
+/\ stepped = {}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<0, 0, 0, 0, 0>>
+/\ gap = 0
+/\ st = <<"active", "standby", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 0, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 2: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 1
+/\ hbReq = FALSE
+/\ wEpoch = 1
+/\ bound = {1}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 0
+/\ stepped = {2}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<0, 0, 0, 0, 0>>
+/\ gap = 0
+/\ st = <<"active", "standby", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 0, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 3: <ACheck line 105, col 3 to line 135, col 58 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 1
+/\ hbReq = FALSE
+/\ wEpoch = 1
+/\ bound = {1}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 0
+/\ stepped = {2}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<0, 0, 0, 0, 0>>
+/\ gap = 0
+/\ st = <<"active", "standby", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 0, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 4: <Hang_ line 221, col 3 to line 224, col 105 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 1
+/\ hbReq = FALSE
+/\ wEpoch = 1
+/\ bound = {1}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 1
+/\ stepped = {2}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<0, 0, 0, 0, 0>>
+/\ gap = 0
+/\ st = <<"active", "standby", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 0, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 5: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 1
+/\ hbReq = FALSE
+/\ wEpoch = 1
+/\ bound = {1}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 1
+/\ stepped = {}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<1, 0, 0, 0, 0>>
+/\ gap = 1
+/\ st = <<"active", "standby", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 0, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 6: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 1
+/\ hbReq = FALSE
+/\ wEpoch = 1
+/\ bound = {1}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 1
+/\ stepped = {2}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<1, 0, 0, 0, 0>>
+/\ gap = 1
+/\ st = <<"active", "standby", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 0, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 7: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 1
+/\ hbReq = FALSE
+/\ wEpoch = 1
+/\ bound = {1}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 1
+/\ stepped = {}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<2, 0, 0, 0, 0>>
+/\ gap = 2
+/\ st = <<"active", "standby", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 2
+/\ myEp = <<1, 0, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 8: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 1
+/\ hbReq = FALSE
+/\ wEpoch = 1
+/\ bound = {1}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 1
+/\ stepped = {2}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<2, 0, 0, 0, 0>>
+/\ gap = 2
+/\ st = <<"active", "standby", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 2
+/\ myEp = <<1, 0, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 9: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 1
+/\ hbReq = FALSE
+/\ wEpoch = 1
+/\ bound = {1}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 1
+/\ stepped = {}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<3, 0, 0, 0, 0>>
+/\ gap = 3
+/\ st = <<"active", "standby", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 3
+/\ myEp = <<1, 0, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 10: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 2
+/\ stepped = {2}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<3, 0, 0, 0, 0>>
+/\ gap = 3
+/\ st = <<"active", "active", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 11: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 2
+/\ stepped = {}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<3, 1, 0, 0, 0>>
+/\ gap = 4
+/\ st = <<"active", "active", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 12: <ACheck line 105, col 3 to line 135, col 58 of module AegisV2Failover>
+/\ lastAcc = 0
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 0
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "send", "check", "check", "check">>
+/\ nextId = 3
+/\ faults = 2
+/\ stepped = {}
+/\ rec = <<2, 1, 0, 0, 0>>
+/\ noSend = <<3, 1, 0, 0, 0>>
+/\ gap = 4
+/\ st = <<"active", "active", "off", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 13: <ASend line 140, col 3 to line 163, col 83 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = TRUE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 2
+/\ stepped = {2}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<3, 0, 0, 0, 0>>
+/\ gap = 4
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 14: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = TRUE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 2
+/\ stepped = {2, 3}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<3, 0, 0, 0, 0>>
+/\ gap = 4
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 15: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 2
+/\ stepped = {}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<3, 1, 0, 0, 0>>
+/\ gap = 0
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 16: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 2
+/\ stepped = {3}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<3, 1, 0, 0, 0>>
+/\ gap = 0
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 17: <Hang_ line 221, col 3 to line 224, col 105 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {3}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<3, 1, 0, 0, 0>>
+/\ gap = 0
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 18: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<3, 2, 0, 0, 0>>
+/\ gap = 1
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 2
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 19: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {3}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<3, 2, 0, 0, 0>>
+/\ gap = 1
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 2
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 20: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<TRUE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<3, 3, 0, 0, 0>>
+/\ gap = 2
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 3
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 21: <Resume line 227, col 3 to line 230, col 35 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"send", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<3, 3, 0, 0, 0>>
+/\ gap = 2
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 3
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 22: <ASend line 140, col 3 to line 163, col 83 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {1}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<0, 3, 0, 0, 0>>
+/\ gap = 2
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 23: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {1, 3}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<0, 3, 0, 0, 0>>
+/\ gap = 2
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 24: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {1, 2}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<1, 3, 0, 0, 0>>
+/\ gap = 3
+/\ st = <<"active", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 25: <ACheck line 105, col 3 to line 135, col 58 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {2}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {1}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<1, 3, 0, 0, 0>>
+/\ gap = 3
+/\ st = <<"exited", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 26: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {2}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {1, 3}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<1, 3, 0, 0, 0>>
+/\ gap = 3
+/\ st = <<"exited", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 27: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {2}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<0, 3, 0, 0, 0>>
+/\ gap = 4
+/\ st = <<"exited", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 2
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 28: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {2}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {3}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<0, 3, 0, 0, 0>>
+/\ gap = 4
+/\ st = <<"exited", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 2
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 29: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 2
+/\ hbReq = FALSE
+/\ wEpoch = 2
+/\ bound = {2}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<0, 3, 0, 0, 0>>
+/\ gap = 5
+/\ st = <<"exited", "active", "standby", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 3
+/\ myEp = <<1, 2, 0, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+State 30: <SStep line 167, col 3 to line 191, col 43 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 3
+/\ hbReq = FALSE
+/\ wEpoch = 3
+/\ bound = {2}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {3}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<0, 3, 0, 0, 0>>
+/\ gap = 5
+/\ st = <<"exited", "active", "active", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 0
+/\ myEp = <<1, 2, 3, 0, 0>>
+/\ sbAge = 0
+/\ retired = {}
+
+State 31: <Tick line 195, col 3 to line 209, col 61 of module AegisV2Failover>
+/\ lastAcc = 2
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ pMax = 2
+/\ zombieAcc = FALSE
+/\ accTick = FALSE
+/\ critical = FALSE
+/\ hung = <<FALSE, TRUE, FALSE, FALSE, FALSE>>
+/\ wOwner = 3
+/\ hbReq = FALSE
+/\ wEpoch = 3
+/\ bound = {}
+/\ pc = <<"check", "check", "check", "check", "check">>
+/\ nextId = 4
+/\ faults = 3
+/\ stepped = {}
+/\ rec = <<2, 3, 2, 0, 0>>
+/\ noSend = <<0, 3, 1, 0, 0>>
+/\ gap = 6
+/\ st = <<"exited", "exited", "active", "off", "off">>
+/\ handbacks = 0
+/\ hbAge = 1
+/\ myEp = <<1, 2, 3, 0, 0>>
+/\ sbAge = 1
+/\ retired = {}
+
+376064 states generated, 129091 distinct states found, 7056 states left on queue.
+The depth of the complete state graph search is 32.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 4).
+Finished in 05s at (2026-12-15 12:32:44)

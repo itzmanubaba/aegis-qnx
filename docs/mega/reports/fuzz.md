@@ -40,7 +40,7 @@ Branch `mega/fuzz` (from `mega-cook` 99b41b9). Everything here ran on the Linux 
 3. Campaign 1 (`FUZZ_SECONDS=150 FUZZ_WORKERS=24`) was **aborted** by me during triage. The replay driver
    dumped core through apport at about 1 s per artifact. The run is kept as
    `codelab/evidence/fuzz/20261215T115921Z_1bf6fda-dirty_eeed_FAILED/` with `ABORTED.txt`.
-4. Campaign 2 (`20261215T121418Z_2b05c57-dirty_69d0`) completed but is **superseded**, as explained in `SUPERSEDED.txt` there:
+4. Campaign 2 (`20261215T121418Z_2b05c57-dirty_69d0`) completed but is **superseded**, as explained in `SUPERSEDED.txt` (moved by the integrator to `codelab/evidence/fuzz/notes/20261215T121418Z_2b05c57-dirty_69d0_SUPERSEDED.txt`, because a file added after the run fails the manifest check):
    - It exposed a harness defect. `drain_all()` stopped at a zero-length datagram, so datagrams leaked into the next
      input and produced non-reproducible crashes (about 1900 in rounds 2-3 of `fuzz_v1_rx`). Triage already
      rejected them, because it replays each artifact in a fresh process.

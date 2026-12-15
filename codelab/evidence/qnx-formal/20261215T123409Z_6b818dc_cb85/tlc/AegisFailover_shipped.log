@@ -1,0 +1,26 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 103 and seed 7131529220644961729 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 434558] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-54/formal/AegisFailover.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AegisFailover
+Starting... (2026-12-15 12:30:22)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-15 12:30:22.
+Progress(42) at 2026-12-15 12:30:25: 182,813 states generated, 50,686 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 50686 total distinct states at (2026-12-15 12:30:25)
+Finished checking temporal properties in 01s at 2026-12-15 12:30:26
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.6E-10
+  based on the actual fingerprints:  val = 1.1E-9
+182813 states generated, 50686 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 42.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
+Finished in 04s at (2026-12-15 12:30:26)

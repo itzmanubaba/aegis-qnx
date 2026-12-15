@@ -1,0 +1,99 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 47 and seed 995464730608396974 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 442704] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-54/formal/AegisSession.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AegisSession
+Starting... (2026-12-15 12:31:43)
+Computing initial states...
+Finished computing initial states: 2 distinct states generated at 2026-12-15 12:31:43.
+Error: Invariant NoReplayAccept is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ lastEvent = "init"
+/\ pinSrc = "none"
+/\ changes = 0
+/\ maxAccSid = 0
+/\ curSrc = "p1"
+/\ last = 0
+/\ quiet = 0
+/\ pinSid = 0
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {}
+/\ rxRestarts = 0
+/\ accepted = {}
+/\ cur = 1
+/\ nseq = 1
+
+State 2: <Send line 74, col 3 to line 78, col 107 of module AegisSession>
+/\ lastEvent = "send"
+/\ pinSrc = "none"
+/\ changes = 0
+/\ maxAccSid = 0
+/\ curSrc = "p1"
+/\ last = 0
+/\ quiet = 0
+/\ pinSid = 0
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 0
+/\ accepted = {}
+/\ cur = 1
+/\ nseq = 2
+
+State 3: <Next line 147, col 6 to line 147, col 53 of module AegisSession>
+/\ lastEvent = "challenge"
+/\ pinSrc = "none"
+/\ changes = 0
+/\ maxAccSid = 0
+/\ curSrc = "p1"
+/\ last = 0
+/\ quiet = 0
+/\ pinSid = 0
+/\ pend = [sid |-> 1, seq |-> 1, from |-> "p1"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 0
+/\ accepted = {}
+/\ cur = 1
+/\ nseq = 2
+
+State 4: <Validate line 125, col 3 to line 128, col 54 of module AegisSession>
+/\ lastEvent = "accept"
+/\ pinSrc = "p1"
+/\ changes = 0
+/\ maxAccSid = 1
+/\ curSrc = "p1"
+/\ last = 1
+/\ quiet = 0
+/\ pinSid = 1
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 0
+/\ accepted = {<<1, 1>>}
+/\ cur = 1
+/\ nseq = 2
+
+State 5: <Next line 147, col 6 to line 147, col 53 of module AegisSession>
+/\ lastEvent = "dup_accept"
+/\ pinSrc = "p1"
+/\ changes = 0
+/\ maxAccSid = 1
+/\ curSrc = "p1"
+/\ last = 1
+/\ quiet = 0
+/\ pinSid = 1
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 0
+/\ accepted = {<<1, 1>>}
+/\ cur = 1
+/\ nseq = 2
+
+4414 states generated, 2152 distinct states found, 1541 states left on queue.
+The depth of the complete state graph search is 8.
+The average outdegree of the complete state graph is 4 (minimum is 0, the maximum 12 and the 95th percentile is 9).
+Finished in 00s at (2026-12-15 12:31:43)

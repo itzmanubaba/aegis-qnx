@@ -3,6 +3,10 @@
 Branch `mega/campaign` (based on `mega-cook`). Everything below comes from runs executed in this worktree on
 2026-12-15. Where a result is unfavourable, it is reported as measured.
 
+> Integrator note (merge into mega-cook): both campaign runs ended with verdict FAIL, so per contract §7.1 their
+> directories were renamed to `<run_id>_FAILED` (no file inside was changed). The quoted output below shows the
+> names as printed at run time.
+
 **Scope and labels.** No World, libcore or Gen3 7-DOF code existed on any peer branch when this work was done
 (0 commits beyond `mega-cook`). The campaign therefore exercises the **shipped v1 shield**: the 2-DOF
 `aegis_ctrl_step` with the CBF, the 25 ms watchdog, ESTOP and clamp accounting from `qnx_target/src/aegis_ctrl.h`,

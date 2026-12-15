@@ -1,0 +1,3 @@
+[render.native] run 20261215T115902Z_5bab255_50a0: 1450 samples, t=[0.004, 14.500] s, 2 joints, model source planar2_v1 (geometry: planar2 v1 plant MJCF · render-native staging)
+[render.native] GPU placement: indices [1] (Tesla P100-PCIE-16GB/PCIe/SSE2), expected 1
+[render.native] wrote /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/host_sim/runs/render-native/20261215T120221Z_760ab0a_184c/failover_split_0.25x.mp4 (601 frames, 10.02 s, h264/yuv420p 60 fps) + failover_split_0.25x.json; render 123.8 fps, wall 23.86 s

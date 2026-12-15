@@ -277,8 +277,10 @@ def no_cdn(path: str, text: str) -> Iterator[tuple[int, str]]:
 
 def _code_only(path: str, text: str) -> str:
     """Comments blanked (line numbers kept) so a comment that states the rule is not a violation."""
-    if path.endswith((".c", ".h")):
-        return strip_c(text)
+    if path.endswith((".c", ".h")):          # comments only: string literals (key file names) are code here
+        def blank(m: re.Match) -> str:
+            return re.sub(r"[^\n]", " ", m.group(0))
+        return re.sub(r"//[^\n]*", blank, re.sub(r"/\*.*?\*/", blank, text, flags=re.S))
     out = []
     for line in text.splitlines(keepends=True):
         out.append(re.sub(r"#.*", "", line) if path.endswith(".py") else line)

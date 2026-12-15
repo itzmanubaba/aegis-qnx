@@ -1,0 +1,350 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 20 and seed 4500531911194449411 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 394522] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-54/formal/AegisFailover.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AegisFailover
+Starting... (2026-12-15 12:23:57)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-15 12:23:58.
+Error: Invariant NeverHandOverToFenced is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 0
+/\ rpending = FALSE
+/\ alive = <<TRUE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {1}
+/\ ppc = <<"top", "init", "init", "init", "init", "init">>
+/\ faults = 0
+/\ ppid = 1
+/\ hoPending = FALSE
+/\ phand = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 2
+/\ sactive = FALSE
+/\ spawned = 0
+/\ sact = FALSE
+/\ hbAge = 0
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = FALSE
+/\ owner = "primary"
+
+State 2: <Kill line 198, col 3 to line 200, col 82 of module AegisFailover>
+/\ killed = <<TRUE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 0
+/\ rpending = FALSE
+/\ alive = <<TRUE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {1}
+/\ ppc = <<"top", "init", "init", "init", "init", "init">>
+/\ faults = 1
+/\ ppid = 1
+/\ hoPending = FALSE
+/\ phand = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 2
+/\ sactive = FALSE
+/\ spawned = 0
+/\ sact = FALSE
+/\ hbAge = 0
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = FALSE
+/\ owner = "primary"
+
+State 3: <AgeHb line 221, col 3 to line 226, col 82 of module AegisFailover>
+/\ killed = <<TRUE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 0
+/\ rpending = FALSE
+/\ alive = <<TRUE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {1}
+/\ ppc = <<"top", "init", "init", "init", "init", "init">>
+/\ faults = 2
+/\ ppid = 1
+/\ hoPending = FALSE
+/\ phand = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 2
+/\ sactive = FALSE
+/\ spawned = 0
+/\ sact = FALSE
+/\ hbAge = 2
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = FALSE
+/\ owner = "primary"
+
+State 4: <SStandby line 147, col 3 to line 156, col 106 of module AegisFailover>
+/\ killed = <<TRUE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 1
+/\ rpending = FALSE
+/\ alive = <<TRUE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {1}
+/\ ppc = <<"top", "init", "init", "init", "init", "init">>
+/\ faults = 2
+/\ ppid = 1
+/\ hoPending = FALSE
+/\ phand = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 2
+/\ sactive = TRUE
+/\ spawned = 0
+/\ sact = TRUE
+/\ hbAge = 2
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = FALSE
+/\ owner = "shadow"
+
+State 5: <PTop line 106, col 3 to line 127, col 105 of module AegisFailover>
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 1
+/\ rpending = FALSE
+/\ alive = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {}
+/\ ppc = <<"top", "init", "init", "init", "init", "init">>
+/\ faults = 2
+/\ ppid = 1
+/\ hoPending = FALSE
+/\ phand = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 2
+/\ sactive = TRUE
+/\ spawned = 0
+/\ sact = TRUE
+/\ hbAge = 0
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = FALSE
+/\ owner = "shadow"
+
+State 6: <SActive line 160, col 3 to line 167, col 85 of module AegisFailover>
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 1
+/\ rpending = FALSE
+/\ alive = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {7}
+/\ ppc = <<"top", "init", "init", "init", "init", "init">>
+/\ faults = 2
+/\ ppid = 1
+/\ hoPending = FALSE
+/\ phand = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 2
+/\ sactive = TRUE
+/\ spawned = 0
+/\ sact = TRUE
+/\ hbAge = 0
+/\ spc = "drive"
+/\ hoAge = 0
+/\ hreq = FALSE
+/\ owner = "shadow"
+
+State 7: <SAfterDrive line 171, col 3 to line 192, col 78 of module AegisFailover>
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 1
+/\ rpending = TRUE
+/\ alive = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {7}
+/\ ppc = <<"top", "init", "init", "init", "init", "init">>
+/\ faults = 2
+/\ ppid = 1
+/\ hoPending = FALSE
+/\ phand = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 3
+/\ sactive = TRUE
+/\ spawned = 2
+/\ sact = TRUE
+/\ hbAge = 0
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = FALSE
+/\ owner = "shadow"
+
+State 8: <PStart line 95, col 3 to line 102, col 99 of module AegisFailover>
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 1
+/\ rpending = TRUE
+/\ alive = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {7}
+/\ ppc = <<"top", "top", "init", "init", "init", "init">>
+/\ faults = 2
+/\ ppid = 2
+/\ hoPending = FALSE
+/\ phand = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 3
+/\ sactive = TRUE
+/\ spawned = 2
+/\ sact = TRUE
+/\ hbAge = 0
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = TRUE
+/\ owner = "shadow"
+
+State 9: <SActive line 160, col 3 to line 167, col 85 of module AegisFailover>
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 1
+/\ rpending = TRUE
+/\ alive = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {7}
+/\ ppc = <<"top", "top", "init", "init", "init", "init">>
+/\ faults = 2
+/\ ppid = 2
+/\ hoPending = FALSE
+/\ phand = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 3
+/\ sactive = TRUE
+/\ spawned = 2
+/\ sact = TRUE
+/\ hbAge = 0
+/\ spc = "drive"
+/\ hoAge = 0
+/\ hreq = TRUE
+/\ owner = "shadow"
+
+State 10: <SAfterDrive line 171, col 3 to line 192, col 78 of module AegisFailover>
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 1
+/\ rpending = FALSE
+/\ alive = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {}
+/\ ppc = <<"top", "top", "init", "init", "init", "init">>
+/\ faults = 2
+/\ ppid = 2
+/\ hoPending = TRUE
+/\ phand = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 3
+/\ sactive = FALSE
+/\ spawned = 2
+/\ sact = FALSE
+/\ hbAge = 0
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = TRUE
+/\ owner = "none"
+
+State 11: <AgeHb line 221, col 3 to line 226, col 82 of module AegisFailover>
+/\ killed = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 1
+/\ rpending = FALSE
+/\ alive = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {}
+/\ ppc = <<"top", "top", "init", "init", "init", "init">>
+/\ faults = 3
+/\ ppid = 2
+/\ hoPending = TRUE
+/\ phand = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 3
+/\ sactive = FALSE
+/\ spawned = 2
+/\ sact = FALSE
+/\ hbAge = 2
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = TRUE
+/\ owner = "none"
+
+State 12: <SStandby line 147, col 3 to line 156, col 106 of module AegisFailover>
+/\ killed = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 2
+/\ rpending = FALSE
+/\ alive = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {}
+/\ ppc = <<"top", "top", "init", "init", "init", "init">>
+/\ faults = 3
+/\ ppid = 2
+/\ hoPending = FALSE
+/\ phand = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 3
+/\ sactive = TRUE
+/\ spawned = 2
+/\ sact = TRUE
+/\ hbAge = 2
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = TRUE
+/\ owner = "shadow"
+
+State 13: <PTop line 106, col 3 to line 127, col 105 of module AegisFailover>
+/\ killed = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 2
+/\ rpending = FALSE
+/\ alive = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {}
+/\ ppc = <<"top", "top", "init", "init", "init", "init">>
+/\ faults = 3
+/\ ppid = 2
+/\ hoPending = FALSE
+/\ phand = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 3
+/\ sactive = TRUE
+/\ spawned = 2
+/\ sact = TRUE
+/\ hbAge = 0
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = TRUE
+/\ owner = "shadow"
+
+State 14: <SActive line 160, col 3 to line 167, col 85 of module AegisFailover>
+/\ killed = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 2
+/\ rpending = FALSE
+/\ alive = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ bound = {7}
+/\ ppc = <<"top", "top", "init", "init", "init", "init">>
+/\ faults = 3
+/\ ppid = 2
+/\ hoPending = FALSE
+/\ phand = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 3
+/\ sactive = TRUE
+/\ spawned = 2
+/\ sact = TRUE
+/\ hbAge = 0
+/\ spc = "drive"
+/\ hoAge = 0
+/\ hreq = TRUE
+/\ owner = "shadow"
+
+State 15: <SAfterDrive line 171, col 3 to line 192, col 78 of module AegisFailover>
+/\ killed = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ hung = <<FALSE, FALSE, FALSE, FALSE, FALSE, FALSE>>
+/\ fenced = 2
+/\ rpending = FALSE
+/\ alive = <<FALSE, TRUE, TRUE, FALSE, FALSE, FALSE>>
+/\ bound = {}
+/\ ppc = <<"top", "top", "init", "init", "init", "init">>
+/\ faults = 3
+/\ ppid = 2
+/\ hoPending = TRUE
+/\ phand = <<FALSE, TRUE, FALSE, FALSE, FALSE, FALSE>>
+/\ nextPid = 4
+/\ sactive = FALSE
+/\ spawned = 3
+/\ sact = FALSE
+/\ hbAge = 0
+/\ spc = "top"
+/\ hoAge = 0
+/\ hreq = TRUE
+/\ owner = "none"
+
+6324 states generated, 2548 distinct states found, 787 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 4).
+Finished in 02s at (2026-12-15 12:23:59)

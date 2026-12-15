@@ -1,0 +1,29 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 13 and seed 2594092955728135076 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 459781] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/tmp.1QKyjEXk3U/sweep/AegisV2Failover.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AegisV2Failover
+Starting... (2026-12-15 12:33:56)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-15 12:33:57.
+Checking temporal properties for the current state space with 64197 total distinct states at (2026-12-15 12:34:00)
+Finished checking temporal properties in 00s at 2026-12-15 12:34:01
+Progress(24) at 2026-12-15 12:34:01: 181,897 states generated (181,897 s/min), 70,551 distinct states found (70,551 ds/min), 6,354 states left on queue.
+Progress(63) at 2026-12-15 12:34:05: 547,393 states generated, 194,488 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 194488 total distinct states at (2026-12-15 12:34:05)
+Finished checking temporal properties in 02s at 2026-12-15 12:34:08
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.7E-9
+  based on the actual fingerprints:  val = 3.7E-8
+547393 states generated, 194488 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 63.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
+Finished in 12s at (2026-12-15 12:34:08)

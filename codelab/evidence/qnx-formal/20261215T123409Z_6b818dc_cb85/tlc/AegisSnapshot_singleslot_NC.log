@@ -1,0 +1,256 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 79 and seed 5646787972697688281 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 445419] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-54/formal/AegisSnapshot.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module AegisSnapshot
+Starting... (2026-12-15 12:31:54)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-15 12:31:55.
+Error: Invariant NoTornAccept is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ ra = 0
+/\ rb = 0
+/\ rg = 0
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 0
+/\ reaped = <<FALSE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 0 @@ 1 :> 0)
+/\ rpc = "idx"
+/\ wpc = <<"idle", "off">>
+/\ wslot = <<0, 0>>
+/\ killed = <<FALSE, FALSE>>
+/\ da = (0 :> 0 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<0, 0>>
+
+State 2: <Kill line 136, col 3 to line 139, col 99 of module AegisSnapshot>
+/\ ra = 0
+/\ rb = 0
+/\ rg = 0
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<FALSE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 0 @@ 1 :> 0)
+/\ rpc = "idx"
+/\ wpc = <<"idle", "off">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 0 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<0, 0>>
+
+State 3: <WBegin line 56, col 3 to line 66, col 90 of module AegisSnapshot>
+/\ ra = 0
+/\ rb = 0
+/\ rg = 0
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<FALSE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 1 @@ 1 :> 0)
+/\ rpc = "idx"
+/\ wpc = <<"a", "off">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 0 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 0>>
+
+State 4: <WA line 69, col 3 to line 72, col 106 of module AegisSnapshot>
+/\ ra = 0
+/\ rb = 0
+/\ rg = 0
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<FALSE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 1 @@ 1 :> 0)
+/\ rpc = "idx"
+/\ wpc = <<"b", "off">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 1 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 0>>
+
+State 5: <Reap line 142, col 3 to line 143, col 107 of module AegisSnapshot>
+/\ ra = 0
+/\ rb = 0
+/\ rg = 0
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<TRUE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 1 @@ 1 :> 0)
+/\ rpc = "idx"
+/\ wpc = <<"b", "off">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 1 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 0>>
+
+State 6: <Takeover line 100, col 3 to line 103, col 110 of module AegisSnapshot>
+/\ ra = 0
+/\ rb = 0
+/\ rg = 0
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<TRUE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 1 @@ 1 :> 0)
+/\ rpc = "idx"
+/\ wpc = <<"b", "idle">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 1 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 0>>
+
+State 7: <WBegin line 56, col 3 to line 66, col 90 of module AegisSnapshot>
+/\ ra = 0
+/\ rb = 0
+/\ rg = 0
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<TRUE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 2 @@ 1 :> 0)
+/\ rpc = "idx"
+/\ wpc = <<"b", "a">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 1 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 1>>
+
+State 8: <RIdx line 107, col 3 to line 109, col 98 of module AegisSnapshot>
+/\ ra = 0
+/\ rb = 0
+/\ rg = 0
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<TRUE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 2 @@ 1 :> 0)
+/\ rpc = "g1"
+/\ wpc = <<"b", "a">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 1 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 1>>
+
+State 9: <RG1 line 117, col 3 to line 120, col 91 of module AegisSnapshot>
+/\ ra = 0
+/\ rb = 0
+/\ rg = 2
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<TRUE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 2 @@ 1 :> 0)
+/\ rpc = "a"
+/\ wpc = <<"b", "a">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 1 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 1>>
+
+State 10: <RA line 122, col 7 to line 123, col 110 of module AegisSnapshot>
+/\ ra = 1
+/\ rb = 0
+/\ rg = 2
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<TRUE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 2 @@ 1 :> 0)
+/\ rpc = "b"
+/\ wpc = <<"b", "a">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 1 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 1>>
+
+State 11: <RB line 124, col 7 to line 125, col 110 of module AegisSnapshot>
+/\ ra = 1
+/\ rb = 0
+/\ rg = 2
+/\ result = "none"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<TRUE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 2 @@ 1 :> 0)
+/\ rpc = "g2"
+/\ wpc = <<"b", "a">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 1 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 1>>
+
+State 12: <RG2 line 128, col 3 to line 132, col 95 of module AegisSnapshot>
+/\ ra = 1
+/\ rb = 0
+/\ rg = 2
+/\ result = "torn"
+/\ ri = 0
+/\ fails = 0
+/\ faults = 1
+/\ reaped = <<TRUE, FALSE>>
+/\ idx = 0
+/\ gen = (0 :> 2 @@ 1 :> 0)
+/\ rpc = "idx"
+/\ wpc = <<"b", "a">>
+/\ wslot = <<0, 0>>
+/\ killed = <<TRUE, FALSE>>
+/\ da = (0 :> 1 @@ 1 :> 0)
+/\ db = (0 :> 0 @@ 1 :> 0)
+/\ wg = <<0, 0>>
+/\ wk = <<1, 1>>
+
+1481 states generated, 867 distinct states found, 317 states left on queue.
+The depth of the complete state graph search is 13.
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 3 and the 95th percentile is 3).
+Finished in 00s at (2026-12-15 12:31:55)

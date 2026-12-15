@@ -1,0 +1,131 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 58 and seed -7478805860000243066 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 444469] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-54/formal/AegisSession.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AegisSession
+Starting... (2026-12-15 12:31:49)
+Computing initial states...
+Finished computing initial states: 2 distinct states generated at 2026-12-15 12:31:50.
+Error: Invariant NoSessionRollback is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ lastEvent = "init"
+/\ pinSrc = "none"
+/\ changes = 0
+/\ maxAccSid = 0
+/\ curSrc = "p1"
+/\ last = 0
+/\ quiet = 0
+/\ pinSid = 0
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {}
+/\ rxRestarts = 0
+/\ accepted = {}
+/\ cur = 1
+/\ nseq = 1
+
+State 2: <Send line 74, col 3 to line 78, col 107 of module AegisSession>
+/\ lastEvent = "send"
+/\ pinSrc = "none"
+/\ changes = 0
+/\ maxAccSid = 0
+/\ curSrc = "p1"
+/\ last = 0
+/\ quiet = 0
+/\ pinSid = 0
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 0
+/\ accepted = {}
+/\ cur = 1
+/\ nseq = 2
+
+State 3: <PlantRestart line 81, col 3 to line 84, col 100 of module AegisSession>
+/\ lastEvent = "plant_restart"
+/\ pinSrc = "none"
+/\ changes = 0
+/\ maxAccSid = 0
+/\ curSrc = "p1"
+/\ last = 0
+/\ quiet = 0
+/\ pinSid = 0
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 0
+/\ accepted = {}
+/\ cur = 2
+/\ nseq = 1
+
+State 4: <Send line 74, col 3 to line 78, col 107 of module AegisSession>
+/\ lastEvent = "send"
+/\ pinSrc = "none"
+/\ changes = 0
+/\ maxAccSid = 0
+/\ curSrc = "p1"
+/\ last = 0
+/\ quiet = 0
+/\ pinSid = 0
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"], [sid |-> 2, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 0
+/\ accepted = {}
+/\ cur = 2
+/\ nseq = 2
+
+State 5: <Next line 147, col 6 to line 147, col 53 of module AegisSession>
+/\ lastEvent = "accept"
+/\ pinSrc = "p1"
+/\ changes = 0
+/\ maxAccSid = 2
+/\ curSrc = "p1"
+/\ last = 1
+/\ quiet = 0
+/\ pinSid = 2
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"], [sid |-> 2, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 0
+/\ accepted = {<<2, 1>>}
+/\ cur = 2
+/\ nseq = 2
+
+State 6: <RxRestart line 137, col 3 to line 143, col 72 of module AegisSession>
+/\ lastEvent = "rx_restart"
+/\ pinSrc = "none"
+/\ changes = 0
+/\ maxAccSid = 2
+/\ curSrc = "p1"
+/\ last = 0
+/\ quiet = 0
+/\ pinSid = 0
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"], [sid |-> 2, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 1
+/\ accepted = {<<2, 1>>}
+/\ cur = 2
+/\ nseq = 2
+
+State 7: <Next line 147, col 6 to line 147, col 53 of module AegisSession>
+/\ lastEvent = "accept"
+/\ pinSrc = "p1"
+/\ changes = 0
+/\ maxAccSid = 2
+/\ curSrc = "p1"
+/\ last = 1
+/\ quiet = 0
+/\ pinSid = 1
+/\ pend = [sid |-> 0, seq |-> 0, from |-> "none"]
+/\ sent = {[sid |-> 1, seq |-> 1, src |-> "p1"], [sid |-> 2, seq |-> 1, src |-> "p1"]}
+/\ rxRestarts = 1
+/\ accepted = {<<1, 1>>, <<2, 1>>}
+/\ cur = 2
+/\ nseq = 2
+
+6535 states generated, 2855 distinct states found, 1989 states left on queue.
+The depth of the complete state graph search is 8.
+The average outdegree of the complete state graph is 3 (minimum is 0, the maximum 12 and the 95th percentile is 9).
+Finished in 00s at (2026-12-15 12:31:50)

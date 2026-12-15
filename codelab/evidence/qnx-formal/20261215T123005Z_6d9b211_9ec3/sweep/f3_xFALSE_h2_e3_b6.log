@@ -1,0 +1,29 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 8 and seed 532279999028499945 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 427697] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/tmp.PLFxUJdsXV/sweep/AegisV2Failover.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AegisV2Failover
+Starting... (2026-12-15 12:28:53)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-15 12:28:53.
+Checking temporal properties for the current state space with 49424 total distinct states at (2026-12-15 12:28:56)
+Finished checking temporal properties in 00s at 2026-12-15 12:28:57
+Progress(22) at 2026-12-15 12:28:57: 164,215 states generated (164,215 s/min), 56,273 distinct states found (56,273 ds/min), 6,849 states left on queue.
+Progress(54) at 2026-12-15 12:29:01: 554,709 states generated, 183,468 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 183468 total distinct states at (2026-12-15 12:29:01)
+Finished checking temporal properties in 02s at 2026-12-15 12:29:04
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.7E-9
+  based on the actual fingerprints:  val = 1.1E-9
+554709 states generated, 183468 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 54.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+Finished in 11s at (2026-12-15 12:29:04)

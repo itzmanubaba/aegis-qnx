@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "green_minus_red_bottom": 37.2,
+ "red_minus_green_top": 88.8,
+ "convention": "rows top-down (row 0 = top of image)",
+ "gpu_placement": {
+  "pid": 207230,
+  "gpus": [
+   {
+    "index": 0,
+    "bus_id": "03:00.0",
+    "uuid": "GPU-9681091d-029a-8e26-9042-695d2b3f4fb9",
+    "name": "Tesla P100-PCIE-16GB"
+   },
+   {
+    "index": 1,
+    "bus_id": "82:00.0",
+    "uuid": "GPU-7a0363f3-086f-bd7c-17b0-b47ab574ca90",
+    "name": "Tesla P100-PCIE-16GB"
+   }
+  ],
+  "found": [
+   {
+    "index": 1,
+    "bus_id": "82:00.0",
+    "uuid": "GPU-7a0363f3-086f-bd7c-17b0-b47ab574ca90",
+    "type": "G",
+    "mem_mib": 89
+   }
+  ],
+  "indices": [
+   1
+  ],
+  "query_compute_apps_own_rows": [],
+  "query_compute_apps_note": "EGL contexts are graphics (Type G) clients; --query-compute-apps does not list them (measured). Placement is asserted from `nvidia-smi -q -d PIDS`.",
+  "requested_egl_device": "1",
+  "mujoco_gl": "egl",
+  "gl": {
+   "vendor": "NVIDIA Corporation",
+   "renderer": "Tesla P100-PCIE-16GB/PCIe/SSE2",
+   "version": "4.6.0 NVIDIA 560.35.05"
+  }
+ },
+ "gpu_ok": true
+}

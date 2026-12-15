@@ -1,0 +1,2 @@
+[render.native] run 20261215T115902Z_5bab255_50a0: 1450 samples, t=[0.004, 14.500] s, 2 joints, model source planar2_v1 (geometry: planar2 v1 plant MJCF · render-native staging)
+[render.native] wrote /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-64/codelab/evidence/render-native/.tmp_20261215T120221Z_760ab0a_184c/still_cam_hero.png (t=2.13, state CBF_CLAMPED, GPU [1])

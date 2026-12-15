@@ -1,0 +1,29 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 62 and seed 5449758899986168949 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 429661] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/tmp.PLFxUJdsXV/sweep/AegisV2Failover.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AegisV2Failover
+Starting... (2026-12-15 12:29:15)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-15 12:29:16.
+Checking temporal properties for the current state space with 54386 total distinct states at (2026-12-15 12:29:19)
+Finished checking temporal properties in 00s at 2026-12-15 12:29:20
+Progress(22) at 2026-12-15 12:29:20: 176,812 states generated (176,812 s/min), 61,385 distinct states found (61,385 ds/min), 6,990 states left on queue.
+Progress(63) at 2026-12-15 12:29:25: 663,736 states generated, 222,042 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 222042 total distinct states at (2026-12-15 12:29:25)
+Finished checking temporal properties in 04s at 2026-12-15 12:29:29
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.3E-9
+  based on the actual fingerprints:  val = 8.9E-8
+663736 states generated, 222042 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 63.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+Finished in 14s at (2026-12-15 12:29:29)

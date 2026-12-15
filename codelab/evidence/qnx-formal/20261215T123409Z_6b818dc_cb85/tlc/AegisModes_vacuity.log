@@ -1,0 +1,366 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 102 and seed -325697303033532250 with 16 workers on 40 cores with 27305MB heap and 64MB offheap memory [pid: 441971] (Linux 6.8.0-151-generic amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/cc/work/aegis-qnx/.claude/worktrees/wf_05c33fc6-31d-54/formal/AegisModes.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module AegisModes
+Starting... (2026-12-15 12:31:39)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-15 12:31:39.
+Progress(15) at 2026-12-15 12:31:39: 2,863 states generated, 477 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 477 total distinct states at (2026-12-15 12:31:39)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ lastHum = "clear"
+/\ pfAge = 0
+/\ auth = "sto"
+/\ atBoot = TRUE
+/\ armAge = 0
+/\ freshRun = 0
+/\ lastOp = "none"
+/\ needRec = TRUE
+/\ pfault = FALSE
+/\ gFresh = 0
+/\ gClear = 0
+/\ armed = FALSE
+/\ stale = 4
+/\ sfault = FALSE
+/\ clearRun = 0
+/\ ramp = 0
+/\ lastRec = "none"
+/\ estop = TRUE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 2: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 1
+/\ auth = "sto"
+/\ atBoot = FALSE
+/\ armAge = 1
+/\ freshRun = 1
+/\ lastOp = "enable"
+/\ needRec = TRUE
+/\ pfault = FALSE
+/\ gFresh = 1
+/\ gClear = 1
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 1
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = TRUE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 3: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 2
+/\ auth = "sto"
+/\ atBoot = FALSE
+/\ armAge = 0
+/\ freshRun = 2
+/\ lastOp = "reset"
+/\ needRec = TRUE
+/\ pfault = FALSE
+/\ gFresh = 2
+/\ gClear = 2
+/\ armed = TRUE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 2
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = TRUE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 4: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "sto"
+/\ atBoot = FALSE
+/\ armAge = 1
+/\ freshRun = 3
+/\ lastOp = "none"
+/\ needRec = TRUE
+/\ pfault = FALSE
+/\ gFresh = 3
+/\ gClear = 3
+/\ armed = TRUE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = TRUE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 5: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "sto"
+/\ atBoot = FALSE
+/\ armAge = 2
+/\ freshRun = 4
+/\ lastOp = "none"
+/\ needRec = TRUE
+/\ pfault = FALSE
+/\ gFresh = 4
+/\ gClear = 3
+/\ armed = TRUE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = TRUE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 6: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "ramp"
+/\ atBoot = FALSE
+/\ armAge = 3
+/\ freshRun = 5
+/\ lastOp = "enable"
+/\ needRec = TRUE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 1
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 7: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "full"
+/\ atBoot = FALSE
+/\ armAge = 3
+/\ freshRun = 0
+/\ lastOp = "enable"
+/\ needRec = FALSE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 8: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "full"
+/\ atBoot = FALSE
+/\ armAge = 3
+/\ freshRun = 1
+/\ lastOp = "enable"
+/\ needRec = FALSE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 9: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "full"
+/\ atBoot = FALSE
+/\ armAge = 3
+/\ freshRun = 2
+/\ lastOp = "none"
+/\ needRec = FALSE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 10: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "full"
+/\ atBoot = FALSE
+/\ armAge = 3
+/\ freshRun = 3
+/\ lastOp = "none"
+/\ needRec = FALSE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 11: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "full"
+/\ atBoot = FALSE
+/\ armAge = 3
+/\ freshRun = 4
+/\ lastOp = "enable"
+/\ needRec = FALSE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 12: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "full"
+/\ atBoot = FALSE
+/\ armAge = 3
+/\ freshRun = 5
+/\ lastOp = "none"
+/\ needRec = FALSE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 13: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "full"
+/\ atBoot = FALSE
+/\ armAge = 0
+/\ freshRun = 5
+/\ lastOp = "reset"
+/\ needRec = FALSE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 14: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "full"
+/\ atBoot = FALSE
+/\ armAge = 1
+/\ freshRun = 5
+/\ lastOp = "none"
+/\ needRec = FALSE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+State 15: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+/\ lastHum = "clear"
+/\ pfAge = 3
+/\ auth = "full"
+/\ atBoot = FALSE
+/\ armAge = 2
+/\ freshRun = 5
+/\ lastOp = "none"
+/\ needRec = FALSE
+/\ pfault = FALSE
+/\ gFresh = 5
+/\ gClear = 3
+/\ armed = FALSE
+/\ stale = 0
+/\ sfault = FALSE
+/\ clearRun = 3
+/\ ramp = 0
+/\ lastRec = "fresh"
+/\ estop = FALSE
+/\ badRun = 0
+/\ lastEnc = "ok"
+/\ pstop = FALSE
+
+Back to state 12: <Step line 118, col 6 to line 129, col 88 of module AegisModes>
+
+Finished checking temporal properties in 00s at 2026-12-15 12:31:40
+2863 states generated, 477 distinct states found, 0 states left on queue.
+Finished in 00s at (2026-12-15 12:31:40)
