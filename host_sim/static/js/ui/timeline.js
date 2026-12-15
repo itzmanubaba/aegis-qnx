@@ -77,9 +77,15 @@ export function drawTimeline(now) {
   // fault names at segment starts
   ctx.fillStyle = cssVar('--text');
   let prevKey = '';
+  let freeX = 0;                       // labels never overlap: skip one that would start inside the previous
   for (let i = i0; i < hist.length; i++) {
     const k = hist[i].faults.join(',');
-    if (k && k !== prevKey) ctx.fillText(k.slice(0, 40), X(hist[i].t) + 3, padT + lh * 2.5);
+    const x = X(hist[i].t) + 3;
+    if (k && k !== prevKey && x >= freeX) {
+      const label = k.slice(0, 40);
+      ctx.fillText(label, x, padT + lh * 2.5);
+      freeX = x + ctx.measureText(label).width + 6;
+    }
     prevKey = k;
   }
   // events

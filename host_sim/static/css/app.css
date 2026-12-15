@@ -407,7 +407,10 @@ body.estop-latched .topbar { box-shadow: inset 0 -4px 0 var(--crit); }
   .clock-block { display: none; }
 }
 @media (max-width: 980px) {
-  body { height: auto; overflow: auto; grid-template-rows: auto auto auto auto; }
+  body { height: auto; overflow-x: hidden; overflow-y: auto; grid-template-rows: auto auto auto auto; grid-template-columns: minmax(0, 1fr); }
+  .labelbar .chip, .label-chip { white-space: normal; height: auto; }
+  .phase-strip, .clock-block > :not(#linkChip) { display: none; }
+  .clock-block { display: flex; }
   .topbar { flex-wrap: wrap; padding: 6px 10px; min-height: var(--header-h); }
   .grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "center" "right" "left" "bottom"; }
   .col-left, .col-right { overflow: visible; }

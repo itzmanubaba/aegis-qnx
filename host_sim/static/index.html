@@ -41,11 +41,11 @@
   </div>
 
   <ol id="failoverStrip" class="phase-strip" aria-label="N+1 failover phase">
-    <li data-phase="primary">Primary driving</li>
-    <li data-phase="promoted">Shadow promoted</li>
-    <li data-phase="shadow">Shadow driving <span class="phase-t" id="phaseShadowT"></span></li>
-    <li data-phase="standby">Standby respawned</li>
-    <li data-phase="handback">Handback</li>
+    <li data-phase="primary" title="Primary controller driving the arm">Primary</li>
+    <li data-phase="promoted" title="Shadow promoted after the primary was lost">Promoted</li>
+    <li data-phase="shadow" title="Shadow controller driving the arm">Shadow <span class="phase-t" id="phaseShadowT"></span></li>
+    <li data-phase="standby" title="A new standby was respawned (N+1 restored)">Standby</li>
+    <li data-phase="handback" title="Control handed back to a primary">Handback</li>
   </ol>
 
   <div class="spacer"></div>
