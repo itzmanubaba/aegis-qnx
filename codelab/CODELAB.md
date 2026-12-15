@@ -2,6 +2,10 @@
 
 > **Track:** Best Codelab / Tutorial · **Time:** about 90 minutes (including the SDP download) · **Target:** QNX OS 8.0 (`x86_64` QEMU) on a Linux host
 
+[![What you will build: the live AEGIS-QNX shield on QNX OS 8.0](../media/aegis_live_split.gif)](../media/aegis_qnx_v2_live_demo.mp4)
+
+**▶ [Watch the 3-minute live demo of what you will build](../media/aegis_qnx_v2_live_demo.mp4)**
+
 Every console excerpt in this codelab was captured on the development host or on the **QNX OS 8.0 guest**, and each is
 labeled with its source. The full, unedited logs are in [`evidence/qnx/`](evidence/qnx/) (QNX target),
 [`evidence/host/`](evidence/host/) (host build and tests) and [`evidence/mock/`](evidence/mock/) (Linux mock target).

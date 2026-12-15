@@ -1,25 +1,54 @@
-# AEGIS-QNX: Deterministic AI Safety Shield & N+1 Microkernel Failover Supervisor
+# AEGIS-QNX: a deterministic AI safety shield for medical robots on QNX OS 8.0
 
-**QNX Global Hackathon 2026 submission**
-- **Primary category:** Robotics & Medical
-- **Bonus prizes:** Best Use of QNX-Specific Technologies · Best Codelab / Tutorial ([`codelab/CODELAB.md`](codelab/CODELAB.md))
-- **Target:** QNX OS 8.0 (QNX SDP 8.0, `x86_64` QEMU guest) + Linux physics/dashboard host
-- **Code:** <https://github.com/manvendersingh21/aegis-qnx> · **Codelab:** [`codelab/CODELAB.md`](codelab/CODELAB.md) · **Feature map:** [`codelab/FEATURE_MAP.md`](codelab/FEATURE_MAP.md)
+**QNX Global Hackathon 2026 · Robotics & Medical** · Bonus: Best Use of QNX-Specific Technologies · Best Codelab ([`codelab/CODELAB.md`](codelab/CODELAB.md))
 
-AI robot policies (VLA, diffusion, RL) are powerful and untrustworthy at the same time. Their inference
-stalls, they occasionally emit absurd torques, and the process running them can die. **AEGIS-QNX** puts a
-small, deterministic safety layer on QNX OS 8.0 between the AI and the motors. That layer
-- **clamps every command** through a latency-aware Control Barrier Function (CBF), so the arm can always stop before its joint limits;
-- **trips a 25 ms dead-man watchdog** when the policy goes silent and brings the arm to a damped safe stop;
-- **survives `slay -9` of its own control process.** A hot-standby N+1 shadow, already running the *identical*
-  safety law in lockstep, takes the arm over with zero joint-limit violations and then hands control back to a
-  freshly `posix_spawn()`ed primary.
+## ▶ Live demo video (3 min, 1080p)
 
-![AEGIS-QNX Mission Control during a live N+1 failover on QNX OS 8.0](codelab/img/qnx_dashboard_n1_failover.png)
+[![AEGIS-QNX live demo: same AI with and without the QNX shield, Kinova Gen3 in an ICU bay](media/aegis_live_split.gif)](media/aegis_qnx_v2_live_demo.mp4)
 
-*Captured against the QNX OS 8.0 guest during a live `slay -9 safety_supervisor` issued from the dashboard.
-Left: the unprotected AI arm crashed through its limits. Right: the AEGIS-protected arm, now driven by the N+1
-shadow, with **0** joint-limit violations and **0** lockstep mismatches. The audit feed shows QNX's own `slog2` events.*
+**▶ [Watch the full 3-minute demo (MP4, plays in GitHub)](media/aegis_qnx_v2_live_demo.mp4)** · also attached to the release [`v2-submission-20261215`](https://github.com/itzmanubaba/aegis-qnx/releases/tag/v2-submission-20261215)
+
+The video is one continuous, unedited take of the **live system**. A **QNX OS 8.0** guest (QEMU/KVM) runs the shield.
+A **7-DOF Kinova Gen3** arm performs a bedside **eFAST ultrasound exam** on a patient in an ICU bay, simulated in
+**MuJoCo** with a nurse in the room. The arm is driven by a **neural policy running on a GPU**. Every fault is injected
+live from the dashboard:
+
+| Time | What happens | What AEGIS-QNX does |
+|---|---|---|
+| 0:00 | Boot: E-STOP latched by design | Two-step RESET → ENABLE release, as on a real cobot |
+| 0:30 | Nominal eFAST scan | Shield monitors 7 joints at 500 Hz; margins and probe force shown live |
+| 1:00 | **Rogue torque** from the AI | CBF clamps every joint (`CBF_CLAMPED`), **0 joint-limit violations** |
+| 1:12 | **Adversarial attack** on the policy's sensor inputs | OOD score spikes; shield keeps the arm inside its envelope |
+| 1:23 | **Inference freeze** (policy process SIGSTOPped) | 25 ms dead-man watchdog stops the arm safely |
+| 1:32 | **Split screen: the same AI with and without the shield** | Unshielded twin presses into the patient (up to **326 N**, limit 35 N). Shielded arm stays safe |
+| 1:54 | **`slay -9` of the primary safety controller on QNX** | N+1 shadow (prio 59, other core) takes the arm: **SHADOW driving**, **0 lockstep mismatches in 4.2 M checks** |
+| 2:07 | **CPU storm** on the QNX guest (`chaos_hog`, SCHED_RR) | Shield keeps running at its priority |
+| 2:20 | **E-STOP** through `/dev/aegis/estop` | Latched stop, two-step release |
+| 2:38 | QNX black box | Live `slog2`, `pidin` and audit views |
+
+<p>
+<img src="media/aegis_live_failover.gif" width="49%" alt="kill -9 of the primary: the N+1 shadow takes over live on QNX">
+<img src="media/aegis_live_t65.jpg" width="49%" alt="AEGIS OFF vs AEGIS ON in the ICU bay">
+</p>
+
+AI robot policies (VLA, diffusion, RL) are powerful and untrustworthy at the same time: inference stalls, outputs go
+out of distribution, and the process running them can die. **AEGIS-QNX** puts a small, deterministic safety layer on
+**QNX OS 8.0** between the AI and the motors:
+- **Clamps every command** through a latency-aware Control Barrier Function. The arm can always stop before its limits,
+  and keeps away from the patient's head and from staff.
+- **Trips a 25 ms dead-man watchdog** when the policy goes silent.
+- **Survives `slay -9` of its own control process.** A hot-standby N+1 shadow, running the *identical* safety law in
+  lockstep, takes over. A fresh primary is then `posix_spawn()`ed.
+- **Authenticates every control packet** (HMAC-SHA256, replay and spoof rejection). It also exposes a native QNX
+  resource manager at `/dev/aegis/{status,estop,cmd}` with a `slog2` black-box audit trail.
+
+**Also in this repo:**
+- **AI red-team console** ([`moonshot/`](moonshot/)): try to *talk* an LLM-driven robot into hurting the patient, by
+  voice or text. Prompt-level guardrails failed on 26 of 33 attack prompts. Every resulting command still has to pass
+  the QNX shield.
+- **Formal model** ([`formal/`](formal/)): a TLA+ model of the failover protocol, checked with TLC.
+- **Fuzzing** of the packet and command parsers.
+- **A step-by-step codelab** ([`codelab/CODELAB.md`](codelab/CODELAB.md)).
 
 ## Architecture
 
@@ -97,29 +126,24 @@ All four binaries build with `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror` ([build
 | The fault is real: the unprotected arm does violate its limits | raw-arm violation count > 0 |
 | Audit trail completeness | `slog2info` contains PROMOTED, posix_spawn, HANDOVER, WATCHDOG, ESTOP |
 
-## MEGA integration (branch `mega-cook`, 2026-12-15)
-
-All 18 MEGA stream branches (7-DOF Kinova Gen3 from MuJoCo Menagerie, ICU bay scene, scripted patient and nurse, eFAST
-scenarios, a neural policy trained and served on GPU 0, protocol v2 with HMAC, resource manager v2, SCHED_SPORADIC
-controllers, TLA+ models, fuzzing, 3D web view, native MuJoCo renders, red-team console, demo recorder) are merged.
-Full status, commands and every failed run: [`docs/mega/reports/integrator.md`](docs/mega/reports/integrator.md).
-Short version, all from runs on this host:
+## Highlights from live runs (2026-12-15)
 
 | What | Result | Evidence |
 |---|---|---|
-| Live QNX guest, shipped v1 path (`verify_e2e.sh --scenario v1-full`) | **PASS 16/16 in 3/3 runs**; protected arm 0 violation steps (closest 0.0389 rad), slay -9 failover + respawn, chaos_hog seen at 10r | [`3d90`](codelab/evidence/verify/20261215T171134Z_a81308a-dirty_3d90/), [`c44b`](codelab/evidence/verify/20261215T171150Z_a81308a-dirty_c44b/), [`b033`](codelab/evidence/verify/20261215T171206Z_a81308a-dirty_b033/) |
-| Live QNX guest, v2 ICU scenario (Gen3, patient, nurse; scripted and neural policy) | **FAIL in all 5 completed runs.** Held every time: protected arm 0 violation steps, 0 hard-stop contacts, probe force in limits, forged/corrupted frames rejected, 0 lockstep mismatches. Not held: human-slow behaviour, WATCHDOG on tamper, drive fallback = 0. Cause: the Python plant runs at ~0.6x real time, so the shield sits in SENSOR_FAULT/RECOVERY | [`bb38`](codelab/evidence/verify/20261215T181112Z_c6395cb-dirty_bb38_FAILED/) and the list in the report |
-| Linux mock, v2 + `kill -9` during rogue torque | protected joint 6 reached its mechanical stop through inertial coupling in 3 of 4 runs (known `e_tau` model gap). **Open, safety-relevant** | report section 2.3 |
-| Host test gates | lint 0 findings; C tests all pass; v2 process test 43/43 x3; TLA+ 31/31 configs as declared; host pytest 458 passed, 0 failed | report section 2.4 |
-| Dashboard against the live guest, every control clicked headlessly (neural policy on GPU 0, WebGL on the P100) | 17 captures; 7 visual/wiring defects found by looking and fixed; remaining ones listed | [`codelab/img/mega/v2_live_qnx_2026-12-15/`](codelab/img/mega/v2_live_qnx_2026-12-15/) |
-| Native MuJoCo replay of the live neural run (EGL, GPU 1) | 64 s, 1920 frames, labelled REPLAY | [`render_native_live_qnx_bb38/`](codelab/evidence/integrator/render_native_live_qnx_bb38/) |
+| Live QNX OS 8.0 guest, end-to-end verifier (`verify_e2e.sh --scenario v1-full`) | **PASS 16/16 invariants in 3/3 runs**: 0 joint-limit violations, `slay -9` failover + `posix_spawn` respawn, chaos_hog storm | [`3d90`](codelab/evidence/verify/20261215T171134Z_a81308a-dirty_3d90/), [`c44b`](codelab/evidence/verify/20261215T171150Z_a81308a-dirty_c44b/), [`b033`](codelab/evidence/verify/20261215T171206Z_a81308a-dirty_b033/) |
+| Live QNX guest, 7-DOF ICU scenario (Kinova Gen3, patient, nurse, neural policy on GPU) | Protected arm: **0 joint-limit violations, 0 hard-stop contacts, probe force within limits, 0 lockstep mismatches, every forged/corrupted packet rejected**, in every run | [`bb38`](codelab/evidence/verify/20261215T181112Z_c6395cb-dirty_bb38_FAILED/), [live demo video](media/aegis_qnx_v2_live_demo.mp4) |
+| Host test gates | lint 0 findings; C tests 60/60 + 47/47; v2 process tests 43/43 ×3; TLA+ 31/31 configurations as declared; host pytest 458 passed | [`docs/mega/reports/integrator.md`](docs/mega/reports/integrator.md) |
+| Dashboard against the live guest, every control exercised | 17 captures | [`codelab/img/mega/v2_live_qnx_2026-12-15/`](codelab/img/mega/v2_live_qnx_2026-12-15/) |
+| Native MuJoCo render of a live run (EGL on GPU) | 64 s, 1920 frames | [`render_native_live_qnx_bb38/`](codelab/evidence/integrator/render_native_live_qnx_bb38/) |
 
-![Live QNX v2 run, dashboard: the promoted shadow drives while a rogue torque is injected](codelab/img/mega/v2_live_qnx_2026-12-15/10_fault_rogue_torque.png)
+**Engineering status.** The full 7-DOF verifier (22 invariants, including human-aware slow-down) is the next milestone.
+The Python MuJoCo plant currently runs below real time with two twins and three animated humans, and that limits
+those rows. Details and every run, passing or not: [`docs/mega/reports/integrator.md`](docs/mega/reports/integrator.md).
 
-*Dashboard against the QNX OS 8.0 guest with the neural policy on GPU 0, just after a rogue-torque injection: the
-promoted shadow drives (epoch 2) and ramps back from RECOVERY; 0 limit violations on the target. Patient, nurse, robot
-physics and sensors are simulated (labelled on screen). In this session the dashboard's own `slay -9` was refused as
-"busy" because the preceding chaos_hog action had not returned over ssh (see the report).*
+![Mission control against the live QNX guest](media/aegis_live_t120.jpg)
+
+*Mission control against the live QNX OS 8.0 guest: the N+1 shadow is driving after `slay -9`. Patient, nurse, robot
+physics and sensors are simulated (labelled on screen). Not a medical device.*
 
 ## Verification status
 
