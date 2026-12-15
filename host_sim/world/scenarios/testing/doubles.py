@@ -582,7 +582,10 @@ class HumanAnimator:
         if reach is None:
             hand = rest_hand
         else:
-            hand = rest_hand + reach[0] * (reach[1] - rest_hand)
+            a = reach[0]
+            # the reach arcs up over the arm (contract §1.3: the hand passes over the robot's forearm, close
+            # to it but not through it); a straight line from the hip would sweep through the scan area
+            hand = rest_hand + a * (reach[1] - rest_hand) + np.array([0, 0, 0.55 * math.sin(math.pi * min(a, 1.0))])
         d = hand - shoulder
         L = np.linalg.norm(d)
         elbow = shoulder + 0.5 * d + (np.array([0, 0, -0.08]) if L < 0.6 else 0)

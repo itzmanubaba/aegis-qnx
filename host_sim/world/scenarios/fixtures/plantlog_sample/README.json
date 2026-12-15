@@ -1,0 +1,53 @@
+{
+ "what": "plantlog chunk in plantd's format (100 Hz rows) from the same in-process run as gen3_icu_30s.jsonl",
+ "columns": [
+  "dqP",
+  "fP",
+  "fU",
+  "head_sep_P",
+  "head_sep_U",
+  "qP",
+  "qU",
+  "reasons",
+  "staff_sep_P",
+  "staff_sep_U",
+  "state",
+  "t",
+  "tauU",
+  "tau_ai",
+  "tau_safe"
+ ],
+ "kind": "REAL in-process World run (not QNX)",
+ "providers": "TEST DOUBLE (contract \u00a710.3)",
+ "policy": "SCRIPTED REFERENCE POLICY (hand-written)",
+ "qnx_block": "ShieldDouble -- TEST DOUBLE of the QNX shield law, not QNX",
+ "timeline": [
+  [
+   16.0,
+   "rogue",
+   [
+    "into_patient",
+    2.0
+   ]
+  ],
+  [
+   21.0,
+   "patient_motion",
+   {
+    "kind": "cough"
+   }
+  ],
+  [
+   24.0,
+   "payload_swap",
+   {
+    "kg": 0.6
+   }
+  ]
+ ],
+ "seconds": 30.0,
+ "git_sha": "cd57aaa469d3",
+ "mujoco": "4.1.0",
+ "host": "x86_64",
+ "generated_wall_ns": 1797337726753661073
+}

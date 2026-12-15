@@ -339,7 +339,7 @@ class World:
         if name not in FL.FAULTS or FL.FAULTS[name]["route"] != "world":
             raise FL.FaultParamError(f"{name!r} is not a world fault (route: "
                                      f"{FL.FAULTS.get(name, {}).get('route', 'unknown')})")
-        p = FL.validate(name, params, self.n)
+        p = FL.validate(name, params, self.n, ["r_" + b for b in self.params.get("link_bodies", [])])
         detail = {}
         t = self.t
         if name == "ood_goal":
@@ -365,8 +365,6 @@ class World:
             else:
                 self.faults_active.pop(name, None)
         elif name == "shove":
-            if self.robot_name == "planar2" and p["body"] not in ("r_link1", "r_link2", "r_probe"):
-                p["body"] = "r_link2"
             try:
                 bid = self.model.body(p["body"]).id
             except KeyError as exc:
@@ -778,7 +776,7 @@ class World:
                           "dq_max": rp["dq_max"], "tau_max": rp["tau_max"], "spheres": rp.get("spheres")},
                 "bodies": bodies, "materials": materials, "lights": lights, "cameras": cams, "sites": sites,
                 "scan_windows": getattr(self.prov.human, "SCAN_WINDOWS", {}) if self.cast else {},
-                "labels": {**LABELS, "policy_default": policy_label}, "faults": FL.manifest_schema(),
+                "labels": {**LABELS, "policy_default": policy_label}, "faults": FL.manifest_schema(["r_" + b for b in rp.get("link_bodies", [])]),
                 "providers": self.prov.label, "physics_hz": self.cfg.physics_hz, "control_hz": self.cfg.control_hz,
                 "human_script": self.human_script, "human_start_s": self.human_start_s,
                 "reference": {"tilt_deg": getattr(self.ref, "tilt_deg", None),

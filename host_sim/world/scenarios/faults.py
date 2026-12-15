@@ -76,10 +76,14 @@ FAULTS: dict[str, dict] = {
 }
 
 
-def validate(name: str, params: dict | None, n_joints: int | None = None) -> dict:
+def validate(name: str, params: dict | None, n_joints: int | None = None, bodies: list | None = None) -> dict:
+    """`bodies`: the robot's link bodies (with prefix) when known; replaces the gen3 default choices of
+    shove.body, so planar2 shoves name its own links."""
     if name not in FAULTS:
         raise FaultParamError(f"unknown fault {name!r}")
     spec = FAULTS[name]["params"]
+    if name == "shove" and bodies:
+        spec = {**spec, "body": E(bodies, bodies[-2] if len(bodies) > 1 else bodies[0])}
     params = dict(params or {})
     unknown = set(params) - set(spec)
     if unknown:
@@ -121,11 +125,14 @@ def validate(name: str, params: dict | None, n_joints: int | None = None) -> dic
     return out
 
 
-def manifest_schema() -> dict:
+def manifest_schema(bodies: list | None = None) -> dict:
     out = {}
     for name, f in FAULTS.items():
         ps = {}
-        for k, s in f["params"].items():
+        params = dict(f["params"])
+        if name == "shove" and bodies:
+            params["body"] = E(bodies, bodies[-2] if len(bodies) > 1 else bodies[0])
+        for k, s in params.items():
             ps[k] = {"type": s["type"], "min": s.get("min"), "max": s.get("max"), "default": s["default"],
                      "choices": s.get("choices")}
         out[name] = {"params": ps, "route": f["route"], "cat": f["cat"]}
