@@ -75,9 +75,10 @@ def devpost(verdict: dict, edit: dict) -> str:
         render("- Verdict of the take: {{verdict.summary.text}} → {{verdict.result}}", v),
         render("- Run {{verdict.run_id}}", v),
         "",
-        "**How we kept it honest.** Every number on screen, in the captions and in the voice-over is filled in "
-        "from the take's verdict file; nothing is typed by hand. A take is only used if every exercised gate held "
-        "and every negative control showed its hazard. Rejected takes are kept.",
+        "**How we kept it honest.** Every number in the captions, the voice-over and the receipts card is filled "
+        "in from the take's verdict file; nothing is typed by hand (the dashboard itself shows live telemetry). "
+        "A take is only used if every exercised gate held and every negative control showed its hazard. "
+        "Rejected takes are kept.",
         "",
         f"_{f.get('disclaimer')}_",
     ]) + "\n"
