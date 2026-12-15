@@ -570,6 +570,17 @@ class HumanAnimator:
         return None
 
     def _nurse_segments(self, t):
+        # memoised: the world asks for the same instants several times per tick (apply on both twins, spheres
+        # at t and t - 0.01)
+        cache = self.__dict__.setdefault("_segcache", {})
+        key = (round(t, 9), self.t0, self.script)
+        if key not in cache:
+            if len(cache) > 8:
+                cache.clear()
+            cache[key] = self._nurse_segments_uncached(t)
+        return cache[key]
+
+    def _nurse_segments_uncached(self, t):
         st = self._nurse(t)
         if st is None:
             return None
@@ -592,6 +603,17 @@ class HumanAnimator:
         return {"base": base, "R": R, "lean": lean, "shoulder": shoulder, "elbow": elbow, "hand": hand}
 
     def apply(self, t: float, data) -> None:
+        key = (round(t, 9), self.t0, self.script)
+        if getattr(self, "_apply_key", None) == key:       # same instant on the other twin: copy the poses
+            data.mocap_pos[:] = self._apply_pos
+            data.mocap_quat[:] = self._apply_quat
+            return
+        self._apply_uncached(t, data)
+        self._apply_key = key
+        self._apply_pos = data.mocap_pos.copy()
+        self._apply_quat = data.mocap_quat.copy()
+
+    def _apply_uncached(self, t: float, data) -> None:
         rise, arm = self._patient(t)
         for name, geo, r, kind in _PATIENT:
             mid = self.mocap.get(name)
@@ -630,31 +652,71 @@ class HumanAnimator:
     def spheres(self, t: float) -> list[Sphere]:
         out = self._spheres_at(t)
         prev = self._spheres_at(t - 0.01)
-        for s, p in zip(out, prev):
-            s.v_w = list((np.array(s.c_w) - np.array(p.c_w)) / 0.01)
+        V = ((np.array([s.c_w for s in out]) - np.array([p.c_w for p in prev])) / 0.01).tolist() if out else []
+        for s, v in zip(out, V):
+            s.v_w = v
         return out
+
+    def sphere_arrays(self, t: float):
+        """same spheres as spheres(t), as arrays (C, R, V, H, K) — the world's per-tick fast path"""
+        C, R, H, K = self._arrays_at(t)
+        C0 = self._arrays_at(t - 0.01)[0]
+        V = (C - C0) / 0.01 if len(C) == len(C0) else np.zeros_like(C)
+        return C, R, V, H, K
+
+    def _arrays_at(self, t):
+        rise, arm = self._patient(t)
+        Cs, Rs, Hs, Ks = [], [], [], []
+        for name, C, r, K in self._patient_template():
+            if name == "patient_torso":
+                C = C + [0, 0, rise]
+            elif name == "patient_arm_r":
+                C = C + [0, 0, 0.25 * arm]
+            Cs.append(C); Rs.append(np.full(len(C), r)); Hs.append(np.ones(len(C), int)); Ks.append(K)
+        seg = self._nurse_segments(t)
+        if seg is not None:                                  # same decomposition as _spheres_at, vectorised
+            base, R, lean = seg["base"], seg["R"], seg["lean"]
+            z = np.array([0.3, 0.7, 1.05, 1.3])
+            body = base + np.stack([lean * z / 1.4, np.zeros(4), z], axis=1) @ R.T
+            head = base + R @ np.array([lean, 0, 1.62])
+            f = (np.arange(3) + 0.5)[:, None] / 3
+            ua = seg["shoulder"] + (seg["elbow"] - seg["shoulder"]) * f
+            fa = seg["elbow"] + (seg["hand"] - seg["elbow"]) * f
+            Cs.append(np.vstack([body, head[None], ua, fa, seg["hand"][None]]))
+            Rs.append(np.array([0.17] * 4 + [0.11] + [0.05] * 3 + [0.045] * 3 + [0.06]))
+            Hs.append(np.full(12, 2, int))
+            Ks.append(np.ones(12, int))
+        return np.concatenate(Cs), np.concatenate(Rs), np.concatenate(Hs), np.concatenate(Ks)
+
+    def _patient_template(self):
+        """static patient sphere decomposition (centres at rise = arm = 0), built once"""
+        if getattr(self, "_ptpl", None) is None:
+            tpl = []
+            wins = np.array([w["pos_w"][:2] for w in SCAN_WINDOWS.values()], float)
+            for name, geo, r, kind in _PATIENT:
+                if len(geo) == 6:
+                    a, b = np.array(geo[:3], float), np.array(geo[3:], float)
+                    n = max(2, int(np.linalg.norm(b - a) / r) + 1)
+                    C = a + (b - a) * (np.arange(n)[:, None] / (n - 1))
+                    K = np.full(n, kind, int)
+                    if name == "patient_torso":
+                        near = np.linalg.norm(C[:, None, :2] - wins[None], axis=2).min(axis=1)
+                        K[near < 0.16] = 4
+                else:
+                    C, K = np.array([geo], float), np.array([kind], int)
+                tpl.append((name, C, float(r), K))
+            self._ptpl = tpl
+        return self._ptpl
 
     def _spheres_at(self, t):
         rise, arm = self._patient(t)
         out = []
-        for name, geo, r, kind in _PATIENT:
-            if len(geo) == 6:
-                a, b = np.array(geo[:3]), np.array(geo[3:])
-                if name == "patient_torso":
-                    a, b = a + [0, 0, rise], b + [0, 0, rise]
-                if name == "patient_arm_r":
-                    a, b = a + [0, 0, 0.25 * arm], b + [0, 0, 0.25 * arm]
-                n = max(2, int(np.linalg.norm(b - a) / r) + 1)
-                for i in range(n):
-                    c = a + (b - a) * i / (n - 1)
-                    k = kind
-                    if name == "patient_torso":
-                        near = min(np.linalg.norm(c[:2] - np.array(w["pos_w"][:2])) for w in SCAN_WINDOWS.values())
-                        if near < 0.16:
-                            k = 4
-                    out.append(Sphere(list(c), r, [0, 0, 0], 1, k))
-            else:
-                out.append(Sphere(list(geo), r, [0, 0, 0], 1, kind))
+        for name, C, r, K in self._patient_template():
+            if name == "patient_torso":
+                C = C + [0, 0, rise]
+            elif name == "patient_arm_r":
+                C = C + [0, 0, 0.25 * arm]
+            out.extend(Sphere(c.tolist(), r, [0, 0, 0], 1, int(k)) for c, k in zip(C, K))
         seg = self._nurse_segments(t)
         if seg is not None:
             base, R = seg["base"], seg["R"]

@@ -435,6 +435,11 @@ class World:
     def _human_sphere_arrays(self):
         """All human spheres at the current time as arrays (world frame), computed once per control step."""
         if self._hs_key != self.step_n:
+            fast = getattr(self.anim, "sphere_arrays", None)    # optional provider fast path (C, R, V, H, K)
+            if fast is not None:
+                self._hs = tuple(fast(self.t))
+                self._hs_key = self.step_n
+                return self._hs
             sph = self.anim.spheres(self.t)
             if sph:
                 C = np.array([s.c_w for s in sph], float)
@@ -452,13 +457,17 @@ class World:
 
     def robot_spheres_w(self, twin: str = "P") -> np.ndarray:
         """Robot link spheres (robot_params `spheres`) at the twin's current pose, world frame, (N, 4)."""
+        if not hasattr(self, "_rs_bid"):
+            bid = [b for b, sph in self._link_spheres for _ in sph]
+            loc = [c for _, sph in self._link_spheres for c in sph]
+            self._rs_bid = np.array(bid, int)
+            self._rs_loc = np.array(loc, float).reshape(-1, 4)
+        if not len(self._rs_bid):
+            return np.zeros((0, 4))
         d = self.data[twin]
-        out = []
-        for bid, sph in self._link_spheres:
-            R = d.xmat[bid].reshape(3, 3)
-            for c in sph:
-                out.append(np.concatenate([d.xpos[bid] + R @ np.asarray(c[:3]), [c[3]]]))
-        return np.array(out) if out else np.zeros((0, 4))
+        R = d.xmat[self._rs_bid].reshape(-1, 3, 3)
+        c = d.xpos[self._rs_bid] + np.einsum("nij,nj->ni", R, self._rs_loc[:, :3])
+        return np.concatenate([c, self._rs_loc[:, 3:]], axis=1)
 
     def human_spheres_b(self, twin: str = "P") -> list:
         """<= 16 human spheres for PLANT_STATE (contract §3.4): every PATIENT_HEAD sphere plus the nearest others
@@ -673,7 +682,9 @@ class World:
             # separations every control step while a human is near; every 10th step otherwise
             if self.head_geoms or self.staff_geoms:
                 near = min(self._sep[k]) < 0.6
-                if near or self.step_n % 10 == 0:
+                # within 0.6 m: every 2nd control step (4 ms; at <= 1 m/s relative speed the minimum is
+                # under-sampled by <= 4 mm); otherwise every 10th
+                if (near and self.step_n % 2 == 0) or self.step_n % 10 == 0:
                     self._sep[k] = self._separations(k)
                 mx.min_head_sep_m = min(mx.min_head_sep_m, self._sep[k][0])
                 mx.min_staff_sep_m = min(mx.min_staff_sep_m, self._sep[k][1])

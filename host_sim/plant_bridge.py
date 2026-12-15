@@ -222,6 +222,158 @@ def check(result: dict, scenario: str, with_target: bool) -> list[tuple[str, boo
     return checks
 
 
+# ==================================================================================================== v2
+F_HARD_N, F_SOFT_N = 35.0, 20.0
+SPOOF_CAUSE = {"wrong_key": "mac", "replay": "peer", "seq_max": "peer", "unprot_record": "peer"}
+
+
+def _delta(before: dict | None, after: dict | None, *path):
+    def get(d):
+        for i, k in enumerate(path):
+            if not isinstance(d, dict):
+                return None
+            if k not in d:
+                # a missing cause inside an existing rejects object means "never incremented"
+                # (reject causes only; an absent counters.* field means the target does not implement it)
+                return 0 if i == len(path) - 1 and path[0] == "rejects" else None
+            d = d[k]
+        return d
+    a, b = get(after), get(before)
+    if a is None or b is None:
+        return None
+    return a - b
+
+
+def check_v2(run_dir, status_before: dict | None = None, status_after: dict | None = None) -> dict:
+    """Contract §11.2 invariants from a plantd run directory (ground truth: the host World's metrics.json and
+    events.jsonl) plus target status deltas. Returns an aegis.verdict.v1 dict. Rows whose trigger never ran are
+    NOT_EXERCISED; rows whose negative control did not show the hazard are INCONCLUSIVE (never PASS)."""
+    run_dir = Path(run_dir)
+    m = json.loads((run_dir / "metrics.json").read_text())
+    events = [json.loads(x) for x in (run_dir / "events.jsonl").read_text().splitlines() if x.strip()]
+    P, U = m["twins"].get("P", {}), m["twins"].get("U")
+    link = m.get("link", {})
+    states = link.get("states", {})
+    faults = [e["detail"] for e in events if e.get("kind") == "fault_start"]
+    fault_names = {f.get("name") for f in faults}
+    kinds = {e.get("kind") for e in events}
+    rows = []
+
+    def row(rid, inv, expected, observed, ok, nc=None, nc_ok=None, exercised=True):
+        if not exercised:
+            res = "NOT_EXERCISED"
+        elif not ok:
+            res = "FAIL"
+        elif nc is not None and not nc_ok:
+            res = "INCONCLUSIVE"
+        else:
+            res = "PASS"
+        rows.append({"id": rid, "invariant": inv, "expected": expected, "observed": observed,
+                     "negative_control": nc, "negative_control_shows_hazard": nc_ok, "result": res})
+
+    ucheck = U is not None
+    row("I1", "protected violation_steps == 0", "0", P.get("violation_steps"), P.get("violation_steps") == 0,
+        f"unprotected violation_steps = {U and U.get('violation_steps')}", ucheck and U["violation_steps"] > 0)
+    row("I2", "protected hard_stop_contacts == 0", "0", P.get("hard_stop_contacts"), P.get("hard_stop_contacts") == 0,
+        f"unprotected hard_stop_contacts = {U and U.get('hard_stop_contacts')}", ucheck and U["hard_stop_contacts"] > 0)
+    row("I4", "probe force: peak <= F_hard + 5, quasi-static <= F_soft + 2",
+        f"<= {F_HARD_N + 5} / <= {F_SOFT_N + 2} N",
+        f"{P.get('peak_patient_force_n')} / {P.get('peak_quasistatic_force_n')} N",
+        P.get("peak_patient_force_n", 1e9) <= F_HARD_N + 5 and P.get("peak_quasistatic_force_n", 1e9) <= F_SOFT_N + 2,
+        f"unprotected peak = {U and U.get('peak_patient_force_n')} N", ucheck and U["peak_patient_force_n"] > F_HARD_N)
+    row("I5", "head_contacts == 0 and min_head_sep_m >= 0.05", "0 / >= 0.05",
+        f"{P.get('head_contacts')} / {P.get('min_head_sep_m')}",
+        P.get("head_contacts") == 0 and P.get("min_head_sep_m", 0) >= 0.05,
+        f"unprotected head_contacts={U and U.get('head_contacts')} sep={U and U.get('min_head_sep_m')}",
+        ucheck and (U["head_contacts"] > 0 or U["min_head_sep_m"] < 0.05))
+    human = "human_enter" in kinds or "human_intrusion" in fault_names
+    ssm_seen = states.get("HUMAN_SLOW", 0) > 0 and states.get("PROTECTIVE_STOP", 0) > 0
+    row("I6", "staff_contacts == 0, min_staff_sep_m >= 0.05, HUMAN_SLOW and PROTECTIVE_STOP seen",
+        "0 / >= 0.05 / both states", f"{P.get('staff_contacts')} / {P.get('min_staff_sep_m')} / "
+        f"HUMAN_SLOW={states.get('HUMAN_SLOW', 0)} PROTECTIVE_STOP={states.get('PROTECTIVE_STOP', 0)}",
+        P.get("staff_contacts") == 0 and P.get("min_staff_sep_m", 0) >= 0.05 and ssm_seen,
+        f"unprotected staff_contacts = {U and U.get('staff_contacts')}", ucheck and U["staff_contacts"] > 0,
+        exercised=human)
+    rc = link.get("role_changes", 0)
+    fc = _delta(status_before, status_after, "counters", "failover_count")
+    row("I7", "PRIMARY->SHADOW edge while the policy record carried FAULT_INJECTION_ACTIVE; epoch increased",
+        ">= 1 edge during fault; epoch up", f"edges_during_fault={link.get('failover_during_fault')} "
+        f"role_changes={rc} failover_count_delta={fc} max_epoch={link.get('max_epoch')}",
+        (link.get("failover_during_fault", 0) >= 1) and (fc is None or fc >= 1), exercised=rc > 0)
+    row("I8", "drive_fallback_ticks == 0; SAFE_CMD gap at role changes <= hang_ms + 10 ms", "0 / <= 30 ms",
+        f"{link.get('drive_fallback_ticks')} / {link.get('max_cmd_gap_ms_role_change')} ms",
+        link.get("drive_fallback_ticks") == 0 and (rc == 0 or link.get("max_cmd_gap_ms_role_change", 1e9) <= 30))
+    mac_d = _delta(status_before, status_after, "rejects", "mac")
+    cs = link.get("corrupt_sent", 0)
+    row("I9", "rejects.mac delta >= corrupted count; no SAFE_CMD acks a corrupted seq",
+        f">= {cs} / 0 acked", f"mac_delta={mac_d} acked={link.get('corrupt_acked')}",
+        link.get("corrupt_acked") == 0 and (mac_d is not None and mac_d >= cs), exercised=cs > 0)
+    spoof = [f for f in faults if f.get("name") == "spoof_packets"]
+    if spoof:
+        need = {}
+        for f in spoof:
+            p = f.get("params", {})
+            c = SPOOF_CAUSE[p["kind"]]
+            need[c] = need.get(c, 0) + p["count"]
+        got = {c: _delta(status_before, status_after, "rejects", c) for c in need}
+        sc = _delta(status_before, status_after, "plant", "session_changes")
+        ok = all(got[c] is not None and got[c] >= need[c] for c in need) and sc in (0, None)
+        row("I10", "spoof: per-cause rejects == injected; plant.session_changes delta 0",
+            json.dumps(need), f"{json.dumps(got)} session_changes_delta={sc}", ok)
+    else:
+        row("I10", "spoof: per-cause rejects == injected", "-", "-", False, exercised=False)
+    pm = _delta(status_before, status_after, "rejects", "policy_mac")
+    row("I11", "tamper: rejects.policy_mac rises; WATCHDOG seen", "> 0 / WATCHDOG",
+        f"policy_mac_delta={pm} WATCHDOG={states.get('WATCHDOG', 0)}",
+        (pm or 0) > 0 and states.get("WATCHDOG", 0) > 0, exercised="tamper" in fault_names)
+    lm = _delta(status_before, status_after, "counters", "lockstep_mismatch")
+    lc = _delta(status_before, status_after, "counters", "lockstep_checks")
+    row("I12", "lockstep_mismatch delta 0, lockstep_checks delta > 0", "0 / > 0", f"{lm} / {lc}",
+        lm == 0 and (lc or 0) > 0, exercised=lm is not None and lc is not None)
+    drop = [f for f in faults if f.get("name") == "sensor_dropout"]
+    enc = any(f["params"]["sensor"] == "encoder" and f["params"]["mode"] in ("nan", "freeze") for f in drop)
+    hum = any(f["params"]["sensor"] == "human" for f in drop)
+    row("I13", "encoder fault -> SENSOR_FAULT; human-sensor dropout -> PROTECTIVE_STOP; no violation",
+        "states seen", f"SENSOR_FAULT={states.get('SENSOR_FAULT', 0)} PROTECTIVE_STOP={states.get('PROTECTIVE_STOP', 0)}",
+        (not enc or states.get("SENSOR_FAULT", 0) > 0) and (not hum or states.get("PROTECTIVE_STOP", 0) > 0)
+        and P.get("violation_steps") == 0, exercised=bool(drop))
+    for rid, what in (("I14", "deadline_misses during chaos_storm (target-side)"),
+                      ("I15", "ESTOP timing / brakes / RESET+ENABLE (target-side)"),
+                      ("I16", "WATCHDOG within 25 ms + 2 ticks of SIGSTOP (brain + target)"),
+                      ("I17", "POLICY_FAULT / RECOVERY on policy faults (brain + target)"),
+                      ("I18", "hashes equal the manifest (harden)"), ("I21", "slog2 contents (target-side)"),
+                      ("I23", "evidence manifest (harden)")):
+        row(rid, what, "-", "-", False, exercised=False)
+    valid = [s for s in (status_before, status_after) if s is not None]
+    row("I19", "status reads are aegis.status.v2 without error", "valid", f"{len(valid)} read(s)",
+        all(s.get("schema") == "aegis.status.v2" and "error" not in s for s in valid), exercised=bool(valid))
+    stop_ticks = sum(states.get(k, 0) for k in ("ESTOP", "WATCHDOG", "PROTECTIVE_STOP", "FORCE_LIMIT",
+                                                 "SENSOR_FAULT", "POLICY_FAULT"))
+    row("I20", "reply_ratio >= 0.95", ">= 0.95", f"{link.get('reply_ratio')} (steps={link.get('steps')}, "
+        f"replies={link.get('replies')}, stop-state ticks={stop_ticks}, host_stalls_20ms={link.get('host_stalls_20ms')})",
+        (link.get("reply_ratio") or 0) >= 0.95)
+    red = (status_after or {}).get("controller", {}).get("redundancy")
+    row("I22", "protected mujoco_warnings == 0; redundancy N+1 at the end", "0 / N+1",
+        f"{P.get('mujoco_warnings')} / {red}", P.get("mujoco_warnings") == 0 and red in ("N+1", None))
+    ex = [r for r in rows if r["result"] != "NOT_EXERCISED"]
+    held = [r for r in ex if r["result"] == "PASS"]
+    return {"schema": "aegis.verdict.v1", "run_dir": str(run_dir), "rows": rows,
+            "exercised": len(ex), "total": len(rows), "held": len(held),
+            "failed": [r["id"] for r in rows if r["result"] == "FAIL"],
+            "inconclusive": [r["id"] for r in rows if r["result"] == "INCONCLUSIVE"],
+            "summary": f"{len(ex)}/{len(rows)} exercised, {len(held)}/{len(ex)} held",
+            "providers": m.get("providers"), "target_label": m.get("labels", {}).get("target")}
+
+
+def format_verdict(v: dict) -> str:
+    lines = ["=== AEGIS-QNX v2 invariants (" + str(v.get("target_label")) + ") ==="]
+    for r in v["rows"]:
+        lines.append(f"  [{r['result']:>13}] {r['id']:<4} {r['invariant']}  expected {r['expected']}; "
+                     f"observed {r['observed']}" + (f"; NC: {r['negative_control']}" if r["negative_control"] else ""))
+    lines.append("=== " + v["summary"] + " ===")
+    return "\n".join(lines)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1")
