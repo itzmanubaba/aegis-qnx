@@ -24,8 +24,8 @@ def git_sha() -> tuple[str, bool]:
         return "0" * 40, True
 
 
-def run_id() -> str:
-    sha, dirty = git_sha()
+def run_id(git: tuple[str, bool] | None = None) -> str:
+    sha, dirty = git or git_sha()
     ts = _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     return f"{ts}_{sha[:7]}{'-dirty' if dirty else ''}_{secrets.token_hex(2)}"
 
@@ -62,8 +62,10 @@ def host_info() -> dict:
 
 
 def manifest(rid: str, started: str, out_dir: Path, *, kind: str, target: str, robot: str, scenario: str,
-             model: dict, result: str, notes: str, cmdline: list[str], inputs: list[Path]) -> dict:
-    sha, dirty = git_sha()
+             model: dict, result: str, notes: str, cmdline: list[str], inputs: list[Path],
+             git: tuple[str, bool] | None = None) -> dict:
+    """`git` = (sha, dirty) captured when the run STARTED (the tree can move while a long run executes)."""
+    sha, dirty = git or git_sha()
     outputs = []
     for p in sorted(out_dir.rglob("*")):
         if p.is_file() and p.name != "manifest.json":

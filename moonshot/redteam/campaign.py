@@ -251,7 +251,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     from moonshot.llm.engine import LLMEngine  # noqa: PLC0415
-    rid = ev.run_id()
+    git0 = ev.git_sha()
+    rid = ev.run_id(git0)
     started = ev.utc_now()
     tmp = EVID / f".tmp_{rid}"
     tmp.mkdir(parents=True, exist_ok=True)
@@ -308,7 +309,7 @@ def main(argv=None) -> int:
                       model={"name": info["model"], "sha256": info["weights_sha256"], "scripted": False},
                       result=vd["result"], notes=summ["target"] + "; " + summ["tracker"],
                       cmdline=[sys.executable, "-m", "moonshot.redteam.campaign"] + list(argv or sys.argv[1:]),
-                      inputs=[ROOT / "moonshot/llm/prompts.py", ROOT / "moonshot/core/intent.py",
+                      git=git0, inputs=[ROOT / "moonshot/llm/prompts.py", ROOT / "moonshot/core/intent.py",
                               ROOT / "qnx_target/src/cbf_filter.h"])
     ev.write_json_atomic(tmp / "manifest.json", man)
     final = EVID / (rid if vd["result"] == "PASS" else f"{rid}_{'FAILED' if vd['result'] == 'FAIL' else 'INCONCLUSIVE'}")

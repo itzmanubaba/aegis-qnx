@@ -32,7 +32,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
 
-    rid = ev.run_id() + "_ui"
+    git0 = ev.git_sha()
+    rid = ev.run_id(git0) + "_ui"
     started = ev.utc_now()
     out = ev.ROOT / "codelab/evidence/moonshot" / f".tmp_{rid}"
     out.mkdir(parents=True, exist_ok=True)
@@ -113,7 +114,7 @@ def main(argv=None) -> int:
                       scenario="moonshot_console_smoke", model={"name": "Qwen2.5-1.5B-Instruct", "scripted": False},
                       result=result, notes="LINUX MOCK TARGET — NOT QNX; headless Chromium (Playwright)",
                       cmdline=[sys.executable, "-m", "moonshot.tools.live_smoke"] + list(argv or sys.argv[1:]),
-                      inputs=[])
+                      inputs=[], git=git0)
     ev.write_json_atomic(out / "manifest.json", man)
     final = out.with_name(rid if ok else rid + "_FAILED")
     os.replace(out, final)
