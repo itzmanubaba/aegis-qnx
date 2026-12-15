@@ -1,0 +1,6 @@
+# render-native (host_sim/render/native) — versions as installed in host_sim/.venv on 2026-12-15
+mujoco==4.1.0
+numpy==2.5.5
+pillow==13.0.0
+PyOpenGL==4.0.0
+# system: ffmpeg/ffprobe 6.1.1 with libx264 (sudo apt-get install -y ffmpeg); DejaVu fonts (fonts-dejavu-core)
