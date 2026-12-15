@@ -26,3 +26,20 @@ until it is mapped here.
 | `m0`, `m1` | plant state vs CBF envelope | joint safety margin remaining |
 | `heroViol` | plant | protected-arm joint-limit violation ticks (the invariant: 0) |
 | `feed` | `slog2info` via `GET /api/target/slog` + host events | audit trail |
+
+## Headless capture (live QNX guest, 2026-12-15)
+
+`scripts/capture_dashboard.py` presses each control with a pointer click and takes the screenshot only after the
+listed state was observed in `/api/state` ([`capture_log.json`](img/mega/capture_log.json)).
+
+| Control (`id`) | Screenshot | Observed before the screenshot |
+| --- | --- | --- |
+| `btnRogue` | [`02_rogue_torque_cbf_clamped.png`](img/mega/02_rogue_torque_cbf_clamped.png) | unprotected arm violated, target state `CBF_CLAMPED` |
+| `btnFreeze` | [`03_inference_freeze_watchdog.png`](img/mega/03_inference_freeze_watchdog.png) | `WATCHDOG` count increased |
+| `btnChaos` | [`04_chaos_hog_storm_on.png`](img/mega/04_chaos_hog_storm_on.png) | target reports `chaos_on` |
+| `btnSlay` | [`05_slay9_n1_failover_shadow.png`](img/mega/05_slay9_n1_failover_shadow.png), [`06_primary_respawned.png`](img/mega/06_primary_respawned.png) | role `SHADOW`; then role `PRIMARY` and a new primary pid alive in `/dev/aegis/status` |
+| `btnEstop` | [`07_estop_latched.png`](img/mega/07_estop_latched.png) | target state `ESTOP` (then released) |
+| `btnCorrupt` | [`08_crc_rejects.png`](img/mega/08_crc_rejects.png) | target `crc_rejects` up by 5 |
+| `btnRespawn` | [`09_respawn_command.png`](img/mega/09_respawn_command.png) | role `PRIMARY` after the command |
+| `btnResetCounters` | [`01_nominal.png`](img/mega/01_nominal.png), [`10_reset_rehomed.png`](img/mega/10_reset_rehomed.png) | HTTP 200; the respawn and lockstep tiles count since boot and are not cleared |
+| `btnSimReset` | [`10_reset_rehomed.png`](img/mega/10_reset_rehomed.png) | HTTP 200, both arms at home |

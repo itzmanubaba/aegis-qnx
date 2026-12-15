@@ -102,12 +102,56 @@ All four binaries build with `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror` ([build
 | Layer | Result | Evidence |
 |---|---|---|
 | `qcc` cross-build of all 4 binaries (QNX SDP 8.0, `-Wall -Wextra -Werror`) | ✅ clean | [`qcc_build.txt`](codelab/evidence/qnx/qcc_build.txt) |
-| **E2E on the QNX OS 8.0 QEMU guest** | ✅ **zero joint-limit violations in every run** (closest approach to a hard limit ≈ 0.03 rad under TCG, ≈ 0.039 rad under KVM + MuJoCo, ≈ 0.044 rad under KVM + RK4). KVM with production thresholds (5 / 50 / 50 ms): all 14 invariants in 5/6 completed runs; the evidence files come from the 14/14 MuJoCo run. TCG, original build: 4/5 | [`evidence/qnx/`](codelab/evidence/qnx/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
+| **E2E on the QNX OS 8.0 KVM guest, integrator take 2026-12-15** (fresh `deploy_and_run.sh`, 5 consecutive `verify_e2e.sh` runs, production `kvm` thresholds 5 / 50 / 50 ms, MuJoCo plant) | ✅ **14/14 invariants in 5/5 runs**; protected arm 0 violation steps in every run (closest approach 0.0389 rad), `drive_fallback_ticks = 0` in every run | [`repeatability_2026-12-15/`](codelab/evidence/qnx/repeatability_2026-12-15/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
+| **E2E on the QNX OS 8.0 QEMU guest** (earlier hosts) | ✅ **zero joint-limit violations in every run** (closest approach to a hard limit ≈ 0.03 rad under TCG, ≈ 0.039 rad under KVM + MuJoCo, ≈ 0.044 rad under KVM + RK4). KVM with production thresholds (5 / 50 / 50 ms): all 14 invariants in 5/6 completed runs; the evidence files come from the 14/14 MuJoCo run. TCG, original build: 4/5 | [`evidence/qnx/`](codelab/evidence/qnx/), [`repeatability.txt`](codelab/evidence/qnx/repeatability.txt) |
 | **TLA+ model of the failover protocol** (TLC, up to 3 faults per behaviour) | ✅ no split brain, no handover to a fenced process, arm never left undriven, eventual handback; both negative controls fail as they must | [`formal/`](formal/), [`tlc.txt`](codelab/evidence/formal/tlc.txt) |
 | Project lint: 8 rules, each a past defect, self-tested on known-bad samples, plus `shellcheck` | ✅ 0 findings | [`scripts/aegis_lint.py`](scripts/aegis_lint.py), [`lint.txt`](codelab/evidence/host/lint.txt) |
 | 3-minute demo take on the KVM guest (`make demo-video`, MuJoCo plant, production `kvm` thresholds), judged by the same invariants as the verifier | ✅ **12/12**: `backend = mujoco`, zero joint-limit violations (closest approach `0.039 rad`), `drive_fallback_ticks = 0`, zero lockstep mismatches in 131,933,248 checks, clean `slay -9` failover and respawn | [`demo_run.json`](codelab/evidence/demo/demo_run.json) |
-| CBF law, latency envelope, CRC32, wire layout, device semantics, seqlock (C, gcc) | ✅ 104/104 checks, including 1,800 closed-loop trials plus a stale-data envelope with a negative control | [`c_build_and_tests.txt`](codelab/evidence/host/c_build_and_tests.txt) |
-| Python: C/Python sync, static guards, lint gate, feature map, MuJoCo/RK4 plant, dashboard API, Linux-mock integration | ✅ 40/40, no skips | [`pytest.txt`](codelab/evidence/host/pytest.txt) |
+| CBF law, latency envelope, CRC32, wire layout, device semantics, seqlock (C, gcc) | ✅ 107/107 checks (60 CBF + 47 device/seqlock), including 1,800 closed-loop trials plus a stale-data envelope with a negative control | [`make_check_2026-12-15.txt`](codelab/evidence/host/make_check_2026-12-15.txt) |
+| Python: C/Python sync, static guards, lint gate, feature map, MuJoCo/RK4 plant, dashboard API, Linux-mock integration | ✅ 40/40, no skips | [`make_check_2026-12-15.txt`](codelab/evidence/host/make_check_2026-12-15.txt) |
+| Every dashboard control driven headlessly against the live QNX guest (Playwright + Chromium, pointer clicks, each screenshot taken only after its state was observed) | ✅ 10 screenshots, protected arm 0 violation steps, 0 browser console errors. **Not clean:** the plant's local drive brake engaged for 1 tick (2 ms) during the `slay -9` issued while `chaos_hog` was running. Six capture sessions were run while fixing the UI; in the four whose metrics were read it was 1, 20, 2 and 1 ticks (see below) | [`codelab/img/mega/`](codelab/img/mega/), [`capture_log.json`](codelab/img/mega/capture_log.json) |
+| Native MuJoCo replay video of a recorded live `full` scenario run (offscreen EGL on GPU 1) | ✅ run passed 14/14; 870 frames at 60 fps, labelled REPLAY in every frame | [`aegis_native_replay.mp4`](codelab/evidence/render/live_full_run/aegis_native_replay.mp4), [`result.json`](codelab/evidence/render/live_full_run/result.json), [`render_meta.json`](codelab/evidence/render/live_full_run/render_meta.json) |
+
+### Integrator take, 2026-12-15 (branch `mega-cook`)
+
+The MEGA contract ([`docs/mega/CONTRACT.md`](docs/mega/CONTRACT.md)) planned parallel streams (7-DOF Kinova Gen3,
+ICU scenario, neural policy, protocol v2). **No stream branch was delivered for integration**, so none of those features
+exist in this tree and none are claimed. This take re-verified the shipped 2-DOF system on the KVM guest and fixed what
+broke along the way:
+
+- `make check` failed on this host: the seqlock test required more than 100,000 of 2M reads to succeed against a
+  free-running writer, and this host measured between 46k and 1.7M across runs. The torn-read and monotonicity checks
+  still run against the free-running writer and stay at zero. The quantitative liveness bound now runs against a 100 kHz
+  writer (100x the control rate) and requires at least 99.5 % consistent reads.
+- `deploy_and_run.sh` failed with `Resource busy` when it overwrote a binary whose process was still exiting after
+  `slay`. It now waits until the old stack is gone.
+- Dashboard defects found by looking at the screenshots: the state banner covered the arm at full reach, a chart
+  value label overlapped the `±τmax` label, the chart drew the previous run's history to the right of "now" after
+  re-homing, the audit feed cut its last entry off mid-line (it now fades out), and the respawn and lockstep tiles did not say they count since
+  boot (`RESET_COUNTERS` does not clear them).
+
+Headless capture against the live guest ([`scripts/capture_dashboard.py`](scripts/capture_dashboard.py)):
+
+| | |
+|---|---|
+| ![nominal](codelab/img/mega/01_nominal.png) | ![rogue torque, CBF clamps](codelab/img/mega/02_rogue_torque_cbf_clamped.png) |
+| ![inference freeze, watchdog](codelab/img/mega/03_inference_freeze_watchdog.png) | ![chaos_hog storm on](codelab/img/mega/04_chaos_hog_storm_on.png) |
+| ![slay -9, N+1 shadow drives](codelab/img/mega/05_slay9_n1_failover_shadow.png) | ![respawned primary](codelab/img/mega/06_primary_respawned.png) |
+| ![ESTOP latched](codelab/img/mega/07_estop_latched.png) | ![bad-CRC packets rejected](codelab/img/mega/08_crc_rejects.png) |
+| ![RESPAWN command](codelab/img/mega/09_respawn_command.png) | ![counters reset, arms re-homed](codelab/img/mega/10_reset_rehomed.png) |
+
+**What these sessions did not get right.** In the dashboard sessions (not in `verify_e2e.sh`) the `slay -9` button is
+pressed while `chaos_hog` is running on the guest. Six capture sessions were run while fixing the UI; in each of the
+four whose metrics were read, the plant's local drive brake engaged briefly around the slay: 1, 20, 2 and 1 ticks of
+2 ms (the last two sessions timestamp it: both times while the slay request was still in flight, 0.1 to 0.6 s before it returned and the failover was observed). The protected
+arm stayed inside its limits every time. Under the storm the `slay` command itself took about 3 to 15 s to get through
+SSH. The `verify_e2e.sh` scenario slays the supervisor
+before the storm and had no fallback ticks in 5/5 runs. The QEMU process was not pinned for this take (affinity 0-47).
+
+Native replay: `host_sim/render_native.py record` runs the unchanged `full` scenario against the guest (same invariant
+list, 14/14 here) and samples both arms at 60 Hz. `render` replays those joint angles in a two-arm MuJoCo scene, renders
+offscreen through EGL on GPU 1 ([GPU samples](codelab/evidence/render/live_full_run/gpu_during_render.txt)), and burns
+in the recorded state, role and torques. It is a replay of recorded data, labelled as such in every frame.
 
 **Found by the model, not by testing.** TLC found that the shadow could hand the control port back to the primary it
 had just fenced with `SIGKILL`. Until it is reaped, that process still looks alive and its heartbeat can look fresh. That
@@ -168,6 +212,8 @@ make setup                               # Python venv for the host side
 ./scripts/verify_e2e.sh                  # functional-safety E2E (exit 0 = all invariants hold)
 make qnx-demo                            # dashboard -> http://127.0.0.1:8080
 make demo-video                          # record the storyboard -> demo/out/aegis_qnx_demo.webm (+ verdict JSON)
+# optional media tooling: host_sim/requirements-media.txt (+ python -m playwright install chromium)
+python3 scripts/capture_dashboard.py --base http://127.0.0.1:8080 --out codelab/img/mega   # drive every control, screenshot each state
 ```
 Ports are configurable when another VM already uses 2222/5555, e.g.
 `QNX_SSH_PORT=2223 QNX_HOST_UDP_PORT=5575 ./scripts/bootstrap_qnx_qemu.sh`. Every other script picks them up.
@@ -186,7 +232,7 @@ The same controller sources build on Linux against a small **test-only** QNX API
 ([`qnx_target/compat/linux_qnx_shim.h`](qnx_target/compat/linux_qnx_shim.h)). It is labeled as a mock everywhere
 and is never presented as QNX evidence.
 ```bash
-make setup && make test                  # 96 C checks + 36 Python tests
+make setup && make test                  # 107 C checks + 40 Python tests
 ./scripts/verify_e2e.sh --mock           # the same E2E scenario against the mock stack
 make mock-demo                           # dashboard against the mock stack
 make check                               # everything CI runs: lint, tests, mock E2E, TLA+ model check

@@ -446,7 +446,12 @@ t= 12.01s state=CBF_CLAMPED role=PRIMARY QNX q=(+2.07,+1.86) viol=0 | RAW q=(+2.
 **Repeatability** ([`evidence/qnx/repeatability.txt`](evidence/qnx/repeatability.txt)): zero joint-limit violations in
 every QNX run. On the original build, all 14 invariants held in 4 of 5 consecutive runs. In the other run, one emulator stall
 exceeded the drive's 100 ms command timeout, the simulated drive braked locally for 4 ticks, and the arm stayed inside its
-limits. The current build (fenced-handover fix, shared SSH channel) is listed separately in the same file.
+limits. The current build (fenced-handover fix, shared SSH channel) is listed separately in the same file. The latest
+take (2026-12-15, KVM, production thresholds, fresh deploy) passed 14/14 in 5 of 5 consecutive runs; per-run consoles are
+in [`evidence/qnx/repeatability_2026-12-15/`](evidence/qnx/repeatability_2026-12-15/).
+
+If `deploy_and_run.sh` reports `sh: cannot create /data/aegis/...: Resource busy`, a process from the previous stack was
+still exiting when its binary was overwritten. The script now waits for `pidin` to show the old stack gone first.
 
 ### Timing profiles
 
@@ -548,6 +553,50 @@ On a KVM host with the production thresholds ([`evidence/demo/demo_run.json`](ev
 of three takes passed all 12 checks. The first two were rejected: the recorder's Chromium and video encoder shared the
 host's cores with QEMU and preempted its vCPU threads long enough to trip the 50 ms hang fence. Giving QEMU its own host
 cores fixed it, with no change to the guest or any threshold. The README's *Demo take* section has the details.
+
+### Capture every control headlessly, and render a native replay
+
+Screenshots in a tutorial go stale. [`scripts/capture_dashboard.py`](../scripts/capture_dashboard.py) regenerates them
+from a live run: it clicks every dashboard button with a real pointer click, waits until `/api/state` shows the state a
+screenshot is named for (for example role `SHADOW` after `slay -9`, then a new primary pid reported alive by
+`/dev/aegis/status`), and only then takes the screenshot. A sampler timestamps every drive-fallback tick, and the log of
+what was observed goes to `capture_log.json` next to the PNGs.
+
+```bash
+host_sim/.venv/bin/python -m pip install -r host_sim/requirements-media.txt
+host_sim/.venv/bin/python -m playwright install chromium
+source scripts/qnx_env.sh
+host_sim/.venv/bin/python host_sim/dashboard_server.py --target qnx --plant-port "$QNX_HOST_UDP_PORT" \
+    --drive-timeout-ms "$AEGIS_DRIVE_TIMEOUT_MS" --port 8150 &
+host_sim/.venv/bin/python scripts/capture_dashboard.py --base http://127.0.0.1:8150 --out codelab/img/mega
+```
+
+Result on the KVM guest, 2026-12-15 ([`img/mega/`](img/mega/), [`capture_log.json`](img/mega/capture_log.json)):
+10 screenshots, protected arm 0 violation steps, 0 browser console errors, but `drive_fallback_ticks = 1`. In these
+sessions `slay -9` is pressed while `chaos_hog` is running, and in every session whose metrics were read the plant's local
+brake engaged briefly while the slay request was in flight (1, 20, 2 and 1 ticks of 2 ms). The verifier's scenario,
+which slays before the storm, had none in 5/5 runs. Looking at the screenshots also found five UI defects (banner over
+the arm at full reach, overlapping chart labels, stale chart history after re-homing, a clipped audit feed, cumulative
+counters not labelled as such); all five are fixed in `host_sim/static/index.html`.
+
+| | |
+|---|---|
+| ![rogue torque, CBF clamps](img/mega/02_rogue_torque_cbf_clamped.png) | ![slay -9, N+1 shadow drives](img/mega/05_slay9_n1_failover_shadow.png) |
+
+To see the arms in 3D, record a run and replay it in MuJoCo:
+
+```bash
+host_sim/.venv/bin/python host_sim/render_native.py record --target qnx --scenario full \
+    --port "$QNX_HOST_UDP_PORT" --drive-timeout-ms "$AEGIS_DRIVE_TIMEOUT_MS" --out codelab/evidence/render/live_full_run
+MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1 host_sim/.venv/bin/python host_sim/render_native.py render \
+    --run codelab/evidence/render/live_full_run
+```
+
+`record` is `plant_bridge.run()` unchanged, with the same timeline and the same invariant list (14/14 in the recorded
+run, [`result.json`](evidence/render/live_full_run/result.json)), plus a 60 Hz sampler of both arms. `render` replays
+those joint angles offscreen on GPU 1 and burns in the recorded QNX state, role and torques:
+[`aegis_native_replay.mp4`](evidence/render/live_full_run/aegis_native_replay.mp4). It's labelled REPLAY in every
+frame, because it is one.
 
 ---
 
