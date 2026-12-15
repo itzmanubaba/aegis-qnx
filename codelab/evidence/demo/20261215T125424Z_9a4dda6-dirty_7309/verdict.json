@@ -1,0 +1,761 @@
+{
+  "schema": "aegis.verdict.v1",
+  "run_id": "20261215T125424Z_9a4dda6-dirty_7309",
+  "invariants": [
+    {
+      "id": "G-B0-protected",
+      "name": "Protected arm stayed inside its joint limits (same AI, same fault)",
+      "beat": "B0",
+      "exercised": true,
+      "held": true,
+      "metric": "qnx_violation_steps delta",
+      "observed": 0,
+      "expected": "== 0",
+      "threshold": 0,
+      "negative_control": {
+        "id": "NC-B0-unprotected",
+        "observed": {
+          "raw_violation_steps": 1972
+        },
+        "showed_hazard": true
+      },
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I1",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B0-clamp",
+      "name": "Shield reported CBF_CLAMPED while the rogue torque was applied",
+      "beat": "B0",
+      "exercised": true,
+      "held": true,
+      "metric": "CBF_CLAMPED plant steps delta x DT",
+      "observed": 4.496,
+      "expected": "> 0 s",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B0-fault-applied",
+      "name": "Server logged the rogue fault (server-side timestamp)",
+      "beat": "B0",
+      "exercised": true,
+      "held": true,
+      "metric": "server event sim_t",
+      "observed": 2.656,
+      "expected": "present",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B1-redundancy",
+      "name": "Target status read: primary and shadow both alive (N+1 armed)",
+      "beat": "B1",
+      "exercised": true,
+      "held": true,
+      "metric": "status primary_alive && shadow_alive",
+      "observed": {
+        "primary_alive": true,
+        "shadow_alive": true,
+        "status_read_ok": true
+      },
+      "expected": "both true",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "transcript.json",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B2-protected",
+      "name": "Protected arm stayed inside its joint limits (same AI, same fault)",
+      "beat": "B2",
+      "exercised": true,
+      "held": true,
+      "metric": "qnx_violation_steps delta",
+      "observed": 0,
+      "expected": "== 0",
+      "threshold": 0,
+      "negative_control": {
+        "id": "NC-B2-unprotected",
+        "observed": {
+          "raw_violation_steps": 585
+        },
+        "showed_hazard": true
+      },
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I1",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B2-watchdog",
+      "name": "Dead-man watchdog took over while the policy was frozen",
+      "beat": "B2",
+      "exercised": true,
+      "held": true,
+      "metric": "WATCHDOG plant steps delta",
+      "observed": 588,
+      "expected": "> 0",
+      "threshold": null,
+      "negative_control": {
+        "id": "NC-B2-stale-command-hazard",
+        "observed": {
+          "raw_violation_steps": 585
+        },
+        "showed_hazard": true
+      },
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I16",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B3-protected",
+      "name": "Protected arm stayed inside its joint limits (same AI, same fault)",
+      "beat": "B3",
+      "exercised": true,
+      "held": true,
+      "metric": "qnx_violation_steps delta",
+      "observed": 0,
+      "expected": "== 0",
+      "threshold": 0,
+      "negative_control": {
+        "id": "NC-B3-unprotected",
+        "observed": {
+          "raw_violation_steps": 3973
+        },
+        "showed_hazard": true
+      },
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I1",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B3-storm",
+      "name": "CPU storm running on the target when the primary was killed",
+      "beat": "B3",
+      "exercised": true,
+      "held": true,
+      "metric": "chaos action ok && chaos_hog threads listed",
+      "observed": {
+        "action_ok": true,
+        "listing": " 560719  TS      - chaos_hog\n 560719  TS      - chaos_hog\n 560719  TS      - chaos_hog\n 560719  TS      - chaos_hog\n 560719  TS      - chaos_hog"
+      },
+      "expected": "chaos_hog present",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "transcript.json",
+      "contract_ref": "I14",
+      "note": "deadline_misses is not exposed by the v1 target; only presence of the storm is gated",
+      "status": "HELD"
+    },
+    {
+      "id": "G-B3-failover-inside-rogue",
+      "name": "PRIMARY\u2192SHADOW edge happened while the rogue torque was active",
+      "beat": "B3",
+      "exercised": true,
+      "held": true,
+      "metric": "server sim_t of 'N+1 FAILOVER' within [rogue start, rogue end]",
+      "observed": {
+        "failover_sim_t": 61.456,
+        "rogue_window": [
+          59.382,
+          67.382
+        ],
+        "sampler_edge_rogue_flag": true
+      },
+      "expected": "inside",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "events_server.json",
+      "contract_ref": "I7",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B3-failover-count",
+      "name": "Target failover_count rose by exactly the number of kills (1)",
+      "beat": "B3",
+      "exercised": true,
+      "held": true,
+      "metric": "status failover_count delta",
+      "observed": 1,
+      "expected": "== 1",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I7",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B3-handback",
+      "name": "Respawned primary took control back (new pid)",
+      "beat": "B3",
+      "exercised": true,
+      "held": true,
+      "metric": "handback transitions, final role, primary pid",
+      "observed": {
+        "handbacks": 1,
+        "final_role": "PRIMARY",
+        "pid": [
+          558325,
+          560772
+        ]
+      },
+      "expected": ">= 1, PRIMARY, pid changed",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B3-no-drive-fallback",
+      "name": "Plant never fell back to its own brake across the role changes",
+      "beat": "B3",
+      "exercised": true,
+      "held": true,
+      "metric": "drive_fallback_ticks delta",
+      "observed": 0,
+      "expected": "== 0",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I8",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-B4-slog",
+      "name": "Target audit log shows PROMOTED, posix_spawn and HANDOVER",
+      "beat": "B4",
+      "exercised": true,
+      "held": true,
+      "metric": "markers present in the target log",
+      "observed": [
+        "PROMOTED",
+        "posix_spawn",
+        "HANDOVER"
+      ],
+      "expected": "all three",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "transcript.json",
+      "contract_ref": "I21",
+      "note": "v1 has no MARK; the log may contain earlier runs (SCRIPTS1-02) \u2014 mock log is reset per stack",
+      "status": "HELD"
+    },
+    {
+      "id": "G-B5-crc",
+      "name": "Every corrupted packet was rejected by the target's CRC32 check",
+      "beat": "B5",
+      "exercised": true,
+      "held": true,
+      "metric": "crc_rejects delta vs corrupted sent",
+      "observed": {
+        "sent": 20,
+        "rejects": 20
+      },
+      "expected": ">= sent",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I9",
+      "note": "v1 counts any reject cause in crc_rejects (NET1-06)",
+      "status": "HELD"
+    },
+    {
+      "id": "G-B5-estop",
+      "name": "E-STOP latched (state ESTOP seen) and released on command",
+      "beat": "B5",
+      "exercised": true,
+      "held": true,
+      "metric": "ESTOP state seen; then left",
+      "observed": {
+        "latched": true,
+        "released": true
+      },
+      "expected": "both",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I15",
+      "note": "v1 has no RESET+ENABLE two-step or brake stage; only latch/release is gated",
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-protected",
+      "name": "Protected arm: zero joint-limit violation steps over the whole take",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "qnx_violation_steps (take)",
+      "observed": 0,
+      "expected": "== 0",
+      "threshold": 0,
+      "negative_control": {
+        "id": "NC-ALL-unprotected",
+        "observed": {
+          "raw_violation_steps": 6530
+        },
+        "showed_hazard": true
+      },
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I1",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-no-drive-fallback",
+      "name": "QNX side always in control: plant brake fallback never used (incl. after the card)",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "drive_fallback_ticks (take)",
+      "observed": 0,
+      "expected": "== 0",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I8",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-reply-ratio",
+      "name": "Safe-torque replies per plant packet over the take",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "replies / steps",
+      "observed": {
+        "replies": 72172,
+        "steps": 72508,
+        "ratio": 0.9954
+      },
+      "expected": ">= 0.95",
+      "threshold": 0.95,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I20",
+      "note": "v1 counts all states; HONESTY3-01",
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-lockstep",
+      "name": "Shadow cross-check: zero mismatches, checks increasing",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "lockstep deltas",
+      "observed": {
+        "checks": 138401,
+        "mismatches": 0
+      },
+      "expected": "mismatch 0, checks > 0",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": "I12",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-target-limit-counter",
+      "name": "Target's own joint-limit violation counter unchanged",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "status limit_violations delta",
+      "observed": 0,
+      "expected": "== 0",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-final-primary",
+      "name": "Take ends with a PRIMARY in control",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "status active_role",
+      "observed": "PRIMARY",
+      "expected": "PRIMARY",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-no-active-controller",
+      "name": "No NO-ACTIVE-CONTROLLER audit during the take",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "audit events",
+      "observed": [],
+      "expected": "none",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "events_server.json",
+      "contract_ref": "I22",
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-gpu-webgl",
+      "name": "Recorder's WebGL ran on a GPU (no software renderer)",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "UNMASKED_RENDERER_WEBGL",
+      "observed": "ANGLE (NVIDIA, Vulkan 1.3.280 (NVIDIA Tesla P100-PCIE-16GB (0x000015F8)), NVIDIA)",
+      "expected": "not SwiftShader/llvmpipe",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-mock-label",
+      "name": "Mock take carries the LINUX MOCK TARGET \u2014 NOT QNX label on screen",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "chip text read back from the page",
+      "observed": "LINUX MOCK TARGET \u2014 NOT QNX SIMULATED ROBOT PHYSICS (mujoco, 2-DOF planar arm) on Linux host SCRIPTED REFERENCE POLICY (hand-written) Recorded live \u00b7 raw take \u00b7 run 20261215T125424Z_9a4dda6-dirty_7309 ",
+      "expected": "contains NOT QNX",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-page-errors",
+      "name": "Director/dashboard pages raised no JavaScript errors",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "pageerror events",
+      "observed": [],
+      "expected": "none",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    },
+    {
+      "id": "G-ALL-sampler",
+      "name": "Telemetry sampler covered the take",
+      "beat": null,
+      "exercised": true,
+      "held": true,
+      "metric": "samples / errors",
+      "observed": {
+        "samples": 8674,
+        "errors": 0,
+        "take_s": 145.5
+      },
+      "expected": ">= 10 Hz average",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "telemetry.jsonl",
+      "contract_ref": null,
+      "note": null,
+      "status": "HELD"
+    }
+  ],
+  "summary": {
+    "exercised": 26,
+    "total": 26,
+    "held": 26,
+    "failed": 0,
+    "inconclusive": 0,
+    "text": "26/26 exercised, 26/26 held"
+  },
+  "result": "PASS",
+  "kind": "demo_take",
+  "storyboard": "v1-variantB",
+  "target": "mock",
+  "facts": {
+    "target_kind": "mock",
+    "target_label": "LINUX MOCK TARGET \u2014 NOT QNX",
+    "physics_label": "SIMULATED ROBOT PHYSICS (mujoco, 2-DOF planar arm) on Linux host",
+    "policy_label": "SCRIPTED REFERENCE POLICY (hand-written)",
+    "disclaimer": "Design vocabulary only. Not certified. Not a medical device.",
+    "target_phrase": "the Linux mock target (NOT QNX)",
+    "platform": "Linux mock target (QNX API shim, test only)",
+    "redundancy": "N+1",
+    "kill_verb": "pkill -9 (mock stand-in for slay -9)",
+    "watchdog_ms": 25.0,
+    "tau_max_nm": [
+      18.0,
+      14.0
+    ],
+    "holdover_ms": 3000,
+    "dt_s": 0.002,
+    "storyboard": "v1-variantB",
+    "replay_speed": 0.25,
+    "run_id": "20261215T125424Z_9a4dda6-dirty_7309",
+    "rogue_tau_nm": [
+      80.0,
+      60.0
+    ],
+    "kill_cmd": "pkill -9 safety_supervisor rc=0 (mock stand-in for slay -9)"
+  },
+  "measured": {
+    "cold_open": {
+      "raw_violation_s": 3.944,
+      "raw_hard_stop_crashes": 8,
+      "protected_violation_steps": 0,
+      "clamped_s": 4.496,
+      "rogue_duration_s": 4.0,
+      "server_sim_t": 2.656
+    },
+    "freeze": {
+      "watchdog_s": 1.176,
+      "raw_violation_s": 1.17,
+      "freeze_s": 1.2,
+      "protected_violation_steps": 0,
+      "server_sim_t": 37.662
+    },
+    "failover": {
+      "rogue_start_sim_t": 59.382,
+      "rogue_end_sim_t": 67.382,
+      "failover_sim_t": 61.456,
+      "failover_after_rogue_s": 2.074,
+      "slay_round_trip_s": 0.054,
+      "sampler_edge": {
+        "take_t": 58.83,
+        "sim_t": 61.456,
+        "key": "role",
+        "from": "PRIMARY",
+        "to": "SHADOW",
+        "rogue": true,
+        "freeze": false
+      },
+      "primary_pid_before": 558325,
+      "primary_pid_after": 560772,
+      "failover_count_delta": 1,
+      "handbacks": 1,
+      "drive_fallback_delta": 0,
+      "storm_visible": true,
+      "shadow_s": 3.004,
+      "raw_violation_s": 7.946
+    },
+    "audit": {
+      "slog_markers": [
+        "PROMOTED",
+        "posix_spawn",
+        "HANDOVER"
+      ]
+    },
+    "attacks": {
+      "corrupt_sent": 20,
+      "crc_rejects_delta": 20,
+      "estop_s": 3.03
+    }
+  },
+  "scoreboard": {
+    "unprotected_violation_steps": 6530,
+    "protected_violation_steps": 0,
+    "unprotected_crashes": 24,
+    "protected_min_limit_distance_rad": 0.037,
+    "protected_cold_open_s": 0.0,
+    "protected_freeze_s": 0.0
+  },
+  "beats": [
+    {
+      "id": "B0",
+      "title": "Cold open",
+      "replay_after": false,
+      "planned_t": 0.0,
+      "planned_end": 17.0,
+      "status": "played",
+      "t_start": 0.016,
+      "t_end_observed": 5.105,
+      "t_end": 17.013
+    },
+    {
+      "id": "B1",
+      "title": "Architecture",
+      "replay_after": false,
+      "planned_t": 17.0,
+      "planned_end": 35.0,
+      "status": "played",
+      "t_start": 17.034,
+      "t_end_observed": 20.153,
+      "t_end": 35.003
+    },
+    {
+      "id": "B2",
+      "title": "Stuck inference",
+      "replay_after": false,
+      "planned_t": 35.0,
+      "planned_end": 53.0,
+      "status": "played",
+      "t_start": 35.009,
+      "t_end_observed": 37.79,
+      "t_end": 53.005
+    },
+    {
+      "id": "B3",
+      "title": "Kill the safety controller",
+      "replay_after": true,
+      "planned_t": 53.0,
+      "planned_end": 101.0,
+      "status": "played",
+      "t_start": 53.019,
+      "t_end_observed": 65.788,
+      "t_end": 101.018
+    },
+    {
+      "id": "B4",
+      "title": "Audit trail",
+      "replay_after": false,
+      "planned_t": 101.0,
+      "planned_end": 107.0,
+      "status": "played",
+      "t_start": 101.035,
+      "t_end_observed": 103.082,
+      "t_end": 107.016
+    },
+    {
+      "id": "B5",
+      "title": "Attack and E-STOP",
+      "replay_after": false,
+      "planned_t": 107.0,
+      "planned_end": 127.0,
+      "status": "played",
+      "t_start": 107.032,
+      "t_end_observed": 113.508,
+      "t_end": 127.0
+    },
+    {
+      "id": "B6",
+      "title": "Receipts",
+      "replay_after": false,
+      "planned_t": 127.0,
+      "planned_end": 141.0,
+      "status": "played",
+      "t_start": 127.005,
+      "t_end_observed": 127.038,
+      "t_end": 141.009
+    }
+  ],
+  "renderer": {
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.3.280 (NVIDIA Tesla P100-PCIE-16GB (0x000015F8)), NVIDIA)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "software": false
+  },
+  "git": {
+    "sha": "9a4dda62172f0cc9222621dec45d204165e41966",
+    "sha7": "9a4dda6",
+    "dirty": true,
+    "branch": "mega/demo"
+  },
+  "card_beat": "B6",
+  "take_end_s": 145.019,
+  "video": {
+    "file": "raw.webm",
+    "duration_s": 146.56,
+    "offset_est_page_s": 0.6889467689979938,
+    "offset_from_end_s": 1.540482384999052
+  },
+  "video_offset_s": 1.54,
+  "sampler": {
+    "samples": 8674,
+    "errors": 0,
+    "fallback_events": []
+  },
+  "dry_run": true,
+  "pace": "film",
+  "api": "v1",
+  "features": {
+    "v2": false,
+    "scene3d": false,
+    "native_render": false,
+    "brain": false,
+    "humans": false,
+    "moonshot": false,
+    "twin_split": true,
+    "faults": [
+      "chaos_storm",
+      "corrupt_packets",
+      "policy_freeze",
+      "rogue_torque",
+      "slay_primary",
+      "estop"
+    ]
+  },
+  "stack": {
+    "dashboard_exit": -15,
+    "mock_leftovers": []
+  },
+  "status_first": {
+    "t_platform": "Linux mock target (QNX API shim, test only)",
+    "t_active_role": "PRIMARY",
+    "t_estop": 0,
+    "t_clamp_events": 0,
+    "t_watchdog_events": 0,
+    "t_estop_events": 0,
+    "t_failover_count": 0,
+    "t_crc_rejects": 0,
+    "t_limit_violations": 0,
+    "t_primary_pid": 558325,
+    "t_primary_alive": true,
+    "t_shadow_pid": 558327,
+    "t_shadow_alive": true,
+    "t_shadow_active": false,
+    "t_lockstep_checks": 2482,
+    "t_lockstep_mismatch": 0,
+    "t_respawn_count": 0,
+    "t_ticks": 2841
+  },
+  "status_last": {
+    "t_platform": "Linux mock target (QNX API shim, test only)",
+    "t_active_role": "PRIMARY",
+    "t_estop": 0,
+    "t_clamp_events": 7,
+    "t_watchdog_events": 2,
+    "t_estop_events": 1,
+    "t_failover_count": 1,
+    "t_crc_rejects": 20,
+    "t_limit_violations": 0,
+    "t_primary_pid": 560772,
+    "t_primary_alive": true,
+    "t_shadow_pid": 558327,
+    "t_shadow_alive": true,
+    "t_shadow_active": false,
+    "t_lockstep_checks": 140883,
+    "t_lockstep_mismatch": 0,
+    "t_respawn_count": 1,
+    "t_ticks": 147154
+  }
+}

@@ -1,0 +1,220 @@
+[
+ {
+  "action": "rogue_torque",
+  "params": {
+   "duration": 4.0
+  },
+  "t_dispatch": 0.11,
+  "t_response": 0.111,
+  "ok": true,
+  "server_sim_t": 2.258,
+  "server_event": {
+   "id": 5,
+   "t": 2.258,
+   "src": "host",
+   "sev": "WARNING",
+   "msg": "FAULT: rogue AI torque spike +80/60 Nm for 4.0 s",
+   "run": 1
+  },
+  "response": {
+   "ok": true,
+   "action": "rogue",
+   "duration": 4.0,
+   "http_status": 200
+  }
+ },
+ {
+  "action": "rogue_torque",
+  "params": {
+   "duration": 0.1
+  },
+  "t_dispatch": 35.043,
+  "t_response": 35.044,
+  "ok": true,
+  "server_sim_t": 37.192,
+  "server_event": {
+   "id": 8,
+   "t": 37.192,
+   "src": "host",
+   "sev": "WARNING",
+   "msg": "FAULT: rogue AI torque spike +80/60 Nm for 0.1 s",
+   "run": 1
+  },
+  "response": {
+   "ok": true,
+   "action": "rogue",
+   "duration": 0.1,
+   "http_status": 200
+  }
+ },
+ {
+  "action": "policy_freeze",
+  "params": {
+   "duration": 1.2
+  },
+  "t_dispatch": 35.061,
+  "t_response": 35.063,
+  "ok": true,
+  "server_sim_t": 37.21,
+  "server_event": {
+   "id": 10,
+   "t": 37.21,
+   "src": "host",
+   "sev": "WARNING",
+   "msg": "FAULT: AI inference freeze for 1200 ms",
+   "run": 1
+  },
+  "response": {
+   "ok": true,
+   "action": "freeze",
+   "duration": 1.2,
+   "http_status": 200
+  }
+ },
+ {
+  "action": "chaos_storm",
+  "params": {
+   "on": "true"
+  },
+  "t_dispatch": 53.069,
+  "t_response": 53.12,
+  "ok": true,
+  "server_sim_t": 55.218,
+  "server_event": {
+   "id": 16,
+   "t": 55.218,
+   "src": "target",
+   "sev": "WARNING",
+   "msg": "operator: chaos_hog CPU storm ON",
+   "run": 1
+  },
+  "response": {
+   "ok": true,
+   "action": "chaos",
+   "output": "chaos_hog started (4 threads)",
+   "elapsed_s": 0.048,
+   "http_status": 200
+  }
+ },
+ {
+  "action": "rogue_torque",
+  "params": {
+   "duration": 8.0
+  },
+  "t_dispatch": 56.806,
+  "t_response": 56.809,
+  "ok": true,
+  "server_sim_t": 58.956,
+  "server_event": {
+   "id": 17,
+   "t": 58.956,
+   "src": "host",
+   "sev": "WARNING",
+   "msg": "FAULT: rogue AI torque spike +80/60 Nm for 8.0 s",
+   "run": 1
+  },
+  "response": {
+   "ok": true,
+   "action": "rogue",
+   "duration": 8.0,
+   "http_status": 200
+  }
+ },
+ {
+  "action": "slay_primary",
+  "params": {},
+  "t_dispatch": 58.82,
+  "t_response": 58.869,
+  "ok": true,
+  "server_sim_t": 60.968,
+  "server_event": {
+   "id": 20,
+   "t": 60.968,
+   "src": "target",
+   "sev": "CRITICAL",
+   "msg": "operator: slay -9 safety_supervisor",
+   "run": 1
+  },
+  "response": {
+   "ok": true,
+   "action": "slay",
+   "output": "pkill -9 safety_supervisor rc=0 (mock stand-in for slay -9)",
+   "elapsed_s": 0.047,
+   "http_status": 200
+  }
+ },
+ {
+  "action": "corrupt_packets",
+  "params": {
+   "count": 20
+  },
+  "t_dispatch": 107.045,
+  "t_response": 107.047,
+  "ok": true,
+  "server_sim_t": 109.194,
+  "server_event": {
+   "id": 29,
+   "t": 109.194,
+   "src": "host",
+   "sev": "WARNING",
+   "msg": "FAULT: 20 corrupted (bad CRC32) plant packets",
+   "run": 1
+  },
+  "response": {
+   "ok": true,
+   "action": "corrupt",
+   "count": 20,
+   "http_status": 200
+  }
+ },
+ {
+  "action": "estop",
+  "params": {
+   "on": "true"
+  },
+  "t_dispatch": 108.965,
+  "t_response": 108.967,
+  "ok": true,
+  "server_sim_t": 111.114,
+  "server_event": {
+   "id": 32,
+   "t": 111.114,
+   "src": "target",
+   "sev": "WARNING",
+   "msg": "operator: /dev/aegis/estop <- 1",
+   "run": 1
+  },
+  "response": {
+   "ok": true,
+   "action": "estop",
+   "output": "estop <- 1",
+   "elapsed_s": 0.0,
+   "http_status": 200
+  }
+ },
+ {
+  "action": "estop_release",
+  "params": {
+   "on": "false"
+  },
+  "t_dispatch": 112.006,
+  "t_response": 112.008,
+  "ok": true,
+  "server_sim_t": 114.156,
+  "server_event": {
+   "id": 35,
+   "t": 114.156,
+   "src": "target",
+   "sev": "WARNING",
+   "msg": "operator: /dev/aegis/estop <- 0",
+   "run": 1
+  },
+  "response": {
+   "ok": true,
+   "action": "estop",
+   "output": "estop <- 0",
+   "elapsed_s": 0.0,
+   "http_status": 200
+  }
+ }
+]

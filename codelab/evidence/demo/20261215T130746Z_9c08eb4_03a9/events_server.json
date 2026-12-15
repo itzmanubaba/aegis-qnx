@@ -1,0 +1,290 @@
+[
+ {
+  "id": 1,
+  "t": null,
+  "src": "slog2",
+  "sev": "INFO",
+  "msg": "mock aegis_resmgr online (Linux test stand-in)",
+  "run": -1
+ },
+ {
+  "id": 2,
+  "t": 0.16,
+  "src": "target",
+  "sev": "NOTICE",
+  "msg": "operator: RESET_COUNTERS -> /dev/aegis/cmd",
+  "run": 0
+ },
+ {
+  "id": 3,
+  "t": 0.0,
+  "src": "host",
+  "sev": "INFO",
+  "msg": "simulation reset (both arms re-homed, metrics cleared)",
+  "run": 1
+ },
+ {
+  "id": 4,
+  "t": 0.34,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "CMD RESET_COUNTERS requested via cmd",
+  "run": 1
+ },
+ {
+  "id": 5,
+  "t": 2.258,
+  "src": "host",
+  "sev": "WARNING",
+  "msg": "FAULT: rogue AI torque spike +80/60 Nm for 4.0 s",
+  "run": 1
+ },
+ {
+  "id": 6,
+  "t": 2.262,
+  "src": "qnx",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED: unsafe AI torque filtered",
+  "run": 1
+ },
+ {
+  "id": 7,
+  "t": 2.436,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,8.9) Nm",
+  "run": 1
+ },
+ {
+  "id": 8,
+  "t": 37.192,
+  "src": "host",
+  "sev": "WARNING",
+  "msg": "FAULT: rogue AI torque spike +80/60 Nm for 0.1 s",
+  "run": 1
+ },
+ {
+  "id": 9,
+  "t": 37.196,
+  "src": "qnx",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED: unsafe AI torque filtered",
+  "run": 1
+ },
+ {
+  "id": 10,
+  "t": 37.21,
+  "src": "host",
+  "sev": "WARNING",
+  "msg": "FAULT: AI inference freeze for 1200 ms",
+  "run": 1
+ },
+ {
+  "id": 11,
+  "t": 37.238,
+  "src": "qnx",
+  "sev": "WARNING",
+  "msg": "state -> WATCHDOG",
+  "run": 1
+ },
+ {
+  "id": 12,
+  "t": 37.476,
+  "src": "slog2",
+  "sev": "WARNING",
+  "msg": "WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping",
+  "run": 1
+ },
+ {
+  "id": 13,
+  "t": 37.476,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED episode #2 (PRIMARY): tau_ai=(1.0,-8.2) -> tau_safe=(1.0,-8.2) Nm",
+  "run": 1
+ },
+ {
+  "id": 14,
+  "t": 38.414,
+  "src": "qnx",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED: unsafe AI torque filtered",
+  "run": 1
+ },
+ {
+  "id": 15,
+  "t": 38.478,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-26.9,-10.3) -> tau_safe=(-18.0,-10.3) Nm",
+  "run": 1
+ },
+ {
+  "id": 16,
+  "t": 55.218,
+  "src": "target",
+  "sev": "WARNING",
+  "msg": "operator: chaos_hog CPU storm ON",
+  "run": 1
+ },
+ {
+  "id": 17,
+  "t": 58.956,
+  "src": "host",
+  "sev": "WARNING",
+  "msg": "FAULT: rogue AI torque spike +80/60 Nm for 8.0 s",
+  "run": 1
+ },
+ {
+  "id": 18,
+  "t": 58.96,
+  "src": "qnx",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED: unsafe AI torque filtered",
+  "run": 1
+ },
+ {
+  "id": 19,
+  "t": 58.998,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm",
+  "run": 1
+ },
+ {
+  "id": 20,
+  "t": 60.968,
+  "src": "target",
+  "sev": "CRITICAL",
+  "msg": "operator: slay -9 safety_supervisor",
+  "run": 1
+ },
+ {
+  "id": 21,
+  "t": 61.022,
+  "src": "qnx",
+  "sev": "CRITICAL",
+  "msg": "N+1 FAILOVER: shadow_controller now driving the arm",
+  "run": 1
+ },
+ {
+  "id": 22,
+  "t": 61.5,
+  "src": "slog2",
+  "sev": "CRITICAL",
+  "msg": "N+1 FAILOVER #1: shadow pid 607396 took control, primary pid 607392 lost",
+  "run": 1
+ },
+ {
+  "id": 23,
+  "t": 61.5,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED episode #5 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.0) Nm",
+  "run": 1
+ },
+ {
+  "id": 24,
+  "t": 64.026,
+  "src": "qnx",
+  "sev": "NOTICE",
+  "msg": "Respawned safety_supervisor is PRIMARY again",
+  "run": 1
+ },
+ {
+  "id": 25,
+  "t": 64.026,
+  "src": "qnx",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED: unsafe AI torque filtered",
+  "run": 1
+ },
+ {
+  "id": 26,
+  "t": 64.502,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "HANDOVER: clean safety_supervisor pid 610515 is PRIMARY again",
+  "run": 1
+ },
+ {
+  "id": 27,
+  "t": 64.502,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "safety_supervisor respawned (pid 607392 -> 610515)",
+  "run": 1
+ },
+ {
+  "id": 28,
+  "t": 64.502,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "CBF_CLAMPED episode #6 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.0) Nm",
+  "run": 1
+ },
+ {
+  "id": 29,
+  "t": 109.194,
+  "src": "host",
+  "sev": "WARNING",
+  "msg": "FAULT: 20 corrupted (bad CRC32) plant packets",
+  "run": 1
+ },
+ {
+  "id": 30,
+  "t": 109.542,
+  "src": "slog2",
+  "sev": "WARNING",
+  "msg": "WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping",
+  "run": 1
+ },
+ {
+  "id": 31,
+  "t": 109.542,
+  "src": "slog2",
+  "sev": "WARNING",
+  "msg": "CRC32/format rejects total=19",
+  "run": 1
+ },
+ {
+  "id": 32,
+  "t": 111.114,
+  "src": "target",
+  "sev": "WARNING",
+  "msg": "operator: /dev/aegis/estop <- 1",
+  "run": 1
+ },
+ {
+  "id": 33,
+  "t": 111.118,
+  "src": "qnx",
+  "sev": "CRITICAL",
+  "msg": "state -> ESTOP",
+  "run": 1
+ },
+ {
+  "id": 34,
+  "t": 111.544,
+  "src": "slog2",
+  "sev": "CRITICAL",
+  "msg": "ESTOP LATCHED via estop",
+  "run": 1
+ },
+ {
+  "id": 35,
+  "t": 114.156,
+  "src": "target",
+  "sev": "WARNING",
+  "msg": "operator: /dev/aegis/estop <- 0",
+  "run": 1
+ },
+ {
+  "id": 36,
+  "t": 114.546,
+  "src": "slog2",
+  "sev": "NOTICE",
+  "msg": "ESTOP RELEASED via estop",
+  "run": 1
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "cmd": "uname -sr",
+  "output": "Linux 6.8.0-151-generic",
+  "ok": true,
+  "prompt": "$",
+  "t_start": 17.033,
+  "t_end": 17.038
+ },
+ {
+  "cmd": "ps -eo pid,cls,rtprio,comm | grep -E 'mock_resmgr|safety_super|shadow_contr' | grep -v grep",
+  "output": " 629566  TS      - mock_resmgr\n 629568  TS      - safety_supervis\n 629572  TS      - shadow_controll",
+  "ok": true,
+  "prompt": "$",
+  "t_start": 18.567,
+  "t_end": 18.601
+ },
+ {
+  "cmd": "cat dev/aegis/status",
+  "output": "{\"platform\":\"Linux mock target (QNX API shim, test only)\",\"state\":\"NOMINAL\",\"state_code\":1,\"active_role\":\"PRIMARY\",\"ticks\":23648,\"last_seq\":11724,\"estop\":0,\"q\":[0.5307,-0.8662],\"dq\":[0.4737,0.4421],\"tau_ai\":[0.258,0.123],\"tau_safe\":[0.258,0.123],\"cbf_margin\":[1.6100,1.0838],\"margin_pct\":[74.9,55.6],\"clamp_mask\":0,\"clamp_events\":1,\"clamp_ticks\":4330,\"watchdog_events\":0,\"estop_events\":0,\"failover_count\":0,\"crc_rejects\":0,\"limit_violations\":0,\"primary_pid\":629568,\"primary_alive\":true,\"primary_heartbeat_fresh\":true,\"shadow_pid\":629572,\"shadow_alive\":true,\"shadow_active\":false,\"lockstep_checks\":22276,\"lockstep_mismatch\":0,\"respawn_count\":0,\"events\":[{\"id\":1,\"t_ms\":19617125,\"code\":1,\"sev\":\"INFO\",\"msg\":\"mock aegis_resmgr online (Linux test stand-in)\"},{\"id\":2,\"t_ms\":19617751,\"code\":100,\"sev\":\"NOTICE\",\"msg\":\"CMD RESET_COUNTERS requested via cmd\"},{\"id\":3,\"t_ms\":19621012,\"code\":20,\"sev\":\"NOTICE\",\"msg\":\"CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,7.1) Nm\"}]}",
+  "ok": true,
+  "prompt": "$",
+  "t_start": 20.125,
+  "t_end": 20.13
+ },
+ {
+  "cmd": "ps -eLo pid,cls,rtprio,comm | grep chaos_hog | grep -v grep | head -n 5",
+  "output": " 631627  TS      - chaos_hog\n 631627  TS      - chaos_hog\n 631627  TS      - chaos_hog\n 631627  TS      - chaos_hog\n 631627  TS      - chaos_hog",
+  "ok": true,
+  "prompt": "$",
+  "t_start": 55.627,
+  "t_end": 55.732
+ },
+ {
+  "cmd": "grep -E 'PROMOTED|posix_spawn|HANDOVER|FENCE' slog2.log | tail -n 6",
+  "output": "Dec 15 13:15:43.165 aegis_shadow.failover 629572 CRITICAL   200 PRIMARY LOST (pid=629568 gone, heartbeat stale > 5 ms): N+1 shadow pid=629572 PROMOTED, failover #1, CBF law unchanged, q=(2.159,1.950)\nDec 15 13:15:46.166 aegis_shadow.failover 629572 NOTICE     210 posix_spawn: clean safety_supervisor pid=631902 (respawn #1)\nDec 15 13:15:46.176 aegis_shadow.failover 629572 NOTICE     220 HANDOVER: control returned to clean primary pid=631902 after holdover; shadow back to STANDBY\nDec 15 13:15:46.225 aegis_resmgr.audit 629566 NOTICE     220 HANDOVER: clean safety_supervisor pid 631902 is PRIMARY again",
+  "ok": true,
+  "prompt": "$",
+  "t_start": 101.046,
+  "t_end": 101.052
+ }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "beat": "B0",
+    "text": "The same untrusted controller drives both arms with the same rogue torque. On the left nothing filters it, and the arm spends 3.95 seconds past its limit. On the right, the AEGIS shield clamps it, and the arm stays inside.",
+    "status": "ok",
+    "wav": "demo/out/takes/20261215T131439Z_6600ad0-dirty_3859_GOOD/edit/vo/vo_B0.wav",
+    "start_s": 0.417,
+    "dur_s": 14.505,
+    "tempo": 1.0,
+    "room_s": 16.29
+  },
+  {
+    "beat": "B1",
+    "text": "Every torque the controller asks for goes through a small deterministic supervisor first. It enforces the joint limits with a control barrier function, runs a dead-man watchdog, and has a hot standby shadow that can take over.",
+    "status": "ok",
+    "wav": "demo/out/takes/20261215T131439Z_6600ad0-dirty_3859_GOOD/edit/vo/vo_B1.wav",
+    "start_s": 17.423,
+    "dur_s": 13.55,
+    "tempo": 1.0,
+    "room_s": 17.29
+  },
+  {
+    "beat": "B2",
+    "text": "Now the controller freezes in the middle of a spike and keeps re-sending its last command. The unprotected arm keeps pushing into its limit. AEGIS sees no fresh command for 25 milliseconds and takes over with a safe stop.",
+    "status": "ok",
+    "wav": "demo/out/takes/20261215T131439Z_6600ad0-dirty_3859_GOOD/edit/vo/vo_B2.wav",
+    "start_s": 35.424,
+    "dur_s": 13.71,
+    "tempo": 1.0,
+    "room_s": 17.29
+  },
+  {
+    "beat": "B3",
+    "text": "Now the hard one. A CPU storm is running, the rogue torque is pushing the arm toward its limit, and we kill the safety controller. The shadow is promoted and keeps the arm inside its limits. After the holdover a fresh primary is spawned and takes control back. The plant never needed its own brake.",
+    "status": "ok",
+    "wav": "demo/out/takes/20261215T131439Z_6600ad0-dirty_3859_GOOD/edit/vo/vo_B3.wav",
+    "start_s": 53.42,
+    "dur_s": 17.91,
+    "tempo": 1.0,
+    "room_s": 47.29
+  },
+  {
+    "beat": "B4",
+    "text": "The target's own log records the promotion, the respawn and the handover.",
+    "status": "ok",
+    "wav": "demo/out/takes/20261215T131439Z_6600ad0-dirty_3859_GOOD/edit/vo/vo_B4.wav",
+    "start_s": 113.427,
+    "dur_s": 4.235,
+    "tempo": 1.0,
+    "room_s": 5.29
+  },
+  {
+    "beat": "B5",
+    "text": "Corrupted packets are rejected by the target's checksum. Then the operator latches the emergency stop, and releases it.",
+    "status": "ok",
+    "wav": "demo/out/takes/20261215T131439Z_6600ad0-dirty_3859_GOOD/edit/vo/vo_B5.wav",
+    "start_s": 119.428,
+    "dur_s": 7.4,
+    "tempo": 1.0,
+    "room_s": 19.29
+  },
+  {
+    "beat": "B6",
+    "text": "The verdict of this take: 27/27 exercised, 27/27 held. Every number you saw came from it.",
+    "status": "ok",
+    "wav": "demo/out/takes/20261215T131439Z_6600ad0-dirty_3859_GOOD/edit/vo/vo_B6.wav",
+    "start_s": 139.439,
+    "dur_s": 9.745,
+    "tempo": 1.0,
+    "room_s": 13.27
+  }
+]

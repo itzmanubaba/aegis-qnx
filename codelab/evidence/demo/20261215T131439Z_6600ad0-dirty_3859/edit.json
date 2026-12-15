@@ -1,0 +1,89 @@
+{
+  "take": "20261215T131439Z_6600ad0-dirty_3859_GOOD",
+  "master": "raw.webm",
+  "master_sha256": "0c511c8dc4e5ebbb8a725afcb2df7a4289ab8f6d280786bbe9fcb1389604e8be",
+  "started_utc": "2026-12-15T13:17:55Z",
+  "replay": {
+    "source_samples": 180,
+    "window_sim_t": [
+      61.024,
+      64.008
+    ],
+    "speed": 0.25,
+    "duration_s": "12.000000",
+    "render": {
+      "source_run": "demo/out/takes/20261215T131439Z_6600ad0-dirty_3859_GOOD/edit/replay_run",
+      "frames": 180,
+      "recorded_samples": 180,
+      "fps": 60,
+      "size": [
+        1920,
+        1080
+      ],
+      "raw_violation_samples": 180,
+      "qnx_violation_samples": 0,
+      "render_wall_s": 4.8,
+      "egl_device": "1",
+      "mujoco": "4.1.0"
+    },
+    "render_wall_s": 8.2
+  },
+  "segments": [
+    {
+      "kind": "take",
+      "t0": 0.0,
+      "t1": 101.013,
+      "out0": 0.0,
+      "label": ""
+    },
+    {
+      "kind": "replay",
+      "t0": 0.0,
+      "t1": 12.0,
+      "out0": 101.013,
+      "label": "REPLAY of run 20261215T131439Z_6600ad0-dirty_3859 \u00b7 0.25x"
+    },
+    {
+      "kind": "take",
+      "t0": 101.013,
+      "t1": 145.028,
+      "out0": 113.013,
+      "label": ""
+    }
+  ],
+  "captions": {
+    "cues": 8,
+    "skipped": []
+  },
+  "encode_wall_s": 40.3,
+  "final": "final.mp4",
+  "final_sha256": "dc3f1ed62483eb72c26dc555f8b054ed12bcbcc0da02099ef51cac1ef60d49ff",
+  "final_duration_s": 157.033,
+  "planned_duration_s": 157.028,
+  "runtime_ok": true,
+  "max_runtime_s": 175.0,
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "157.033333"
+    }
+  },
+  "voice": true,
+  "voice_engine": "flite (slt)",
+  "card_from_s": 139.039
+}
