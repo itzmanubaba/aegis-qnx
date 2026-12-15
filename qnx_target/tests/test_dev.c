@@ -185,12 +185,27 @@ static void test_no_controller_threshold(void) {
 
 static aegis_shared_state_t g_shm;
 static volatile int g_stop;
+static uint64_t g_pace_ns; /* 0 = free-running writer (worst case); else publish period */
+static uint64_t g_k;       /* writer sequence; continues across runs so ticks stay monotonic */
+
+static uint64_t mono_ns(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000ULL + (uint64_t)ts.tv_nsec;
+}
 
 static void *writer(void *arg) {
     (void)arg;
     aegis_snapshot_t s;
     memset(&s, 0, sizeof(s));
-    for (uint64_t k = 1; !g_stop; ++k) {
+    uint64_t next = mono_ns();
+    while (!g_stop) {
+        uint64_t k = ++g_k;
+        if (g_pace_ns) {
+            next += g_pace_ns;
+            while (!g_stop && mono_ns() < next) {
+            }
+        }
         s.tick_count = k;
         s.last_seq = k;
         s.q[0] = s.q[1] = (float)(k & 0xffff);
@@ -201,10 +216,10 @@ static void *writer(void *arg) {
     return NULL;
 }
 
-static void test_seqlock(void) {
-    printf("[seqlock] 2M concurrent reads vs. a free-running (worst-case) writer\n");
+static void seqlock_run(uint64_t pace_ns, long *ok_out, long *torn_out, long *busy_out, long *back_out) {
     pthread_t th;
     g_stop = 0;
+    g_pace_ns = pace_ns;
     pthread_create(&th, NULL, writer, NULL);
     long torn = 0, ok = 0, busy = 0;
     uint64_t last = 0;
@@ -229,11 +244,32 @@ static void test_seqlock(void) {
     }
     g_stop = 1;
     pthread_join(th, NULL);
+    *ok_out = ok;
+    *torn_out = torn;
+    *busy_out = busy;
+    *back_out = backwards;
+}
+
+static void test_seqlock(void) {
+    long ok, torn, busy, backwards;
+    printf("[seqlock] 2M concurrent reads vs. a free-running (worst-case) writer\n");
+    seqlock_run(0, &ok, &torn, &busy, &backwards);
     printf("  consistent=%ld torn=%ld busy(retry-limit)=%ld\n", ok, torn, busy);
     CHECK(torn == 0, "no torn snapshots (%ld)", torn);
     CHECK(backwards == 0, "snapshots never go back in time (%ld)", backwards);
-    /* Free-running writer (>>1 kHz) is a worst case; readers must still make progress. */
-    CHECK(ok > 100000, "reader made progress (%ld)", ok);
+    /* A free-running writer starves readers by an amount that depends on the host scheduler and
+     * core placement (measured 46k..1.1M of 2M on the same host), so here we only require progress;
+     * the quantitative liveness bound is checked below against a paced writer. */
+    CHECK(ok > 0, "reader made progress vs free-running writer (%ld)", ok);
+
+    /* Paced writer at 100 kHz: 100x the 1 kHz control loop, i.e. still far beyond the real publish
+     * rate. Readers must almost always get a consistent snapshot within the retry limit. */
+    printf("[seqlock] 2M concurrent reads vs. a 100 kHz writer (100x the control rate)\n");
+    seqlock_run(10000, &ok, &torn, &busy, &backwards);
+    printf("  consistent=%ld torn=%ld busy(retry-limit)=%ld\n", ok, torn, busy);
+    CHECK(torn == 0, "no torn snapshots at 100 kHz (%ld)", torn);
+    CHECK(backwards == 0, "snapshots never go back in time at 100 kHz (%ld)", backwards);
+    CHECK(ok > 1990000, "reader progress >= 99.5%% at 100 kHz (%ld)", ok);
 }
 
 int main(void) {
