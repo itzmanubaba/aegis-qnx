@@ -114,7 +114,7 @@ def robot_dofadr(m):
 GEN3_HOME = np.array([0.0, 0.26179939, 3.14159265, -2.26892803, 0.0, 0.95993109, 1.57079633])
 
 
-def ik_probe(m, d, pos_w, normal_w, axis_w=None, standoff=0.0, q0=None, iters=400, seed=0):
+def ik_probe(m, d, pos_w, normal_w, axis_w=None, standoff=0.0, q0=None, iters=400, seed=0, rot_weight=0.5):
     """Damped-least-squares IK: probe tip at pos_w + standoff*normal, probe axis (+z) = -normal."""
     qa, da = robot_qadr(m), robot_dofadr(m)
     sid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, "r_probe_tip")
@@ -122,8 +122,9 @@ def ik_probe(m, d, pos_w, normal_w, axis_w=None, standoff=0.0, q0=None, iters=40
     zt = -np.asarray(normal_w) / np.linalg.norm(normal_w)
     rng = np.random.default_rng(seed)
     best = None
-    lo = np.array([-6.0, -2.0, -6.0, -2.3, -6.0, -1.9, -6.0])
-    hi = -lo
+    jids = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, f"r_joint_{i}") for i in range(1, 8)]
+    lo = np.array([m.jnt_range[j][0] if m.jnt_limited[j] else -2 * math.pi for j in jids])
+    hi = np.array([m.jnt_range[j][1] if m.jnt_limited[j] else 2 * math.pi for j in jids])
     for attempt in range(12):
         q = (GEN3_HOME.copy() if q0 is None else np.asarray(q0, float).copy()) if attempt == 0 else \
             GEN3_HOME + rng.normal(scale=0.8, size=7)
@@ -139,7 +140,7 @@ def ik_probe(m, d, pos_w, normal_w, axis_w=None, standoff=0.0, q0=None, iters=40
             jr = np.zeros((3, m.nv))
             mujoco.mj_jacSite(m, d, jp, jr, sid)
             J = np.vstack([jp[:, da], jr[:, da]])
-            e = np.r_[e_p, 0.5 * e_r]
+            e = np.r_[e_p, rot_weight * e_r]
             lam = 1e-2
             dq = J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), e)
             q = np.clip(q + np.clip(dq, -0.2, 0.2), lo, hi)

@@ -30,7 +30,7 @@ NURSE_STOP = np.array([-0.10, -1.05, 0.0])
 IV_PUMP = np.array([-0.70, 0.62, 1.20])
 REACH_PEAK = np.array([-0.55, 0.30, 1.15])  # right-hand peak, contract §1.3
 # hand path waypoint over the robot's forearm (DV; the arm works from the cart toward the abdomen)
-REACH_OVER = np.array([-0.27, -0.22, 1.34])
+REACH_OVER = np.array([-0.24, -0.24, 1.31])
 CART_DROP = np.array([0.36, -0.84, 0.80])  # handover: where the gel bottle is put down on the cart top
 
 ENTRY_PATH = np.array([
@@ -43,7 +43,7 @@ HANDOVER_PATH = np.array([
 
 # Patient placement (see body.py for the anatomy). The supine pelvis frame maps
 # local x (anterior) -> +Z, local y (left) -> +Y, local z (superior) -> -X.
-PATIENT_ROOT = np.array([0.065, 0.0, 0.79])  # hip-joint centre
+PATIENT_ROOT = np.array([0.12, 0.0, 0.79])  # hip-joint centre
 PATIENT_R = np.column_stack([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]])
 
 BREATH_HZ = 14.0 / 60.0  # 14 breaths per minute

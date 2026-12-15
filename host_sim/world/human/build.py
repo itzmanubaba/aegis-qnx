@@ -29,9 +29,9 @@ VISUAL_GROUP = 1
 # side (RUQ) faces the robot (world -Y). DESIGN VALUES placed by surface anatomy, not imaging.
 _WINDOW_SPEC = {
     # name: (segment, geom, y_rel, z_rel, sweep axis in local frame)
-    "RUQ": ("abdomen", "abdomen", -0.075, 0.050, (0.0, 0.0, 1.0)),
-    "LUQ": ("abdomen", "abdomen", 0.075, 0.050, (0.0, 0.0, 1.0)),
-    "SUBX": ("abdomen", "abdomen", 0.0, 0.088, (0.0, 1.0, 0.0)),
+    "RUQ": ("abdomen", "abdomen", -0.050, 0.000, (0.0, 0.0, 1.0)),
+    "LUQ": ("abdomen", "abdomen", 0.040, 0.000, (0.0, 0.0, 1.0)),
+    "SUBX": ("abdomen", "abdomen", 0.0, 0.060, (0.0, 1.0, 0.0)),
     "SUPRA": ("pelvis", "pelvis", 0.0, 0.040, (0.0, 1.0, 0.0)),
 }
 
