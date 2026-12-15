@@ -1,0 +1,38 @@
+[
+ {
+  "round": 1,
+  "beta": 0.5,
+  "episodes": 1600,
+  "samples": 800000,
+  "rollout_interv_frac": 0.2484825,
+  "rollout_tau_dev_norm": 0.021898390725255013,
+  "rollout_s": 51.61924695968628
+ },
+ {
+  "round": 2,
+  "beta": 0.33333333333333337,
+  "episodes": 1600,
+  "samples": 800000,
+  "rollout_interv_frac": 0.268275,
+  "rollout_tau_dev_norm": 0.020077379420399666,
+  "rollout_s": 47.5470290184021
+ },
+ {
+  "round": 3,
+  "beta": 0.16666666666666669,
+  "episodes": 1600,
+  "samples": 800000,
+  "rollout_interv_frac": 0.252410625,
+  "rollout_tau_dev_norm": 0.018154209479689598,
+  "rollout_s": 60.44013237953186
+ },
+ {
+  "round": 4,
+  "beta": 0.0,
+  "episodes": 1600,
+  "samples": 800000,
+  "rollout_interv_frac": 0.266994375,
+  "rollout_tau_dev_norm": 0.01947595365345478,
+  "rollout_s": 89.01786065101624
+ }
+]

@@ -1,0 +1,13 @@
+# GPU environment for brain-train / brain-serve / render-native (contract §5.10).
+# Install into host_sim/.venv-gpu with:  host_sim/brain/train/setup_gpu.sh
+#
+# The P100s on this host are Pascal sm_60 and the driver is 560.35.05 (CUDA 12.6 max).
+# cu128+ wheels drop sm_50..sm_61 and need driver R570+, so torch MUST come from the cu126 index.
+# Verified by host_sim/tests/test_brain_train_gpu.py::test_torch_runs_on_p100 (capability (6,0), real matmul).
+# Do not use torch.compile / Triton (needs >= sm_70) or bf16 (emulated on Pascal, slower than fp32).
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+mujoco==4.1.0
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+pytest>=8
