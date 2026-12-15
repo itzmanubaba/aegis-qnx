@@ -317,6 +317,41 @@ class HumanAnimator:
                 out.append(Sphere(c[who][i], float(r[i]), v[i], hid, int(kind[i])))
         return out
 
+    def _sphere_tables(self):
+        """Flat (segment index into the cast-wide pose arrays, local centre, r, kind, human id) of every sphere."""
+        tab = getattr(self, "_sph_flat", None)
+        if tab is None:
+            gi, lc, r, kind, hid, off = [], [], [], [], [], 0
+            for who in self._cast:
+                si, lci, ri, ki, _ = self._sph[who]
+                gi.append(si + off)
+                lc.append(lci)
+                r.append(np.asarray(ri, float))
+                kind.append(np.asarray(ki, int))
+                hid.append(np.full(len(ri), HUMAN_IDS[who], int))
+                off += len(self._segs[who])
+            cat = (lambda xs, shape: np.concatenate(xs) if xs else np.zeros(shape))
+            tab = (cat(gi, 0).astype(int), cat(lc, (0, 3)), cat(r, 0), cat(kind, 0).astype(int),
+                   cat(hid, 0).astype(int))
+            self._sph_flat = tab
+        return tab
+
+    def _centres_flat(self, t: float) -> np.ndarray:
+        gi, lc, _, _, _ = self._sphere_tables()
+        pos, quat = self._interp_flat(t)
+        R = _quats_to_mats(quat[gi])
+        return pos[gi] + np.einsum("nij,nj->ni", R, lc)
+
+    def sphere_arrays(self, t: float):
+        """The same spheres as :meth:`spheres` as arrays ``(C[N,3], R[N], V[N,3], human_id[N], kind[N])``.
+        Integrator (merge): the World calls this once per control step at 500 Hz; building ``Sphere`` tuples
+        person by person cost ~2 ms per call there. Values equal ``spheres(t)`` (checked in human tests)."""
+        _, _, r, kind, hid = self._sphere_tables()
+        c = self._centres_flat(t)
+        a = self._centres_flat(t - 0.5 * KEY_DT)
+        b = self._centres_flat(t + 0.5 * KEY_DT)
+        return c, r.copy(), (b - a) / KEY_DT, hid.copy(), kind.copy()
+
     def sphere_segments(self) -> list[str]:
         """Segment body name of each sphere, aligned with ``spheres()``."""
         out = []

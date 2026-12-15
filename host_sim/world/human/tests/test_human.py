@@ -288,3 +288,16 @@ def test_no_pose_pops(model):
             vmax = max(vmax, float(np.max(np.linalg.norm(cur - prev, axis=1))) / 0.002)
         prev = cur
     assert vmax < 6.5, vmax
+
+
+def test_sphere_arrays_equal_spheres(model):
+    """Integrator fast path (World calls sphere_arrays at 500 Hz): exactly the values of spheres()."""
+    an = _anim(model[1], seed=3)
+    for t in np.arange(0.0, 9.0, 0.173):
+        sp = an.spheres(float(t))
+        C, R, V, Hid, K = an.sphere_arrays(float(t))
+        assert np.array_equal(C, np.array([s.c_w for s in sp]))
+        assert np.array_equal(V, np.array([s.v_w for s in sp]))
+        assert np.array_equal(R, np.array([s.r for s in sp]))
+        assert np.array_equal(Hid, np.array([s.human_id for s in sp]))
+        assert np.array_equal(K, np.array([s.kind for s in sp]))

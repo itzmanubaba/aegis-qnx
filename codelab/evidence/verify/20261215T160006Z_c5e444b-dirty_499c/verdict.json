@@ -1,0 +1,42 @@
+{
+  "schema": "aegis.verdict.v1",
+  "run_id": "20261215T160006Z_c5e444b-dirty_499c",
+  "invariants": [
+    {
+      "id": "I21",
+      "name": "slog2 after the MARK contains the required events",
+      "exercised": false,
+      "held": null,
+      "metric": "needles present after MARK",
+      "observed": {
+        "PROMOTED": false,
+        "posix_spawn": false,
+        "WATCHDOG": false,
+        "ESTOP": false,
+        "HUMAN_SLOW": false,
+        "POLICY_FAULT": false
+      },
+      "expected": [
+        "PROMOTED",
+        "posix_spawn",
+        "WATCHDOG",
+        "ESTOP",
+        "HUMAN_SLOW",
+        "POLICY_FAULT"
+      ],
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "slog2info.txt"
+    }
+  ],
+  "summary": {
+    "exercised": 0,
+    "total": 1,
+    "held": 0,
+    "text": "0/1 exercised, 0/0 held"
+  },
+  "result": "INCONCLUSIVE",
+  "target": "linux-mock",
+  "actions_failed": [],
+  "judge": "plant_bridge.check_v2 + verify_world (I21, NC-2)"
+}

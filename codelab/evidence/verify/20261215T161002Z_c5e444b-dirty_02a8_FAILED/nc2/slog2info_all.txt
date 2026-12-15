@@ -1,0 +1,224 @@
+LINUX MOCK TARGET — NOT QNX: mock_resmgr2 pid 1210049 dev /tmp/aegis_mock_v2_oeepgpmv/dev/aegis shm /aegis_state_1000_1209987_36160 (created, ESTOP latched)
+[30138.992] aegis_primary INFO: aegis_primary pid 1210051 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[30138.992] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30138.994] aegis_primary INFO: aegis_primary pid 1210051 is ACTIVE at epoch 1 (cold start)
+[30138.996] aegis_primary CRITICAL: ESTOP LATCHED (source BOOT)
+[30138.996] aegis_primary WARN: state - -> ESTOP (reasons 0x8000 stop NONE; state age -1 us, bad streak 0, have 0)
+[30139.544] aegis_primary WARN: ESTOP RESET+ENABLE (source NONE)
+[30139.544] aegis_primary WARN: state ESTOP -> RECOVERY (reasons 0x0 stop NONE; state age -1 us, bad streak 0, have 0)
+[30141.360] aegis_primary WARN: state RECOVERY -> INFEASIBLE (reasons 0x10000 stop NONE; state age 0 us, bad streak 0, have 1)
+[30141.494] aegis_primary WARN: state INFEASIBLE -> FORCE_LIMIT (reasons 0x10000 stop NONE; state age 1999 us, bad streak 0, ha
+[30141.586] aegis_primary WARN: state FORCE_LIMIT -> SENSOR_FAULT (reasons 0x4000 stop NONE; state age 10011 us, bad streak 3, 
+[30139.293] aegis_shadow INFO: aegis_shadow pid 1210052 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[30139.293] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30139.295] aegis_shadow INFO: standby: watching active pid 1210051 (epoch 1)
+[30141.597] aegis_shadow CRITICAL: fenced active pid 1210051 with SIGKILL: active receiving but not driving
+[30141.597] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1210052 took over at epoch 2 (active receiving but not driving)
+[30141.597] aegis_shadow INFO: adopted snapshot tick 1295 of pid 1210051 (state SENSOR_FAULT)
+[30141.599] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[30141.599] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x40000 stop NONE; state age 1904 us, bad streak 6, have 1)
+[30141.599] aegis_shadow WARN: rejects: implausible+6 
+[30141.707] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x140400 stop NONE; state age 0 us, bad streak 0, have 
+[30141.719] aegis_shadow WARN: state WATCHDOG -> FORCE_LIMIT (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1
+[30141.731] aegis_shadow WARN: state FORCE_LIMIT -> RECOVERY (reasons 0x140000 stop NONE; state age 2000 us, bad streak 0, hav
+[30141.743] aegis_shadow WARN: state RECOVERY -> INFEASIBLE (reasons 0x150000 stop NONE; state age 0 us, bad streak 0, have 1)
+[30141.745] aegis_shadow WARN: state INFEASIBLE -> WATCHDOG (reasons 0x150400 stop NONE; state age 2002 us, bad streak 0, have
+[30141.815] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x144400 stop NONE; state age 9997 us, bad streak 3, ha
+[30142.599] aegis_shadow WARN: rejects: implausible+178 policy_stale+132 
+[30142.603] aegis_shadow INFO: posix_spawn aegis_primary pid 1210236 as standby (standby missing for 1 s)
+[30142.603] aegis_primary INFO: aegis_primary pid 1210236 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[30142.603] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30142.605] aegis_primary INFO: standby: watching active pid 1210052 (epoch 2)
+[30142.905] aegis_primary CRITICAL: fenced active pid 1210052 with SIGKILL: active receiving but not driving
+[30142.905] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1210236 took over at epoch 3 (active receiving but not driving)
+[30142.905] aegis_primary INFO: adopted snapshot tick 1802 of pid 1210052 (state SENSOR_FAULT)
+[30142.907] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[30142.907] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x100400 stop NONE; state age 1948 us, bad streak 13, have 1)
+[30142.907] aegis_primary WARN: rejects: implausible+257 policy_stale+159 
+[30143.907] aegis_primary WARN: rejects: implausible+234 policy_stale+79 
+[30143.911] aegis_primary INFO: posix_spawn aegis_shadow pid 1210353 as standby (standby missing for 1 s)
+[30143.911] aegis_shadow INFO: aegis_shadow pid 1210353 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[30143.912] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30143.914] aegis_shadow INFO: standby: watching active pid 1210236 (epoch 3)
+[30144.230] aegis_shadow CRITICAL: fenced active pid 1210236 with SIGKILL: active receiving but not driving
+[30144.230] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1210353 took over at epoch 4 (active receiving but not driving)
+[30144.230] aegis_shadow INFO: adopted snapshot tick 813 of pid 1210236 (state SENSOR_FAULT)
+[30144.232] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[30144.232] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x540400 stop NONE; state age 1951 us, bad streak 6, have 1)
+[30144.232] aegis_shadow WARN: rejects: implausible+570 policy_stale+259 
+[30144.538] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x540400 stop NONE; state age 0 us, bad streak 0, have 
+[30144.598] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x540000 stop NONE; state age 0 us, bad streak 0, have 1)
+[30144.624] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x540400 stop NONE; state age 1999 us, bad streak 0, have 1
+[30144.748] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x544400 stop NONE; state age 8000 us, bad streak 3, ha
+[30145.112] aegis_shadow WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x540400 stop NONE; state age 0 us, bad streak 0, have 
+[30145.134] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x540000 stop NONE; state age 0 us, bad streak 0, have 1)
+[30145.160] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x540400 stop NONE; state age 0 us, bad streak 0, have 1)
+[30145.216] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x540000 stop NONE; state age 0 us, bad streak 0, have 1)
+[30145.232] aegis_shadow WARN: rejects: implausible+99 policy_stale+211 
+[30145.235] aegis_shadow INFO: posix_spawn aegis_primary pid 1210357 as standby (standby missing for 1 s)
+[30145.235] aegis_primary INFO: aegis_primary pid 1210357 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[30145.235] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30145.237] aegis_primary INFO: standby: watching active pid 1210353 (epoch 4)
+[30145.242] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x540400 stop NONE; state age 0 us, bad streak 0, have 1)
+[30145.634] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x540000 stop NONE; state age 0 us, bad streak 0, have 1)
+[30145.660] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x540400 stop NONE; state age 0 us, bad streak 0, have 1)
+[30145.842] aegis_shadow WARN: state WATCHDOG -> RECOVERY (reasons 0x140000 stop NONE; state age 0 us, bad streak 0, have 1)
+[30145.868] aegis_shadow WARN: state RECOVERY -> WATCHDOG (reasons 0x140400 stop NONE; state age 8012 us, bad streak 2, have 1
+[30145.870] aegis_shadow WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x144400 stop NONE; state age 10011 us, bad streak 3, h
+[30145.881] aegis_primary CRITICAL: fenced active pid 1210353 with SIGKILL: active receiving but not driving
+[30145.881] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1210357 took over at epoch 5 (active receiving but not driving)
+[30145.881] aegis_primary INFO: adopted snapshot tick 984 of pid 1210353 (state SENSOR_FAULT)
+[30145.883] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[30145.883] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x100400 stop NONE; state age 1907 us, bad streak 6, have 1)
+[30145.883] aegis_primary WARN: rejects: implausible+675 policy_stale+665 
+[30146.883] aegis_primary WARN: rejects: implausible+215 policy_stale+104 
+[30146.886] aegis_primary INFO: posix_spawn aegis_shadow pid 1210359 as standby (standby missing for 1 s)
+[30146.886] aegis_shadow INFO: aegis_shadow pid 1210359 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[30146.886] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30146.888] aegis_shadow INFO: standby: watching active pid 1210357 (epoch 5)
+[30147.186] aegis_shadow CRITICAL: fenced active pid 1210357 with SIGKILL: active receiving but not driving
+[30147.186] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1210359 took over at epoch 6 (active receiving but not driving)
+[30147.186] aegis_shadow INFO: adopted snapshot tick 975 of pid 1210357 (state SENSOR_FAULT)
+[30147.188] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[30147.188] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x140400 stop NONE; state age 1931 us, bad streak 10, have 1)
+[30147.188] aegis_shadow WARN: rejects: implausible+956 policy_stale+800 
+[30148.188] aegis_shadow WARN: rejects: implausible+178 policy_stale+142 
+[30148.192] aegis_shadow INFO: posix_spawn aegis_primary pid 1210410 as standby (standby missing for 1 s)
+[30148.192] aegis_primary INFO: aegis_primary pid 1210410 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[30148.192] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30148.194] aegis_primary INFO: standby: watching active pid 1210359 (epoch 6)
+[30148.492] aegis_primary CRITICAL: fenced active pid 1210359 with SIGKILL: active receiving but not driving
+[30148.492] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1210410 took over at epoch 7 (active receiving but not driving)
+[30148.492] aegis_primary INFO: adopted snapshot tick 803 of pid 1210359 (state SENSOR_FAULT)
+[30148.494] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[30148.494] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x100400 stop NONE; state age 1905 us, bad streak 19, have 1)
+[30148.494] aegis_primary WARN: rejects: implausible+1200 policy_stale+971 
+[30148.682] aegis_primary WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x110400 stop NONE; state age 0 us, bad streak 0, have 
+[30148.722] aegis_primary WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x104400 stop NONE; state age 9995 us, bad streak 3, ha
+[30149.496] aegis_primary WARN: rejects: implausible+191 policy_stale+120 
+[30149.499] aegis_primary INFO: posix_spawn aegis_shadow pid 1210496 as standby (standby missing for 1 s)
+[30149.499] aegis_shadow INFO: aegis_shadow pid 1210496 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[30149.499] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30149.501] aegis_shadow INFO: standby: watching active pid 1210410 (epoch 7)
+[30149.799] aegis_shadow CRITICAL: fenced active pid 1210410 with SIGKILL: active receiving but not driving
+[30149.799] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1210496 took over at epoch 8 (active receiving but not driving)
+[30149.799] aegis_shadow INFO: adopted snapshot tick 803 of pid 1210410 (state SENSOR_FAULT)
+[30149.801] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[30149.801] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x540400 stop NONE; state age 1954 us, bad streak 7, have 1)
+[30149.801] aegis_shadow WARN: rejects: implausible+1473 policy_stale+1111 
+[30150.801] aegis_shadow WARN: rejects: implausible+253 policy_stale+66 
+[30150.804] aegis_shadow INFO: posix_spawn aegis_primary pid 1210498 as standby (standby missing for 1 s)
+[30150.804] aegis_primary INFO: aegis_primary pid 1210498 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[30150.804] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30150.807] aegis_primary INFO: standby: watching active pid 1210496 (epoch 8)
+[30151.104] aegis_primary CRITICAL: fenced active pid 1210496 with SIGKILL: active receiving but not driving
+[30151.104] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1210498 took over at epoch 9 (active receiving but not driving)
+[30151.104] aegis_primary INFO: adopted snapshot tick 802 of pid 1210496 (state SENSOR_FAULT)
+[30151.106] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[30151.106] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x500400 stop NONE; state age 1929 us, bad streak 14, have 1)
+[30151.106] aegis_primary WARN: rejects: implausible+1805 policy_stale+1197 
+[30152.108] aegis_primary WARN: rejects: implausible+262 policy_stale+59 
+[30152.110] aegis_primary INFO: posix_spawn aegis_shadow pid 1210501 as standby (standby missing for 1 s)
+[30152.110] aegis_shadow INFO: aegis_shadow pid 1210501 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[30152.110] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30152.113] aegis_shadow INFO: standby: watching active pid 1210498 (epoch 9)
+[30152.411] aegis_shadow CRITICAL: fenced active pid 1210498 with SIGKILL: active receiving but not driving
+[30152.411] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1210501 took over at epoch 10 (active receiving but not driving)
+[30152.411] aegis_shadow INFO: adopted snapshot tick 798 of pid 1210498 (state SENSOR_FAULT)
+[30152.413] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[30152.413] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x540400 stop NONE; state age 1958 us, bad streak 15, have 1)
+[30152.413] aegis_shadow WARN: rejects: implausible+2147 policy_stale+1272 
+[30153.413] aegis_shadow WARN: rejects: implausible+208 policy_stale+97 
+[30153.416] aegis_primary INFO: aegis_primary pid 1210552 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[30153.416] aegis_shadow INFO: posix_spawn aegis_primary pid 1210552 as standby (standby missing for 1 s)
+[30153.416] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30153.418] aegis_primary INFO: standby: watching active pid 1210501 (epoch 10)
+[30153.750] aegis_primary CRITICAL: fenced active pid 1210501 with SIGKILL: active receiving but not driving
+[30153.750] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1210552 took over at epoch 11 (active receiving but not driving)
+[30153.750] aegis_primary INFO: adopted snapshot tick 819 of pid 1210501 (state SENSOR_FAULT)
+[30153.752] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[30153.752] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x100400 stop NONE; state age 1914 us, bad streak 7, have 1)
+[30153.752] aegis_primary WARN: rejects: implausible+2433 policy_stale+1401 
+[30154.754] aegis_primary WARN: rejects: implausible+237 policy_stale+87 
+[30154.757] aegis_shadow INFO: aegis_shadow pid 1210634 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[30154.757] aegis_primary INFO: posix_spawn aegis_shadow pid 1210634 as standby (standby missing for 1 s)
+[30154.757] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30154.759] aegis_shadow INFO: standby: watching active pid 1210552 (epoch 11)
+[30155.073] aegis_shadow CRITICAL: fenced active pid 1210552 with SIGKILL: active receiving but not driving
+[30155.073] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1210634 took over at epoch 12 (active receiving but not driving)
+[30155.073] aegis_shadow INFO: adopted snapshot tick 828 of pid 1210552 (state SENSOR_FAULT)
+[30155.075] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[30155.075] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x140400 stop NONE; state age 1963 us, bad streak 6, have 1)
+[30155.075] aegis_shadow WARN: rejects: implausible+2745 policy_stale+1518 
+[30156.077] aegis_shadow WARN: rejects: implausible+159 policy_stale+94 
+[30156.080] aegis_shadow INFO: posix_spawn aegis_primary pid 1210635 as standby (standby missing for 1 s)
+[30156.080] aegis_primary INFO: aegis_primary pid 1210635 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[30156.080] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30156.082] aegis_primary INFO: standby: watching active pid 1210634 (epoch 12)
+[30156.406] aegis_primary CRITICAL: fenced active pid 1210634 with SIGKILL: active receiving but not driving
+[30156.406] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1210635 took over at epoch 13 (active receiving but not driving)
+[30156.406] aegis_primary INFO: adopted snapshot tick 824 of pid 1210634 (state SENSOR_FAULT)
+[30156.408] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[30156.408] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x500400 stop NONE; state age 1921 us, bad streak 5, have 1)
+[30156.408] aegis_primary WARN: rejects: implausible+2967 policy_stale+1646 
+[30157.410] aegis_primary WARN: rejects: implausible+226 policy_stale+49 
+[30157.413] aegis_primary INFO: posix_spawn aegis_shadow pid 1210640 as standby (standby missing for 1 s)
+[30157.413] aegis_shadow INFO: aegis_shadow pid 1210640 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[30157.413] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30157.415] aegis_shadow INFO: standby: watching active pid 1210635 (epoch 13)
+[30157.713] aegis_shadow CRITICAL: fenced active pid 1210635 with SIGKILL: active receiving but not driving
+[30157.713] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1210640 took over at epoch 14 (active receiving but not driving)
+[30157.713] aegis_shadow INFO: adopted snapshot tick 816 of pid 1210635 (state SENSOR_FAULT)
+[30157.715] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[30157.715] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x540400 stop NONE; state age 1926 us, bad streak 16, have 1)
+[30157.715] aegis_shadow WARN: rejects: implausible+3270 policy_stale+1710 
+[30158.717] aegis_shadow WARN: rejects: implausible+242 policy_stale+62 
+[30158.719] aegis_shadow INFO: posix_spawn aegis_primary pid 1210714 as standby (standby missing for 1 s)
+[30158.719] aegis_primary INFO: aegis_primary pid 1210714 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[30158.719] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30158.721] aegis_primary INFO: standby: watching active pid 1210640 (epoch 14)
+[30159.029] aegis_primary CRITICAL: fenced active pid 1210640 with SIGKILL: active receiving but not driving
+[30159.029] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1210714 took over at epoch 15 (active receiving but not driving)
+[30159.029] aegis_primary INFO: adopted snapshot tick 808 of pid 1210640 (state SENSOR_FAULT)
+[30159.031] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[30159.032] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x500400 stop NONE; state age 1922 us, bad streak 6, have 1)
+[30159.032] aegis_primary WARN: rejects: implausible+3581 policy_stale+1795 
+[30160.033] aegis_primary WARN: rejects: implausible+180 policy_stale+123 
+[30160.036] aegis_primary INFO: posix_spawn aegis_shadow pid 1210784 as standby (standby missing for 1 s)
+[30160.036] aegis_shadow INFO: aegis_shadow pid 1210784 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[30160.036] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30160.038] aegis_shadow INFO: standby: watching active pid 1210714 (epoch 15)
+[30160.417] aegis_primary WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 
+[30160.523] aegis_primary WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x504400 stop NONE; state age 9999 us, bad streak 3, ha
+[30160.534] aegis_shadow CRITICAL: fenced active pid 1210714 with SIGKILL: active receiving but not driving
+[30160.534] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1210784 took over at epoch 16 (active receiving but not driving)
+[30160.534] aegis_shadow INFO: adopted snapshot tick 907 of pid 1210714 (state SENSOR_FAULT)
+[30160.536] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[30160.536] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x540400 stop NONE; state age 1938 us, bad streak 6, have 1)
+[30160.536] aegis_shadow WARN: rejects: implausible+3805 policy_stale+2028 
+[30161.536] aegis_shadow WARN: rejects: implausible+191 policy_stale+129 
+[30161.539] aegis_shadow INFO: posix_spawn aegis_primary pid 1210787 as standby (standby missing for 1 s)
+[30161.539] aegis_primary INFO: aegis_primary pid 1210787 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 0 SHIELD BYPAS
+[30161.539] aegis_primary CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30161.541] aegis_primary INFO: standby: watching active pid 1210784 (epoch 16)
+[30161.871] aegis_primary CRITICAL: fenced active pid 1210784 with SIGKILL: active receiving but not driving
+[30161.871] aegis_primary CRITICAL: PROMOTED: aegis_primary pid 1210787 took over at epoch 17 (active receiving but not driving)
+[30161.871] aegis_primary INFO: adopted snapshot tick 917 of pid 1210784 (state SENSOR_FAULT)
+[30161.873] aegis_primary WARN: ESTOP clear at activation (source NONE)
+[30161.873] aegis_primary WARN: state - -> SENSOR_FAULT (reasons 0x500400 stop NONE; state age 1933 us, bad streak 6, have 1)
+[30161.873] aegis_primary WARN: rejects: implausible+4071 policy_stale+2188 
+[30161.991] aegis_primary WARN: state SENSOR_FAULT -> WATCHDOG (reasons 0x500400 stop NONE; state age 0 us, bad streak 0, have 
+[30162.119] aegis_primary WARN: state WATCHDOG -> RECOVERY (reasons 0x500000 stop NONE; state age 0 us, bad streak 0, have 1)
+[30162.145] aegis_primary WARN: state RECOVERY -> WATCHDOG (reasons 0x504400 stop NONE; state age 4003 us, bad streak 1, have 1
+[30162.151] aegis_primary WARN: state WATCHDOG -> SENSOR_FAULT (reasons 0x504400 stop NONE; state age 9992 us, bad streak 3, ha
+[30162.873] aegis_primary WARN: rejects: implausible+179 policy_stale+137 
+[30162.876] aegis_primary INFO: posix_spawn aegis_shadow pid 1210837 as standby (standby missing for 1 s)
+[30162.876] aegis_shadow INFO: aegis_shadow pid 1210837 up: robot gen3 n=7 L=8ms W=25ms SCHED_OTHER prio 0 cpu 1 SHIELD BYPASS
+[30162.876] aegis_shadow CRITICAL: LINUX MOCK TARGET with --shield bypass: NO SAFETY FILTER
+[30162.878] aegis_shadow INFO: standby: watching active pid 1210787 (epoch 17)
+[30163.207] aegis_shadow CRITICAL: fenced active pid 1210787 with SIGKILL: active receiving but not driving
+[30163.207] aegis_shadow CRITICAL: PROMOTED: aegis_shadow pid 1210837 took over at epoch 18 (active receiving but not driving)
+[30163.207] aegis_shadow INFO: adopted snapshot tick 817 of pid 1210787 (state SENSOR_FAULT)
+[30163.208] aegis_shadow WARN: ESTOP clear at activation (source NONE)
+[30163.208] aegis_shadow WARN: state - -> SENSOR_FAULT (reasons 0x540400 stop NONE; state age 1114 us, bad streak 7, have 1)
+[30163.208] aegis_shadow WARN: rejects: implausible+4313 policy_stale+2370 

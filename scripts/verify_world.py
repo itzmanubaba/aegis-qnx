@@ -43,8 +43,11 @@ sys.path.insert(0, str(HOST_SIM))
 sys.path.insert(0, str(SCRIPTS))
 import evidence_manifest as em  # noqa: E402
 
-MOCK_BIN = ROOT / "qnx_target" / "build" / "linux-mock"
-QNX_BIN = ROOT / "qnx_target" / "build" / "x86_64"
+# qnx-core builds the v2 mock into build/v2/linux-mock (resource manager stand-in: mock_resmgr2); chaos_hog is
+# shared with v1 and lives in build/linux-mock (integrator fix at the mega merge).
+MOCK_BIN = ROOT / "qnx_target" / "build" / "v2" / "linux-mock"
+MOCK_V1_BIN = ROOT / "qnx_target" / "build" / "linux-mock"
+QNX_BIN = ROOT / "qnx_target" / "build" / "v2" / "x86_64"
 SCENARIO_ROBOT = {"bedside_efast": "gen3", "efast_no_humans": "gen3", "legacy_pendulum": "planar2"}
 EXIT_FAIL, EXIT_MISSING, EXIT_REFUSED, EXIT_INCONCLUSIVE = 1, 3, 4, 5
 
@@ -135,7 +138,7 @@ def preflight(target: str) -> list[str]:
     except Exception as e:  # import errors of a peer module are reported, not hidden
         missing.append(f"plant_bridge import failed: {e!r} [scenarios]")
     if target == "mock":
-        for b in ("aegis_resmgr", "aegis_primary", "aegis_shadow"):
+        for b in ("mock_resmgr2", "aegis_primary", "aegis_shadow"):
             if not (MOCK_BIN / b).is_file():
                 missing.append(f"{(MOCK_BIN / b).relative_to(ROOT)} (make -C qnx_target host) [qnx-core]")
     return missing
@@ -200,7 +203,7 @@ class MockTarget:
         self.mock_dir = Path(tempfile.mkdtemp(prefix="aegis_mock_v2_"))
         self.port = free_port()
         self.addr = f"127.0.0.1:{self.port}"
-        self.env = dict(os.environ, AEGIS_MOCK_DIR=str(self.mock_dir),
+        self.env = dict(os.environ, AEGIS_MOCK_DIR=str(self.mock_dir), AEGIS_DEV_DIR=str(self.mock_dir / "dev/aegis"),
                         AEGIS_SHM_NAME=f"/aegis_state_{os.getuid()}_{os.getpid()}_{self.port}",
                         AEGIS_KEY_DIR=str(keydir))
         self.procs: list[subprocess.Popen] = []
@@ -216,7 +219,7 @@ class MockTarget:
     def start(self) -> None:
         common = ["-R", self.robot, "-k", str(self.keydir), "-p", str(self.port), "-b", "127.0.0.1"]
         extra = ["--shield", "bypass"] if self.bypass else []
-        self._spawn("resmgr", [str(MOCK_BIN / "aegis_resmgr"), "-k", str(self.keydir)])
+        self._spawn("resmgr", [str(MOCK_BIN / "mock_resmgr2"), "-R", self.robot, "-U"])
         self._wait(lambda: (self.mock_dir / "dev/aegis/status").exists(), "mock resmgr status node")
         self._spawn("primary", [str(MOCK_BIN / "aegis_primary"), *common, "-c", "0", *extra])
         time.sleep(0.3)
@@ -259,8 +262,9 @@ class MockTarget:
             os.close(fd)
 
     def slog(self) -> str:
-        p = self.mock_dir / "slog2.log"
-        return p.read_text() if p.exists() else ""
+        # the mock logs to stderr (aegis_log2.h); _spawn captures it per process
+        return "".join((self.log_dir / f"mock_{n}.log").read_text(errors="replace")
+                       for n in ("resmgr", "primary", "shadow") if (self.log_dir / f"mock_{n}.log").exists())
 
     def audit(self) -> str:
         p = self.mock_dir / "dev/aegis/audit"
@@ -272,7 +276,7 @@ class MockTarget:
         return r.stdout
 
     def chaos(self, seconds: int) -> str:
-        p = self._spawn("chaos", [str(MOCK_BIN / "chaos_hog"), "4", "10", str(int(seconds))])
+        p = self._spawn("chaos", [str(MOCK_V1_BIN / "chaos_hog"), "4", "10", str(int(seconds))])
         time.sleep(1.0)
         return (self.log_dir / "mock_chaos.log").read_text() if p else ""
 
@@ -412,8 +416,19 @@ class Run:
         self.storm_until = 0.0
         pending = sorted(self.schedule, key=lambda r: r[0])
         plantd = self.procs[-1]
-        while plantd.poll() is None and time.monotonic() - t0 < self.duration + 30:
-            now = time.monotonic() - t0
+        # The schedule is in SIMULATION time (integrator fix at the mega merge): with the real peer world modules
+        # plantd can run slower than real time on a loaded host, and dispatching by wall clock then fired the
+        # human/sensor faults long after the simulated scenario had ended (and the wall cap killed plantd early).
+        # The wall cap below only guards against a hung plantd.
+        sim_now, last_poll = 0.0, 0.0
+        while plantd.poll() is None and time.monotonic() - t0 < 6 * self.duration + 60:
+            if time.monotonic() - last_poll >= 0.05:
+                last_poll = time.monotonic()
+                try:
+                    sim_now = float(ctl(self.run_dir / "plant.ctl", "status", timeout=1.0).get("sim_t", sim_now))
+                except (OSError, ValueError, RuntimeError, TimeoutError):
+                    pass
+            now = sim_now
             while pending and pending[0][0] <= now:
                 self.dispatch(*pending.pop(0))
             if time.monotonic() < self.storm_until:
@@ -450,17 +465,42 @@ class Run:
 
 
 # ------------------------------------------------------------------------------------ verdicts
+def _invariants(verdict: dict) -> list[dict]:
+    """Contract §7.3 invariant rows. scenarios' check_v2 returns {"rows": [{"id", "invariant", "expected",
+    "observed", "negative_control", "negative_control_shows_hazard", "result": PASS|FAIL|NOT_EXERCISED|...}]};
+    map that shape onto §7.3 without changing any value (integrator fix at the mega merge)."""
+    if verdict.get("invariants"):
+        return [dict(i) for i in verdict["invariants"] if isinstance(i, dict)]
+    out = []
+    for r in verdict.get("rows", []):
+        if not isinstance(r, dict):
+            continue
+        res = r.get("result")
+        nc = None
+        if r.get("negative_control") is not None or r.get("negative_control_shows_hazard") is not None:
+            nc = {"id": "NC-U (unprotected twin, same run)", "observed": r.get("negative_control"),
+                  "showed_hazard": bool(r.get("negative_control_shows_hazard"))}
+        out.append({"id": r.get("id"), "name": r.get("invariant"), "exercised": res in ("PASS", "FAIL"),
+                    "held": True if res == "PASS" else (False if res == "FAIL" else None),
+                    "metric": r.get("invariant"), "observed": r.get("observed"), "expected": r.get("expected"),
+                    "threshold": None, "negative_control": nc, "evidence": "verdict_raw.json",
+                    "check_v2_result": res})
+    return out
+
+
 def _inv_map(verdict: dict) -> dict:
-    return {i.get("id"): i for i in verdict.get("invariants", []) if isinstance(i, dict)}
+    return {i.get("id"): i for i in _invariants(verdict)}
 
 
 def finish_verdict(verdict: dict, rid: str, nc2: dict | None, slog_marked: bool, slog_text: str,
                    actions: list[dict], target_kind: str) -> dict:
     """Add the verifier-side rows (I21, NC-2 linkage), then recompute the summary from the rows."""
     inv = _inv_map(verdict)
-    rows = [dict(r) for r in verdict.get("invariants", [])]
+    rows = _invariants(verdict)
     needles = ("PROMOTED", "posix_spawn", "WATCHDOG", "ESTOP", "HUMAN_SLOW", "POLICY_FAULT")
-    if "I21" not in inv:
+    if "I21" not in inv or not inv["I21"].get("exercised"):
+        # check_v2 cannot read slog2; the verifier judges I21 from what it captured after the MARK
+        rows = [r for r in rows if r.get("id") != "I21"]
         found = {n: (n in slog_text) for n in needles}
         rows.append({"id": "I21", "name": "slog2 after the MARK contains the required events",
                      "exercised": slog_marked, "held": all(found.values()) if slog_marked else None,
@@ -600,9 +640,12 @@ def main(argv: list[str]) -> int:
             shutil.rmtree(tmpkeys, ignore_errors=True)
         bins = {}
         bdir = MOCK_BIN if a.target == "mock" else QNX_BIN
-        for b in ("aegis_resmgr", "aegis_primary", "aegis_shadow", "chaos_hog"):
-            if (bdir / b).is_file():
-                bins[b] = bdir / b
+        for b in ("mock_resmgr2" if a.target == "mock" else "aegis_resmgr2", "aegis_primary", "aegis_shadow",
+                  "chaos_hog"):
+            for d in (bdir, MOCK_V1_BIN if a.target == "mock" else bdir):
+                if (d / b).is_file():
+                    bins[b] = d / b
+                    break
         em.write_manifest(evid, stream="verify", kind="verify", cmdline=[sys.argv[0], *argv], started_utc=started,
                           result=result, target="qnx" if a.target == "qnx" else "linux-mock", robot=a.robot,
                           scenario=a.scenario, seed=a.seed, model={"name": a.model, "sha256": None,
@@ -633,7 +676,7 @@ def mock_serve(argv: list[str]) -> int:
     try:
         t.start()
         info = {"kind": "linux-mock", "label": "LINUX MOCK TARGET — NOT QNX", "addr": t.addr,
-                "dev_dir": str(t.mock_dir / "dev/aegis"), "slog": str(t.mock_dir / "slog2.log"),
+                "dev_dir": str(t.mock_dir / "dev/aegis"), "slog": str(t.log_dir / "mock_primary.log"),
                 "shm_name": t.env["AEGIS_SHM_NAME"], "pids": [p.pid for p in t.procs]}
         tmp = a.run_dir / ".target.json.tmp"
         tmp.write_text(json.dumps(info, indent=1) + "\n")

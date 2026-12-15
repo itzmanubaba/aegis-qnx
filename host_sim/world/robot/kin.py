@@ -56,11 +56,21 @@ def mat_to_quat(R) -> np.ndarray:
     return q / np.linalg.norm(q)
 
 
-def axis_angle(axis, th) -> np.ndarray:
+def _axis_K(axis) -> tuple[np.ndarray, np.ndarray]:
     a = np.asarray(axis, float)
     a = a / np.linalg.norm(a)
     K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])
-    return np.eye(3) + np.sin(th) * K + (1 - np.cos(th)) * (K @ K)
+    return K, K @ K
+
+
+_EYE3 = np.eye(3)
+
+
+def axis_angle(axis, th, KK=None) -> np.ndarray:
+    """Rodrigues rotation. ``KK`` = ``_axis_K(axis)`` precomputed (integrator: Kin caches it per joint; the
+    result is bit-identical, the per-call skew/matmul just moves out of the 500 Hz loop)."""
+    K, K2 = KK if KK is not None else _axis_K(axis)
+    return _EYE3 + np.sin(th) * K + (1 - np.cos(th)) * K2
 
 
 def inertia6_to_mat(I6) -> np.ndarray:
@@ -92,6 +102,7 @@ class Kin:
         self.pos = [np.asarray(c["pos"], float) for c in ch]
         self.rot = [quat_to_mat(c["quat"]) for c in ch]
         self.axis = [np.asarray(c["axis"], float) / np.linalg.norm(c["axis"]) for c in ch]
+        self._axK = [_axis_K(a) for a in self.axis]
         self.armature = np.asarray(p["armature"], float)
         self.q_min = np.asarray(p["q_min"], float)
         self.q_max = np.asarray(p["q_max"], float)
@@ -137,7 +148,7 @@ class Kin:
         Rp, Pp = np.eye(3), np.zeros(3)
         for i in range(self.n):
             Pi = Pp + Rp @ self.pos[i]
-            Ri = Rp @ self.rot[i] @ axis_angle(self.axis[i], q[i])
+            Ri = Rp @ self.rot[i] @ axis_angle(self.axis[i], q[i], self._axK[i])
             R.append(Ri)
             P.append(Pi)
             Rp, Pp = Ri, Pi

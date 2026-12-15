@@ -6,7 +6,7 @@
 #   (--print-commands: print the guest start commands and exit without touching the guest)
 #
 # v2 (default; contract §4.9): keys k1-k4 pushed over ssh stdin (scripts/aegis_keys.sh push), then
-#   aegis_resmgr -k <keys>                                       /dev/aegis/{status,estop,estop_reset,cmd,audit,params}
+#   aegis_resmgr2 -R <robot>                                     /dev/aegis/{status,estop,estop_reset,cmd,audit,params}
 #   aegis_primary -R <robot> -k <keys> -p 5555 -b <bind> -c 0    prio 60, CPU0
 #   aegis_shadow  -R <robot> -k <keys> -p 5555 -b <bind> -c 1    prio 59, CPU1 (respawns the standby)
 #   A fresh v2 stack starts with ESTOP latched (source BOOT); arming it is a deliberate operator act.
@@ -36,14 +36,18 @@ done
 
 D="$QNX_BIN_DIR"
 printf -v QD '%q' "$D"
+# qnx-core builds the v2 binaries into qnx_target/build/v2/x86_64 (resource manager: aegis_resmgr2) and the
+# v1 binaries into qnx_target/build/x86_64 (integrator fix at the mega merge).
 if [[ "$PROTO" == v2 ]]; then
-  BINS=(aegis_resmgr aegis_primary aegis_shadow chaos_hog)
-  PROCS=(aegis_resmgr aegis_primary aegis_shadow)
+  BUILD_DIR="$AEGIS_ROOT/qnx_target/build/v2/x86_64"
+  BINS=(aegis_resmgr2 aegis_primary aegis_shadow chaos_hog)
+  PROCS=(aegis_resmgr2 aegis_primary aegis_shadow)
 else
+  BUILD_DIR="$AEGIS_ROOT/qnx_target/build/x86_64"
   BINS=(aegis_resmgr safety_supervisor shadow_controller chaos_hog)
   PROCS=(aegis_resmgr safety_supervisor shadow_controller)
 fi
-ALL_PROCS='chaos_hog|aegis_shadow|aegis_primary|shadow_controller|safety_supervisor|aegis_resmgr'
+ALL_PROCS='chaos_hog|aegis_shadow|aegis_primary|shadow_controller|safety_supervisor|aegis_resmgr2|aegis_resmgr'
 
 # Each command line is built from %q-quoted words (SCRIPTS1-10); every process is started with all three
 # streams redirected so the short-lived ssh shell can exit (never "cd ... && cmd &").
@@ -51,7 +55,7 @@ q() { local out="" w; for w in "$@"; do printf -v w '%q' "$w"; out+="$w "; done;
 if [[ "$PROTO" == v2 ]]; then
   KD="$D/keys"; BIND="${AEGIS_GUEST_BIND:-10.0.2.15}"
   COMMON=(-R "$ROBOT" -k "$KD" -p 5555 -b "$BIND" -L "$AEGIS_LATENCY_MS")
-  START_RESMGR="$(q "$D/aegis_resmgr" -k "$KD")"
+  START_RESMGR="$(q "$D/aegis_resmgr2" -R "$ROBOT")"
   START_PRIMARY="$(q "$D/aegis_primary" "${COMMON[@]}" -c 0)"
   START_SHADOW="$(q "$D/aegis_shadow" "${COMMON[@]}" -c 1)"
   STACK_DESC="v2 stack (robot $ROBOT, bind $BIND, latency budget ${AEGIS_LATENCY_MS} ms)"
@@ -80,19 +84,19 @@ if (( BUILD )); then
   aegis_source_sdp
   # Rebuild only the QNX flavour (SCRIPTS3-05): 'make clean' would delete the Linux mock binaries
   # that a concurrent mock run is executing and respawning from.
-  rm -rf "$AEGIS_ROOT/qnx_target/build/x86_64"
+  rm -rf "$AEGIS_ROOT/qnx_target/build/x86_64" "$AEGIS_ROOT/qnx_target/build/v2/x86_64"
   make -C "$AEGIS_ROOT/qnx_target" qnx
 else
-  echo "[1/5] --no-build: deploying the existing qnx_target/build/x86_64 binaries"
+  echo "[1/5] --no-build: deploying the existing ${BUILD_DIR#"$AEGIS_ROOT"/} binaries"
 fi
 for b in "${BINS[@]}"; do
-  [[ -f "$AEGIS_ROOT/qnx_target/build/x86_64/$b" ]] || { echo "ERROR: qnx_target/build/x86_64/$b missing (protocol $PROTO)" >&2; exit 1; }
+  [[ -f "$BUILD_DIR/$b" ]] || { echo "ERROR: ${BUILD_DIR#"$AEGIS_ROOT"/}/$b missing (protocol $PROTO)" >&2; exit 1; }
 done
-file "$AEGIS_ROOT"/qnx_target/build/x86_64/* 2>/dev/null | sed 's/^/  /' || true
+file "$BUILD_DIR"/* 2>/dev/null | sed 's/^/  /' || true
 
 echo "[2/5] Stopping any previous stack on the guest..."
 qnx_wait_ssh 30
-qnx_ssh "mkdir -p $QD; for p in chaos_hog aegis_shadow shadow_controller aegis_primary safety_supervisor aegis_resmgr; do slay -f \$p >/dev/null 2>&1; done; true"
+qnx_ssh "mkdir -p $QD; for p in chaos_hog aegis_shadow shadow_controller aegis_primary safety_supervisor aegis_resmgr2 aegis_resmgr; do slay -f \$p >/dev/null 2>&1; done; true"
 # slay only sends the signal: overwriting a binary whose process is still exiting fails with
 # "Resource busy" (ETXTBSY). Wait (bounded) until none of the stack's processes is left.
 gone=0
@@ -101,6 +105,9 @@ for _ in $(seq 1 50); do
   sleep 0.2
 done
 (( gone )) || { echo "ERROR: previous AEGIS processes still present after 10 s:" >&2; qnx_ssh "pidin -F '%a %N' | grep -E '$ALL_PROCS'" >&2 || true; exit 1; }
+# A fresh stack starts from a fresh state segment: v1 creates /aegis_state 0644 and v2 (rightly) refuses any
+# segment that is not 0600 root, so a segment left by the other protocol would stop the stack from starting.
+qnx_ssh "rm -f /dev/shmem/aegis_state"
 
 if [[ "$PROTO" == v2 ]]; then
   echo "[3/5] Pushing keys k1-k4 (ssh stdin, 0600; never argv)..."
@@ -111,8 +118,8 @@ fi
 
 echo "[4/5] Deploying to $QNX_SSH_USER@$QNX_SSH_HOST:$D ..."
 for b in "${BINS[@]}"; do
-  qnx_push "$AEGIS_ROOT/qnx_target/build/x86_64/$b" "$D/$b"
-  echo "  $b  sha256 $(sha256sum "$AEGIS_ROOT/qnx_target/build/x86_64/$b" | cut -c1-16)"
+  qnx_push "$BUILD_DIR/$b" "$D/$b"
+  echo "  $b  sha256 $(sha256sum "$BUILD_DIR/$b" | cut -c1-16)"
 done
 
 echo "[5/5] Starting the $STACK_DESC..."
@@ -127,7 +134,7 @@ qnx_ssh "cd $QD; \
 ok=1
 PIDIN="$(qnx_ssh "pidin -F '%a %N'")"
 for p in "${PROCS[@]}"; do
-  if grep -qE "(^|[ /])$p\$" <<<"$PIDIN"; then echo "  running: $p"; else echo "  NOT RUNNING: $p" >&2; ok=0; fi
+  if grep -qE "(^|[ /])${p}[[:space:]]*\$" <<<"$PIDIN"; then echo "  running: $p"; else echo "  NOT RUNNING: $p" >&2; ok=0; fi
 done
 if (( ! ok )); then
   echo "--- guest logs (tail)" >&2

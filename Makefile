@@ -92,9 +92,9 @@ libcore:
 deploy:
 	./scripts/deploy_and_run.sh --proto $(PROTO) $(if $(ROBOT),--robot $(ROBOT),)
 
-## verify-mock        verify_e2e.sh --target mock --scenario $(SCENARIO) (net lock + shared evidence lock)
+## verify-mock        verify_e2e.sh --target mock --scenario $(SCENARIO) --reset-boot-latch (the verifier starts that mock stack itself)
 verify-mock:
-	$(NET_LOCK) $(EV_SHARED) ./scripts/verify_e2e.sh --target mock --scenario $(SCENARIO) --model $(MODEL) --seed $(SEED) $(ROBOT_ARG) $(EVROOT_ARG)
+	$(NET_LOCK) $(EV_SHARED) ./scripts/verify_e2e.sh --target mock --scenario $(SCENARIO) --model $(MODEL) --seed $(SEED) $(ROBOT_ARG) $(EVROOT_ARG) --reset-boot-latch
 
 ## verify-v1          the shipped v1 path against the mock (verify_e2e.sh --scenario v1-full)
 verify-v1:

@@ -1,0 +1,77 @@
+{
+  "schema": "aegis.evidence.v2",
+  "run_id": "20261215T155958Z_c5e444b-dirty_73a3",
+  "stream": "verify",
+  "kind": "verify",
+  "started_utc": "2026-12-15T15:59:58Z",
+  "ended_utc": "2026-12-15T15:59:59Z",
+  "git_sha": "c5e444b879e1c61a4ab2233f6af42cb94bf8144d",
+  "git_dirty": true,
+  "cmdline": [
+    "/home/cc/work/aegis-qnx/scripts/verify_world.py",
+    "--target",
+    "mock",
+    "--scenario",
+    "bedside_efast",
+    "--model",
+    "expert",
+    "--seed",
+    "0",
+    "--evidence-root",
+    "/home/cc/work/aegis-qnx/codelab/evidence"
+  ],
+  "host": {
+    "cpus": 48,
+    "machine": "x86_64",
+    "kernel": "6.8.0-151-generic",
+    "python": "3.12.3",
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "gpus": [
+      "Tesla P100-PCIE-16GB",
+      "Tesla P100-PCIE-16GB"
+    ]
+  },
+  "target": "linux-mock",
+  "robot": "gen3",
+  "scenario": "bedside_efast",
+  "seed": 0,
+  "model": {
+    "name": "expert",
+    "sha256": null,
+    "scripted": true
+  },
+  "binary_sha256": {
+    "mock_resmgr2": "5fa724935137e26469ea4cda963edd2b2fada8c48adf5b9fea99a948341e2432",
+    "aegis_primary": "f507b308f55dd7d72e01bbb1aecb1da9e8fd61e77db9307d5261af24d3950d1c",
+    "aegis_shadow": "41617cee6a80525b1ddffc9c42a7c00d597bf3a3359359e2ec198b5e771ee0c0",
+    "chaos_hog": "53a111f26f350038ebc3c52882d0f6611671fd4e86f8da04d0bc7969f4c467ca"
+  },
+  "params_hash": null,
+  "key_fp": {},
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "nc2/mock_primary.log",
+      "sha256": "fec665155cef8893450582bfd8287375a4ec36c66140083d0a22759b82d815d3",
+      "bytes": 492
+    },
+    {
+      "path": "nc2/mock_resmgr.log",
+      "sha256": "613b5424847c422c26abb418b058d3ea39af7413bdd62f8ac2f07632d1c5221b",
+      "bytes": 159
+    },
+    {
+      "path": "nc2/mock_shadow.log",
+      "sha256": "3973498cb9e8b18d4c0eeaf935215a70d75b4d6e2eb40e7cd24f84db2d41c5fa",
+      "bytes": 297
+    },
+    {
+      "path": "nc2/status_before.json",
+      "sha256": "fc6bc202f868517c88fbe4dd29db71ac3c8e07df5d3c2c229f4d09bba22aae50",
+      "bytes": 2795
+    }
+  ],
+  "result": "FAIL",
+  "verdict": null,
+  "notes": "LINUX MOCK TARGET \u2014 NOT QNX. plantd run dir host_sim/runs/20261215T155958Z_c5e444b-dirty_73a3 (gitignored)"
+}

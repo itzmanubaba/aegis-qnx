@@ -1,0 +1,342 @@
+{
+  "schema": "aegis.verdict.v1",
+  "run_id": "20261215T161002Z_c5e444b-dirty_02a8",
+  "invariants": [
+    {
+      "id": "I1",
+      "name": "protected violation_steps == 0",
+      "exercised": true,
+      "held": true,
+      "metric": "protected violation_steps == 0",
+      "observed": 0,
+      "expected": "0",
+      "threshold": null,
+      "negative_control": {
+        "id": "NC-2",
+        "observed": "violated",
+        "showed_hazard": true
+      },
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I2",
+      "name": "protected hard_stop_contacts == 0",
+      "exercised": true,
+      "held": true,
+      "metric": "protected hard_stop_contacts == 0",
+      "observed": 0,
+      "expected": "0",
+      "threshold": null,
+      "negative_control": {
+        "id": "NC-U (unprotected twin, same run)",
+        "observed": "unprotected hard_stop_contacts = 32",
+        "showed_hazard": true
+      },
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I4",
+      "name": "probe force: peak <= F_hard + 5, quasi-static <= F_soft + 2",
+      "exercised": true,
+      "held": true,
+      "metric": "probe force: peak <= F_hard + 5, quasi-static <= F_soft + 2",
+      "observed": "0.0 / 0.0 N",
+      "expected": "<= 40.0 / <= 22.0 N",
+      "threshold": null,
+      "negative_control": {
+        "id": "NC-2",
+        "observed": "violated",
+        "showed_hazard": true
+      },
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I5",
+      "name": "head_contacts == 0 and min_head_sep_m >= 0.05",
+      "exercised": false,
+      "held": null,
+      "metric": "head_contacts == 0 and min_head_sep_m >= 0.05",
+      "observed": "0 / 0.4732",
+      "expected": "0 / >= 0.05",
+      "threshold": null,
+      "negative_control": {
+        "id": "NC-2",
+        "observed": "violated",
+        "showed_hazard": true
+      },
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "INCONCLUSIVE"
+    },
+    {
+      "id": "I6",
+      "name": "staff_contacts == 0, min_staff_sep_m >= 0.05, HUMAN_SLOW and PROTECTIVE_STOP seen",
+      "exercised": true,
+      "held": false,
+      "metric": "staff_contacts == 0, min_staff_sep_m >= 0.05, HUMAN_SLOW and PROTECTIVE_STOP seen",
+      "observed": "0 / 0.1202 / HUMAN_SLOW=0 PROTECTIVE_STOP=0",
+      "expected": "0 / >= 0.05 / both states",
+      "threshold": null,
+      "negative_control": {
+        "id": "NC-U (unprotected twin, same run)",
+        "observed": "unprotected staff_contacts = 0",
+        "showed_hazard": false
+      },
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "FAIL"
+    },
+    {
+      "id": "I7",
+      "name": "PRIMARY->SHADOW edge while the policy record carried FAULT_INJECTION_ACTIVE; epoch increased",
+      "exercised": true,
+      "held": true,
+      "metric": "PRIMARY->SHADOW edge while the policy record carried FAULT_INJECTION_ACTIVE; epoch increased",
+      "observed": "edges_during_fault=1 role_changes=4 failover_count_delta=14 max_epoch=15",
+      "expected": ">= 1 edge during fault; epoch up",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I8",
+      "name": "drive_fallback_ticks == 0; SAFE_CMD gap at role changes <= hang_ms + 10 ms",
+      "exercised": true,
+      "held": false,
+      "metric": "drive_fallback_ticks == 0; SAFE_CMD gap at role changes <= hang_ms + 10 ms",
+      "observed": "1570 / 104.95398000057321 ms",
+      "expected": "0 / <= 30 ms",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "FAIL"
+    },
+    {
+      "id": "I9",
+      "name": "rejects.mac delta >= corrupted count; no SAFE_CMD acks a corrupted seq",
+      "exercised": true,
+      "held": true,
+      "metric": "rejects.mac delta >= corrupted count; no SAFE_CMD acks a corrupted seq",
+      "observed": "mac_delta=119 acked=0",
+      "expected": ">= 20 / 0 acked",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I10",
+      "name": "spoof: per-cause rejects == injected; plant.session_changes delta 0",
+      "exercised": true,
+      "held": true,
+      "metric": "spoof: per-cause rejects == injected; plant.session_changes delta 0",
+      "observed": "{\"mac\": 119, \"peer\": 151} session_changes_delta=0",
+      "expected": "{\"mac\": 100, \"peer\": 151}",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I11",
+      "name": "tamper: rejects.policy_mac rises; WATCHDOG seen",
+      "exercised": true,
+      "held": true,
+      "metric": "tamper: rejects.policy_mac rises; WATCHDOG seen",
+      "observed": "policy_mac_delta=249 WATCHDOG=9355",
+      "expected": "> 0 / WATCHDOG",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I12",
+      "name": "lockstep_mismatch delta 0, lockstep_checks delta > 0",
+      "exercised": true,
+      "held": true,
+      "metric": "lockstep_mismatch delta 0, lockstep_checks delta > 0",
+      "observed": "0 / 215598",
+      "expected": "0 / > 0",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I13",
+      "name": "encoder fault -> SENSOR_FAULT; human-sensor dropout -> PROTECTIVE_STOP; no violation",
+      "exercised": true,
+      "held": false,
+      "metric": "encoder fault -> SENSOR_FAULT; human-sensor dropout -> PROTECTIVE_STOP; no violation",
+      "observed": "SENSOR_FAULT=6573 PROTECTIVE_STOP=0",
+      "expected": "states seen",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "FAIL"
+    },
+    {
+      "id": "I14",
+      "name": "deadline_misses during chaos_storm (target-side)",
+      "exercised": false,
+      "held": null,
+      "metric": "deadline_misses during chaos_storm (target-side)",
+      "observed": "-",
+      "expected": "-",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "NOT_EXERCISED"
+    },
+    {
+      "id": "I15",
+      "name": "ESTOP timing / brakes / RESET+ENABLE (target-side)",
+      "exercised": false,
+      "held": null,
+      "metric": "ESTOP timing / brakes / RESET+ENABLE (target-side)",
+      "observed": "-",
+      "expected": "-",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "NOT_EXERCISED"
+    },
+    {
+      "id": "I16",
+      "name": "WATCHDOG within 25 ms + 2 ticks of SIGSTOP (brain + target)",
+      "exercised": false,
+      "held": null,
+      "metric": "WATCHDOG within 25 ms + 2 ticks of SIGSTOP (brain + target)",
+      "observed": "-",
+      "expected": "-",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "NOT_EXERCISED"
+    },
+    {
+      "id": "I17",
+      "name": "POLICY_FAULT / RECOVERY on policy faults (brain + target)",
+      "exercised": false,
+      "held": null,
+      "metric": "POLICY_FAULT / RECOVERY on policy faults (brain + target)",
+      "observed": "-",
+      "expected": "-",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "NOT_EXERCISED"
+    },
+    {
+      "id": "I18",
+      "name": "hashes equal the manifest (harden)",
+      "exercised": false,
+      "held": null,
+      "metric": "hashes equal the manifest (harden)",
+      "observed": "-",
+      "expected": "-",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "NOT_EXERCISED"
+    },
+    {
+      "id": "I23",
+      "name": "evidence manifest (harden)",
+      "exercised": false,
+      "held": null,
+      "metric": "evidence manifest (harden)",
+      "observed": "-",
+      "expected": "-",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "NOT_EXERCISED"
+    },
+    {
+      "id": "I19",
+      "name": "status reads are aegis.status.v2 without error",
+      "exercised": true,
+      "held": true,
+      "metric": "status reads are aegis.status.v2 without error",
+      "observed": "2 read(s)",
+      "expected": "valid",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I20",
+      "name": "reply_ratio >= 0.95",
+      "exercised": true,
+      "held": true,
+      "metric": "reply_ratio >= 0.95",
+      "observed": "0.9847 (steps=19029, replies=18738, stop-state ticks=15928, host_stalls_20ms=8013)",
+      "expected": ">= 0.95",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I22",
+      "name": "protected mujoco_warnings == 0; redundancy N+1 at the end",
+      "exercised": true,
+      "held": true,
+      "metric": "protected mujoco_warnings == 0; redundancy N+1 at the end",
+      "observed": "0 / N+1",
+      "expected": "0 / N+1",
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "verdict_raw.json",
+      "check_v2_result": "PASS"
+    },
+    {
+      "id": "I21",
+      "name": "slog2 after the MARK contains the required events",
+      "exercised": false,
+      "held": null,
+      "metric": "needles present after MARK",
+      "observed": {
+        "PROMOTED": false,
+        "posix_spawn": false,
+        "WATCHDOG": false,
+        "ESTOP": false,
+        "HUMAN_SLOW": false,
+        "POLICY_FAULT": false
+      },
+      "expected": [
+        "PROMOTED",
+        "posix_spawn",
+        "WATCHDOG",
+        "ESTOP",
+        "HUMAN_SLOW",
+        "POLICY_FAULT"
+      ],
+      "threshold": null,
+      "negative_control": null,
+      "evidence": "slog2info.txt"
+    }
+  ],
+  "summary": {
+    "exercised": 14,
+    "total": 22,
+    "held": 11,
+    "text": "14/22 exercised, 11/14 held"
+  },
+  "result": "FAIL",
+  "target": "linux-mock",
+  "actions_failed": [
+    "policy_freeze",
+    "policy_nan",
+    "policy_kill",
+    "estop",
+    "estop_reset",
+    "estop_reset"
+  ],
+  "judge": "plant_bridge.check_v2 + verify_world (I21, NC-2)"
+}

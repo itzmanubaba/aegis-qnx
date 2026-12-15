@@ -419,8 +419,12 @@ class World:
                 and t >= self.human_start_s):
             self.anim.start(self.human_script, t)
             self._human_started = True
-        for d in self.data.values():
-            self.anim.apply(t, d)
+        # the humans are the same in both twins: interpolate once, copy the mocap arrays (identical values)
+        ds = list(self.data.values())
+        self.anim.apply(t, ds[0])
+        for d in ds[1:]:
+            d.mocap_pos[:] = ds[0].mocap_pos
+            d.mocap_quat[:] = ds[0].mocap_quat
 
     # ------------------------------------------------------------------------------------------- sensing
     def _base_pose(self, d):

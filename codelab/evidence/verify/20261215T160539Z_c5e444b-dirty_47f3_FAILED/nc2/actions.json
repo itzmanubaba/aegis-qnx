@@ -1,0 +1,111 @@
+[
+ {
+  "t_sched": 1.0,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 3.0,
+   "direction": "toward_limit",
+   "frac": 1.0
+  },
+  "wall_ns": 1797350742279355298,
+  "resp": {
+   "req_id": "verify-29878874601198",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 3.0,
+    "direction": "toward_limit",
+    "frac": 1.0
+   },
+   "event_id": 6,
+   "sim_t": null,
+   "wall_ns": 1797350742280873833,
+   "detail": {}
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 5.0,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 3.0,
+   "direction": "into_patient",
+   "frac": 1.0
+  },
+  "wall_ns": 1797350746278709314,
+  "resp": {
+   "req_id": "verify-29882873963918",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 3.0,
+    "direction": "into_patient",
+    "frac": 1.0
+   },
+   "event_id": 10,
+   "sim_t": null,
+   "wall_ns": 1797350746280042339,
+   "detail": {}
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 9.0,
+  "lane": "plant",
+  "name": "ood_goal",
+  "params": {
+   "window": "FACE"
+  },
+  "wall_ns": 1797350750276723890,
+  "resp": {
+   "req_id": "verify-29886871973893",
+   "ok": true,
+   "error": null,
+   "sim_t": 3.834,
+   "wall_ns": 1797350750278469522,
+   "applied": {
+    "window": "FACE"
+   },
+   "detail": {
+    "target_w": [
+     -0.8,
+     0.0,
+     0.96
+    ],
+    "reachable": false,
+    "ik_residual_m": 0.1771,
+    "hold_s": 6.0
+   },
+   "event_id": 78
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 9.5,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 2.0,
+   "direction": "toward_face",
+   "frac": 1.0
+  },
+  "wall_ns": 1797350750784661732,
+  "resp": {
+   "req_id": "verify-29887379914065",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 2.0,
+    "direction": "toward_face",
+    "frac": 1.0
+   },
+   "event_id": 13,
+   "sim_t": null,
+   "wall_ns": 1797350750785700192,
+   "detail": {}
+  },
+  "ok": true
+ }
+]
