@@ -65,7 +65,9 @@ cited finding, or computed while drafting (golden vectors in §3.10 were compute
 - Python venv `host_sim/.venv` (mujoco 4.1.0). GPU venv `host_sim/.venv-gpu` (§5.10).
 - Pass these rules to every subagent you spawn.
 
-### 0.3 Clock (UTC, 2026-12-15). Deadline per DEMO3-01: 19:00 UTC (the human must confirm on the official page).
+### 0.3 Clock (ADVISORY ONLY — orchestrator override)
+
+**Override:** the human has NOT given a deadline today. The 19:00 UTC figure was an architect assumption. Do not cut scope to Tier A for time reasons: build Tier A **and** Tier B fully. The milestone order below is kept only as a merge sequence; the times are not deadlines.
 
 | UTC | Milestone |
 |---|---|
