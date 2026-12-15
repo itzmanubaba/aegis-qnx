@@ -1,0 +1,227 @@
+{
+ "index": {
+  "status": 200,
+  "token_meta": true,
+  "csp": "default-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-ancestors 'none'"
+ },
+ "config": {
+  "target": "mock",
+  "robot": "planar2",
+  "world": "legacy-v1",
+  "labels": {
+   "humans": "SIMULATED PATIENT & NURSE (scripted, kinematic)",
+   "robot_physics": "SIMULATED ROBOT PHYSICS (MuJoCo 4.1, planar 2-DOF model) on Linux host",
+   "sensors": "SIMULATED SAFETY SENSORS (human distance, probe F/T)",
+   "policy": "SCRIPTED REFERENCE POLICY (hand-written)",
+   "target": "LINUX MOCK TARGET \u2014 NOT QNX",
+   "replay_template": "REPLAY of run {run_id} \u00b7 {speed}x",
+   "injected_prefix": "INJECTED: ",
+   "synthetic_voice": "SYNTHETIC VOICE",
+   "disclaimer": "Design vocabulary from ISO 14971, IEC 62304, IEC 80601-2-77, ISO/TS 15066 and IEC 60204-1. Not certified. Not a medical device. Simulated patient."
+  },
+  "estop": {
+   "udp_lane": true,
+   "error": null,
+   "key_fp": "0940d556"
+  },
+  "features": {
+   "scene3d": false,
+   "native_render": false,
+   "brain": false,
+   "humans": false,
+   "moonshot": false,
+   "plant": true,
+   "legacy_v1": true
+  }
+ },
+ "rebinding_host": 421,
+ "foreign_origin_post": 403,
+ "no_token_post": 403,
+ "nan_duration": 422,
+ "docs": 404,
+ "status_before": {
+  "state": "NOMINAL",
+  "active_role": "PRIMARY",
+  "primary_pid": 398911,
+  "error": null,
+  "age_ms": 497.3
+ },
+ "rogue": {
+  "status": 200,
+  "ms": 3.2,
+  "body": {
+   "ok": true,
+   "name": "rogue_torque",
+   "applied": {
+    "duration_s": 1.0,
+    "direction": "toward_limit",
+    "frac": 1.0
+   },
+   "event_id": 3,
+   "sim_t": 1.604,
+   "wall_ns": 1797337473031730886
+  }
+ },
+ "slay": {
+  "status": 200,
+  "ms": 66.6,
+  "body": {
+   "ok": true,
+   "action": "slay_primary",
+   "output": "kill -9 398911 (primary pid from fresh status; mock stand-in for QNX)",
+   "elapsed_ms": 63.9,
+   "event_id": 7,
+   "sim_t": 3.172,
+   "wall_ns": 1797337474598488418
+  }
+ },
+ "status_after_slay": {
+  "state": "FAILOVER",
+  "active_role": "SHADOW",
+  "primary_pid": 398911
+ },
+ "estop": {
+  "status": 200,
+  "client_ms": 3.2,
+  "body": {
+   "ok": true,
+   "legs": {
+    "udp_qnx": {
+     "ok": true,
+     "ms": 0.089,
+     "to": "127.0.0.1:35281"
+    },
+    "plant": {
+     "ok": false,
+     "skipped": "legacy-v1 plant has no ESTOP input (target device covers it)"
+    },
+    "ssh_device": {
+     "ok": true,
+     "ms": 0.275,
+     "out": "estop <- 1"
+    }
+   },
+   "total_ms": 1.418,
+   "event_id": 11,
+   "sim_t": 4.176,
+   "wall_ns": 1797337475603913321
+  }
+ },
+ "status_after_estop": {
+  "state": "ESTOP",
+  "estop": 1
+ },
+ "pidin": "linux /proc (mock target, not QNX pidin)",
+ "ws": {
+  "no_token": "InvalidStatus:",
+  "hello": {
+   "type": "hello",
+   "target": "mock",
+   "run_id": "smokerun"
+  },
+  "frames_3s": {
+   "status": 7,
+   "telem": 90,
+   "event": 3,
+   "slog": 7
+  }
+ },
+ "events_tail": [
+  [
+   "plant",
+   "note",
+   "warn",
+   "FAULT: rogue AI torque spike +80/60 Nm for 1.0 s"
+  ],
+  [
+   "plant",
+   "note",
+   "info",
+   "CBF_CLAMPED: unsafe AI torque filtered"
+  ],
+  [
+   "qnx",
+   "note",
+   "info",
+   "CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(3.7,1.8) Nm"
+  ],
+  [
+   "dashboard",
+   "note",
+   "critical",
+   "operator action slay_primary: ok"
+  ],
+  [
+   "plant",
+   "note",
+   "critical",
+   "N+1 FAILOVER: shadow_controller now driving the arm"
+  ],
+  [
+   "qnx",
+   "note",
+   "critical",
+   "N+1 FAILOVER #1: shadow pid 398997 took control, primary pid 398911 lost"
+  ],
+  [
+   "qnx",
+   "note",
+   "info",
+   "CBF_CLAMPED episode #2 (SHADOW): tau_ai=(0.7,5.9) -> tau_safe=(1.5,5.9) Nm"
+  ],
+  [
+   "dashboard",
+   "estop_latch",
+   "critical",
+   ""
+  ],
+  [
+   "plant",
+   "note",
+   "critical",
+   "state -> ESTOP"
+  ],
+  [
+   "qnx",
+   "note",
+   "critical",
+   "ESTOP LATCHED via estop"
+  ],
+  [
+   "qnx",
+   "note",
+   "warn",
+   "CRC32/format rejects total=1"
+  ],
+  [
+   "plant",
+   "note",
+   "info",
+   "Respawned safety_supervisor is PRIMARY again"
+  ],
+  [
+   "qnx",
+   "note",
+   "info",
+   "HANDOVER: clean safety_supervisor pid 399899 is PRIMARY again"
+  ],
+  [
+   "qnx",
+   "note",
+   "info",
+   "safety_supervisor respawned (pid 398911 -> 399899)"
+  ]
+ ],
+ "slog_lines": 23,
+ "slog_sample": [
+  "Dec 15 12:24:37.606 aegis_shadow.failover 398997 NOTICE     220 HANDOVER: control returned to clean primary pid=399899 after holdover; shadow back to STANDBY",
+  "Dec 15 12:24:37.606 aegis_primary.ctrl 399899 NOTICE     220 PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)",
+  "Dec 15 12:24:37.648 aegis_resmgr.audit 398902 NOTICE     220 HANDOVER: clean safety_supervisor pid 399899 is PRIMARY again",
+  "Dec 15 12:24:37.648 aegis_resmgr.audit 398902 NOTICE     210 safety_supervisor respawned (pid 398911 -> 399899)"
+ ],
+ "server_rc": -15,
+ "server_log_tail": [
+  "[dashboard] http://127.0.0.1:8137  target=mock world=legacy-v1 run=smokerun  token file: /tmp/claude-1000/-/90e012a8-137a-47cc-a0b7-d0f180542d5c/scratchpad/smokerun/dashboard.token"
+ ]
+}
+rc=0
