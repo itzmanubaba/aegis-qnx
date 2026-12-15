@@ -163,7 +163,7 @@ over the arm) and regenerated. The committed fixture is the regenerated one.
 | `pytest tests/test_plant_policy.py` | 19 passed |
 | `make -C qnx_target host`, then `flock … pytest tests/test_mock_target.py` (v1) | 7 passed |
 | `flock … python plant_bridge.py --target mock --start-mock --scenario full --assert --print-every 100` (v1 Linux mock, see below) | ALL INVARIANTS HOLD 16/16 |
-| `flock -s … taskset -c 8-47 pytest tests/test_world.py tests/test_world_wire.py tests/test_plant_policy.py tests/test_lint.py` | 43 passed in 49.42 s (after the speed refactor) |
+| `flock -s … taskset -c 8-47 pytest tests/test_world.py tests/test_world_wire.py tests/test_plant_policy.py tests/test_lint.py` | 43 passed in 49.42 s; rerun after the last world/doubles edits: 43 passed in 53.58 s |
 | `flock … pytest -s tests/test_plantd_e2e.py` (plantd + qnx_double + policy_double, 14 s, efast_no_humans) | see the table below |
 | final combined suite under `flock /tmp/aegis-net.lock` (e2e + test_mock_target incl. the v2 test + dashboard) | **not run**: it queued for more than 1 h behind another stream's lock holder (rc 143 when I killed my queued `flock`) |
 
