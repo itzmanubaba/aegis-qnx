@@ -57,7 +57,13 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
                          (double)tau_in[1], (double)tau_out[0], (double)tau_out[1], mask);
         }
     } else {
-        for (unsigned i = 0; i < AEGIS_NUM_JOINTS; ++i) {
+        /* CBF-OUTWARD only for physically plausible states (within 0.5 rad of the box, |dq| <= 3 dq_max);
+         * absurd finite states (e.g. 1e17 rad) are the missing plausibility window of L-02, not CBF2-02. */
+        int plausible = 1;
+        for (unsigned i = 0; i < AEGIS_NUM_JOINTS; ++i)
+            if (!(q[i] > p->q_min[i] - 0.5f && q[i] < p->q_max[i] + 0.5f && fabsf(dq[i]) <= 3.0f * p->dq_max[i]))
+                plausible = 0;
+        for (unsigned i = 0; plausible && i < AEGIS_NUM_JOINTS; ++i) {
             if (q[i] > p->q_max[i] && dq[i] >= 0.0f && tau_in[i] >= p->tau_max[i] &&
                 tau_out[i] >= p->tau_max[i] - 1e-3f) {
                 AEGIS_ORACLE("CBF-OUTWARD", "j%u past q_max (q=%g dq=%g) still gets +%g Nm (q=(%g,%g))", i,

@@ -38,7 +38,9 @@ static void setup_once(void) {
 
 static void drain_all(int fd) {
     char b[2048];
-    while (recv(fd, b, sizeof(b), MSG_DONTWAIT) > 0) {}
+    /* >= 0: a zero-length datagram returns 0 and must not stop the drain (it did in the first
+     * campaign: leftover datagrams leaked into the next input -> non-reproducible "crashes"). */
+    while (recv(fd, b, sizeof(b), MSG_DONTWAIT) >= 0) {}
 }
 
 /* Reference: what an exact-length v1 validator would accept. */

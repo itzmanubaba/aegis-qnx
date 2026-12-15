@@ -1,0 +1,14 @@
+Note added afterwards by the fuzz stream. The files in this directory are unchanged.
+
+This campaign ran to completion, but the following run superseded it, for two reasons found while triaging it:
+
+1. Harness defect in fuzz_v1_rx: drain_all() stopped at the first zero-length datagram. Leftover datagrams
+   leaked from one input into the next in the same process. In rounds 2-3 (log fuzz_v1_rx.txt) the ~1900
+   crash artifacts were non-reproducible standalone. Example: an RX-WATCHDOG input that fired only on its second
+   in-process execution. No signature was recorded from those artifacts, because triage replays each one in a
+   fresh process. The three round-1 signatures (RX-LEN, RX-NONFINITE, RX-REPLAY) reproduced standalone.
+2. The CBF-OUTWARD oracle fired on an absurd state (q = -1.2e17 rad). It was narrowed to plausible states
+   (within 0.5 rad of the box, |dq| <= 3 dq_max). Absurd finite states belong to L-02's missing plausibility
+   window.
+
+Both fixes are in the commit after this one. The corpus that this run produced was kept as the starting corpus of the next run.
