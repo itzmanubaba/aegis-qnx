@@ -677,6 +677,7 @@ def check_proto_header(header: Path, tmp_path: Path, include_dirs=()) -> dict:
 
 
 # ---------------------------------------------------------------- reference header (parser self-test)
+# TEST DOUBLE (contract §10.3)
 def render_reference_header() -> str:
     """TEST DOUBLE (contract §10.3): a C rendering of the Python tables in qnx-core's naming scheme (X-macro lists,
     AEGIS_ST_/AEGIS_RSN_/AEGIS_REJ_ enums, AEGIS_V2_OFF_ defines, name functions). It exists only to prove the
@@ -995,6 +996,7 @@ def check_params_header(header: Path, include_dirs=()):
     return cands[0]
 
 
+# TEST DOUBLE (contract §10.3)
 def render_reference_params_header() -> str:
     """TEST DOUBLE (contract §10.3): C rendering of the Python params tables in qnx-core's naming (parser test)."""
     ct = {"B": "uint8_t", "H": "uint16_t", "I": "uint32_t", "f": "float", "d": "double"}

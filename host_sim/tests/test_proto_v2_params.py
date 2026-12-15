@@ -13,6 +13,7 @@ import aegis_params as P
 ROBOT_DIR = P.ROBOT_DIR
 
 
+# TEST DOUBLE (contract §10.3)
 def planar2_fixture() -> dict:
     """TEST DOUBLE (contract §10.3): a planar2 robot_params.json built from the v1 constants that the current
     plant really uses (Q_MIN/Q_MAX/DQ_MAX/TAU_MAX/A_BRAKE/DELTA, hard stops at limit + 0.45 rad as in plant.py).

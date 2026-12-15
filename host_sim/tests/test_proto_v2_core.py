@@ -15,6 +15,7 @@ import pytest
 import aegis_core as C
 import aegis_proto as P
 
+# TEST DOUBLE (contract §10.3)
 DOUBLE_C = r"""
 /* TEST DOUBLE (contract §10.3) -- not the shield, not HMAC. */
 #include <stdint.h>
