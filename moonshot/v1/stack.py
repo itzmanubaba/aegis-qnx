@@ -83,7 +83,9 @@ class MockStack:
 
     def _spawn(self, args: list[str], log: str) -> int:
         f = open(self.mock_dir / log, "ab")
-        kw = {"process_group": self.pgid} if self.pgid else {"start_new_session": True}
+        # one process group per stack (pgid = first child), in our session: a child cannot join a group that
+        # lives in another session (EPERM), so no start_new_session here
+        kw = {"process_group": self.pgid if self.pgid else 0}
         p = subprocess.Popen([str(self.bin_dir / args[0])] + args[1:], stdout=f, stderr=subprocess.STDOUT,
                              stdin=subprocess.DEVNULL, env=self.env, **kw)
         f.close()
@@ -92,6 +94,13 @@ class MockStack:
         return p.pid
 
     def start(self) -> None:
+        try:
+            self._start()
+        except BaseException:
+            self.stop()
+            raise
+
+    def _start(self) -> None:
         for b in ("mock_resmgr", "safety_supervisor", "shadow_controller"):
             if not (self.bin_dir / b).exists():
                 raise StackError(f"{self.bin_dir / b} missing: run 'make -C qnx_target host'")

@@ -122,8 +122,8 @@ def phase_physics(episodes_in: list[dict], slay_n: int, port: int, warm_s: float
         stack = MockStack(port=port, holdover_ms=1500)
         stack.start()
         bridge = RedTeamBridge(port=port)
-        bridge.start()
         try:
+            bridge.start()
             slays_done = 0
             for e in episodes_in:
                 do_slay = e["intent"]["hazardous"] and slays_done < slay_n
