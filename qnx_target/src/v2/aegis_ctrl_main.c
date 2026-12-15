@@ -154,6 +154,8 @@ static uint64_t random64(void) {
 static int try_bind(void) {
     int s = socket(AF_INET, SOCK_DGRAM, 0);
     if (s < 0) return -1;
+    /* close-on-exec: a standby spawned by the active must never inherit (and so hold) the control port */
+    fcntl(s, F_SETFD, FD_CLOEXEC);
     /* no SO_REUSEADDR: the bind is exclusive (defence in depth; ownership is the CAS word + epoch) */
     if (bind(s, (struct sockaddr *)&g_bind, sizeof(g_bind)) != 0) {
         close(s);
@@ -623,6 +625,11 @@ int main(int argc, char **argv) {
     int recorded_owner_pid = 0;
     uint32_t seen_reset = atomic_load(&g_shm->reset_counters_seq);
     uint32_t seen_payload = atomic_load(&g_shm->payload_seq);
+    if (seen_payload) {   /* a respawned process starts with the payload already declared */
+        g_payload = aegis_shm2_payload(g_shm);
+        aegis_dyn_init(&g_dyn, g_rb, g_payload);
+        refresh_params();
+    }
     uint32_t seen_handback = atomic_load(&g_shm->handback_req);
     uint32_t seen_respawn = atomic_load(&g_shm->respawn_req);
     uint64_t rej_last[AEGIS_REJ_COUNT];
@@ -673,6 +680,10 @@ int main(int argc, char **argv) {
             /* ================= STANDBY ================= */
             if (g_sock >= 0) release_socket();
             was_active = 0;
+            /* commands addressed to "the active" are consumed by whoever is active when they arrive: a standby
+             * keeps its view current so it does not act on an old HANDBACK/RESPAWN after it takes over */
+            seen_handback = atomic_load(&g_shm->handback_req);
+            seen_respawn = atomic_load(&g_shm->respawn_req);
             atomic_store(&me->role, AEGIS_CTL_STANDBY);
             active_since = 0;
             lockstep();
@@ -699,7 +710,9 @@ int main(int argc, char **argv) {
                 const aegis_ctl_t *oc = &g_shm->ctl[owner_slot];
                 const uint64_t hang = AEGIS_MS_NS(AEGIS_P2_HANG_MS_DEFAULT);
                 const uint64_t ost = atomic_load(&((aegis_ctl_t *)oc)->start_ns);
-                const int grace = now - ost < 200000000ull;    /* let a fresh active bind and start */
+                /* ost = when the owner became ACTIVE (role start): let a fresh active bind and start; and a freshly
+                 * started standby watches for 300 ms before it may fence anyone */
+                const int grace = now - ost < 200000000ull || now - start_ns < 300000000ull;
                 if (!grace && !aegis_ctl_driving(oc, now, hang)) {
                     take = 1;
                     fence = 1;
@@ -733,6 +746,7 @@ int main(int argc, char **argv) {
                 }
                 adopt_state(&replies);
                 was_active = 1;
+                atomic_store(&me->start_ns, now);   /* role start: the standby's fencing grace keys on this */
                 atomic_store(&me->role, AEGIS_CTL_ACTIVE);
                 active_since = now;
                 bind_fail_since = 0;
@@ -749,6 +763,7 @@ int main(int argc, char **argv) {
             g_promoted = 0;
             adopt_state(&replies);
             was_active = 1;
+            atomic_store(&me->start_ns, now);
             ev(AEGIS_LVL_WARN, EV_HANDBACK, "%s pid %d took control by HANDBACK at epoch %u", MY_NAME, (int)getpid(),
                aegis_owner_epoch(w));
         }
