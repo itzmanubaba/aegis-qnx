@@ -1,0 +1,8 @@
+{
+  "checks": 1148,
+  "max_abs_err_rad_at_frames": 2.2164721418249655e-06,
+  "max_abs_err_rad_at_midpoints": 1.6500427317822641e-06,
+  "max_off_axis_midpoints": 0.0032803829314694785,
+  "frames_checked": 41,
+  "method": "angles recovered from displayed body quaternions vs streamed q (frame times; midpoints vs linear interpolation of q)"
+}
