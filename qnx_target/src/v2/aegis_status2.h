@@ -33,7 +33,25 @@ static inline const char *aegis_robot_name(unsigned id) {
     return id == AEGIS_V2_ROBOT_GEN3 ? "gen3" : (id == AEGIS_V2_ROBOT_PLANAR2 ? "planar2" : "unknown");
 }
 
-static inline int aegis_pid_alive(int pid) { return pid > 0 && (kill(pid, 0) == 0 || errno == EPERM); }
+/* alive = exists and is not a zombie (a SIGKILLed child not yet reaped by its parent is dead for us) */
+static inline int aegis_pid_alive(int pid) {
+    if (pid <= 0 || (kill(pid, 0) != 0 && errno != EPERM)) return 0;
+#ifndef __QNXNTO__
+    char path[48], buf[256];
+    snprintf(path, sizeof(path), "/proc/%d/stat", pid);
+    const int fd = open(path, O_RDONLY | O_CLOEXEC);
+    if (fd >= 0) {
+        const ssize_t n = read(fd, buf, sizeof(buf) - 1);
+        close(fd);
+        if (n > 0) {
+            buf[n] = 0;
+            const char *rp = strrchr(buf, ')');
+            if (rp && rp[1] == ' ' && (rp[2] == 'Z' || rp[2] == 'X')) return 0;
+        }
+    }
+#endif
+    return 1;
+}
 
 /* liveness = driving (contract §4.9, L-04) */
 static inline int aegis_ctl_fresh(const aegis_ctl_t *c, uint64_t now, uint64_t hang_ns) {

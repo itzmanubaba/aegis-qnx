@@ -413,6 +413,9 @@ static void adopt_state(uint64_t *replies) {
         refresh_params();
     }
     *replies = src->replies64;
+    /* the adopted state is as old as the takeover took (hang detection 20 ms): the 10 ms no-state timer starts at
+     * the takeover, so a failover does not turn into SENSOR_FAULT/STO before the first fresh datagram arrives */
+    if (g_rx.have_state) g_rx.last_valid_ns = aegis_now_ns();
     ev(AEGIS_LVL_INFO, EV_PROMOTE, "adopted snapshot tick %llu of pid %d (state %s)", (unsigned long long)src->tick,
        src->pid, aegis_v2_state_name(src->out.state));
 }
@@ -646,6 +649,15 @@ int main(int argc, char **argv) {
         int owner_pid = atomic_load(&g_shm->owner_pid);
         const int i_own = owner_pid == getpid() && aegis_owner_pid24(w) == ((uint32_t)getpid() & 0xFFFFFFu);
 
+        /* declared payload: both roles follow it, so the standby replica computes with the same params_hash */
+        const uint32_t pls = atomic_load(&g_shm->payload_seq);
+        if (pls != seen_payload) {
+            seen_payload = pls;
+            g_payload = aegis_shm2_payload(g_shm);
+            aegis_dyn_init(&g_dyn, g_rb, g_payload);
+            refresh_params();
+            ev(AEGIS_LVL_INFO, EV_CMD, "declared payload %.3f kg (params %s)", g_payload, g_params_hash);
+        }
         if (!i_own) {
             /* ================= STANDBY ================= */
             if (g_sock >= 0) release_socket();
@@ -773,17 +785,9 @@ int main(int argc, char **argv) {
             atomic_store(&g_shm->lockstep_mismatch, 0);
             ev(AEGIS_LVL_INFO, EV_CMD, "counters reset");
         }
-        const uint32_t pls = atomic_load(&g_shm->payload_seq);
-        if (pls != seen_payload) {
-            seen_payload = pls;
-            g_payload = aegis_shm2_payload(g_shm);
-            aegis_dyn_init(&g_dyn, g_rb, g_payload);
-            refresh_params();
-            ev(AEGIS_LVL_INFO, EV_CMD, "declared payload %.3f kg (params %s)", g_payload, g_params_hash);
-        }
         const uint32_t estop = atomic_load(&g_shm->estop_latched);
         if (estop != last_estop) {
-            ev(estop ? AEGIS_LVL_CRITICAL : AEGIS_LVL_WARN, EV_ESTOP, estop ? "ESTOP LATCHED (source %s)" : "ESTOP RESET+ENABLE (source %s)",
+            ev(estop ? AEGIS_LVL_CRITICAL : AEGIS_LVL_WARN, EV_ESTOP, estop ? "ESTOP LATCHED (source %s)" : last_estop == 2 ? "ESTOP clear at activation (source %s)" : "ESTOP RESET+ENABLE (source %s)",
                aegis_estop_src_name(atomic_load(&g_shm->estop_source)));
             last_estop = estop;
         }

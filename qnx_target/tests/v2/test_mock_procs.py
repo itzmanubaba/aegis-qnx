@@ -125,6 +125,8 @@ class Stack:
         self.t0 = time.monotonic_ns()
 
     def start(self, name, args):
+        self.t_start = getattr(self, "t_start", {})
+        self.t_start[name] = time.monotonic()
         log = open(os.path.join(self.tmp, name + ".log"), "ab")
         p = subprocess.Popen([os.path.join(BIN, name)] + args, env=self.env, stdout=log, stderr=log,
                              start_new_session=True)
@@ -396,11 +398,10 @@ def scenario_bind_failure(tmp):
     holder.bind(("127.0.0.1", port))
     st = Stack(tmp, port)
     try:
-        t0 = time.monotonic()
-        ppid = st.pid_of("aegis_primary")
+        t0 = st.t_start["aegis_primary"]
+        p = [x for x in st.procs if x.args[0].endswith("/aegis_primary")][0]
         exited = False
         while time.monotonic() - t0 < 2.0:
-            p = [x for x in st.procs if x.pid == ppid][0]
             if p.poll() is not None:
                 exited = True
                 break
@@ -457,15 +458,23 @@ def scenario_bypass(tmp):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-fixture")
+    ap.add_argument("--keep", help="run in this (new) directory and keep the process logs")
+    ap.add_argument("--only", choices=("main", "bind", "bypass"))
     a = ap.parse_args()
     for b in ("aegis_primary", "aegis_shadow", "mock_resmgr2"):
         if not os.access(os.path.join(BIN, b), os.X_OK):
             print("missing", b, "- run make -C qnx_target v2-host")
             return 2
-    with tempfile.TemporaryDirectory(prefix="aegis_v2_") as tmp:
+    import contextlib
+    ctx = tempfile.TemporaryDirectory(prefix="aegis_v2_") if not a.keep else contextlib.nullcontext(a.keep)
+    if a.keep:
+        os.makedirs(a.keep, mode=0o700)
+    with ctx as tmp:
         os.chmod(tmp, 0o700)
         for name, fn in (("main", lambda d: scenario_main(d, a.write_fixture)), ("bind", scenario_bind_failure),
                          ("bypass", scenario_bypass)):
+            if a.only and name != a.only:
+                continue
             d = os.path.join(tmp, name)
             os.makedirs(d, mode=0o700)
             print("== scenario", name, flush=True)

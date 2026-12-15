@@ -38,7 +38,7 @@ MOCK_TARGETS := $(MOCK_DIR)/mock_resmgr $(MOCK_DIR)/safety_supervisor \
                 $(MOCK_DIR)/shadow_controller $(MOCK_DIR)/chaos_hog
 TESTS        := $(TEST_DIR)/test_cbf $(TEST_DIR)/test_dev
 
-.PHONY: all qnx host test clean check-env v2-host v2-qnx libcore host-test
+.PHONY: all qnx host test clean check-env v2-host v2-qnx libcore host-test host-test-unit
 
 all: qnx
 
@@ -126,11 +126,16 @@ $(V2_LIB)/libaegis_core.so: src/v2/libcore.c $(V2_HDRS) | $(V2_LIB)
 $(V2_TEST)/%: tests/v2/%.c $(V2_HDRS) tests/v2/tcheck.h | $(V2_TEST)
 	$(HOSTCC) $(HOST_DEFS) $(V2_CFLAGS) -Itests/v2 $< -o $@ $(HOST_LIBS) -lrt
 
-PY ?= $(shell test -x ../host_sim/.venv/bin/python && echo ../host_sim/.venv/bin/python || echo python3)
+PY ?= $(shell for p in ../host_sim/.venv/bin/python /home/cc/work/aegis-qnx/host_sim/.venv/bin/python; do test -x $$p && { echo $$p; exit; }; done; echo python3)
 
 # Process tests bind loopback UDP ports and start mock processes: the caller holds /tmp/aegis-net.lock
 # (e.g. flock /tmp/aegis-net.lock make -C qnx_target host-test).
-host-test: $(V2_TESTS) v2-host libcore
+# host-test binds UDP ports (test_mock_procs): run it as  flock /tmp/aegis-net.lock make -C qnx_target host-test
+host-test: host-test-unit
+	$(PY) tests/v2/test_mock_procs.py
+
+# unit + closed-loop tests that bind no ports
+host-test-unit: $(V2_TESTS) v2-host libcore
 	./$(V2_TEST)/test_crypto
 	./$(V2_TEST)/test_dyn gen3 tests/v2/data/dyn_gen3.csv
 	./$(V2_TEST)/test_dyn planar2 tests/v2/data/dyn_planar2.csv
@@ -138,5 +143,4 @@ host-test: $(V2_TESTS) v2-host libcore
 	./$(V2_TEST)/test_shm2
 	./$(V2_TEST)/test_status
 	./$(V2_TEST)/test_shield
-	$(PY) tests/v2/test_mock_procs.py
 	$(PY) tests/v2/closed_loop_mujoco.py --quick
