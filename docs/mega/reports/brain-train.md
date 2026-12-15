@@ -101,7 +101,7 @@ the runs listed here.
   expert-rollout ticks shielded. So the penalty did not measurably change behaviour. Nominal intervention is 0
   for both the expert and the network. DAgger rollout intervention stayed at 0.25–0.27, which is the expert's
   own level from those start states.
-- **Probe force is weak for both the expert and the net.** Contact force averages 10.6 N against the 8 N design
+- **Probe force regulation is imprecise for both the expert and the net (too high).** Contact force averages 10.6 N against the 8 N design
   target, and 20 N with a 1 kg payload. The expert has no force loop beyond the feed-forward term.
 - **Not done (Tier B and missing parts)**: PPO fine-tune, latency/friction domain randomisation, ensemble OOD and a
   vision variant. GPU latency under contention and served latency belong to brain-serve.
