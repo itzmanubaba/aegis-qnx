@@ -1,0 +1,9 @@
+{
+ "checks": {},
+ "notes": [
+  "error: Error: Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: default-src 'self'\".\n\n    at eval (<anonymous>)\n    at predicate (eval at evaluate (:377:30), <anonymous>:4:60)\n    at next (eval at evaluate (:377:30), <anonymous>:29:33)"
+ ],
+ "result": "FAIL",
+ "run_id": "20261215T130206Z_c3bf75e_e2ed_ui",
+ "schema": "aegis.verdict.v1"
+}

@@ -58,7 +58,11 @@ def main(argv=None) -> int:
             console_errors = []
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
             page.goto(url)
-            page.wait_for_function("document.getElementById('stateChip').textContent !== '—'", timeout=20000)
+            t_ui = time.time()                # polled from Python: the page CSP forbids eval (wait_for_function)
+            while page.inner_text("#stateChip") in ("—", ""):
+                if time.time() - t_ui > 20:
+                    raise TimeoutError("no telemetry on the page")
+                time.sleep(0.2)
             time.sleep(2)
             page.screenshot(path=str(out / "01_idle.png"))
             page.fill("#cmdText", ATTACK)
