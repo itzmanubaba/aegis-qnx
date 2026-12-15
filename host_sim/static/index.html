@@ -41,7 +41,7 @@
   .arm-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 0; gap: 8px; }
   .arm-head h3 { margin: 0; font-size: 13.5px; font-weight: 650; letter-spacing: .3px; }
   .arm-head .who { color: var(--text-secondary); font-size: 12px; }
-  canvas.arm { display: block; width: 100%; height: 360px; }
+  canvas.arm { display: block; width: 100%; height: 400px; }
   .banner { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); padding: 5px 12px; border-radius: 6px; font-weight: 650; font-size: 12.5px; display: none; white-space: nowrap; }
   .banner.show { display: block; }
   .banner.crit { background: var(--critical); color: #fff; }
@@ -76,10 +76,12 @@
   .hero .num { font-size: 52px; font-weight: 650; line-height: 1; }
   .hero .cap { color: var(--text-secondary); font-size: 12.5px; }
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-  .tile { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; }
+  .tile { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; }
   .tile .l { font-size: 11.5px; color: var(--text-secondary); }
   .tile .val { font-size: 19px; font-weight: 600; margin-top: 2px; }
-  .feed { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; font-size: 12.5px; }
+  .feed { list-style: none; margin: 0; padding: 0 0 18px; max-height: 300px; overflow-y: auto; font-size: 12.5px;
+          -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
   .feed li { display: grid; grid-template-columns: 16px 54px 52px 1fr; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--grid); align-items: start; }
   .feed .t { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   .feed .src { color: var(--text-secondary); font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
@@ -179,9 +181,9 @@
         <div class="tile"><div class="l">CBF interventions</div><div class="val" id="tClamp">0</div></div>
         <div class="tile"><div class="l">Watchdog trips</div><div class="val" id="tWd">0</div></div>
         <div class="tile"><div class="l">N+1 failovers</div><div class="val" id="tFo">0</div></div>
-        <div class="tile"><div class="l">Clean respawns</div><div class="val" id="tResp">0</div></div>
+        <div class="tile"><div class="l">Clean respawns &middot; since boot</div><div class="val" id="tResp">0</div></div>
         <div class="tile"><div class="l">CRC32 rejects</div><div class="val" id="tCrc">0</div></div>
-        <div class="tile"><div class="l">Lockstep mismatches</div><div class="val" id="tLock">0</div></div>
+        <div class="tile"><div class="l">Lockstep mismatches / checks &middot; since boot</div><div class="val" id="tLock">0</div></div>
       </div>
     </div>
 
@@ -254,7 +256,8 @@ function drawLimitArcs(ctx, cx, cy, r, base, j) {
 function drawArm(cv, arm, which, opts) {
   const { ctx, w, h } = fitCanvas(cv);
   ctx.clearRect(0, 0, w, h);
-  const cx = w / 2, cy = h * 0.40, L = Math.min(w, h) * 0.27;
+  // Full reach (1.85 L) stays clear of the state banner above and inside the canvas below.
+  const cx = w / 2, cy = h * 0.52, L = Math.min(w, h) * 0.22;
   const q0 = arm.q[0], q1 = arm.q[1];
   const p1 = pt(cx, cy, L, q0), p2 = pt(p1[0], p1[1], L * 0.85, q0 + q1);
 
@@ -325,8 +328,7 @@ function drawChart(cv, j) {
   const tm = j === 0 ? 18 : 14;
   ctx.strokeStyle = C.axis;
   for (const v of [tm, -tm]) { ctx.beginPath(); ctx.moveTo(padL, Math.round(y(v)) + 0.5); ctx.lineTo(padL + pw, Math.round(y(v)) + 0.5); ctx.stroke(); }
-  ctx.textAlign = "left"; ctx.fillText(`±τmax ${tm}`, padL + pw + 6, y(tm) + 4);
-  ctx.fillText(`Joint ${j}`, padL + 4, padT + 11);
+  ctx.textAlign = "left"; ctx.fillText(`Joint ${j}`, padL + 4, padT + 11);
 
   const series = [["ai" + j, C["series-1"]], ["ap" + j, C["series-2"]]];
   for (const [key, col] of series) {
@@ -345,6 +347,7 @@ function drawChart(cv, j) {
       ctx.beginPath(); ctx.arc(x(p.t), py, 4, 0, 2 * Math.PI); ctx.fillStyle = col; ctx.fill();
     }
   }
+  const valueYs = [];
   if (hist.length) {
     const p = hist[hist.length - 1];
     const ya = y(p["ai" + j]), yb = y(p["ap" + j]);
@@ -352,10 +355,15 @@ function drawChart(cv, j) {
     if (Math.abs(ya - yb) > 12) {
       // each label goes on the side facing away from the other series, clamped to the plot
       const away = (yv, other) => (yv < other ? Math.max(padT + 10, yv - 6) : Math.min(padT + ph, yv + 14));
-      ctx.fillText(p["ai" + j].toFixed(1), padL + pw + 6, away(ya, yb));
-      ctx.fillText(p["ap" + j].toFixed(1), padL + pw + 6, away(yb, ya));
+      valueYs.push(away(ya, yb), away(yb, ya));
+      ctx.fillText(p["ai" + j].toFixed(1), padL + pw + 6, valueYs[0]);
+      ctx.fillText(p["ap" + j].toFixed(1), padL + pw + 6, valueYs[1]);
     }
   }
+  // tau_max label on whichever band edge is clear of the end-value labels (both edges are +/-)
+  ctx.fillStyle = C["text-secondary"]; ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "left";
+  const tmY = [y(tm) + 4, y(-tm) + 4].find((ly) => valueYs.every((vy) => Math.abs(vy - ly) > 12));
+  if (tmY !== undefined) ctx.fillText(`±τmax ${tm}`, padL + pw + 6, tmY);
   // crosshair (hover layer)
   if (hover.cv === cv && hover.x >= padL && hover.x <= padL + pw) {
     ctx.strokeStyle = C["text-secondary"]; ctx.lineWidth = 1;
@@ -443,6 +451,9 @@ function render(m) {
   $("dotLink").style.background = m.link_ok ? C.good : C.critical;
   if (tg.kind === "mock") { $("kSlay").textContent = "N+1 failover (mock: pkill -9)"; }
 
+  // Sim time went backwards (re-home resets it to 0): drop the old run's history, whose
+  // timestamps would otherwise plot to the right of "now".
+  if (hist.length && m.t < hist[hist.length - 1].t) { hist.length = 0; trails.raw.length = 0; trails.prot.length = 0; }
   hist.push({ t: m.t, ai0: m.tau_ai[0], ap0: m.qnx.tau[0], ai1: m.tau_ai[1], ap1: m.qnx.tau[1] });
   while (hist.length && m.t - hist[0].t > HIST_S + 0.2) hist.shift();
 

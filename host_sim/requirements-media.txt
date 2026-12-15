@@ -1,0 +1,9 @@
+# Optional media tooling (not needed for make check):
+#   scripts/capture_dashboard.py (headless dashboard screenshots) and
+#   host_sim/render_native.py render (MuJoCo replay -> H.264 MP4).
+# Install: host_sim/.venv/bin/python -m pip install -r host_sim/requirements-media.txt
+#          host_sim/.venv/bin/python -m playwright install chromium
+playwright==1.66.0
+pillow==13.0.0
+imageio==2.38.2
+imageio-ffmpeg==0.8.2
