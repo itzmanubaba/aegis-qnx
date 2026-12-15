@@ -2,63 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AEGIS-QNX demo</title>
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>AEGIS-QNX demo director</title>
+<!--
+  Director page for demo/record_demo.py. Everything on it is driven by the recorder through
+  window.director.*; all text is set with textContent (never innerHTML). Labels and numbers come
+  from the take (facts read from the running system, verdict from observed gates), never typed here.
+-->
 <style>
   :root {
     color-scheme: dark;
-    --page: #0b0b0b;
-    --surface-1: #191919;
-    --surface-2: #222222;
-    --text-primary: #efefef;
-    --text-secondary: #9c9c9c;
-    --border: rgba(255,255,255,0.10);
-    --accent: #338ced;
-    --good: #0aac23;
-    --warning: #fbb315;
-    --critical: #dc3c3d;
-    --font: system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --page: #0b0b0b; --surface-1: #161616; --surface-2: #202020;
+    --text-primary: #efefef; --text-secondary: #a3a3a3; --border: rgba(255,255,255,0.12);
+    --accent: #5aa7f5; --good: #19c37d; --warning: #fbb315; --critical: #ff5a5a; --serious: #f18a59;
+    --font: "DejaVu Sans", system-ui, sans-serif; --mono: "DejaVu Sans Mono", ui-monospace, monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--page);
-               color: var(--text-primary); font: 16px/1.4 var(--font); }
-  .top { height: 64px; display: flex; align-items: center; gap: 18px; padding: 0 28px; border-bottom: 1px solid var(--border); }
-  .top h1 { margin: 0; font-size: 22px; font-weight: 680; letter-spacing: .3px; }
-  .top .seg { font-size: 15px; color: var(--text-secondary); }
-  .top .seg b { color: var(--text-primary); font-weight: 600; }
+               color: var(--text-primary); font: 16px/1.35 var(--font); }
+  .top { height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 22px; border-bottom: 1px solid var(--border); }
+  .top h1 { margin: 0; font-size: 23px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
+  .top .seg { font-size: 16px; color: var(--text-secondary); white-space: nowrap; }
+  .top .seg b { color: var(--text-primary); }
   .top .spacer { flex: 1; }
-  .top .chip { font-size: 14px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); }
+  .chip { font-size: 13px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px;
+          color: var(--text-secondary); white-space: nowrap; max-width: 520px; overflow: hidden; text-overflow: ellipsis; }
+  .chip.mock { color: #fff; background: #8f1d1d; border-color: #d33; font-weight: 700; font-size: 15px; }
+  .chip.qnx { color: #0b0b0b; background: var(--good); border-color: var(--good); font-weight: 700; }
+  .chip.inj { color: #0b0b0b; background: var(--warning); border-color: var(--warning); font-weight: 700; display: none; }
+  .chip.inj.on { display: inline-block; }
   .main { display: grid; grid-template-columns: 1216px 1fr; height: 1016px; }
-  .left { display: grid; grid-template-rows: 760px 1fr; border-right: 1px solid var(--border); }
+  .left { display: grid; grid-template-rows: 760px 1fr; border-right: 1px solid var(--border); min-width: 0; }
   .dash { width: 1216px; height: 760px; overflow: hidden; position: relative; }
   .dash iframe { width: 1600px; height: 1000px; border: 0; transform: scale(0.76); transform-origin: 0 0; }
-  .caption { padding: 26px 34px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-  .caption .k { font-size: 15px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--accent); font-weight: 650; }
-  .caption .t { font-size: 30px; line-height: 1.28; font-weight: 560; max-width: 1140px; }
-  .caption .s { font-size: 19px; color: var(--text-secondary); max-width: 1140px; }
-  .term { display: grid; grid-template-rows: 44px 1fr; min-width: 0; background: #050505; }
-  .term .bar { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--border);
-               font: 14px var(--mono); color: var(--text-secondary); background: var(--surface-1); }
+  .caption { padding: 16px 30px 10px; display: flex; flex-direction: column; gap: 7px; min-height: 0; }
+  .caption .k { font-size: 15px; text-transform: uppercase; letter-spacing: 1.3px; color: var(--accent); font-weight: 700; }
+  .caption .t { font-size: 25px; line-height: 1.28; font-weight: 600; }
+  .caption .s { font-size: 16px; color: var(--text-secondary); }
+  .caption .disc { margin-top: auto; font-size: 12.5px; color: #7d7d7d; }
+  .tl { display: flex; gap: 3px; height: 22px; margin-top: 4px; }
+  .tl .b { flex: 1; background: var(--surface-2); border-radius: 3px; font-size: 11px; color: var(--text-secondary);
+           padding: 3px 6px; overflow: hidden; white-space: nowrap; }
+  .tl .b.now { background: #1f3a57; color: #fff; }
+  .tl .b.done { background: #23302a; color: #cfe; }
+  .tl .b.drop { background: transparent; border: 1px dashed #555; color: #666; text-decoration: line-through; }
+  .right { display: grid; grid-template-rows: 430px 1fr; min-width: 0; }
+  .live { padding: 16px 22px; border-bottom: 1px solid var(--border); display: grid;
+          grid-template-columns: 1fr 1fr; gap: 10px 18px; align-content: start; }
+  .live .h { grid-column: 1 / -1; font-size: 13px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+  .live .cell { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 9px 13px; }
+  .live .cell .l { font-size: 13px; color: var(--text-secondary); }
+  .live .cell .v { font: 700 31px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+  .live .cell.wide { grid-column: 1 / -1; }
+  .v.st-NOMINAL { color: var(--good); } .v.st-CBF_CLAMPED { color: var(--warning); }
+  .v.st-WATCHDOG, .v.st-FAILOVER { color: var(--serious); } .v.st-ESTOP, .v.st-NO-LINK { color: var(--critical); }
+  .v.role-SHADOW { color: var(--serious); } .v.bad { color: var(--critical); } .v.ok { color: var(--good); }
+  .term { display: grid; grid-template-rows: 40px 1fr; min-width: 0; min-height: 0; background: #050505; }
+  .term .bar { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--border);
+               font: 13.5px var(--mono); color: var(--text-secondary); background: var(--surface-1); }
   .term .bar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--good); }
-  .term pre { margin: 0; padding: 14px 16px; font: 14.5px/1.45 var(--mono); white-space: pre-wrap; word-break: break-all;
-              overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
-  .term .cmd { color: #8ec7ff; }
-  .term .cmd::before { content: "# "; color: var(--good); }
-  .term .out { color: #d6d6d6; }
-  .term .crit { color: #ff8a8a; }
-  .term .note { color: var(--text-secondary); font-style: italic; }
-  .card { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(11,11,11,.97); z-index: 10; }
+  .term pre { margin: 0; padding: 10px 14px; font: 13.5px/1.42 var(--mono); white-space: pre-wrap; word-break: break-all;
+              overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
+  .term .p { color: var(--good); } .term .papi { color: #c7a4ff; }
+  .term .cmd { color: #8ec7ff; } .term .out { color: #d6d6d6; } .term .crit { color: #ff8a8a; }
+  .card { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+          background: rgba(8,8,8,.975); z-index: 10; }
   .card.on { display: flex; }
-  .card .box { width: 1500px; }
-  .card h2 { font-size: 64px; margin: 0 0 8px; letter-spacing: .5px; }
-  .card .sub { font-size: 28px; color: var(--text-secondary); margin-bottom: 40px; }
-  .card ul { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 60px; }
-  .card li { font-size: 23px; padding: 9px 0 9px 38px; position: relative; break-inside: avoid; }
-  .card li::before { content: "\2713"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
-  .card li code { font: 21px var(--mono); color: #8ec7ff; }
-  .card .links { margin-top: 44px; font: 24px var(--mono); color: var(--text-secondary); }
-  .card .links b { color: var(--text-primary); font-weight: 600; }
+  .card .box { width: 1720px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 60px; }
+  .card h2 { grid-column: 1 / -1; font-size: 50px; margin: 0; }
+  .card .sum { grid-column: 1 / -1; font-size: 30px; }
+  .card .sum.PASS { color: var(--good); } .card .sum.FAIL { color: var(--critical); } .card .sum.INCONCLUSIVE { color: var(--warning); }
+  .card table { border-collapse: collapse; width: 100%; font-size: 21px; }
+  .card td, .card th { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .card th { color: var(--text-secondary); font-weight: 600; font-size: 16px; }
+  .card td.num { font-family: var(--mono); text-align: right; }
+  .card ul { list-style: none; padding: 0; margin: 0; font-size: 17px; }
+  .card li { padding: 3px 0 3px 30px; position: relative; }
+  .card li .m { position: absolute; left: 0; font-weight: 700; }
+  .card li.HELD .m { color: var(--good); } .card li.FAILED .m { color: var(--critical); }
+  .card li.INCONCLUSIVE .m { color: var(--warning); } .card li.NOT_EXERCISED .m { color: #777; }
+  .card .prov { grid-column: 1 / -1; font: 16px var(--mono); color: var(--text-secondary); }
+  .card .labels { grid-column: 1 / -1; font-size: 15px; color: var(--text-secondary); }
 </style>
 </head>
 <body>
@@ -66,66 +90,44 @@
   <h1>AEGIS-QNX</h1>
   <span class="seg" id="seg"></span>
   <span class="spacer"></span>
-  <span class="chip">QNX OS 8.0 &middot; x86_64 QEMU guest</span>
-  <span class="chip">Live, unedited run</span>
+  <span class="chip inj" id="injChip"></span>
+  <span id="chips"></span>
 </div>
 <div class="main">
   <div class="left">
     <div class="dash"><iframe id="dash" title="AEGIS-QNX dashboard"></iframe></div>
-    <div class="caption"><div class="k" id="capK"></div><div class="t" id="capT"></div><div class="s" id="capS"></div></div>
+    <div class="caption">
+      <div class="k" id="capK"></div>
+      <div class="t" id="capT"></div>
+      <div class="s" id="capS"></div>
+      <div class="tl" id="tl"></div>
+      <div class="disc" id="disc"></div>
+    </div>
   </div>
-  <div class="term">
-    <div class="bar"><span class="dot"></span><span id="termTitle">root@qnx</span></div>
-    <pre id="term"></pre>
+  <div class="right">
+    <div class="live" id="live">
+      <div class="h" id="liveH">Live from this take (dashboard /api/state)</div>
+      <div class="cell"><div class="l">Protected arm · shield state</div><div class="v" id="lvState">–</div></div>
+      <div class="cell"><div class="l">Driving controller</div><div class="v" id="lvRole">–</div></div>
+      <div class="cell"><div class="l">Unprotected · limit-violation steps</div><div class="v bad" id="lvRaw">–</div></div>
+      <div class="cell"><div class="l">Protected · limit-violation steps</div><div class="v ok" id="lvProt">–</div></div>
+      <div class="cell"><div class="l">Primary pid · shadow pid</div><div class="v" id="lvPid">–</div></div>
+      <div class="cell"><div class="l">Failovers · rejected packets</div><div class="v" id="lvFo">–</div></div>
+    </div>
+    <div class="term">
+      <div class="bar"><span class="dot"></span><span id="termTitle"></span></div>
+      <pre id="term"></pre>
+    </div>
   </div>
 </div>
 <div class="card" id="card"><div class="box">
   <h2 id="cardTitle"></h2>
-  <div class="sub" id="cardSub"></div>
-  <ul id="cardList"></ul>
-  <div class="links" id="cardLinks"></div>
+  <div class="sum" id="cardSum"></div>
+  <div><table id="cardScore"></table></div>
+  <div><ul id="cardGates"></ul></div>
+  <div class="labels" id="cardLabels"></div>
+  <div class="prov" id="cardProv"></div>
 </div></div>
-<script>
-const $ = (id) => document.getElementById(id);
-const MAX_LINES = 46;
-
-window.director = {
-  load(url, title) { $("dash").src = url; $("termTitle").textContent = title; },
-  segment(label) { $("seg").innerHTML = label; },
-  caption(kicker, text, sub) { $("capK").textContent = kicker; $("capT").textContent = text; $("capS").textContent = sub || ""; },
-  line(text, cls) {
-    const el = document.createElement("span");
-    el.className = cls;
-    el.textContent = text + "\n";
-    $("term").appendChild(el);
-    while ($("term").childNodes.length > MAX_LINES) $("term").removeChild($("term").firstChild);
-  },
-  cmd(text) { this.line(text, "cmd"); },
-  out(text, cls) { for (const l of String(text).replace(/\s+$/, "").split("\n")) this.line(l, cls || "out"); },
-  clear() { $("term").textContent = ""; },
-  card(title, sub, items, links) {
-    $("cardTitle").textContent = title;
-    $("cardSub").textContent = sub;
-    $("cardList").innerHTML = "";
-    for (const [code, text] of items) {
-      const li = document.createElement("li");
-      const c = document.createElement("code");
-      c.textContent = code;
-      li.append(c, " " + text);
-      $("cardList").appendChild(li);
-    }
-    $("cardLinks").innerHTML = "";
-    for (const [k, v] of links) {
-      const d = document.createElement("div");
-      const b = document.createElement("b");
-      b.textContent = k + " ";
-      d.append(b, v);
-      $("cardLinks").appendChild(d);
-    }
-    $("card").classList.add("on");
-  },
-  hideCard() { $("card").classList.remove("on"); },
-};
-</script>
+<script src="director.js"></script>
 </body>
 </html>
