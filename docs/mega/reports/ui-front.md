@@ -157,8 +157,8 @@ Bugs found by these runs and fixed:
   - the fixture's opt-in integration mode (the scene3d route became a path route);
   - `test_real_scene3d_integration`.
   The mobile CSS and the real render-3d mount were verified on the final code by the no-port suite (item 4). The
-  rerun of `test_ui_front.py` and the TCP variant of the integration test are still queued behind
-  `/tmp/aegis-net.lock`. The lock has been held for over 80 minutes by another stream's orphaned
+  rerun of `test_ui_front.py` and the TCP variant of the integration test waited about 85 minutes on
+  `/tmp/aegis-net.lock` and never ran; I then stopped both of my queued jobs. The lock was held for that whole time by another stream's orphaned
   `python -m pytest demo/tests -q` (pid 665439: ppid 1, sleeping, 0 s CPU), started under `flock … timeout 2400`.
   I did not kill a process I did not start. Rerun with:
   `flock /tmp/aegis-net.lock host_sim/.venv/bin/python -m pytest -q host_sim/tests/test_ui_front.py host_sim/tests/test_ui_fixture.py`
