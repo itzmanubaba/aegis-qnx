@@ -235,7 +235,8 @@ class PlantBridge:
         qa, ra = self.qnx_arm, self.raw_arm
         tau_q, valid_q, fault_q = self.pol_q.command(t, qa.q, qa.dq, self.faults, t)
         tau_r, _, _ = self.pol_r.command(t, ra.q, ra.dq, self.faults, t)
-        flags = (proto.FLAG_POLICY_VALID if valid_q else 0) | (proto.FLAG_FAULT_INJECTED if fault_q else 0)
+        # L-12: the fault-injection marker is test bookkeeping and never goes on the wire to the device under test
+        flags = proto.FLAG_POLICY_VALID if valid_q else 0
         self.seq += 1
         pkt = proto.pack_plant(self.seq, time.monotonic_ns(), qa.q, qa.dq, tau_q, flags)
         if self.corrupt_pending > 0:
@@ -411,6 +412,8 @@ class PlantBridge:
                 "margin_pct": [P.margin_pct(margins[i], i) for i in range(2)],
                 "margin_valid": link_ok,
                 "reply_age_pkts": self.reply_age_pkts if link_ok else None,
+                # UI2-03: how old the shown target data is (host wall clock since the reply was accepted)
+                "reply_age_ms": round((now - self.reply_wall) * 1e3, 2) if r is not None else None,
                 "clamp_events": r.clamp_events if r else 0,
                 "failover_count": r.failover_count if r else 0,
                 "limits": {"q_min": P.Q_MIN, "q_max": P.Q_MAX, "delta": P.DELTA},
