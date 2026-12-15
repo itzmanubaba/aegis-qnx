@@ -162,3 +162,24 @@ def test_render_cam_hero():
     bg = r.render()
     assert non_background_fraction(img, bg) > 0.30
     assert math.isfinite(float(img.mean())) and 30 < img.mean() < 220
+
+
+def test_free_gel_bottle_settles_on_cart():
+    from world.scene import enable_free_gel_bottle
+    s = mujoco.MjSpec()
+    build_scene(s, "icu_bay")
+    enable_free_gel_bottle(s)
+    enable_free_gel_bottle(s)          # idempotent
+    m = s.compile()
+    d = mujoco.MjData(m)
+    assert m.nq == 7 and m.joint("scene_gel_bottle_free").type == mujoco.mjtJoint.mjJNT_FREE
+    b = m.body("scene_gel_bottle").id
+    assert m.body_mass[b] == pytest.approx(0.28)
+    mujoco.mj_forward(m, d)
+    p0 = d.xpos[b].copy()
+    for _ in range(int(2.0 / m.opt.timestep)):
+        mujoco.mj_step(m, d)
+    assert np.linalg.norm(d.xpos[b] - p0) < 2e-3          # stays on the cart top
+    assert d.xmat[b].reshape(3, 3)[2, 2] > 0.999           # stays upright
+    with pytest.raises(ValueError):
+        enable_free_gel_bottle(mujoco.MjSpec())

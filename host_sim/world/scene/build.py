@@ -356,10 +356,11 @@ def robot_cart(k: Kit, M: dict) -> None:
           decor=True)
     k.cyl(b, "scene_cart_estop_cap", 0.022, 0.012, (0.20, -sy / 2 + 0.035, top + 0.082), mat=M["estop_red"],
           decor=True)
-    # Gel bottle on the cart top (contract: 0.28 kg). Static prop; a free hand-over version is a Tier-B request.
+    # Gel bottle on the cart top (contract: 0.28 kg). Top-level body (child of world, not of the cart) so that
+    # world.scene.enable_free_gel_bottle() can give it a free joint for the Tier-B hand-over; static by default.
     gx, gy = 0.17, -0.12
-    gb = k.body("scene_gel_bottle", pos=(gx, gy, top), mass=L.MASSES_KG["scene_gel_bottle"],
-                size_full=(0.06, 0.06, 0.19), parent=b)
+    gb = k.body("scene_gel_bottle", pos=(cx + gx, cy + gy, top), mass=L.MASSES_KG["scene_gel_bottle"],
+                size_full=(0.06, 0.06, 0.19), com=(0, 0, 0.08))
     k.cyl(gb, "scene_gel_body", 0.03, 0.075, (0, 0, 0.075), mat=M["gel"])
     k.cyl(gb, "scene_gel_cap", 0.018, 0.012, (0, 0, 0.162), mat=M["plastic"], decor=True)
     k.cyl(gb, "scene_gel_nozzle", 0.006, 0.014, (0, 0, 0.188), mat=M["plastic"], decor=True)

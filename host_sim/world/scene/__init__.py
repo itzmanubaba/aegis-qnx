@@ -40,4 +40,20 @@ def build_scene(spec: mujoco.MjSpec, variant: str = "icu_bay") -> None:
         _build_empty(spec)
 
 
-__all__ = ["build_scene", "SCENE_SITES", "SCENE_CAMERAS", "SCENE_VARIANTS", "EMPTY_CAMERAS", "SCENE_MASSES_KG"]
+def enable_free_gel_bottle(spec: mujoco.MjSpec) -> None:
+    """Opt-in (Tier B hand-over prop): give ``scene_gel_bottle`` a free joint so it can be picked up and placed.
+
+    Not done by ``build_scene`` because a free joint adds 7 qpos / 6 dof *before* anything attached later in the
+    world body (e.g. the robot), which would shift qpos indices other streams may rely on. Call it after
+    ``build_scene(spec, "icu_bay")`` only when the composed model is built with that in mind; the joint is named
+    ``scene_gel_bottle_free``.
+    """
+    body = spec.body("scene_gel_bottle")
+    if body is None or body.name != "scene_gel_bottle":
+        raise ValueError("scene_gel_bottle not in spec (build the icu_bay variant first)")
+    if any(j.name == "scene_gel_bottle_free" for j in body.joints):
+        return
+    body.add_freejoint(name="scene_gel_bottle_free")
+
+
+__all__ = ["build_scene", "enable_free_gel_bottle", "SCENE_SITES", "SCENE_CAMERAS", "SCENE_VARIANTS", "EMPTY_CAMERAS", "SCENE_MASSES_KG"]

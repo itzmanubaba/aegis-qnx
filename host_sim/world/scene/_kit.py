@@ -115,12 +115,16 @@ class Kit:
 
     # ------------------------------------------------------------------ bodies / geoms
     def body(self, name: str, pos=(0, 0, 0), quat=(1, 0, 0, 0), mass: float | None = None,
-             size_full=(0.2, 0.2, 0.2), parent=None):
+             size_full=(0.2, 0.2, 0.2), parent=None, com=None):
+        """Static body with an explicit design-value mass. ``com`` = centre of mass in the body frame (default: the
+        body origin)."""
         parent = parent if parent is not None else self.spec.worldbody
         b = parent.add_body(name=name, pos=list(pos), quat=list(quat))
         if mass is not None:
             b.mass = mass
             b.inertia = box_inertia(mass, size_full)
+            if com is not None:
+                b.ipos = list(com)
             b.explicitinertial = True
         self.bodies[name] = b
         return b
