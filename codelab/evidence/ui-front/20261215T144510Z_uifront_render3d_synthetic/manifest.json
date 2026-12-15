@@ -1,0 +1,13 @@
+{
+  "what": "ui-front HUD with render-3d's real scene3d module, fed render-3d's SYNTHETIC fixture frames (toy shield, scripted states, placeholder room/humans; NOT a QNX run). No network: page.route + route_web_socket.",
+  "test": "host_sim/tests/test_ui_noport.py::test_real_scene3d_without_network",
+  "scene_status": "3D \u00b7 ANGLE (NVIDIA, Vulkan 1.3.280 (NVIDIA Tesla P100-PCIE-16GB \u2026 \u00b7 high",
+  "state_at_capture": "Human near: slowed",
+  "page_errors": [],
+  "fixture_sha256": "d509a4d7e7ad7127519f286bcbda6bc3d65c5265de674ec0105f74097fe4a222",
+  "fixture_run_id": "FIXTURE_render3d_synthetic",
+  "taken_utc": "2026-12-15T14:45:34Z",
+  "files": {
+    "hud_render3d_1920x1080.png": "5b3696a0ea49ef1ea6b9721b1062b947000faf64f703b0dfd5f24f482a193534"
+  }
+}
