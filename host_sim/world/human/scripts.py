@@ -222,6 +222,9 @@ def _arm_ik(poses, person, side, hand_target, pole, palm_hint=None):
 
 # ---------------------------------------------------------------------------------------------------
 # Patient
+_PATIENT_BASE: dict = {}  # the lying pose without events is constant: computed once
+
+
 def patient_pose(t: float, seed_params: dict, coughs: list[float], arm_lifts: list[float]) -> dict:
     d = PATIENT.dims
     jR = {
@@ -235,7 +238,9 @@ def patient_pose(t: float, seed_params: dict, coughs: list[float], arm_lifts: li
         "r_foot": ry(0.55) @ rz(-0.25),
         "l_foot": ry(0.55) @ rz(0.25),
     }
-    poses = fk(PATIENT, PATIENT_ROOT, PATIENT_R, jR)
+    poses = _PATIENT_BASE.get("p")
+    if poses is None:
+        poses = _PATIENT_BASE["p"] = fk(PATIENT, PATIENT_ROOT, PATIENT_R, jR)
     # arm_lift: right hand travels to the RUQ window and back (1.2 s), elbow out to the side
     for t0 in arm_lifts:
         u = t - t0
@@ -711,17 +716,32 @@ def reach_pose(st: dict, yaw: float, reach_yaw: float, lean_a: float, hand_a: fl
     return fk(NURSE, root, pel_R, jR, world_R=world_R)
 
 
-def _polyline_arclen(pts, a: float, n: int = 48) -> np.ndarray:
+def _catmull_many(pts, us: np.ndarray) -> np.ndarray:
+    """Vectorised _polyline_bezier for many parameters."""
+    p = np.asarray(pts, dtype=float)
+    n = len(p) - 1
+    ext = np.vstack([p[0] - (p[1] - p[0]), p, p[-1] + (p[-1] - p[-2])])  # ext[i + 1] == p[i]
+    u = np.clip(us, 0.0, 1.0) * n
+    i = np.minimum(u.astype(int), n - 1)
+    f = (u - i)[:, None]
+    p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
+    f2, f3 = f * f, f * f * f
+    return 0.5 * ((2 * p1) + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f2 + (-p0 + 3 * p1 - 3 * p2 + p3) * f3)
+
+
+_ARC_US = np.linspace(0.0, 1.0, 49)
+
+
+def _polyline_arclen(pts, a: float) -> np.ndarray:
     """Point at fraction a of the *arc length* of the Catmull-Rom curve through pts (constant speed in a)."""
     a = min(max(a, 0.0), 1.0)
-    us = np.linspace(0.0, 1.0, n + 1)
-    P = np.array([_polyline_bezier(pts, u) for u in us])
-    seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
+    P = _catmull_many(pts, _ARC_US)
+    seg = np.sqrt(((P[1:] - P[:-1]) ** 2).sum(axis=1))
     cum = np.concatenate([[0.0], np.cumsum(seg)])
     if cum[-1] < 1e-9:
         return P[0]
-    u = float(np.interp(a * cum[-1], cum, us))
-    return _polyline_bezier(pts, u)
+    u = float(np.interp(a * cum[-1], cum, _ARC_US))
+    return _catmull_many(pts, np.array([u]))[0]
 
 
 def _polyline_bezier(pts, a: float) -> np.ndarray:

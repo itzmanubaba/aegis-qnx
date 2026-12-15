@@ -135,3 +135,29 @@ def two_bone_ik(root, target, l1: float, l2: float, pole):
     mid = root + l1 * (math.cos(a) * u + math.sin(a) * w)
     end = root + d * u
     return mid, end, reached
+
+
+def mats_to_quats(R: np.ndarray) -> np.ndarray:
+    """Vectorised rotation matrices [N, 3, 3] -> unit quaternions [N, 4] (w, x, y, z), w >= 0."""
+    R = np.asarray(R, dtype=float)
+    r00, r11, r22 = R[:, 0, 0], R[:, 1, 1], R[:, 2, 2]
+    d = np.stack([1 + r00 + r11 + r22, 1 + r00 - r11 - r22, 1 - r00 + r11 - r22, 1 - r00 - r11 + r22], axis=1)
+    k = np.argmax(d, axis=1)
+    s = 2.0 * np.sqrt(np.maximum(d[np.arange(len(R)), k], 1e-12))
+    a21, a12 = R[:, 2, 1], R[:, 1, 2]
+    a02, a20 = R[:, 0, 2], R[:, 2, 0]
+    a10, a01 = R[:, 1, 0], R[:, 0, 1]
+    q = np.empty((len(R), 4))
+    c = [
+        (0.25 * s, (a21 - a12) / s, (a02 - a20) / s, (a10 - a01) / s),
+        ((a21 - a12) / s, 0.25 * s, (a01 + a10) / s, (a02 + a20) / s),
+        ((a02 - a20) / s, (a01 + a10) / s, 0.25 * s, (a12 + a21) / s),
+        ((a10 - a01) / s, (a02 + a20) / s, (a12 + a21) / s, 0.25 * s),
+    ]
+    for j in range(4):
+        m = k == j
+        if np.any(m):
+            q[m] = np.stack([c[j][i][m] for i in range(4)], axis=1)
+    q /= np.linalg.norm(q, axis=1)[:, None]
+    q[q[:, 0] < 0.0] *= -1.0
+    return q

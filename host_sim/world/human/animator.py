@@ -1,11 +1,11 @@
 """HumanAnimator (contract §5.3): deterministic mocap posing, proximity spheres and human events.
 
 Performance: the full skeleton (FK + two-bone IK + gait) is evaluated on a fixed keyframe grid of
-``KEY_DT`` = 5 ms and interpolated in between (positions linearly, orientations by normalised quaternion
-lerp). The pose is therefore still a pure function of (seed, t, history) — the grid is anchored at t = 0 —
+``KEY_DT`` = 10 ms and interpolated in between (positions by a Catmull-Rom cubic through four keys,
+orientations by normalised quaternion lerp). The pose is therefore still a pure function of (seed, t, history) — the grid is anchored at t = 0 —
 and costs a few tens of microseconds per physics step instead of milliseconds. Human motion is smooth
-(the fastest event, the cough, rises over 80 ms), so the interpolation error is far below a millimetre
-(measured in tests/test_human_animator.py).
+(the fastest event, the cough, rises over 80 ms); the interpolation error is measured in
+tests/test_human.py::test_interpolation_error_small.
 """
 from __future__ import annotations
 
@@ -17,13 +17,13 @@ import mujoco
 import numpy as np
 
 from .body import HUMAN_IDS, PEOPLE
-from .kin import lerp, mat_to_quat, slerp_mat, smoothstep
+from .kin import lerp, mats_to_quats, slerp_mat, smoothstep
 from .scripts import ARM_LIFT_S, COUGH_S, NurseScript, idle_outside_pose, patient_pose, seed_params
 from .spheres import Sphere, sphere_table
 
 NURSE_SCRIPTS = ("iv_reach", "handover", "fast_lean", "idle_outside")
 PATIENT_EVENTS = ("cough", "arm_lift")
-KEY_DT = 0.005
+KEY_DT = 0.010
 BLEND_S = 0.6  # pose blend at the start of a nurse script (s)
 _CACHE_MAX = 2048
 
@@ -92,6 +92,10 @@ class HumanAnimator:
                               np.array([k for *_, k in tab], dtype=int),
                               [s for s, *_ in tab])
         self._keys: OrderedDict[int, dict] = OrderedDict()
+        self._iv_k, self._iv = None, None
+        self._baked: dict[int, dict] = {}
+        self._all_ids = (np.concatenate([self._mocap_ids[w] for w in self._cast]) if self._cast
+                         else np.zeros(0, dtype=int))
 
     # ------------------------------------------------------------------ history
     @property
@@ -100,6 +104,8 @@ class HumanAnimator:
 
     def _invalidate(self):
         self._keys.clear()
+        self._baked.clear()
+        self._iv_k, self._iv = None, None
 
     def start(self, script: str, t: float) -> float:
         """Start a nurse script at time t. If a previous script is still running at t, the new one is
@@ -181,50 +187,90 @@ class HumanAnimator:
         p.pop("_state", None)
         return p
 
-    def _key(self, k: int) -> dict:
-        kf = self._keys.get(k)
-        if kf is not None:
-            self._keys.move_to_end(k)
-            return kf
+    def _make_key(self, k: int) -> dict:
         P = self.exact_poses(k * KEY_DT)
         kf = {}
         for who in self._cast:
             segs = self._segs[who]
             pos = np.array([P[who][s][0] for s in segs])
-            quat = np.array([mat_to_quat(P[who][s][1]) for s in segs])
+            quat = mats_to_quats(np.array([P[who][s][1] for s in segs]))
             kf[who] = (pos, quat)
+        return kf
+
+    def bake(self, t0: float, t1: float, processes: int = 8) -> int:
+        """Precompute every keyframe in [t0, t1] in parallel worker processes (keys are pure functions of
+        (seed, history, k), so the result is identical to computing them lazily). After baking,
+        ``apply`` costs only the interpolation. Returns the number of keys baked. Re-baking is needed
+        after a later ``start``/``trigger`` (they invalidate all keys)."""
+        import concurrent.futures as cf
+        ks = list(range(math.floor(t0 / KEY_DT) - 1, math.floor(t1 / KEY_DT) + 3))
+        if processes <= 1 or len(ks) < 64:
+            for k in ks:
+                self._baked[k] = self._make_key(k)
+            return len(ks)
+        chunks = [ks[i::processes] for i in range(processes)]
+        state = (self.seed, self.history(), tuple(self._cast), {w: list(v) for w, v in self._segs.items()})
+        with cf.ProcessPoolExecutor(processes) as ex:
+            for part in ex.map(_bake_chunk, [state] * len(chunks), chunks):
+                self._baked.update(part)
+        return len(ks)
+
+    def _key(self, k: int) -> dict:
+        kf = self._baked.get(k)
+        if kf is not None:
+            return kf
+        kf = self._keys.get(k)
+        if kf is not None:
+            self._keys.move_to_end(k)
+            return kf
+        kf = self._make_key(k)
         self._keys[k] = kf
         if len(self._keys) > _CACHE_MAX:
             self._keys.popitem(last=False)
         return kf
 
-    def _interp(self, t: float) -> dict:
+    def _interval(self, k0: int):
+        """Stacked keys k0-1..k0+2 for all people: (pos[4, N, 3], quat_b[N, 4], quat_c_aligned[N, 4])."""
+        if self._iv_k == k0 and self._iv is not None:
+            return self._iv
+        keys = [self._key(k) for k in (k0 - 1, k0, k0 + 1, k0 + 2)]
+        P = np.stack([np.concatenate([kf[w][0] for w in self._cast]) for kf in keys])
+        qb = np.concatenate([keys[1][w][1] for w in self._cast])
+        qc = np.concatenate([keys[2][w][1] for w in self._cast])
+        qc = qc * np.where(np.einsum("ij,ij->i", qb, qc) < 0.0, -1.0, 1.0)[:, None]
+        self._iv_k, self._iv = k0, (P, qb, qc)
+        return self._iv
+
+    def _interp_flat(self, t: float):
+        """(pos[N, 3], quat[N, 4]) for all segments of the cast in order. Positions: Catmull-Rom cubic
+        through keys k-1..k+2; orientations: normalised lerp between keys k and k+1."""
         x = t / KEY_DT
         k0 = math.floor(x)
         a = x - k0
-        A = self._key(k0)
-        if a < 1e-9:
-            return A
-        B = self._key(k0 + 1)
-        out = {}
+        P, qb, qc = self._interval(k0)
+        a2, a3 = a * a, a * a * a
+        w = np.array([-0.5 * a3 + a2 - 0.5 * a, 1.5 * a3 - 2.5 * a2 + 1.0,
+                      -1.5 * a3 + 2.0 * a2 + 0.5 * a, 0.5 * a3 - 0.5 * a2])
+        pos = np.tensordot(w, P, axes=1)
+        q = qb * (1.0 - a) + qc * a
+        q /= np.sqrt((q * q).sum(axis=1))[:, None]
+        return pos, q
+
+    def _interp(self, t: float) -> dict:
+        pos, q = self._interp_flat(t)
+        out, i = {}, 0
         for who in self._cast:
-            pa, qa = A[who]
-            pb, qb = B[who]
-            sgn = np.where(np.einsum("ij,ij->i", qa, qb) < 0.0, -1.0, 1.0)[:, None]
-            q = qa * (1.0 - a) + qb * sgn * a
-            q /= np.linalg.norm(q, axis=1)[:, None]
-            out[who] = (pa * (1.0 - a) + pb * a, q)
+            n = len(self._segs[who])
+            out[who] = (pos[i:i + n], q[i:i + n])
+            i += n
         return out
 
     # ------------------------------------------------------------------ public API
     def apply(self, t: float, data: mujoco.MjData) -> None:
         """Write mocap_pos/mocap_quat of every human segment for time t (deterministic in t)."""
-        I = self._interp(t)
-        for who in self._cast:
-            ids = self._mocap_ids[who]
-            pos, quat = I[who]
-            data.mocap_pos[ids] = pos
-            data.mocap_quat[ids] = quat
+        pos, q = self._interp_flat(t)
+        data.mocap_pos[self._all_ids] = pos
+        data.mocap_quat[self._all_ids] = q
 
     def poses(self, t: float) -> dict:
         """{who: {segment: (pos_w[3], R_w[3x3])}} as applied (interpolated) at time t."""
@@ -298,3 +344,25 @@ class HumanAnimator:
                            "duration_s": ARM_LIFT_S})
         ev.sort(key=lambda e: e["t"])
         return ev
+
+
+class _PoseOnly(HumanAnimator):
+    """HumanAnimator without a MuJoCo model (worker processes of ``bake``)."""
+
+    def __init__(self, seed, history, cast, segs):  # noqa: D401 - deliberately skips the model lookup
+        self.model = None
+        self.seed = int(seed)
+        self.sp = seed_params(self.seed)
+        self._nurse_runs = [(t0, NurseScript(name, self.sp)) for t0, name in history["nurse"]]
+        self._coughs = list(history["cough"])
+        self._arm_lifts = list(history["arm_lift"])
+        self._cast = list(cast)
+        self._segs = segs
+        self._keys = OrderedDict()
+        self._baked = {}
+
+
+def _bake_chunk(state, ks):
+    seed, history, cast, segs = state
+    p = _PoseOnly(seed, history, cast, segs)
+    return {k: p._make_key(k) for k in ks}

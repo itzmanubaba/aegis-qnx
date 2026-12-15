@@ -108,7 +108,7 @@ def test_interpolation_error_small(model):
         for who in I:
             for seg, (p, R) in I[who].items():
                 worst = max(worst, float(np.linalg.norm(p - E[who][seg][0])))
-    assert worst < 1.5e-3, worst
+    assert worst < 2.0e-3, worst
 
 
 def test_apply_is_fast(model):
@@ -259,3 +259,32 @@ def test_iv_reach_within_0p15_of_robot_forearm():
     res = run("iv_reach", 0, dt=0.02, windows=("RUQ",))
     best = res["windows"]["RUQ"]["min_hand_forearm_to_robot_forearm"]["min_m"]
     assert 0.0 < best <= 0.15, best
+
+
+def test_bake_is_bit_identical(model):
+    _, m = model
+    a, b = _anim(m, 3), _anim(m, 3)
+    a.bake(0.0, 6.0, processes=4)
+    d1, d2 = mujoco.MjData(m), mujoco.MjData(m)
+    for t in np.arange(0.0, 6.0, 0.0013):
+        a.apply(float(t), d1)
+        b.apply(float(t), d2)
+        assert np.array_equal(d1.mocap_pos, d2.mocap_pos) and np.array_equal(d1.mocap_quat, d2.mocap_quat)
+
+
+def test_no_pose_pops(model):
+    """Segment speeds stay human-scale everywhere (catches IK flips / script-boundary jumps)."""
+    _, m = model
+    a = HumanAnimator(m, seed=0)
+    a.start("iv_reach", 0.5)
+    a.start("handover", 15.0)
+    a.trigger("arm_lift", 2.0)
+    a.trigger("cough", 4.0)
+    prev, vmax = None, 0.0
+    for t in np.arange(0.0, 26.0, 0.002):
+        P = a.exact_poses(float(t))
+        cur = np.array([v[0] for w in P for v in P[w].values()])
+        if prev is not None:
+            vmax = max(vmax, float(np.max(np.linalg.norm(cur - prev, axis=1))) / 0.002)
+        prev = cur
+    assert vmax < 6.5, vmax
