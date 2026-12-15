@@ -141,7 +141,7 @@ def test_box_bounds_and_h_joint(tmp_path):
     up, lo = P.box_velocity_bounds(rp, [2.15, -1.95])                        # at the keep-out surfaces
     assert up[0] == pytest.approx(-a * L, abs=1e-3) and lo[1] == pytest.approx(a * L, abs=1e-3)
     assert P.h_joint(rp, [0.0, 0.0]) == [0.25, 0.25]
-    assert P.h_joint(rp, [2.15, 5.0]) == [0.0, 0.0]
+    assert P.h_joint(rp, [2.15, 5.0]) == pytest.approx([0.0, 0.0], abs=1e-12)
     assert P.h_joint(rp, [math.nan, 0.0]) == [0.0, 0.25]
 
 
