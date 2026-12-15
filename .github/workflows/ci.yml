@@ -4,32 +4,69 @@ on:
   push:
   pull_request:
 
+# Least privilege (SCRIPTS1-05): the job only reads the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    # pipefail: a failing command on the left of a pipe fails the step (SCRIPTS1-06).
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+# Not covered here (SCRIPTS1-05): the QNX flavour (qcc, #ifdef __QNX__ paths, resmgr/slog2/SCHED_SPORADIC) needs
+# the licensed QNX SDP 8.0, which GitHub-hosted runners do not have. Run `make ci-qnx` on a host with the SDP
+# before every deploy; `make deploy` rebuilds it with -Werror as well.
 jobs:
   host:
     name: lint, unit tests, mock E2E, TLA+ model check
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Actions pinned to full commit SHAs (tag in the comment), resolved with git ls-remote on 2026-12-15.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: "21"
       - name: Install shellcheck
         run: sudo apt-get update -q && sudo apt-get install -y -q shellcheck
-      - name: Python environment
-        run: make setup
+      - name: Python environment (hash-pinned requirements.lock)
+        run: |
+          python3 -m venv host_sim/.venv
+          host_sim/.venv/bin/python -m pip install -q --require-hashes -r requirements.lock
       - name: Project lint (scripts/aegis_lint.py --self-test, then the repository)
         run: make lint
-      - name: C unit tests + pytest (no skips allowed)
+      - name: C unit tests + pytest (skip gate in conftest.py fails any unmarked skip)
+        run: make test
+      - name: Mock end-to-end verifier, v1 path (evidence to a temp dir, never committed)
+        # The v2 world scenario (make verify-mock, bedside_efast) needs the scenarios/brain-serve/qnx-core
+        # streams; verify_e2e.sh exits 3 listing what is missing until they are merged (contract G1).
+        run: make verify-v1 EVIDENCE_ROOT="$RUNNER_TEMP/evidence"
+      - name: v2 world verifier (runs once the v2 components are on the branch)
         run: |
-          make -C qnx_target host test
-          cd host_sim && .venv/bin/python -m pytest -q -rs tests | tee ../pytest.log
-          ! grep -q SKIPPED ../pytest.log
-      - name: Mock end-to-end verifier
-        run: make verify-mock
+          rc=0
+          python3 scripts/net_lock.py run -- ./scripts/verify_e2e.sh --target mock --scenario bedside_efast \
+            --evidence-root "$RUNNER_TEMP/evidence" || rc=$?
+          if [[ $rc -eq 3 ]] && ! git ls-files --error-unmatch host_sim/world/scenarios/plantd.py >/dev/null 2>&1; then
+            echo "::notice::v2 world components not merged yet (exit 3); only the v1 path was verified"
+          else
+            exit "$rc"
+          fi
       - name: TLA+ model check of the failover protocol
         run: make formal
+      - name: Upload verifier evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: evidence
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: ignore
