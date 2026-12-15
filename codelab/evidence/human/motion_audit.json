@@ -20,8 +20,8 @@
      "at_s": 12.415
     },
     "r_forearm": {
-     "max_speed_m_s": 3.634,
-     "at_s": 9.181
+     "max_speed_m_s": 3.792,
+     "at_s": 9.182
     },
     "r_hand": {
      "max_speed_m_s": 3.564,
@@ -60,8 +60,8 @@
   "fast_lean": {
    "top_segment_speeds": {
     "r_forearm": {
-     "max_speed_m_s": 7.246,
-     "at_s": 6.347
+     "max_speed_m_s": 7.577,
+     "at_s": 6.342
     },
     "r_hand": {
      "max_speed_m_s": 6.81,
@@ -86,10 +86,10 @@
    }
   }
  },
- "patient_events_max_segment_speed_m_s": 3.926,
+ "patient_events_max_segment_speed_m_s": 3.683,
  "cost": {
-  "apply_us_per_call_1khz_sweep": 207.6,
-  "spheres_us_per_call": 998.9,
+  "apply_us_per_call_1khz_sweep": 207.8,
+  "spheres_us_per_call": 1061.3,
   "cpu": "x86_64"
  },
  "spheres": {
@@ -99,17 +99,17 @@
  },
  "patient_landmarks": {
   "pelvis_hip_centre_w": [
-   0.065,
+   0.12,
    0.0,
    0.79
   ],
   "head_centre_w": [
-   -0.6805,
+   -0.6255,
    0.0,
    0.8172
   ],
   "abdomen_skin_top_w": [
-   -0.1297,
+   -0.0747,
    0.0,
    0.9013
   ],
@@ -134,52 +134,52 @@
    "site": "patient_scan_RUQ",
    "segment": "patient_abdomen",
    "pos_w": [
-    -0.1797,
-    -0.075,
-    0.88177
+    -0.0747,
+    -0.05,
+    0.895654
    ],
    "normal_w": [
-    -0.237733,
-    -0.361099,
-    0.901715
+    0.0,
+    -0.225896,
+    0.974151
    ],
    "axis_w": [
-    -0.971331,
-    0.088379,
-    -0.220695
+    -1.0,
+    0.0,
+    0.0
    ]
   },
   "LUQ": {
    "site": "patient_scan_LUQ",
    "segment": "patient_abdomen",
    "pos_w": [
-    -0.1797,
-    0.075,
-    0.88177
+    -0.0747,
+    0.04,
+    0.89772
    ],
    "normal_w": [
-    -0.237733,
-    0.361099,
-    0.901715
+    0.0,
+    0.179013,
+    0.983847
    ],
    "axis_w": [
-    -0.971331,
-    -0.088379,
-    -0.220695
+    -1.0,
+    0.0,
+    0.0
    ]
   },
   "SUBX": {
    "site": "patient_scan_SUBX",
    "segment": "patient_abdomen",
    "pos_w": [
-    -0.2177,
+    -0.1347,
     0.0,
-    0.882954
+    0.893178
    ],
    "normal_w": [
-    -0.416484,
+    -0.270874,
     0.0,
-    0.909143
+    0.962615
    ],
    "axis_w": [
     0.0,
@@ -191,7 +191,7 @@
    "site": "patient_scan_SUPRA",
    "segment": "patient_pelvis",
    "pos_w": [
-    -0.02,
+    0.035,
     0.0,
     0.893864
    ],
@@ -209,10 +209,10 @@
  },
  "meta": {
   "tool": "world.human.tools.audit_motion",
-  "utc": "2026-12-15T12:38:56Z",
-  "git": "a337352",
+  "utc": "2026-12-15T12:45:24Z",
+  "git": "392940b",
   "mujoco": "4.1.0",
   "python": "3.12.3",
-  "wall_s": 48.9
+  "wall_s": 41.4
  }
 }
