@@ -20,3 +20,4 @@ host_sim/runs/
 # Evidence runs in progress (renamed to <run_id> or <run_id>_FAILED when they end)
 codelab/evidence/**/.tmp_*
 .latest.tmp
+MUJOCO_LOG.TXT

@@ -20,13 +20,32 @@ from .overlay import OverlaySpec
 from .plantlog import REASON_BITS, Sample, Track, load_run
 
 
-def _labels(manifest: dict) -> list[str]:
+def _labels(manifest: dict, run_dir: str | Path | None = None) -> list[str]:
+    """§1.6 footer labels, de-duplicated. Integrator: plantd's manifest always carries the SCRIPTED policy label
+    (it does not know which brain answers); when the run dir has brain-serve's stats for a non-scripted model, the
+    policy label shown is brain-serve's own (e.g. "NEURAL POLICY (...) on cuda:0"), so a neural run is never
+    footnoted as scripted."""
     lab = manifest.get("labels")
     if isinstance(lab, dict):
-        return [str(v) for v in lab.values() if v]
-    if isinstance(lab, list):
-        return [str(v) for v in lab if v]
-    return ["labels: none recorded in this run's manifest"]
+        vals = [str(v) for v in lab.values() if v]
+    elif isinstance(lab, list):
+        vals = [str(v) for v in lab if v]
+    else:
+        return ["labels: none recorded in this run's manifest"]
+    if run_dir is not None:
+        bs = Path(run_dir) / "brain_stats.json"
+        try:
+            st = json.loads(bs.read_text()) if bs.is_file() else {}
+        except (OSError, ValueError):
+            st = {}
+        bl = st.get("label")
+        if isinstance(bl, str) and bl and st.get("model") not in (None, "expert") and not st.get("scripted", False):
+            vals = [v for v in vals if not v.startswith("SCRIPTED REFERENCE POLICY")] + [bl]
+    out = []
+    for v in vals:
+        if v not in out:
+            out.append(v)
+    return out
 
 
 def _event_ticks(track: Track) -> list[tuple[float, str]]:
@@ -86,7 +105,7 @@ def replay(args, argv) -> int:
     fr = FrameRenderer(rw, w, h, args.quality, args.twins)
     interp_note = ("poses: linear interpolation between logged samples (states held)" if args.interp == "linear"
                    else "poses: latest logged sample held")
-    spec = OverlaySpec(mode_label=label, labels=_labels(track.manifest), source_note=rw.source_note,
+    spec = OverlaySpec(mode_label=label, labels=_labels(track.manifest, getattr(args, 'run_dir', None)), source_note=rw.source_note,
                        interp_note=interp_note, t_window=(t0, t1), segments=track.state_segments(),
                        fault_windows=track.fault_windows, event_ticks=_event_ticks(track), camera=args.camera)
     n = max(1, int(math.floor((t1 - t0) / args.speed * args.fps + 1e-9)) + 1)
@@ -146,7 +165,7 @@ def still(args, argv) -> int:
     if not (track.t0 <= args.t <= track.t1):
         raise SystemExit(f"--t {args.t} outside the log [{track.t0}, {track.t1}]")
     fr = FrameRenderer(rw, w, h, args.quality, args.twins)
-    spec = OverlaySpec(mode_label=f"REPLAY of run {track.run_id} · still", labels=_labels(track.manifest),
+    spec = OverlaySpec(mode_label=f"REPLAY of run {track.run_id} · still", labels=_labels(track.manifest, getattr(args, 'run_dir', None)),
                        source_note=rw.source_note, interp_note="pose: latest logged sample held",
                        t_window=(track.t0, track.t1), segments=track.state_segments(),
                        fault_windows=track.fault_windows, event_ticks=_event_ticks(track), camera=args.camera)

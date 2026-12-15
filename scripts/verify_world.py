@@ -415,7 +415,11 @@ class Run:
         self.mark = mark
         bport = [free_port(), free_port()] if t.kind == "linux-mock" else [5570, 5571]
         policy = ",".join(f"127.0.0.1:{p}" for p in bport)
-        self.spawn("brain", [sys.executable, "-m", "brain.serve.supervisor", "--model", a.model,
+        # a neural model needs torch -> the GPU venv (contract §5.10). Integrator fix: the first neural live run
+        # spawned the brain from the CPU venv, every worker died with "torch unavailable", policy_replies = 0.
+        gpu_py = ROOT / "host_sim" / ".venv-gpu" / "bin" / "python"
+        bpy = str(gpu_py) if a.model != "expert" and gpu_py.exists() else sys.executable
+        self.spawn("brain", [bpy, "-m", "brain.serve.supervisor", "--model", a.model,
                              "--device", "cpu" if a.model == "expert" else "cuda:0",
                              "--ports", ",".join(map(str, bport)), "--key-dir", str(self.keydir),
                              "--run-dir", str(self.run_dir)])
@@ -423,7 +427,11 @@ class Run:
         self.spawn("plantd", [sys.executable, "-m", "world.scenarios.plantd", "--robot", a.robot,
                               "--scenario", a.scenario, "--target", t.addr, "--key-dir", str(self.keydir),
                               "--run-dir", str(self.run_dir), "--policy", policy, "--seed", str(a.seed),
-                              "--duration", str(self.duration)])
+                              "--duration", str(self.duration),
+                              # §1.6 target label: plantd defaults to the mock label, so a live run must say so
+                              # (integrator fix: the first live QNX runs were labelled as the mock)
+                              "--target-label", "QNX OS 8.0 TARGET (QEMU/KVM guest)" if t.kind == "qnx"
+                              else "LINUX MOCK TARGET — NOT QNX"])
         wait_for(self.run_dir / "plant.ctl", 60, "plant.ctl")
         t0 = time.monotonic()
         self.storm_until = 0.0

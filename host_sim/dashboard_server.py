@@ -681,6 +681,9 @@ class Dashboard:
             self.poller = threading.Thread(target=self._poll_loop, name="target-poller", daemon=True)
             self.poller.start()
         if self.cfg.world == "rundir":
+            # Integrator: the UI renders policy latency from WS "brain" frames (contract §5.12 lists the type), but
+            # nothing published them, so the panel always said "no brain stats". Publish brain.ctl stats at 1 Hz.
+            threading.Thread(target=self._brain_loop, name="brain-stats", daemon=True).start()
             try:
                 self.sub = FrameSubscriber(self.paths("sub/dashboard.sock"), self._on_frame)
                 self.sub.start()
@@ -752,6 +755,14 @@ class Dashboard:
             self._legacy_last_event = e["id"]
             self.events.add("plant", "note", SEV_MAP.get(str(e.get("sev", "INFO")).upper(), "info"),
                             {"msg": e.get("msg", ""), "src": e.get("src")}, sim_t=e.get("t"))
+
+    def _brain_loop(self) -> None:
+        while not self._stop.is_set():
+            with contextlib.suppress(Exception):   # never let stats kill the thread
+                st = self.brain_stats()
+                if isinstance(st, dict):
+                    self.hub.publish("brain", st)
+            self._stop.wait(1.0)
 
     # --- target polling ------------------------------------------------------------------------
     def _poll_loop(self) -> None:

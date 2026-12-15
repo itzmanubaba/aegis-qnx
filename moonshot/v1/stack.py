@@ -51,9 +51,27 @@ def _flock_blocking(fd: int, timeout: float, path: str) -> None:
         signal.signal(signal.SIGALRM, old)
 
 
+def _held_by_ancestor(path: str) -> bool:
+    """True if one of our ancestors (e.g. `flock /tmp/aegis-net.lock pytest ...`) already holds `path`.
+
+    flock locks belong to an open file description, so taking the lock again on a NEW fd would queue behind our
+    own ancestor and deadlock until the timeout. Uses scripts/net_lock.py (the same check the conftest fixture uses).
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_aegis_net_lock", ROOT / "scripts" / "net_lock.py")
+    if spec is None or spec.loader is None:
+        return False
+    mod = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(mod)
+        return bool(mod.held_by_ancestor(Path(path)))
+    except Exception:
+        return False
+
+
 @contextlib.contextmanager
 def net_lock(path: str = "/tmp/aegis-net.lock", timeout: float = 1800.0):
-    if os.environ.get("AEGIS_NET_LOCK_HELD") == "1":   # caller already runs under `flock /tmp/aegis-net.lock`
+    if os.environ.get("AEGIS_NET_LOCK_HELD") == "1" or _held_by_ancestor(path):  # lock already held by our caller
         yield
         return
     fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)

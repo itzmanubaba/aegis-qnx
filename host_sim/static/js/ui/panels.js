@@ -204,7 +204,15 @@ export function renderBrain() {
   ctx.clearRect(0, 0, w, h);
   const hist = b && b.hist;
   const edges = hist && Array.isArray(hist.edges_us) ? hist.edges_us : null;
-  const counts = hist && Array.isArray(hist.counts) ? hist.counts : null;
+  let counts = hist && Array.isArray(hist.counts) ? hist.counts : null;
+  // Integrator: brain-serve's histogram has under/overflow bins (counts = edges + 1, see its "note"); fold them
+  // into the first/last real bin so the plot shows them instead of "no histogram".
+  if (edges && counts && counts.length === edges.length + 1 && edges.length >= 2) {
+    const c = counts.slice(1, -1);
+    c[0] += counts[0];
+    c[c.length - 1] += counts[counts.length - 1];
+    counts = c;
+  }
   ctx.font = '10px ui-monospace, monospace';
   if (!edges || !counts || !counts.length || edges.length < counts.length + 1) {
     ctx.fillStyle = cssVar('--text-3');

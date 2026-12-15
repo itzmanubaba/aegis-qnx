@@ -1,0 +1,208 @@
+{
+ "schema": "aegis.status.v2",
+ "t_mono_ns": 33448995922986,
+ "boot_id": "06897e4666bf0a4a",
+ "target": "qnx",
+ "build": "a81308a",
+ "binary_sha256": "91781cafd94b24eaccc6544ad1048ecb5e0e2ae4b76315bf854e965dd340e3ce",
+ "params_hash": "7dc64534cd23d768",
+ "robot": "gen3",
+ "n": 7,
+ "state": "SENSOR_FAULT",
+ "state_code": 6,
+ "role": "PRIMARY",
+ "epoch": 5,
+ "stop_cat": "STO_BRAKE",
+ "reasons": [
+  "POLICY_STALE",
+  "OOD_FLAG"
+ ],
+ "controller": {
+  "primary_pid": 109944851,
+  "standby_pid": 109948949,
+  "drive_hb_age_us": 126261,
+  "tick_count": 45736,
+  "tick_hz": 500,
+  "redundancy": "N+1",
+  "sched": {
+   "policy": "SPORADIC",
+   "priority": 60,
+   "cpu": 0
+  }
+ },
+ "policy": {
+  "session": "a489612c20654a6c",
+  "seq": 12497,
+  "age_ms": 136.257,
+  "fresh": false,
+  "model_hash32": "db6435e3",
+  "flags": [
+   "VALID",
+   "OOD"
+  ],
+  "ood_score": 64.8133
+ },
+ "plant": {
+  "session": "414e4df910e07b0d",
+  "seq": 32000,
+  "peer": "10.0.2.2:39505",
+  "age_ms": 126.262,
+  "session_changes": 0
+ },
+ "joints": {
+  "q": [
+   2.549925,
+   -1.94689,
+   -2.547224,
+   -2.247818,
+   2.498901,
+   -1.847831,
+   2.54669
+  ],
+  "dq": [
+   0.002338308,
+   0.001310499,
+   -0.0008821972,
+   -0.0002603147,
+   0.996461,
+   -0.01711846,
+   8.228161e-06
+  ],
+  "tau_ai": [
+   24.99001,
+   -10.67564,
+   -14.13986,
+   -10.79587,
+   6.294068,
+   -3.154914,
+   2.000692
+  ],
+  "tau_safe": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "h": [
+   2.95639e-05,
+   0.00159493,
+   0.00108861,
+   0.000969887,
+   0.0200389,
+   0.00117223,
+   0.00129786
+  ],
+  "clamp": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "task": {
+  "speed_scale": 1,
+  "h_min_staff_m": 99,
+  "h_min_head_m": 0.366143,
+  "probe_force_n": 0,
+  "force_limit_n": 20,
+  "task_residual": 0,
+  "payload_declared_kg": 0
+ },
+ "estop": {
+  "latched": false,
+  "source": "NONE",
+  "reset_armed": false
+ },
+ "counters": {
+  "ticks": 45736,
+  "rx_ok": 31727,
+  "replies": 31716,
+  "clamp_events": 25,
+  "watchdog_events": 2,
+  "failover_count": 4,
+  "estop_events": 1,
+  "sensor_faults": 12,
+  "policy_faults": 0,
+  "human_slow_events": 1,
+  "protective_stops": 5,
+  "force_limit_events": 0,
+  "infeasible_ticks": 0,
+  "recoveries": 2,
+  "deadline_misses": 3,
+  "max_jitter_us": 604,
+  "limit_violations": 0,
+  "lockstep_checks": 52232,
+  "lockstep_mismatch": 0,
+  "clamp_ticks": 4843,
+  "overruns": 0,
+  "send_errors": 0,
+  "respawns": 5
+ },
+ "timing": {
+  "edges_us": [
+   10,
+   25,
+   50,
+   100,
+   250,
+   500,
+   1000
+  ],
+  "release_lateness_hist": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   45722,
+   3,
+   0
+  ],
+  "exec_time_hist": [
+   0,
+   0,
+   2994,
+   10122,
+   16446,
+   554,
+   2,
+   5
+  ],
+  "exec_max_us": 1063
+ },
+ "rejects": {
+  "len": 0,
+  "magic": 0,
+  "version": 0,
+  "type": 0,
+  "njoints": 0,
+  "robot": 0,
+  "flags": 0,
+  "mac": 118,
+  "padding": 0,
+  "session": 0,
+  "peer": 151,
+  "replay": 0,
+  "seq_jump": 0,
+  "nonfinite": 248,
+  "implausible": 0,
+  "policy_mac": 0,
+  "policy_wrong_twin": 0,
+  "policy_session": 0,
+  "policy_stale": 0,
+  "estop_mac": 0
+ },
+ "keys": {
+  "plant": "a41233d5",
+  "policy": "0c5b62ca",
+  "cmd": "9a1c919c",
+  "estop": "119e894e"
+ },
+ "data_invalid": false
+}

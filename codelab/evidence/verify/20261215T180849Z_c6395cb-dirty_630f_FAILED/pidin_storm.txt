@@ -1,0 +1,35 @@
+--- t=36.0
+108568596   1 data/aegis/aegis_resmgr2      50f RECEIVE        1                           
+108568596   2 data/aegis/aegis_resmgr2      45f NANOSLEEP                                  
+108843029   1 data/aegis/aegis_shadow       59f RECEIVE        1                           
+108847123   1 data/aegis/aegis_primary      60s RUNNING                                    
+108855320   1 data/aegis/chaos_hog          10r NANOSLEEP                                  
+108855320   2 data/aegis/chaos_hog          10r READY                                      
+108855320   3 data/aegis/chaos_hog          10r READY                                      
+108855320   4 data/aegis/chaos_hog          10r READY                                      
+108855320   5 data/aegis/chaos_hog          10r READY                                      
+
+--- t=41.1
+108568596   1 data/aegis/aegis_resmgr2      50f RECEIVE        1                           
+108568596   2 data/aegis/aegis_resmgr2      45f NANOSLEEP                                  
+108843029   1 data/aegis/aegis_shadow       59f RECEIVE        1                           
+108847123   1 data/aegis/aegis_primary      60s RECEIVE        1                           
+
+--- t=41.7
+108568596   1 data/aegis/aegis_resmgr2      50f RECEIVE        1                           
+108568596   2 data/aegis/aegis_resmgr2      45f NANOSLEEP                                  
+108843029   1 data/aegis/aegis_shadow       59f RECEIVE        1                           
+108847123   1 data/aegis/aegis_primary      60s RECEIVE        1                           
+
+--- t=42.0
+108568596   1 data/aegis/aegis_resmgr2      50f RECEIVE        1                           
+108568596   2 data/aegis/aegis_resmgr2      45f NANOSLEEP                                  
+108843029   1 data/aegis/aegis_shadow       59f RECEIVE        1                           
+108847123   1 data/aegis/aegis_primary      60s RECEIVE        1                           
+
+--- t=42.3
+108568596   1 data/aegis/aegis_resmgr2      50f RECEIVE        1                           
+108568596   2 data/aegis/aegis_resmgr2      45f NANOSLEEP                                  
+108843029   1 data/aegis/aegis_shadow       59f RECEIVE        1                           
+108847123   1 data/aegis/aegis_primary      60s RECEIVE        1                           
+

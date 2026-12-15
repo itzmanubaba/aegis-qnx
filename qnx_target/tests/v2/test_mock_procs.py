@@ -162,6 +162,7 @@ class Stack:
                          magic=record_magic)
         pkt = plant_state(self.keys["plant"], self.sess, self.seq, t_ns, q or GEN3_HOME, [0.0] * 7, rec)
         self.sock.sendto(pkt, ("127.0.0.1", self.port))
+        self.sent = getattr(self, "sent", 0) + 1
         return self.drain()
 
     def drain(self):
@@ -380,9 +381,15 @@ def scenario_main(tmp, fixture_path):
         before = s["controller"]["primary_pid"]
         st.write("cmd", "HANDBACK\n")
         s = wait_for(lambda x: x["controller"]["primary_pid"] != before, 2.0, st)
+        # Integrator: judged per packet SENT. Each step() waits out the 2 ms recv timeout after its reply, so the
+        # harness sends ~75-150 packets in 0.3 s depending on host load; a fixed "> 100 replies" failed on a loaded
+        # host while every packet was answered (instrumented run: 51 sent, 51 replies, no gap).
+        sent0 = st.sent
         reps = st.run(0.3)
-        check(s["controller"]["primary_pid"] != before and len([r for r in reps if r]) > 100,
-              "HANDBACK moved control to pid %d, replies continue (%d in 0.3 s)" % (s["controller"]["primary_pid"], len([r for r in reps if r])))
+        n_sent, n_rep = st.sent - sent0, len([r for r in reps if r])
+        check(s["controller"]["primary_pid"] != before and n_sent >= 30 and n_rep >= 0.95 * n_sent,
+              "HANDBACK moved control to pid %d, replies continue (%d replies to %d packets in 0.3 s)"
+              % (s["controller"]["primary_pid"], n_rep, n_sent))
         s, _ = st.status()
         check(s["counters"]["lockstep_mismatch"] == 0, "no replica mismatch across failovers/handback")
         check(s["counters"]["limit_violations"] == 0, "no limit violations")

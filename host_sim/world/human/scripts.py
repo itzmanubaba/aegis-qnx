@@ -382,10 +382,18 @@ class NurseScript:
     def event_times(self) -> list[tuple[str, float]]:
         if self.tm is None:
             return []
+        # Integrator: memoised. The World asks for these every 2 ms control step, and the door-crossing search
+        # below scans the whole walk at 2 ms resolution: profiled at ~80 % of plantd's CPU once the nurse script
+        # started (plantd then ran at ~0.2x real time and the QNX shield saw stale state -> SENSOR_FAULT).
+        key = (id(self.tm), id(self.path_in), id(self.path_out), id(self.prof_in), id(self.prof_out))
+        memo = getattr(self, "_event_times_memo", None)
+        if memo is not None and memo[0] == key:
+            return list(memo[1])
         # the nurse crosses the door threshold (y = -2.25) on the way in / out
         t_in = _cross_time(self.path_in, self.prof_in, -2.25, inward=True)
         t_out = self.tm.t_out_start + _cross_time(self.path_out, self.prof_out, -2.25, inward=False)
         kinds = [("human_enter", t_in), ("human_reach_peak", self.tm.t_peak), ("human_exit", t_out)]
+        self._event_times_memo = (key, tuple(kinds))
         return kinds
 
     def pose(self, tau: float) -> dict:

@@ -102,6 +102,11 @@ export class Overlay {
   }
 
   layout(split, w) {
+    // Integrator: at 1280x800 the view is ~620 px wide and the 10.5 px label stack covered all of it. The same
+    // labels stay in-view (mandatory), just smaller on narrow views; the HUD header strip carries them in full.
+    const narrow = w < 1000;
+    Object.assign(this.labels.style, { font: narrow ? '600 8px system-ui, sans-serif' : '600 10.5px system-ui, sans-serif',
+      gap: narrow ? '0px' : '2px', maxWidth: narrow ? '70%' : '62%', opacity: narrow ? '0.85' : '0.92' });
     const U = this.views.U, P = this.views.P;
     if (split) {
       Object.assign(U.v.style, { left: '0', width: `${w / 2}px`, display: 'block' });

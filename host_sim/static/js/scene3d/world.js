@@ -140,11 +140,31 @@ async function loadMeshes(manifest, assetBase) {
   return { meshes: out, errors };
 }
 
+// Integrator: small procedural scene meshes (no .glb) arrive inline from the world manifest as unrolled triangles
+// (+ UVs) in the compiled mesh frame. Cached per geom object.
+const inlineCache = new WeakMap();
+function inlineGeometry(m) {
+  if (!m || !Array.isArray(m.pos) || m.pos.length < 9 || m.pos.length % 9) return null;
+  if (inlineCache.has(m)) return inlineCache.get(m);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(m.pos, 3));
+  if (Array.isArray(m.uv) && m.uv.length * 3 === m.pos.length * 2) {
+    // MuJoCo texcoords have v pointing down the image; three.js samples with v up (flipY textures)
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(m.uv.map((x, i) => (i % 2 ? 1 - x : x)), 2));
+  }
+  geo.computeVertexNormals();
+  inlineCache.set(m, geo);
+  return geo;
+}
+
 function makeGeomMesh(g, mats, meshes) {
   if ((g.group ?? 0) >= 3) return null;              // MuJoCo default hides groups >= 3 (collision)
   if (g.rgba && g.rgba[3] === 0) return null;
   let geo;
-  if (g.type === 'mesh') { geo = meshes.get(g.mesh_url); if (!geo) return null; } else geo = primitiveGeometry(g);
+  if (g.type === 'mesh') {
+    geo = g.mesh_url ? meshes.get(g.mesh_url) : inlineGeometry(g.mesh_inline);
+    if (!geo) return null;
+  } else geo = primitiveGeometry(g);
   if (!geo) return null;
   const mat = mats.get(g.material, g.rgba, 0, g.type === 'box' || g.type === 'plane' ? g.size : null);
   const kind = mat.userData.kind;
@@ -194,8 +214,12 @@ export async function buildWorld(manifest, { assetBase, quality }) {
   // Lights from the manifest (spots, shadow-casting) — strengths tuned for the PBR pipeline.
   const lights = new THREE.Group(); lights.name = 'lights'; root.add(lights);
   let nShadow = 0;
+  // Integrator: the tuned 2.2 per spot assumed the synthetic fixture's few lights; the real ICU bay manifest has 8
+  // spots (no distance decay), which washed the whole view out to white. Keep the total budget of ~3 spots.
+  const nL = (manifest.lights || []).length;
+  const spotI = 2.2 * Math.min(1, 3 / Math.max(1, nL));
   for (const L of manifest.lights || []) {
-    const s = new THREE.SpotLight(new THREE.Color(...(L.diffuse || [1, 1, 1])), 2.2, 0, Math.PI / 3.2, 0.65, 0.0);
+    const s = new THREE.SpotLight(new THREE.Color(...(L.diffuse || [1, 1, 1])), spotI, 0, Math.PI / 3.2, 0.65, 0.0);
     s.position.set(...L.pos);
     const d = L.dir || [0, 0, -1];
     s.target.position.set(L.pos[0] + d[0], L.pos[1] + d[1], L.pos[2] + d[2]);

@@ -78,12 +78,17 @@ if [[ "$TARGET" == mock ]]; then
 else
   ADDR="${AEGIS_QNX_ADDR:-127.0.0.1:5555}"
 fi
-start brain "$PY" -m brain.serve.supervisor --model "$MODEL" --device "$DEV" --ports "$PORTS" \
+# a neural model needs torch: the GPU venv (contract §5.10); the CPU venv has none (integrator fix: the brain
+# crash-looped with "torch unavailable" when a neural model was started from host_sim/.venv)
+BPY="$PY"
+if [[ "$MODEL" != expert && -x "$AEGIS_ROOT/host_sim/.venv-gpu/bin/python" ]]; then BPY="$AEGIS_ROOT/host_sim/.venv-gpu/bin/python"; fi
+start brain "$BPY" -m brain.serve.supervisor --model "$MODEL" --device "$DEV" --ports "$PORTS" \
   --key-dir "$AEGIS_KEY_DIR" --run-dir "$AEGIS_RUN_DIR"
 for _ in $(seq 1 600); do [[ -S "$AEGIS_RUN_DIR/brain.ctl" ]] && break; sleep 0.1; done
 POLICY="127.0.0.1:${PORTS//,/,127.0.0.1:}"
+if [[ "$TARGET" == qnx ]]; then TLABEL="QNX OS 8.0 TARGET (QEMU/KVM guest)"; else TLABEL="LINUX MOCK TARGET — NOT QNX"; fi
 start plantd "$PY" -m world.scenarios.plantd --robot "$ROBOT" --scenario "$SCENARIO" --target "$ADDR" \
-  --key-dir "$AEGIS_KEY_DIR" --run-dir "$AEGIS_RUN_DIR" --policy "$POLICY" --seed "$SEED"
+  --key-dir "$AEGIS_KEY_DIR" --run-dir "$AEGIS_RUN_DIR" --policy "$POLICY" --seed "$SEED" --target-label "$TLABEL"
 start dashboard "$PY" dashboard_server.py --target "$TARGET" --run-dir "$AEGIS_RUN_DIR" --key-dir "$AEGIS_KEY_DIR" \
   --port "${AEGIS_DASH_PORT:-8080}"
 echo "  dashboard: http://127.0.0.1:${AEGIS_DASH_PORT:-8080}/   target $ADDR"

@@ -24,6 +24,36 @@ ALLOWED_SKIP_MARKERS = ("gpu", "qnx")
 
 
 def pytest_configure(config):
+    # Integrator: decide ONCE, at session start, whether our caller (flock/make) holds the net lock, and export
+    # AEGIS_NET_LOCK_HELD=1 so code that takes the lock itself (moonshot.v1.stack.net_lock, demo) inherits it.
+    # A per-call /proc ancestor check inside a long session was seen to miss and self-deadlock (full-suite run
+    # 2026-12-15: test_moonshot_stack waited 20 min on the lock its own parent flock held).
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import net_lock as _nl
+        if _nl.held_by_ancestor():
+            os.environ["AEGIS_NET_LOCK_HELD"] = "1"
+    except Exception:  # noqa: BLE001 - fall back to per-call checks
+        pass
+    # Integrator: render-3d and the scenario fixtures are merged into this tree, so the UI integration tests that
+    # used to need cross-stream env hooks run by default against the in-tree module + fixture (the skip gate made
+    # them fail the session otherwise). Callers can still point them elsewhere.
+    # The fixture is render-3d's SYNTHETIC one (WS envelope frames), generated from the vendored Menagerie Gen3 by
+    # render-3d's own tool (~8 s) into host_sim/runs/ (gitignored); the scenarios recording has another format.
+    fx = HOST_SIM / "runs" / "render3d_fixture" / "fixture.jsonl"
+    men = ROOT / "third_party" / "menagerie"
+    if not fx.exists() and (men / "kinova_gen3" / "gen3.xml").exists() and "AEGIS_UI_RENDER_FIXTURE" not in os.environ:
+        import subprocess
+        fx.parent.mkdir(parents=True, exist_ok=True)
+        tmp = fx.with_suffix(".tmp")
+        r = subprocess.run([sys.executable, str(HOST_SIM / "static" / "assets" / "tools" / "make_fixture.py"),
+                            "--menagerie", str(men), "--out", str(tmp)], capture_output=True, text=True, timeout=300)
+        if r.returncode == 0:
+            tmp.replace(fx)
+    if (HOST_SIM / "static" / "js" / "scene3d" / "index.js").exists() and fx.exists():
+        os.environ.setdefault("AEGIS_UI_SCENE3D_STATIC", str(HOST_SIM / "static"))
+        os.environ.setdefault("AEGIS_UI_RENDER_FIXTURE", str(fx))
+    os.environ.setdefault("AEGIS_UI_EVIDENCE", str(HOST_SIM / "runs" / "ui_front_test_screens"))   # gitignored
     config.addinivalue_line("markers", "gpu: needs a CUDA GPU (run with -m gpu; may skip without one)")
     config.addinivalue_line("markers", "qnx: needs the live QNX guest (integrator only; may skip without it)")
     config.addinivalue_line("markers", "slow: takes more than ~30 s")

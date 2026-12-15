@@ -92,7 +92,7 @@ class HumanAnimator:
                               np.array([k for *_, k in tab], dtype=int),
                               [s for s, *_ in tab])
         self._keys: OrderedDict[int, dict] = OrderedDict()
-        self._iv_k, self._iv = None, None
+        self._iv_cache = {}
         self._baked: dict[int, dict] = {}
         self._all_ids = (np.concatenate([self._mocap_ids[w] for w in self._cast]) if self._cast
                          else np.zeros(0, dtype=int))
@@ -105,7 +105,7 @@ class HumanAnimator:
     def _invalidate(self):
         self._keys.clear()
         self._baked.clear()
-        self._iv_k, self._iv = None, None
+        self._iv_cache = {}
 
     def start(self, script: str, t: float) -> float:
         """Start a nurse script at time t. If a previous script is still running at t, the new one is
@@ -231,15 +231,20 @@ class HumanAnimator:
 
     def _interval(self, k0: int):
         """Stacked keys k0-1..k0+2 for all people: (pos[4, N, 3], quat_b[N, 4], quat_c_aligned[N, 4])."""
-        if self._iv_k == k0 and self._iv is not None:
-            return self._iv
+        # Integrator: sphere_arrays() samples t-KEY_DT/2, t and t+KEY_DT/2, which straddle two key intervals, so a
+        # one-entry cache recomputed the stacked keys on almost every call (0.3 ms per control step). Keep a few.
+        iv = self._iv_cache.get(k0)
+        if iv is not None:
+            return iv
         keys = [self._key(k) for k in (k0 - 1, k0, k0 + 1, k0 + 2)]
         P = np.stack([np.concatenate([kf[w][0] for w in self._cast]) for kf in keys])
         qb = np.concatenate([keys[1][w][1] for w in self._cast])
         qc = np.concatenate([keys[2][w][1] for w in self._cast])
         qc = qc * np.where(np.einsum("ij,ij->i", qb, qc) < 0.0, -1.0, 1.0)[:, None]
-        self._iv_k, self._iv = k0, (P, qb, qc)
-        return self._iv
+        if len(self._iv_cache) >= 8:
+            self._iv_cache.pop(next(iter(self._iv_cache)))
+        iv = self._iv_cache[k0] = (P, qb, qc)
+        return iv
 
     def _interp_flat(self, t: float):
         """(pos[N, 3], quat[N, 4]) for all segments of the cast in order. Positions: Catmull-Rom cubic
@@ -346,10 +351,14 @@ class HumanAnimator:
         """The same spheres as :meth:`spheres` as arrays ``(C[N,3], R[N], V[N,3], human_id[N], kind[N])``.
         Integrator (merge): the World calls this once per control step at 500 Hz; building ``Sphere`` tuples
         person by person cost ~2 ms per call there. Values equal ``spheres(t)`` (checked in human tests)."""
-        _, _, r, kind, hid = self._sphere_tables()
-        c = self._centres_flat(t)
-        a = self._centres_flat(t - 0.5 * KEY_DT)
-        b = self._centres_flat(t + 0.5 * KEY_DT)
+        gi, lc, r, kind, hid = self._sphere_tables()
+        # the three samples in one batched rotation (same arithmetic as _centres_flat per sample)
+        poses = [self._interp_flat(x) for x in (t, t - 0.5 * KEY_DT, t + 0.5 * KEY_DT)]
+        n = len(gi)
+        R = _quats_to_mats(np.concatenate([q[gi] for _, q in poses]))
+        P = np.concatenate([p[gi] for p, _ in poses])
+        C = P + np.einsum("nij,nj->ni", R, np.concatenate([lc, lc, lc]))
+        c, a, b = C[:n], C[n:2 * n], C[2 * n:]
         return c, r.copy(), (b - a) / KEY_DT, hid.copy(), kind.copy()
 
     def sphere_segments(self) -> list[str]:

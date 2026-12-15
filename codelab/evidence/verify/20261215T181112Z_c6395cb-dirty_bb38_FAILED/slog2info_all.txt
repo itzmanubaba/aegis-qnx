@@ -1,0 +1,363 @@
+Dec 15 11:28:29.297         aegis_primary.34127893                 ctrl*     2  sched SCHED_SPORADIC prio=60 (requested SCHED_SPORADIC 60) runmask=0x1 ok
+Dec 15 11:28:29.297         aegis_primary.34127893                 ctrl      1  safety_supervisor pid=34127893 online: 1 kHz pulse loop, CBF (latency budget 5 ms) + 25 ms watchdog, requesting handover from shadow, platform=QNX OS 8.0
+Dec 15 11:28:29.299         aegis_primary.34127893                 ctrl    220  PRIMARY bound UDP :5555 and owns the plant (handover from shadow complete)
+Dec 15 11:28:38.557         aegis_primary.34127893                 ctrl     40  ESTOP latched: safe-stop damping by PRIMARY
+Dec 15 11:28:39.265         aegis_primary.34127893                 ctrl     20  CBF_CLAMP #3 by PRIMARY mask=0x44 tau_ai=(-47.0,-16.4) -> tau_safe=(-18.0,-14.0)
+Dec 15 11:28:39.265         aegis_primary.34127893                 ctrl     41  ESTOP released
+Dec 15 11:28:39.333         aegis_primary.34127893                 ctrl     50  REJECT plant packet (len=56, bad magic/version/CRC32) total=1
+Dec 15 11:28:42.812         aegis_primary.34127893                 ctrl     70  RESET_COUNTERS applied by PRIMARY
+Dec 15 11:28:46.283         aegis_primary.34127893                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 15 11:30:40.534         aegis_primary.34127893                 ctrl     31  WATCHDOG cleared: policy fresh again
+Dec 15 11:30:41.916         aegis_primary.34127893                 ctrl     70  RESET_COUNTERS applied by PRIMARY
+Dec 15 11:30:45.111         aegis_primary.34127893                 ctrl     20  CBF_CLAMP #1 by PRIMARY mask=0x55 tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0)
+Dec 15 11:30:46.698         aegis_primary.34127893                 ctrl     30  WATCHDOG #1: AI policy stale > 25 ms, safe-stop damping engaged
+Dec 15 11:30:46.924         aegis_primary.34127893                 ctrl     20  CBF_CLAMP #2 by PRIMARY mask=0x66 tau_ai=(-95.6,-39.3) -> tau_safe=(-18.0,-14.0)
+Dec 15 11:30:46.924         aegis_primary.34127893                 ctrl     31  WATCHDOG cleared: policy fresh again
+Dec 15 17:10:14.587          aegis_resmgr.54149140                audit*     1  aegis_resmgr online: /dev/aegis/{status,estop,cmd} (client pid 54149140)
+Dec 15 17:10:18.050          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 54452243)
+Dec 15 17:10:18.093          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 54476819)
+Dec 15 17:10:18.129          aegis_resmgr.54149140                audit    100  CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 54501395)
+Dec 15 17:10:19.563          aegis_resmgr.54149140                audit     50  CRC32/format rejects total=4
+Dec 15 17:10:20.571          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:10:21.600          aegis_resmgr.54149140                audit    200  N+1 FAILOVER #1: shadow pid 54173718 took control, primary pid 54161429 lost
+Dec 15 17:10:21.600          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.0) Nm
+Dec 15 17:10:24.603          aegis_resmgr.54149140                audit    220  HANDOVER: clean safety_supervisor pid 54767635 is PRIMARY again
+Dec 15 17:10:24.603          aegis_resmgr.54149140                audit    210  safety_supervisor respawned (pid 54161429 -> 54767635)
+Dec 15 17:10:26.094          aegis_resmgr.54149140                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:10:27.062          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 54816789)
+Dec 15 17:10:28.065          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 54857749)
+Dec 15 17:10:28.068          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-47.0,-23.2) -> tau_safe=(-18.0,-14.0) Nm
+Dec 15 17:10:29.559          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:10:33.087          aegis_resmgr.54149140                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:10:34.473          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 55283733)
+Dec 15 17:10:34.517          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 55308309)
+Dec 15 17:10:34.536          aegis_resmgr.54149140                audit     30  WATCHDOG #3: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:10:34.550          aegis_resmgr.54149140                audit    100  CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 55332885)
+Dec 15 17:10:35.985          aegis_resmgr.54149140                audit     50  CRC32/format rejects total=2
+Dec 15 17:10:36.993          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:10:38.022          aegis_resmgr.54149140                audit    200  N+1 FAILOVER #1: shadow pid 54173718 took control, primary pid 54767635 lost
+Dec 15 17:10:38.022          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-1.0) Nm
+Dec 15 17:10:41.025          aegis_resmgr.54149140                audit    210  safety_supervisor respawned (pid 54767635 -> 55599123)
+Dec 15 17:10:41.046          aegis_resmgr.54149140                audit    220  HANDOVER: clean safety_supervisor pid 55599123 is PRIMARY again
+Dec 15 17:10:42.516          aegis_resmgr.54149140                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:10:43.494          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 55648277)
+Dec 15 17:10:44.492          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 55689237)
+Dec 15 17:10:44.511          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-44.5,-21.4) -> tau_safe=(-18.0,-14.0) Nm
+Dec 15 17:10:45.981          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:10:49.509          aegis_resmgr.54149140                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:10:50.901          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 56115221)
+Dec 15 17:10:50.954          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 56139797)
+Dec 15 17:10:50.958          aegis_resmgr.54149140                audit     30  WATCHDOG #3: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:10:50.985          aegis_resmgr.54149140                audit    100  CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 56164373)
+Dec 15 17:10:52.428          aegis_resmgr.54149140                audit     50  CRC32/format rejects total=5
+Dec 15 17:10:53.415          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:10:54.465          aegis_resmgr.54149140                audit    200  N+1 FAILOVER #1: shadow pid 54173718 took control, primary pid 55599123 lost
+Dec 15 17:10:54.465          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-0.9) Nm
+Dec 15 17:10:57.468          aegis_resmgr.54149140                audit    220  HANDOVER: clean safety_supervisor pid 56430611 is PRIMARY again
+Dec 15 17:10:57.468          aegis_resmgr.54149140                audit    210  safety_supervisor respawned (pid 55599123 -> 56430611)
+Dec 15 17:10:58.938          aegis_resmgr.54149140                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:10:59.925          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 56479765)
+Dec 15 17:11:00.922          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 56520725)
+Dec 15 17:11:00.933          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-45.5,-22.1) -> tau_safe=(-18.0,-14.0) Nm
+Dec 15 17:11:02.424          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(16.2,14.0) Nm
+Dec 15 17:11:05.952          aegis_resmgr.54149140                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:11:34.380          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 56987669)
+Dec 15 17:11:34.427          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 57012245)
+Dec 15 17:11:34.428          aegis_resmgr.54149140                audit     30  WATCHDOG #3: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:11:34.466          aegis_resmgr.54149140                audit    100  CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 57036821)
+Dec 15 17:11:35.941          aegis_resmgr.54149140                audit     50  CRC32/format rejects total=5
+Dec 15 17:11:36.928          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:11:37.978          aegis_resmgr.54149140                audit    200  N+1 FAILOVER #1: shadow pid 54173718 took control, primary pid 56430611 lost
+Dec 15 17:11:37.978          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-0.9) Nm
+Dec 15 17:11:40.960          aegis_resmgr.54149140                audit    210  safety_supervisor respawned (pid 56430611 -> 58134549)
+Dec 15 17:11:40.981          aegis_resmgr.54149140                audit    220  HANDOVER: clean safety_supervisor pid 58134549 is PRIMARY again
+Dec 15 17:11:42.451          aegis_resmgr.54149140                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:11:43.434          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 58495000)
+Dec 15 17:11:44.440          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 58642456)
+Dec 15 17:11:44.446          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-47.0,-23.2) -> tau_safe=(-18.0,-14.0) Nm
+Dec 15 17:11:45.916          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:11:49.444          aegis_resmgr.54149140                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:11:50.456          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 59904024)
+Dec 15 17:11:50.498          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 59928600)
+Dec 15 17:11:50.515          aegis_resmgr.54149140                audit     30  WATCHDOG #3: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:11:50.535          aegis_resmgr.54149140                audit    100  CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 59953176)
+Dec 15 17:11:51.986          aegis_resmgr.54149140                audit     50  CRC32/format rejects total=5
+Dec 15 17:11:52.973          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:11:54.023          aegis_resmgr.54149140                audit    200  N+1 FAILOVER #1: shadow pid 54173718 took control, primary pid 58134549 lost
+Dec 15 17:11:54.023          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-0.9) Nm
+Dec 15 17:11:57.026          aegis_resmgr.54149140                audit    220  HANDOVER: clean safety_supervisor pid 62033944 is PRIMARY again
+Dec 15 17:11:57.026          aegis_resmgr.54149140                audit    210  safety_supervisor respawned (pid 58134549 -> 62033944)
+Dec 15 17:11:58.496          aegis_resmgr.54149140                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:11:59.481          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 62754842)
+Dec 15 17:12:00.498          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 63066138)
+Dec 15 17:12:00.512          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-46.3,-22.6) -> tau_safe=(-18.0,-14.0) Nm
+Dec 15 17:12:01.982          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:12:05.510          aegis_resmgr.54149140                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:12:06.476          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 65245210)
+Dec 15 17:12:06.522          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 65302554)
+Dec 15 17:12:06.539          aegis_resmgr.54149140                audit     30  WATCHDOG #3: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:12:06.554          aegis_resmgr.54149140                audit    100  CMD RESET_COUNTERS requested via /dev/aegis/cmd (client pid 65327130)
+Dec 15 17:12:08.014          aegis_resmgr.54149140                audit     50  CRC32/format rejects total=5
+Dec 15 17:12:09.001          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #1 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:12:10.051          aegis_resmgr.54149140                audit    200  N+1 FAILOVER #1: shadow pid 54173718 took control, primary pid 62033944 lost
+Dec 15 17:12:10.051          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #2 (SHADOW): tau_ai=(80.0,60.0) -> tau_safe=(0.1,-0.9) Nm
+Dec 15 17:12:13.054          aegis_resmgr.54149140                audit    220  HANDOVER: clean safety_supervisor pid 68325402 is PRIMARY again
+Dec 15 17:12:13.054          aegis_resmgr.54149140                audit    210  safety_supervisor respawned (pid 62033944 -> 68325402)
+Dec 15 17:12:14.524          aegis_resmgr.54149140                audit     30  WATCHDOG #1: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:12:15.527          aegis_resmgr.54149140                audit     40  ESTOP LATCHED via /dev/aegis/estop (client pid 69353499)
+Dec 15 17:12:16.547          aegis_resmgr.54149140                audit     41  ESTOP RELEASED via /dev/aegis/estop (client pid 69763099)
+Dec 15 17:12:16.561          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #3 (PRIMARY): tau_ai=(-47.0,-23.3) -> tau_safe=(-18.0,-14.0) Nm
+Dec 15 17:12:18.010          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #4 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(17.3,14.0) Nm
+Dec 15 17:12:21.517          aegis_resmgr.54149140                audit     30  WATCHDOG #2: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:15:00.025          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #5 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:15:01.180          aegis_resmgr.54149140                audit     30  WATCHDOG #3: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:38:29.695          aegis_resmgr.54149140                audit     20  CBF_CLAMPED episode #6 (PRIMARY): tau_ai=(80.0,60.0) -> tau_safe=(18.0,14.0) Nm
+Dec 15 17:38:30.850          aegis_resmgr.54149140                audit     30  WATCHDOG #4: AI policy stale > 25 ms -> safe-stop damping
+Dec 15 17:54:51.241         aegis_resmgr2.79474708                aegis*     0  aegis_resmgr2 pid 79474708: /dev/aegis/{status,params,audit,estop,estop_reset,cmd} shm /aegis_state (created, ESTOP latched) SCHED_FIFO prio 50, channel FIXED_PRIORITY, estop mode 600 gid 0
+Dec 15 17:57:06.354         aegis_resmgr2.79474708                aegis      0  MARK take
+Dec 15 18:01:45.647          aegis_shadow.91295765                aegis*     0  aegis_shadow pid 91295765 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 18:01:45.649          aegis_shadow.91295765                aegis      0  standby: watching active pid 91209747 (epoch 29)
+Dec 15 18:01:46.984          aegis_shadow.91295765                aegis      0  fenced active pid 91209747 with SIGKILL: active receiving but not driving
+Dec 15 18:01:46.985          aegis_shadow.91295765                aegis      0  PROMOTED: aegis_shadow pid 91295765 took over at epoch 30 (active receiving but not driving)
+Dec 15 18:01:46.985          aegis_shadow.91295765                aegis      0  adopted snapshot tick 1333 of pid 91209747 (state SENSOR_FAULT)
+Dec 15 18:01:46.987          aegis_shadow.91295765                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:01:46.987          aegis_shadow.91295765                aegis      0  state - -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 1708 us, bad streak 0, have 
+Dec 15 18:01:46.987          aegis_shadow.91295765                aegis      0  rejects: mac+118 
+Dec 15 18:01:47.990          aegis_shadow.91295765                aegis      0  posix_spawn aegis_primary pid 91398163 as standby (standby missing for 1 s)
+Dec 15 18:01:50.359          aegis_shadow.91516949                aegis*     0  aegis_shadow pid 91516949 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 18:01:50.361          aegis_shadow.91516949                aegis      0  standby: watching active pid 91398163 (epoch 31)
+Dec 15 18:01:50.843          aegis_shadow.91516949                aegis      0  fenced active pid 91398163 with SIGKILL: active receiving but not driving
+Dec 15 18:01:50.843          aegis_shadow.91516949                aegis      0  PROMOTED: aegis_shadow pid 91516949 took over at epoch 32 (active receiving but not driving)
+Dec 15 18:01:50.844          aegis_shadow.91516949                aegis      0  adopted snapshot tick 1419 of pid 91398163 (state SENSOR_FAULT)
+Dec 15 18:01:50.845          aegis_shadow.91516949                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:01:50.846          aegis_shadow.91516949                aegis      0  state - -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 1792 us, bad streak 0, have 
+Dec 15 18:01:50.846          aegis_shadow.91516949                aegis      0  rejects: mac+118 
+Dec 15 18:01:51.847          aegis_shadow.91516949                aegis      0  posix_spawn aegis_primary pid 91570195 as standby (standby missing for 1 s)
+Dec 15 18:01:53.847          aegis_shadow.91516949                aegis      0  rejects: policy_stale+4 
+Dec 15 18:01:54.849          aegis_shadow.91516949                aegis      0  rejects: policy_stale+20 
+Dec 15 18:01:55.851          aegis_shadow.91516949                aegis      0  rejects: policy_stale+18 
+Dec 15 18:01:56.912          aegis_shadow.91820053                aegis*     0  aegis_shadow pid 91820053 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 18:01:56.916          aegis_shadow.91820053                aegis      0  standby: watching active pid 91570195 (epoch 33)
+Dec 15 18:01:57.327          aegis_shadow.91820053                aegis      0  fenced active pid 91570195 with SIGKILL: active receiving but not driving
+Dec 15 18:01:57.327          aegis_shadow.91820053                aegis      0  PROMOTED: aegis_shadow pid 91820053 took over at epoch 34 (active receiving but not driving)
+Dec 15 18:01:57.328          aegis_shadow.91820053                aegis      0  adopted snapshot tick 2716 of pid 91570195 (state SENSOR_FAULT)
+Dec 15 18:01:57.329          aegis_shadow.91820053                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:01:57.330          aegis_shadow.91820053                aegis      0  state - -> SENSOR_FAULT (reasons 0xc0400 stop STO_BRAKE; state age 1791 us, bad streak 0, have 
+Dec 15 18:01:57.330          aegis_shadow.91820053                aegis      0  rejects: mac+118 policy_stale+69 
+Dec 15 18:01:58.330          aegis_shadow.91820053                aegis      0  rejects: policy_stale+20 
+Dec 15 18:01:58.331          aegis_shadow.91820053                aegis      0  posix_spawn aegis_primary pid 91906067 as standby (standby missing for 1 s)
+Dec 15 18:01:59.330          aegis_shadow.91820053                aegis      0  rejects: policy_stale+20 
+Dec 15 18:02:01.128          aegis_shadow.92024853                aegis*     0  aegis_shadow pid 92024853 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 18:02:01.131          aegis_shadow.92024853                aegis      0  standby: watching active pid 91906067 (epoch 35)
+Dec 15 18:02:09.247          aegis_shadow.92024853                aegis      0  fenced active pid 91906067 with SIGKILL: active receiving but not driving
+Dec 15 18:02:09.248          aegis_shadow.92024853                aegis      0  PROMOTED: aegis_shadow pid 92024853 took over at epoch 36 (active receiving but not driving)
+Dec 15 18:02:09.248          aegis_shadow.92024853                aegis      0  adopted snapshot tick 5429 of pid 91906067 (state SENSOR_FAULT)
+Dec 15 18:02:09.250          aegis_shadow.92024853                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:02:09.250          aegis_shadow.92024853                aegis      0  state - -> SENSOR_FAULT (reasons 0x4c0400 stop STO_BRAKE; state age 1625 us, bad streak 0, have
+Dec 15 18:02:09.250          aegis_shadow.92024853                aegis      0  rejects: mac+118 policy_stale+293 
+Dec 15 18:02:10.250          aegis_shadow.92024853                aegis      0  rejects: policy_stale+16 
+Dec 15 18:02:10.252          aegis_shadow.92024853                aegis      0  posix_spawn aegis_primary pid 92454931 as standby (standby missing for 1 s)
+Dec 15 18:02:11.252          aegis_shadow.92024853                aegis      0  rejects: policy_stale+11 
+Dec 15 18:02:12.972          aegis_shadow.92655637                aegis*     0  aegis_shadow pid 92655637 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233d
+Dec 15 18:02:12.974          aegis_shadow.92655637                aegis      0  standby: watching active pid 92454931 (epoch 37)
+Dec 15 18:02:14.258          aegis_shadow.92655637                aegis      0  fenced active pid 92454931 with SIGKILL: active receiving but not driving
+Dec 15 18:02:14.259          aegis_shadow.92655637                aegis      0  PROMOTED: aegis_shadow pid 92655637 took over at epoch 38 (active receiving but not driving)
+Dec 15 18:02:14.259          aegis_shadow.92655637                aegis      0  adopted snapshot tick 1999 of pid 92454931 (state SENSOR_FAULT)
+Dec 15 18:02:14.261          aegis_shadow.92655637                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:02:14.261          aegis_shadow.92655637                aegis      0  state - -> SENSOR_FAULT (reasons 0x4c0700 stop STO_BRAKE; state age 1772 us, bad streak 0, have
+Dec 15 18:02:14.261          aegis_shadow.92655637                aegis      0  rejects: mac+118 policy_stale+349 
+Dec 15 18:02:15.262          aegis_shadow.92655637                aegis      0  rejects: policy_stale+10 
+Dec 15 18:02:15.264          aegis_shadow.92655637                aegis      0  posix_spawn aegis_primary pid 92758035 as standby (standby missing for 1 s)
+Dec 15 18:02:35.684         aegis_resmgr2.79474708                aegis      0  MARK take
+Dec 15 18:05:21.909         aegis_resmgr2.79474708                aegis      0  MARK take
+Dec 15 18:08:46.072        aegis_resmgr2.108568596                aegis*     0  aegis_resmgr2 pid 108568596: /dev/aegis/{status,params,audit,estop,estop_reset,cmd} shm /aegis_state (created, ESTOP latched) SCHED_FIFO prio 50, channel FIXED_PRIORITY, estop mode 600 gid 0
+Dec 15 18:08:50.266        aegis_resmgr2.108568596                aegis      0  MARK 61215T180849Z_c6395cb_dirty_630f
+Dec 15 18:08:56.785        aegis_primary.108838931                aegis*     0  aegis_primary pid 108838931 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a
+Dec 15 18:08:56.787        aegis_primary.108838931                aegis      0  standby: watching active pid 108593174 (epoch 2)
+Dec 15 18:09:04.057        aegis_primary.108838931                aegis      0  fenced active pid 108593174 with SIGKILL: active receiving but not driving
+Dec 15 18:09:04.058        aegis_primary.108838931                aegis      0  PROMOTED: aegis_primary pid 108838931 took over at epoch 3 (active receiving but not driving)
+Dec 15 18:09:04.058        aegis_primary.108838931                aegis      0  adopted snapshot tick 7982 of pid 108593174 (state SENSOR_FAULT)
+Dec 15 18:09:04.060        aegis_primary.108838931                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:09:04.060        aegis_primary.108838931                aegis      0  state - -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 1682 us, bad streak 0, have 1)
+Dec 15 18:09:04.060        aegis_primary.108838931                aegis      0  rejects: mac+6 
+Dec 15 18:09:04.206        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:09:05.060        aegis_primary.108838931                aegis      0  rejects: mac+13 
+Dec 15 18:09:05.062        aegis_primary.108838931                aegis      0  posix_spawn aegis_shadow pid 108843029 as standby (standby missing for 1 s)
+Dec 15 18:09:05.068         aegis_shadow.108843029                aegis*     0  aegis_shadow pid 108843029 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233
+Dec 15 18:09:05.070         aegis_shadow.108843029                aegis      0  standby: watching active pid 108838931 (epoch 3)
+Dec 15 18:09:06.061        aegis_primary.108838931                aegis      0  rejects: mac+100 
+Dec 15 18:09:07.063        aegis_primary.108838931                aegis      0  rejects: peer+100 
+Dec 15 18:09:07.269        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 10018 us, bad streak 0, h
+Dec 15 18:09:07.412        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:09:08.064        aegis_primary.108838931                aegis      0  rejects: peer+1 
+Dec 15 18:09:09.065        aegis_primary.108838931                aegis      0  rejects: peer+50 
+Dec 15 18:09:21.375        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 11997 us, bad streak 0, h
+Dec 15 18:09:21.684        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:09:25.005        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 12003 us, bad streak
+Dec 15 18:09:25.144        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:09:28.389        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 11946 us, bad streak
+Dec 15 18:09:28.552        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:09:36.304        aegis_primary.108838931                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x400100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:36.807        aegis_primary.108838931                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x400000 stop SS2; state age 2005 us, bad streak 0, 
+Dec 15 18:09:38.500        aegis_primary.108838931                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x400100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:38.926        aegis_primary.108838931                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:39.941        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 11998 us, bad streak
+Dec 15 18:09:39.950         aegis_shadow.108843029                aegis      0  fenced active pid 108838931 with SIGKILL: active receiving but not driving
+Dec 15 18:09:39.950         aegis_shadow.108843029                aegis      0  PROMOTED: aegis_shadow pid 108843029 took over at epoch 4 (active receiving but not driving)
+Dec 15 18:09:39.951         aegis_shadow.108843029                aegis      0  adopted snapshot tick 21577 of pid 108838931 (state SENSOR_FAULT)
+Dec 15 18:09:39.953         aegis_shadow.108843029                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:09:39.953         aegis_shadow.108843029                aegis      0  state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1751 us, bad streak 4, have
+Dec 15 18:09:39.953         aegis_shadow.108843029                aegis      0  rejects: mac+119 peer+151 nonfinite+4 
+Dec 15 18:09:40.954         aegis_shadow.108843029                aegis      0  rejects: nonfinite+244 
+Dec 15 18:09:40.956         aegis_shadow.108843029                aegis      0  posix_spawn aegis_primary pid 108847123 as standby (standby missing for 1 s)
+Dec 15 18:09:40.960        aegis_primary.108847123                aegis*     0  aegis_primary pid 108847123 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a
+Dec 15 18:09:40.962        aegis_primary.108847123                aegis      0  standby: watching active pid 108843029 (epoch 4)
+Dec 15 18:09:41.037         aegis_shadow.108843029                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:09:43.802         aegis_shadow.108843029                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 11998 us, bad streak
+Dec 15 18:09:43.959         aegis_shadow.108843029                aegis      0  state SENSOR_FAULT -> PROTECTIVE_STOP (reasons 0x440300 stop SS2; state age 0 us, bad streak 0,
+Dec 15 18:09:45.135         aegis_shadow.108843029                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:45.941         aegis_shadow.108843029                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x440100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:46.325         aegis_shadow.108843029                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:48.739         aegis_shadow.108843029                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x440100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:49.166         aegis_shadow.108843029                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x440000 stop SS2; state age 2001 us, bad streak 0, 
+Dec 15 18:10:02.889         aegis_shadow.108843029                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 10000 us, bad streak 
+Dec 15 18:10:03.045         aegis_shadow.108843029                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:10:21.368         aegis_shadow.108843029                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 11994 us, bad streak 
+Dec 15 18:10:21.507         aegis_shadow.108843029                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:10:35.958         aegis_shadow.108843029                aegis      0  ESTOP LATCHED (source UDP)
+Dec 15 18:10:35.959         aegis_shadow.108843029                aegis      0  state RECOVERY -> ESTOP (reasons 0x48000 stop STO_BRAKE; state age 1999 us, bad streak 0, have 
+Dec 15 18:10:41.046         aegis_shadow.108843029                aegis      0  ESTOP RESET+ENABLE (source NONE)
+Dec 15 18:10:41.047         aegis_shadow.108843029                aegis      0  state ESTOP -> RECOVERY (reasons 0x40000 stop SS2; state age 2019 us, bad streak 0, have 1)
+Dec 15 18:10:47.696         aegis_shadow.108843029                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 10000 us, bad streak 
+Dec 15 18:11:08.495        aegis_resmgr2.109666324                aegis*     0  aegis_resmgr2 pid 109666324: /dev/aegis/{status,params,audit,estop,estop_reset,cmd} shm /aegis_state (created, ESTOP latched) SCHED_FIFO prio 50, channel FIXED_PRIORITY, estop mode 600 gid 0
+Dec 15 18:11:09.505        aegis_primary.109678613                aegis*     0  aegis_primary pid 109678613 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a
+Dec 15 18:11:09.507        aegis_primary.109678613                aegis      0  aegis_primary pid 109678613 is ACTIVE at epoch 1 (cold start)
+Dec 15 18:11:09.510        aegis_primary.109678613                aegis      0  ESTOP LATCHED (source BOOT)
+Dec 15 18:11:09.510        aegis_primary.109678613                aegis      0  state - -> ESTOP (reasons 0x8000 stop STO_BRAKE; state age -1 us, bad streak 0, have 0)
+Dec 15 18:11:10.512        aegis_primary.109678613                aegis      0  posix_spawn aegis_shadow pid 109699096 as standby (standby missing for 1 s)
+Dec 15 18:11:10.512         aegis_shadow.109690902                aegis*     0  aegis_shadow pid 109690902 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233
+Dec 15 18:11:10.515         aegis_shadow.109690902                aegis      0  standby: watching active pid 109678613 (epoch 1)
+Dec 15 18:11:12.307        aegis_primary.109678613                aegis      0  ESTOP RESET+ENABLE (source NONE)
+Dec 15 18:11:12.308        aegis_primary.109678613                aegis      0  state ESTOP -> RECOVERY (reasons 0x0 stop STO_BRAKE; state age -1 us, bad streak 0, have 0)
+Dec 15 18:11:12.875        aegis_resmgr2.109666324                aegis      0  MARK 61215T181112Z_c6395cb_dirty_bb38
+Dec 15 18:11:16.993        aegis_primary.109678613                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 10002 us, bad streak 0, h
+Dec 15 18:11:17.003         aegis_shadow.109690902                aegis      0  fenced active pid 109678613 with SIGKILL: active receiving but not driving
+Dec 15 18:11:17.003         aegis_shadow.109690902                aegis      0  PROMOTED: aegis_shadow pid 109690902 took over at epoch 2 (active receiving but not driving)
+Dec 15 18:11:17.003         aegis_shadow.109690902                aegis      0  adopted snapshot tick 3748 of pid 109678613 (state SENSOR_FAULT)
+Dec 15 18:11:17.006         aegis_shadow.109690902                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:11:17.006         aegis_shadow.109690902                aegis      0  state - -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 1876 us, bad streak 0, have 
+Dec 15 18:11:17.110         aegis_shadow.109690902                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:11:18.007         aegis_shadow.109690902                aegis      0  posix_spawn aegis_primary pid 109912083 as standby (standby missing for 1 s)
+Dec 15 18:11:18.014        aegis_primary.109912083                aegis*     0  aegis_primary pid 109912083 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a
+Dec 15 18:11:18.016        aegis_primary.109912083                aegis      0  standby: watching active pid 109690902 (epoch 2)
+Dec 15 18:11:18.990        aegis_primary.109912083                aegis      0  PROMOTED: aegis_primary pid 109912083 took over at epoch 3 (active process gone)
+Dec 15 18:11:18.990        aegis_primary.109912083                aegis      0  adopted snapshot tick 4236 of pid 109690902 (state RECOVERY)
+Dec 15 18:11:18.991        aegis_primary.109912083                aegis      0  posix_spawn aegis_shadow pid 109940757 as standby (after promotion)
+Dec 15 18:11:18.992        aegis_primary.109912083                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:11:18.993        aegis_primary.109912083                aegis      0  state - -> RECOVERY (reasons 0x0 stop SS2; state age 1914 us, bad streak 0, have 1)
+Dec 15 18:11:18.995         aegis_shadow.109940757                aegis*     0  aegis_shadow pid 109940757 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233
+Dec 15 18:11:18.997         aegis_shadow.109940757                aegis      0  standby: watching active pid 109912083 (epoch 3)
+Dec 15 18:11:25.737        aegis_primary.109912083                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 12006 us, bad streak 0, h
+Dec 15 18:11:25.745         aegis_shadow.109940757                aegis      0  fenced active pid 109912083 with SIGKILL: active receiving but not driving
+Dec 15 18:11:25.746         aegis_shadow.109940757                aegis      0  PROMOTED: aegis_shadow pid 109940757 took over at epoch 4 (active receiving but not driving)
+Dec 15 18:11:25.746         aegis_shadow.109940757                aegis      0  adopted snapshot tick 3865 of pid 109912083 (state SENSOR_FAULT)
+Dec 15 18:11:25.748         aegis_shadow.109940757                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:11:25.748         aegis_shadow.109940757                aegis      0  state - -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 1965 us, bad streak 0, have 
+Dec 15 18:11:25.748         aegis_shadow.109940757                aegis      0  rejects: mac+6 
+Dec 15 18:11:25.892         aegis_shadow.109940757                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:11:26.749         aegis_shadow.109940757                aegis      0  rejects: mac+12 
+Dec 15 18:11:26.751         aegis_shadow.109940757                aegis      0  posix_spawn aegis_primary pid 109944851 as standby (standby missing for 1 s)
+Dec 15 18:11:26.758        aegis_primary.109944851                aegis*     0  aegis_primary pid 109944851 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a
+Dec 15 18:11:26.760        aegis_primary.109944851                aegis      0  standby: watching active pid 109940757 (epoch 4)
+Dec 15 18:11:27.752         aegis_shadow.109940757                aegis      0  rejects: mac+100 
+Dec 15 18:11:28.752         aegis_shadow.109940757                aegis      0  rejects: peer+100 
+Dec 15 18:11:28.773         aegis_shadow.109940757                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 12005 us, bad streak 
+Dec 15 18:11:28.914         aegis_shadow.109940757                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:11:29.754         aegis_shadow.109940757                aegis      0  rejects: peer+51 
+Dec 15 18:11:41.075         aegis_shadow.109940757                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 11994 us, bad streak 
+Dec 15 18:11:41.346         aegis_shadow.109940757                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:11:44.271         aegis_shadow.109940757                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 11995 us, bad streak
+Dec 15 18:11:44.408         aegis_shadow.109940757                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:11:47.405         aegis_shadow.109940757                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 11996 us, bad streak
+Dec 15 18:11:47.692         aegis_shadow.109940757                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:11:54.867         aegis_shadow.109940757                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x440100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:11:55.311         aegis_shadow.109940757                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:11:56.739         aegis_shadow.109940757                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x440100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:11:57.138         aegis_shadow.109940757                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x440000 stop SS2; state age 2006 us, bad streak 0, 
+Dec 15 18:11:57.972         aegis_shadow.109940757                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x442000 stop STO_BRAKE; state age 10000 us, bad streak
+Dec 15 18:11:57.982        aegis_primary.109944851                aegis      0  fenced active pid 109940757 with SIGKILL: active receiving but not driving
+Dec 15 18:11:57.983        aegis_primary.109944851                aegis      0  PROMOTED: aegis_primary pid 109944851 took over at epoch 5 (active receiving but not driving)
+Dec 15 18:11:57.983        aegis_primary.109944851                aegis      0  adopted snapshot tick 19491 of pid 109940757 (state SENSOR_FAULT)
+Dec 15 18:11:57.985        aegis_primary.109944851                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:11:57.985        aegis_primary.109944851                aegis      0  state - -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 1776 us, bad streak 5, have
+Dec 15 18:11:57.985        aegis_primary.109944851                aegis      0  rejects: mac+118 peer+151 nonfinite+5 
+Dec 15 18:11:58.961        aegis_primary.109944851                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:11:58.987        aegis_primary.109944851                aegis      0  rejects: nonfinite+243 
+Dec 15 18:11:58.988        aegis_primary.109944851                aegis      0  posix_spawn aegis_shadow pid 109948949 as standby (standby missing for 1 s)
+Dec 15 18:11:58.995         aegis_shadow.109948949                aegis*     0  aegis_shadow pid 109948949 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233
+Dec 15 18:11:58.997         aegis_shadow.109948949                aegis      0  standby: watching active pid 109944851 (epoch 5)
+Dec 15 18:12:01.508        aegis_primary.109944851                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 11998 us, bad streak
+Dec 15 18:12:01.665        aegis_primary.109944851                aegis      0  state SENSOR_FAULT -> PROTECTIVE_STOP (reasons 0x400300 stop SS2; state age 0 us, bad streak 0,
+Dec 15 18:12:02.761        aegis_primary.109944851                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:12:03.473        aegis_primary.109944851                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x400100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:12:03.843        aegis_primary.109944851                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:12:06.035        aegis_primary.109944851                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x400100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:12:06.451        aegis_primary.109944851                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:12:18.676        aegis_primary.109944851                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 11998 us, bad streak 0, h
+Dec 15 18:12:18.828        aegis_primary.109944851                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:35.490        aegis_primary.109944851                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 11993 us, bad streak 0, h
+Dec 15 18:12:35.625        aegis_primary.109944851                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:42.695        aegis_primary.109944851                aegis      0  state RECOVERY -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:43.943        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:43.957        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:43.965        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.177        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.183        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.211        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.215        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.231        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.237        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.251        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.255        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.415        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.419        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.429        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.435        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.449        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.453        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.607        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.611        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.623        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.627        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.639        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.643        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.647        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.655        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.665        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.669        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.677        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.683        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.815        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.837        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.839        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:44.911        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:45.019        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:45.063        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.133        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.139        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.151        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.161        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.169        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.179        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.263        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.269        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.279        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.339        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.349        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> NOMINAL (reasons 0x80000 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:47.355        aegis_primary.109944851                aegis      0  state NOMINAL -> CBF_CLAMPED (reasons 0x80002 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:48.388        aegis_primary.109944851                aegis      0  ESTOP LATCHED (source UDP)
+Dec 15 18:12:48.389        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> ESTOP (reasons 0x88000 stop SS1; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:52.506        aegis_primary.109944851                aegis      0  ESTOP RESET+ENABLE (source NONE)
+Dec 15 18:12:52.507        aegis_primary.109944851                aegis      0  state ESTOP -> RECOVERY (reasons 0x80000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:52.871        aegis_primary.109944851                aegis      0  state RECOVERY -> CBF_CLAMPED (reasons 0x80003 stop NONE; state age 0 us, bad streak 0, have 1)
+Dec 15 18:12:58.116        aegis_primary.109944851                aegis      0  state CBF_CLAMPED -> SENSOR_FAULT (reasons 0x80000 stop STO_BRAKE; state age 11997 us, bad stre

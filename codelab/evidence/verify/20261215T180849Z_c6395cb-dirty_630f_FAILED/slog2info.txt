@@ -1,0 +1,58 @@
+Dec 15 18:08:50.266        aegis_resmgr2.108568596                aegis      0  MARK 61215T180849Z_c6395cb_dirty_630f
+Dec 15 18:08:56.785        aegis_primary.108838931                aegis*     0  aegis_primary pid 108838931 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a
+Dec 15 18:08:56.787        aegis_primary.108838931                aegis      0  standby: watching active pid 108593174 (epoch 2)
+Dec 15 18:09:04.057        aegis_primary.108838931                aegis      0  fenced active pid 108593174 with SIGKILL: active receiving but not driving
+Dec 15 18:09:04.058        aegis_primary.108838931                aegis      0  PROMOTED: aegis_primary pid 108838931 took over at epoch 3 (active receiving but not driving)
+Dec 15 18:09:04.058        aegis_primary.108838931                aegis      0  adopted snapshot tick 7982 of pid 108593174 (state SENSOR_FAULT)
+Dec 15 18:09:04.060        aegis_primary.108838931                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:09:04.060        aegis_primary.108838931                aegis      0  state - -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 1682 us, bad streak 0, have 1)
+Dec 15 18:09:04.060        aegis_primary.108838931                aegis      0  rejects: mac+6 
+Dec 15 18:09:04.206        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:09:05.060        aegis_primary.108838931                aegis      0  rejects: mac+13 
+Dec 15 18:09:05.062        aegis_primary.108838931                aegis      0  posix_spawn aegis_shadow pid 108843029 as standby (standby missing for 1 s)
+Dec 15 18:09:05.068         aegis_shadow.108843029                aegis*     0  aegis_shadow pid 108843029 up: robot gen3 n=7 L=5ms W=25ms SCHED_FIFO prio 59 cpu 1 keys a41233
+Dec 15 18:09:05.070         aegis_shadow.108843029                aegis      0  standby: watching active pid 108838931 (epoch 3)
+Dec 15 18:09:06.061        aegis_primary.108838931                aegis      0  rejects: mac+100 
+Dec 15 18:09:07.063        aegis_primary.108838931                aegis      0  rejects: peer+100 
+Dec 15 18:09:07.269        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 10018 us, bad streak 0, h
+Dec 15 18:09:07.412        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x0 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:09:08.064        aegis_primary.108838931                aegis      0  rejects: peer+1 
+Dec 15 18:09:09.065        aegis_primary.108838931                aegis      0  rejects: peer+50 
+Dec 15 18:09:21.375        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x0 stop STO_BRAKE; state age 11997 us, bad streak 0, h
+Dec 15 18:09:21.684        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:09:25.005        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 12003 us, bad streak
+Dec 15 18:09:25.144        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:09:28.389        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 11946 us, bad streak
+Dec 15 18:09:28.552        aegis_primary.108838931                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:09:36.304        aegis_primary.108838931                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x400100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:36.807        aegis_primary.108838931                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x400000 stop SS2; state age 2005 us, bad streak 0, 
+Dec 15 18:09:38.500        aegis_primary.108838931                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x400100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:38.926        aegis_primary.108838931                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x400000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:39.941        aegis_primary.108838931                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x400000 stop STO_BRAKE; state age 11998 us, bad streak
+Dec 15 18:09:39.950         aegis_shadow.108843029                aegis      0  fenced active pid 108838931 with SIGKILL: active receiving but not driving
+Dec 15 18:09:39.950         aegis_shadow.108843029                aegis      0  PROMOTED: aegis_shadow pid 108843029 took over at epoch 4 (active receiving but not driving)
+Dec 15 18:09:39.951         aegis_shadow.108843029                aegis      0  adopted snapshot tick 21577 of pid 108838931 (state SENSOR_FAULT)
+Dec 15 18:09:39.953         aegis_shadow.108843029                aegis      0  ESTOP clear at activation (source NONE)
+Dec 15 18:09:39.953         aegis_shadow.108843029                aegis      0  state - -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 1751 us, bad streak 4, have
+Dec 15 18:09:39.953         aegis_shadow.108843029                aegis      0  rejects: mac+119 peer+151 nonfinite+4 
+Dec 15 18:09:40.954         aegis_shadow.108843029                aegis      0  rejects: nonfinite+244 
+Dec 15 18:09:40.956         aegis_shadow.108843029                aegis      0  posix_spawn aegis_primary pid 108847123 as standby (standby missing for 1 s)
+Dec 15 18:09:40.960        aegis_primary.108847123                aegis*     0  aegis_primary pid 108847123 up: robot gen3 n=7 L=5ms W=25ms SCHED_SPORADIC prio 60 cpu 0 keys a
+Dec 15 18:09:40.962        aegis_primary.108847123                aegis      0  standby: watching active pid 108843029 (epoch 4)
+Dec 15 18:09:41.037         aegis_shadow.108843029                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, have 1
+Dec 15 18:09:43.802         aegis_shadow.108843029                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x440000 stop STO_BRAKE; state age 11998 us, bad streak
+Dec 15 18:09:43.959         aegis_shadow.108843029                aegis      0  state SENSOR_FAULT -> PROTECTIVE_STOP (reasons 0x440300 stop SS2; state age 0 us, bad streak 0,
+Dec 15 18:09:45.135         aegis_shadow.108843029                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:45.941         aegis_shadow.108843029                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x440100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:46.325         aegis_shadow.108843029                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x440000 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:48.739         aegis_shadow.108843029                aegis      0  state RECOVERY -> PROTECTIVE_STOP (reasons 0x440100 stop SS2; state age 0 us, bad streak 0, hav
+Dec 15 18:09:49.166         aegis_shadow.108843029                aegis      0  state PROTECTIVE_STOP -> RECOVERY (reasons 0x440000 stop SS2; state age 2001 us, bad streak 0, 
+Dec 15 18:10:02.889         aegis_shadow.108843029                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 10000 us, bad streak 
+Dec 15 18:10:03.045         aegis_shadow.108843029                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:10:21.368         aegis_shadow.108843029                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 11994 us, bad streak 
+Dec 15 18:10:21.507         aegis_shadow.108843029                aegis      0  state SENSOR_FAULT -> RECOVERY (reasons 0x40000 stop SS2; state age 0 us, bad streak 0, have 1)
+Dec 15 18:10:35.958         aegis_shadow.108843029                aegis      0  ESTOP LATCHED (source UDP)
+Dec 15 18:10:35.959         aegis_shadow.108843029                aegis      0  state RECOVERY -> ESTOP (reasons 0x48000 stop STO_BRAKE; state age 1999 us, bad streak 0, have 
+Dec 15 18:10:41.046         aegis_shadow.108843029                aegis      0  ESTOP RESET+ENABLE (source NONE)
+Dec 15 18:10:41.047         aegis_shadow.108843029                aegis      0  state ESTOP -> RECOVERY (reasons 0x40000 stop SS2; state age 2019 us, bad streak 0, have 1)
+Dec 15 18:10:47.696         aegis_shadow.108843029                aegis      0  state RECOVERY -> SENSOR_FAULT (reasons 0x40000 stop STO_BRAKE; state age 10000 us, bad streak 

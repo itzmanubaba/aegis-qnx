@@ -1,0 +1,197 @@
+{
+ "schema": "aegis.render.v1",
+ "kind": "replay",
+ "cmdline": [
+  "python",
+  "-m",
+  "render.native",
+  "replay",
+  "--run-dir",
+  "runs/20261215T181112Z_c6395cb-dirty_bb38",
+  "--model-source",
+  "world",
+  "--gpu",
+  "1",
+  "--t0",
+  "0",
+  "--t1",
+  "64",
+  "--speed",
+  "1.0",
+  "--twins",
+  "split",
+  "--camera",
+  "cam_hero",
+  "--size",
+  "1920x1080",
+  "--fps",
+  "30",
+  "--out",
+  "runs/render-native-integrator/qnx_live_neural_bb38_split.mp4"
+ ],
+ "started_utc": "2026-12-15T18:33:24Z",
+ "mujoco": "4.1.0",
+ "python": "3.12.3",
+ "git_sha": "c6395cb075a3cfca6cfd2e06c137b8f0dc933634",
+ "git_dirty": true,
+ "host": {
+  "node": "ca",
+  "cpus": 48
+ },
+ "run_id": "20261215T181112Z_c6395cb-dirty_bb38",
+ "source_kind": "plantlog",
+ "inputs": [
+  {
+   "path": "runs/20261215T181112Z_c6395cb-dirty_bb38/plantlog/plantlog_00000.npz",
+   "sha256": "e7d1279bb9746e92a07099cd6e04fe4295836023095c7de82a4adc2dccd2b080"
+  },
+  {
+   "path": "runs/20261215T181112Z_c6395cb-dirty_bb38/plantlog/plantlog_00001.npz",
+   "sha256": "e90792795953b7306a54da57a3bbefa91bf3a34b95cc9fcdc81cdd13fe721c5e"
+  },
+  {
+   "path": "runs/20261215T181112Z_c6395cb-dirty_bb38/plantlog/plantlog_00002.npz",
+   "sha256": "91cfaac912a377e742f76ae5a77e4ea4252352ed5bc7e5b79e51e7b13dbd4e7c"
+  },
+  {
+   "path": "runs/20261215T181112Z_c6395cb-dirty_bb38/plantlog/plantlog_00003.npz",
+   "sha256": "e19492f5da2ae1a3d9703a41b8cbf478cce7c615f55514b471f0f11eb941ec7b"
+  },
+  {
+   "path": "runs/20261215T181112Z_c6395cb-dirty_bb38/plantlog/plantlog_00004.npz",
+   "sha256": "d6f8f8122c1a9889ee7b924bcb10d6c5b15e2f9235d0f73aa7d021affd2e2e16"
+  },
+  {
+   "path": "runs/20261215T181112Z_c6395cb-dirty_bb38/plantlog/plantlog_00005.npz",
+   "sha256": "2bef5db2e1bf20a4bf785fd32074ebdb26b2ab53de6f7be5816b8ae05fb2003a"
+  },
+  {
+   "path": "runs/20261215T181112Z_c6395cb-dirty_bb38/plantlog/plantlog_00006.npz",
+   "sha256": "144bbf710f182a1eaff45639ff6b98fa2f1701133fbcee1389f30c01e0c7eb04"
+  },
+  {
+   "path": "runs/20261215T181112Z_c6395cb-dirty_bb38/manifest.json",
+   "sha256": "bf1699d866854591cf918b2610a5ba4b468edfbbdb60c4ec9b56a56af4b9915b"
+  },
+  {
+   "path": "runs/20261215T181112Z_c6395cb-dirty_bb38/events.jsonl",
+   "sha256": "ee86d6a60d85d6f188c024bc885d0f253260319bb9582a78ebe094b19e4cbd96"
+  }
+ ],
+ "model_source": "world",
+ "model_note": "geometry: World(gen3, icu_bay) as simulated",
+ "camera": "cam_hero",
+ "twins": "split",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30.0,
+ "speed": 1.0,
+ "t0": 0.01,
+ "t1": 64.0,
+ "interp": "linear",
+ "label": "REPLAY of run 20261215T181112Z_c6395cb-dirty_bb38 \u00b7 1x",
+ "labels_burned": [
+  "SIMULATED PATIENT & NURSE (scripted, kinematic)",
+  "SIMULATED ROBOT PHYSICS (MuJoCo 4.1, Kinova Gen3 model) on Linux host",
+  "SIMULATED SAFETY SENSORS (human distance, probe F/T)",
+  "Design vocabulary from ISO 14971, IEC 62304, IEC 80601-2-77, ISO/TS 15066 and IEC 60204-1. Not certified. Not a medical device. Simulated patient.",
+  "QNX OS 8.0 TARGET (QEMU/KVM guest)",
+  "NEURAL POLICY (mlp:40-256-256-256-7:elu, sha256:e33564dbc69f) on cuda:0"
+ ],
+ "quality": {
+  "tier": "high",
+  "msaa_samples": 8,
+  "shadowsize": 8192,
+  "haze": 0.15,
+  "offwidth": 1920,
+  "offheight": 1080
+ },
+ "scene_flags": {
+  "shadow": true,
+  "reflection": true,
+  "skybox": true,
+  "haze": true
+ },
+ "frames_written": 1920,
+ "states_shown_frames": {
+  "RECOVERY": 1569,
+  "SENSOR_FAULT": 20,
+  "PROTECTIVE_STOP": 47,
+  "NOMINAL": 31,
+  "CBF_CLAMPED": 177,
+  "ESTOP": 76
+ },
+ "render_stats": {
+  "frames": 1920,
+  "render_s": 79.971,
+  "fx_geoms": 7071,
+  "ghost_geoms": 0
+ },
+ "render_fps_measured": 24.0,
+ "wall_s": 166.64,
+ "orientation_selftest": {
+  "ok": true,
+  "green_minus_red_bottom": 37.2,
+  "red_minus_green_top": 88.8,
+  "convention": "rows top-down (row 0 = top of image)"
+ },
+ "gpu_placement": {
+  "pid": 1644765,
+  "gpus": [
+   {
+    "index": 0,
+    "bus_id": "03:00.0",
+    "uuid": "GPU-9681091d-029a-8e26-9042-695d2b3f4fb9",
+    "name": "Tesla P100-PCIE-16GB"
+   },
+   {
+    "index": 1,
+    "bus_id": "82:00.0",
+    "uuid": "GPU-7a0363f3-086f-bd7c-17b0-b47ab574ca90",
+    "name": "Tesla P100-PCIE-16GB"
+   }
+  ],
+  "found": [
+   {
+    "index": 1,
+    "bus_id": "82:00.0",
+    "uuid": "GPU-7a0363f3-086f-bd7c-17b0-b47ab574ca90",
+    "type": "G",
+    "mem_mib": 523
+   }
+  ],
+  "indices": [
+   1
+  ],
+  "query_compute_apps_own_rows": [],
+  "query_compute_apps_note": "EGL contexts are graphics (Type G) clients; --query-compute-apps does not list them (measured). Placement is asserted from `nvidia-smi -q -d PIDS`.",
+  "requested_egl_device": "1",
+  "mujoco_gl": "egl",
+  "gl": {
+   "vendor": "NVIDIA Corporation",
+   "renderer": "Tesla P100-PCIE-16GB/PCIe/SSE2",
+   "version": "4.6.0 NVIDIA 560.35.05"
+  },
+  "expected_index": 1,
+  "asserted": true
+ },
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "ffprobe": {
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "frames": 1920,
+  "duration_s": 64.0
+ },
+ "expected_duration_s": 64.0,
+ "output": {
+  "path": "runs/render-native-integrator/qnx_live_neural_bb38_split.mp4",
+  "sha256": "df2adbc632f617649e11d835904ba7666d09bb6a6d47308a9bd6d49bcfb86c4d",
+  "bytes": 7543982
+ },
+ "ended_utc": "2026-12-15T18:33:24Z"
+}

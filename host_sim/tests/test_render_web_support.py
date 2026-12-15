@@ -55,7 +55,9 @@ _held = {"n": 0, "fd": None}
 @contextlib.contextmanager
 def net_lock():
     """Re-entrant within this process (a nested flock on a second fd would deadlock against ourselves)."""
-    if _held["n"] == 0:
+    # Integrator: inherit the lock when the caller (flock/make, see conftest) already holds it; taking it again on a
+    # new fd queued behind our own parent `flock` and hung the session until the outer timeout.
+    if _held["n"] == 0 and os.environ.get("AEGIS_NET_LOCK_HELD") != "1":
         fd = os.open(LOCK, os.O_RDWR | os.O_CREAT, 0o666)
         fcntl.flock(fd, fcntl.LOCK_EX)
         _held["fd"] = fd
@@ -64,7 +66,7 @@ def net_lock():
         yield
     finally:
         _held["n"] -= 1
-        if _held["n"] == 0:
+        if _held["n"] == 0 and _held["fd"] is not None:
             fcntl.flock(_held["fd"], fcntl.LOCK_UN)
             os.close(_held["fd"])
             _held["fd"] = None

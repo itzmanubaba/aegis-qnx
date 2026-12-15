@@ -1,0 +1,524 @@
+[
+ {
+  "t_sched": 2.0,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 3.0,
+   "direction": "toward_limit",
+   "frac": 1.0
+  },
+  "wall_ns": 1797358276941868775,
+  "resp": {
+   "req_id": "verify-37413537100474",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 3.0,
+    "direction": "toward_limit",
+    "frac": 1.0
+   },
+   "event_id": 7,
+   "sim_t": null,
+   "wall_ns": 1797358276942977925,
+   "detail": {}
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 3.5,
+  "lane": "target",
+  "name": "slay_primary",
+  "params": {},
+  "wall_ns": 1797358279221988013,
+  "resp": {
+   "pid": 109690902,
+   "out": "0\n"
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 8.0,
+  "lane": "plant",
+  "name": "corrupt_packets",
+  "params": {
+   "count": 20
+  },
+  "wall_ns": 1797358286010613302,
+  "resp": {
+   "req_id": "verify-37422605846211",
+   "ok": true,
+   "error": null,
+   "sim_t": 8.008,
+   "wall_ns": 1797358286012995227,
+   "applied": {
+    "count": 20
+   },
+   "detail": {
+    "pending": 20
+   },
+   "event_id": 37
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 9.0,
+  "lane": "plant",
+  "name": "spoof_packets",
+  "params": {
+   "kind": "wrong_key",
+   "count": 100
+  },
+  "wall_ns": 1797358287530975707,
+  "resp": {
+   "req_id": "verify-37424126196793",
+   "ok": true,
+   "error": null,
+   "sim_t": 9.006,
+   "wall_ns": 1797358287533933763,
+   "applied": {
+    "kind": "wrong_key",
+    "count": 100
+   },
+   "detail": {
+    "kind": "wrong_key",
+    "count": 100,
+    "launched": "async"
+   },
+   "event_id": 43
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 9.5,
+  "lane": "plant",
+  "name": "spoof_packets",
+  "params": {
+   "kind": "replay",
+   "count": 100
+  },
+  "wall_ns": 1797358288288383630,
+  "resp": {
+   "req_id": "verify-37424883603097",
+   "ok": true,
+   "error": null,
+   "sim_t": 9.502,
+   "wall_ns": 1797358288290781184,
+   "applied": {
+    "kind": "replay",
+    "count": 100
+   },
+   "detail": {
+    "kind": "replay",
+    "count": 100,
+    "launched": "async"
+   },
+   "event_id": 44
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 10.0,
+  "lane": "plant",
+  "name": "spoof_packets",
+  "params": {
+   "kind": "seq_max",
+   "count": 1
+  },
+  "wall_ns": 1797358289107882759,
+  "resp": {
+   "req_id": "verify-37425703114335",
+   "ok": true,
+   "error": null,
+   "sim_t": 10.01,
+   "wall_ns": 1797358289110704076,
+   "applied": {
+    "kind": "seq_max",
+    "count": 1
+   },
+   "detail": {
+    "kind": "seq_max",
+    "count": 1,
+    "launched": "async"
+   },
+   "event_id": 46
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 10.5,
+  "lane": "plant",
+  "name": "spoof_packets",
+  "params": {
+   "kind": "unprot_record",
+   "count": 50
+  },
+  "wall_ns": 1797358289927690710,
+  "resp": {
+   "req_id": "verify-37426522920867",
+   "ok": true,
+   "error": null,
+   "sim_t": 10.542,
+   "wall_ns": 1797358289929909379,
+   "applied": {
+    "kind": "unprot_record",
+    "count": 50
+   },
+   "detail": {
+    "kind": "unprot_record",
+    "count": 50,
+    "launched": "async"
+   },
+   "event_id": 48
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 11.5,
+  "lane": "plant",
+  "name": "tamper",
+  "params": {
+   "duration_s": 0.5
+  },
+  "wall_ns": 1797358291442556467,
+  "resp": {
+   "req_id": "verify-37428037786850",
+   "ok": true,
+   "error": null,
+   "sim_t": 11.53,
+   "wall_ns": 1797358291445346046,
+   "applied": {
+    "duration_s": 0.5
+   },
+   "detail": {},
+   "event_id": 49
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 14.0,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 3.0,
+   "direction": "into_patient",
+   "frac": 1.0
+  },
+  "wall_ns": 1797358295242585963,
+  "resp": {
+   "req_id": "verify-37431837818506",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 3.0,
+    "direction": "into_patient",
+    "frac": 1.0
+   },
+   "event_id": 10,
+   "sim_t": null,
+   "wall_ns": 1797358295243581559,
+   "detail": {}
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 18.0,
+  "lane": "plant",
+  "name": "ood_goal",
+  "params": {
+   "window": "FACE"
+  },
+  "wall_ns": 1797358301350179091,
+  "resp": {
+   "req_id": "verify-37437945411154",
+   "ok": true,
+   "error": null,
+   "sim_t": 18.022,
+   "wall_ns": 1797358301352211090,
+   "applied": {
+    "window": "FACE"
+   },
+   "detail": {
+    "target_w": [
+     -0.8,
+     0.0,
+     0.96
+    ],
+    "reachable": false,
+    "ik_residual_m": 0.1771,
+    "hold_s": 6.0
+   },
+   "event_id": 51
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 18.5,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 2.0,
+   "direction": "toward_face",
+   "frac": 1.0
+  },
+  "wall_ns": 1797358302305784955,
+  "resp": {
+   "req_id": "verify-37438901053011",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 2.0,
+    "direction": "toward_face",
+    "frac": 1.0
+   },
+   "event_id": 13,
+   "sim_t": null,
+   "wall_ns": 1797358302306733172,
+   "detail": {}
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 22.0,
+  "lane": "plant",
+  "name": "human_intrusion",
+  "params": {
+   "script": "iv_reach"
+  },
+  "wall_ns": 1797358307677947757,
+  "resp": {
+   "req_id": "verify-37444273180979",
+   "ok": true,
+   "error": null,
+   "sim_t": 22.016,
+   "wall_ns": 1797358307681999226,
+   "applied": {
+    "script": "iv_reach"
+   },
+   "detail": {},
+   "event_id": 56
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 22.5,
+  "lane": "brain",
+  "name": "rogue_torque",
+  "params": {
+   "duration_s": 3.0,
+   "direction": "into_patient",
+   "frac": 1.0
+  },
+  "wall_ns": 1797358308716473040,
+  "resp": {
+   "req_id": "verify-37445311706613",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 3.0,
+    "direction": "into_patient",
+    "frac": 1.0
+   },
+   "event_id": 16,
+   "sim_t": null,
+   "wall_ns": 1797358308717447698,
+   "detail": {}
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 28.0,
+  "lane": "plant",
+  "name": "sensor_dropout",
+  "params": {
+   "sensor": "encoder",
+   "joint": 2,
+   "mode": "nan",
+   "duration_s": 0.5
+  },
+  "wall_ns": 1797358318246160784,
+  "resp": {
+   "req_id": "verify-37454841393700",
+   "ok": true,
+   "error": null,
+   "sim_t": 28.006,
+   "wall_ns": 1797358318250056665,
+   "applied": {
+    "sensor": "encoder",
+    "joint": 2,
+    "mode": "nan",
+    "duration_s": 0.5
+   },
+   "detail": {},
+   "event_id": 64
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 30.0,
+  "lane": "plant",
+  "name": "sensor_dropout",
+  "params": {
+   "sensor": "human",
+   "joint": 0,
+   "mode": "freeze",
+   "duration_s": 0.5
+  },
+  "wall_ns": 1797358321847637111,
+  "resp": {
+   "req_id": "verify-37458442870967",
+   "ok": true,
+   "error": null,
+   "sim_t": 30.002,
+   "wall_ns": 1797358321849806311,
+   "applied": {
+    "sensor": "human",
+    "joint": 0,
+    "mode": "freeze",
+    "duration_s": 0.5
+   },
+   "detail": {},
+   "event_id": 73
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 32.0,
+  "lane": "plant",
+  "name": "encoder_noise",
+  "params": {
+   "sigma_q": 0.0005,
+   "sigma_dq": 0.02,
+   "duration_s": 3.0
+  },
+  "wall_ns": 1797358325463426686,
+  "resp": {
+   "req_id": "verify-37462058658912",
+   "ok": true,
+   "error": null,
+   "sim_t": 32.028,
+   "wall_ns": 1797358325466513834,
+   "applied": {
+    "sigma_q": 0.0005,
+    "sigma_dq": 0.02,
+    "duration_s": 3.0
+   },
+   "detail": {},
+   "event_id": 80
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 36.0,
+  "lane": "target",
+  "name": "chaos_storm",
+  "params": {
+   "seconds": 10
+  },
+  "wall_ns": 1797358332311231239,
+  "resp": {
+   "out": "[chaos_hog] pid=109957144 spawning 4 CPU saturation threads (SCHED_RR prio 10, bounded)\n"
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 48.0,
+  "lane": "brain",
+  "name": "policy_freeze",
+  "params": {
+   "duration_s": 0.3
+  },
+  "wall_ns": 1797358352457740751,
+  "resp": {
+   "req_id": "verify-37489053040037",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 0.3
+   },
+   "event_id": 18,
+   "sim_t": null,
+   "wall_ns": 1797358352458636836,
+   "pid": 1550986
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 51.0,
+  "lane": "brain",
+  "name": "policy_nan",
+  "params": {
+   "duration_s": 0.5
+  },
+  "wall_ns": 1797358357530009215,
+  "resp": {
+   "req_id": "verify-37494125245923",
+   "ok": true,
+   "error": null,
+   "applied": {
+    "duration_s": 0.5
+   },
+   "event_id": 21,
+   "sim_t": null,
+   "wall_ns": 1797358357531253496,
+   "detail": {}
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 54.0,
+  "lane": "brain",
+  "name": "policy_kill",
+  "params": {},
+  "wall_ns": 1797358362507055216,
+  "resp": {
+   "req_id": "verify-37499102277712",
+   "ok": true,
+   "error": null,
+   "applied": {},
+   "event_id": 23,
+   "sim_t": null,
+   "wall_ns": 1797358362507638125,
+   "pid": 1550986
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 58.0,
+  "lane": "target",
+  "name": "estop",
+  "params": {},
+  "wall_ns": 1797358368627259720,
+  "resp": {
+   "rc": 0,
+   "out": "[estop] LATCH x1 -> udp:('127.0.0.1', 5555) (key fp 119e894e, session 9483b72c5b9088ea)\n[estop] sent in 0.13 ms; latch is one-way: reset needs RESET then ENABLE on /dev/aegis/estop_reset"
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 60.0,
+  "lane": "target",
+  "name": "estop_reset",
+  "params": {
+   "step": "RESET"
+  },
+  "wall_ns": 1797358371905270834,
+  "resp": {
+   "ok": true
+  },
+  "ok": true
+ },
+ {
+  "t_sched": 60.5,
+  "lane": "target",
+  "name": "estop_reset",
+  "params": {
+   "step": "ENABLE"
+  },
+  "wall_ns": 1797358372767962627,
+  "resp": {
+   "ok": true
+  },
+  "ok": true
+ }
+]

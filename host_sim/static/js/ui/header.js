@@ -129,7 +129,8 @@ export function renderRole(stale) {
   // status.controller names pids by slot; only the PRIMARY case maps unambiguously to primary_pid.
   const pid = role === 'PRIMARY' ? sc.primary_pid : null;
   let txt = role === 'NONE' ? (stale ? 'Role — (no link)' : 'Role — (no controller)') : `${role} driving`;
-  if (isNum(pid) && pid > 0) txt += ` · pid ${pid}`;
+  // Integrator: QNX pids are 8 digits; inline they pushed the pill over the phase strip at 1920 px. Tooltip instead.
+  setAttr(ui.rolePill, 'title', isNum(pid) && pid > 0 ? `${role} pid ${pid}` : '');
   setText(ui.rolePill.querySelector('.pill-text'), txt);
   const epoch = isNum(q.epoch) ? q.epoch : (store.status && isNum(store.status.epoch) ? store.status.epoch : null);
   setText(ui.epochChip, `epoch ${isNum(epoch) ? epoch : '—'}`);

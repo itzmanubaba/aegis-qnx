@@ -14,6 +14,7 @@ from __future__ import annotations
 import collections
 import json
 import math
+from pathlib import Path
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -76,6 +77,27 @@ class PlantSensors:
     skin_normal_b: np.ndarray
     sensor_ok: int
     spheres_b: list = field(default_factory=list)   # list of (c_b[3], r, v_b[3], human_id, kind)
+
+
+_WEB_MESHES = Path(__file__).resolve().parents[2] / "static" / "assets" / "meshes"
+
+
+def _inline_mesh(m, mid: int, max_faces: int = 2000):
+    """Unrolled triangles (and UVs if the mesh has texcoords) of a small compiled mesh, in the compiled mesh frame
+    (the frame geom_pos/geom_quat refer to). None for big meshes."""
+    nf = int(m.mesh_facenum[mid])
+    if nf <= 0 or nf > max_faces:
+        return None
+    va, fa = int(m.mesh_vertadr[mid]), int(m.mesh_faceadr[mid])
+    faces = m.mesh_face[fa:fa + nf]
+    pos = m.mesh_vert[va + faces.reshape(-1)].reshape(-1)
+    out = {"pos": [round(float(x), 5) for x in pos]}
+    ta, tn = int(m.mesh_texcoordadr[mid]), int(m.mesh_texcoordnum[mid])
+    if ta >= 0 and tn > 0:
+        ft = m.mesh_facetexcoord[fa:fa + nf].reshape(-1)
+        uv = m.mesh_texcoord[ta + ft].reshape(-1)
+        out["uv"] = [round(float(x), 5) for x in uv]
+    return out
 
 
 def _finite_list(a, nd=6):
@@ -649,16 +671,35 @@ class World:
                 self.emit("plant", "force_peak", "critical", k, {"f_n": round(patient_f, 2), "limit": F_HARD})
             mx.in_force = over
 
-    def _separations(self, k: str) -> tuple[float, float]:
+    def _min_dist(self, k: str, a: list, b: list) -> float:
+        """min over pairs of mj_geomDistance (cut off at 1.0 m), exact. Integrator: pairs are visited in order of a
+        bounding-sphere lower bound (|c_a - c_b| - rbound_a - rbound_b) and the scan stops once that bound reaches
+        the best distance found, instead of calling mj_geomDistance for all ~800 robot x staff pairs every step
+        (2.5 ms of the 2 ms control budget). Geoms with rbound 0 (unbounded) are never pruned."""
+        if not a or not b:
+            return 1.0
         m, d = self.model, self.data[k]
+        ia, ib = np.asarray(a), np.asarray(b)
+        ra, rb = m.geom_rbound[ia], m.geom_rbound[ib]
+        dc = np.linalg.norm(d.geom_xpos[ia][:, None, :] - d.geom_xpos[ib][None, :, :], axis=2)
+        lb = dc - ra[:, None] - rb[None, :]
+        lb[(ra[:, None] <= 0) | (rb[None, :] <= 0)] = -np.inf
+        order = np.argsort(lb, axis=None)
+        flat = lb.reshape(-1)
         ft = np.zeros(6)
-        head = staff = 99.0
-        for rg in self.robot_geoms:
-            for hg in self.head_geoms:
-                head = min(head, mujoco.mj_geomDistance(m, d, rg, hg, 1.0, ft))
-            if self.staff_geoms and self.anim is not None and self._human_started:
-                for sg in self.staff_geoms:
-                    staff = min(staff, mujoco.mj_geomDistance(m, d, rg, sg, 1.0, ft))
+        best = 1.0
+        nb = len(ib)
+        for o in order:
+            if flat[o] >= best:
+                break
+            best = min(best, mujoco.mj_geomDistance(m, d, int(ia[o // nb]), int(ib[o % nb]), 1.0, ft))
+        return best
+
+    def _separations(self, k: str) -> tuple[float, float]:
+        head = self._min_dist(k, self.robot_geoms, self.head_geoms)
+        staff = 1.0
+        if self.staff_geoms and self.anim is not None and self._human_started:
+            staff = self._min_dist(k, self.robot_geoms, self.staff_geoms)
         return max(head, 0.0) if head < 1.0 else 99.0, max(staff, 0.0) if staff < 1.0 else 99.0
 
     def _account_step(self) -> None:
@@ -752,24 +793,44 @@ class World:
                 if m.geom_bodyid[g] != b:
                     continue
                 gt = int(m.geom_type[g])
-                mesh_url = None
+                mesh_url = inline = None
                 if gt == 7:
-                    mesh_url = f"/static/assets/meshes/{self.robot_name}/{m.mesh(m.geom_dataid[g]).name}.glb"
-                geoms.append({"name": m.geom(g).name or None, "type": TYPES.get(gt, "other"),
-                              "size": _finite_list(m.geom_size[g], 5), "pos": _finite_list(m.geom_pos[g], 5),
-                              "quat": _finite_list(m.geom_quat[g], 6), "rgba": _finite_list(m.geom_rgba[g], 3),
-                              "material": m.mat(m.geom_matid[g]).name if m.geom_matid[g] >= 0 else None,
-                              "mesh_url": mesh_url, "group": int(m.geom_group[g])})
+                    mid = int(m.geom_dataid[g])
+                    mname = m.mesh(mid).name
+                    # robot meshes carry the attach prefix ("r_base_link"); the exported web meshes do not
+                    web = next((c for c in (mname, mname[2:] if mname.startswith("r_") else None)
+                                if c and (_WEB_MESHES / self.robot_name / f"{c}.glb").exists()), None)
+                    if web is not None:
+                        mesh_url = f"/static/assets/meshes/{self.robot_name}/{web}.glb"
+                    else:
+                        # Integrator: procedural scene meshes (scene_mesh_* quads: clock face, screens, posters) have
+                        # no exported .glb; ship small ones inline (unrolled triangles + UVs) instead of a URL that
+                        # 404s in the 3D view ("MISSING ASSETS").
+                        inline = _inline_mesh(m, mid)
+                gd = {"name": m.geom(g).name or None, "type": TYPES.get(gt, "other"),
+                      "size": _finite_list(m.geom_size[g], 5), "pos": _finite_list(m.geom_pos[g], 5),
+                      "quat": _finite_list(m.geom_quat[g], 6), "rgba": _finite_list(m.geom_rgba[g], 3),
+                      "material": m.mat(m.geom_matid[g]).name if m.geom_matid[g] >= 0 else None,
+                      "mesh_url": mesh_url, "group": int(m.geom_group[g])}
+                if inline is not None:
+                    gd["mesh_inline"] = inline
+                geoms.append(gd)
             bodies.append({"name": nm, "parent": m.body(m.body_parentid[b]).name or "world",
                            "static": bool(m.body_weldid[b] == 0 and m.body_mocapid[b] < 0),
                            "pos": _finite_list(d.xpos[b], 5), "quat": _finite_list(d.xquat[b], 6), "geoms": geoms})
         world_geoms = []
         for g in range(m.ngeom):
             if m.geom_bodyid[g] == 0:
-                world_geoms.append({"name": m.geom(g).name or None, "type": TYPES.get(int(m.geom_type[g]), "other"),
-                                    "size": _finite_list(m.geom_size[g], 5), "pos": _finite_list(m.geom_pos[g], 5),
-                                    "quat": _finite_list(m.geom_quat[g], 6), "rgba": _finite_list(m.geom_rgba[g], 3),
-                                    "material": None, "mesh_url": None, "group": int(m.geom_group[g])})
+                gd = {"name": m.geom(g).name or None, "type": TYPES.get(int(m.geom_type[g]), "other"),
+                      "size": _finite_list(m.geom_size[g], 5), "pos": _finite_list(m.geom_pos[g], 5),
+                      "quat": _finite_list(m.geom_quat[g], 6), "rgba": _finite_list(m.geom_rgba[g], 3),
+                      "material": m.mat(m.geom_matid[g]).name if m.geom_matid[g] >= 0 else None,
+                      "mesh_url": None, "group": int(m.geom_group[g])}
+                if int(m.geom_type[g]) == 7:
+                    inl = _inline_mesh(m, int(m.geom_dataid[g]))
+                    if inl is not None:
+                        gd["mesh_inline"] = inl
+                world_geoms.append(gd)
         bodies.insert(0, {"name": "world", "parent": None, "static": True, "pos": [0, 0, 0], "quat": [1, 0, 0, 0],
                           "geoms": world_geoms})
         cams = [{"name": m.camera(c).name, "pos": _finite_list(d.cam_xpos[c], 4),

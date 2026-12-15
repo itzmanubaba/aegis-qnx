@@ -103,7 +103,7 @@ async function loadSlogBacklog() {
 // ------------------------------------------------------------------ WS dispatch
 function onMessage(msg) {
   const now = performance.now();
-  const d = msg.data;
+  let d = msg.data;
   switch (msg.type) {
     case 'hello': {
       const boot = msg.boot_id ?? (d && d.boot_id);
@@ -135,14 +135,23 @@ function onMessage(msg) {
       feedEvent(d);
       if (d && d.kind === 'fault_end' && d.detail && d.detail.name === 'replay') { store.replay = null; header.renderReplay(); }
       break;
-    case 'status':
+    case 'status': {
       if (!d || typeof d !== 'object') return;
+      // Integrator: ui-back publishes a view {status, schema, age_ms, stale, error, ...} around the target's
+      // aegis.status.v2 document; the fixture (and the contract example) sends the document itself. Accept both,
+      // or every QNX counter tile stays "—" against the real server.
+      if ('stale' in d && 'age_ms' in d && !('counters' in d)) {
+        const inner = d.status && typeof d.status === 'object' ? d.status : {};
+        d = Object.assign({}, inner, d.error ? { error: d.error } : {});
+        if (!Object.keys(d).length) return;
+      }
       store.status = d;
       store.statusAt = now;
       feeds.ingestStatusAudit(d);
       if (d.data_invalid === true) feeds.raiseAlarm('status-invalid', 'Target status has non-finite values (data_invalid)', 'critical');
       if (d.error) feeds.raiseAlarm(`status-error:${str(d.error, 30)}`, `Target status error: ${str(d.error, 80)}`, 'warn');
       break;
+    }
     case 'slog':
       feeds.addSlog(d);
       break;

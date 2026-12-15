@@ -473,14 +473,13 @@ GPU_ARGS = ["--use-angle=vulkan", "--enable-features=Vulkan", "--ignore-gpu-bloc
 @pytest.mark.skipif(not (os.environ.get("AEGIS_UI_SCENE3D_STATIC") and os.environ.get("AEGIS_UI_RENDER_FIXTURE")),
                     reason="integration with render-3d: set AEGIS_UI_SCENE3D_STATIC=<dir with js/scene3d, assets> "
                            "and AEGIS_UI_RENDER_FIXTURE=<render-3d fixture.jsonl>")
-def test_real_scene3d_integration():
-    """The HUD mounts render-3d's real module (not a double) and feeds it render-3d's SYNTHETIC fixture frames."""
-    sync_api = pytest.importorskip("playwright.sync_api")
-    with FixtureServer() as fs, sync_api.sync_playwright() as p:
+def test_real_scene3d_integration(browser):
+    """The HUD mounts render-3d's real module (not a double) and feeds it render-3d's SYNTHETIC fixture frames.
+    Integrator: uses the module's browser (a second sync_playwright inside the first one's loop raises)."""
+    with FixtureServer() as fs:
         fs.ctrl.load_render_fixture(Path(os.environ["AEGIS_UI_RENDER_FIXTURE"]), Path(os.environ["AEGIS_UI_SCENE3D_STATIC"]))
-        b = p.chromium.launch(args=GPU_ARGS)
+        pg = browser.new_page(viewport={"width": 1920, "height": 1080})
         try:
-            pg = b.new_page(viewport={"width": 1920, "height": 1080})
             errors: list[str] = []
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.goto(f"{fs.url}/")
@@ -509,4 +508,4 @@ def test_real_scene3d_integration():
                     "page_errors": errors,
                 }, indent=2) + "\n")
         finally:
-            b.close()
+            pg.close()

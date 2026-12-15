@@ -61,12 +61,10 @@ def test_obs_to_signed_record_seq_monotonic_warming(rig):
 
 
 def test_expert_tau_matches_computed_torque(rig):
-    """Recompute the expert law from the double's kinematics: the served tau must match it (float32 wire)."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("robot_double", rig.pp / "world" / "robot" / "__init__.py")
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    kin = m.Kin(m.load_robot("planar2"))
+    """Recompute the expert law from the REAL world.robot kinematics (the rig serves the real robot stream since
+    the integrator merge removed the injected doubles): the served tau must match it (float32 wire)."""
+    from world.robot import Kin, load_robot
+    kin = Kin(load_robot("planar2"), payload_kg=0.0)
     c = rig.client(plant_session=0x1234)
     from test_brain_serve_rig import obs_vec
     o = obs_vec(0.7)

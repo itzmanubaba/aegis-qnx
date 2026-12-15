@@ -24,6 +24,21 @@ function q() {
   return ['low', 'medium', 'high'].includes(p) ? p : 'high';
 }
 
+// Integrator: the server's label catalogue also carries templates ("REPLAY of run {run_id} · {speed}x",
+// "INJECTED: ", "SYNTHETIC VOICE") that the 3D overlay printed verbatim as if they were live labels. The overlay
+// renders REPLAY/INJECTED itself from live state, so pass only the standing §1.6 labels, once each.
+const TEMPLATE_KEYS = new Set(['replay_template', 'injected_prefix', 'synthetic_voice', 'replay']);
+function displayLabels(labels) {
+  if (!labels || typeof labels !== 'object') return labels;
+  if (Array.isArray(labels)) return [...new Set(labels.filter((s) => typeof s === 'string' && !/\{[a-z_]+\}/.test(s)))];
+  const seen = new Set(), out = {};
+  for (const [k, v] of Object.entries(labels)) {
+    if (TEMPLATE_KEYS.has(k) || typeof v !== 'string' || !v || /\{[a-z_]+\}/.test(v) || seen.has(v)) continue;
+    seen.add(v); out[k] = v;
+  }
+  return out;
+}
+
 export async function mountScene(manifest, labels) {
   quality = q();
   syncQuality();
@@ -37,7 +52,7 @@ export async function mountScene(manifest, labels) {
     return fallback('3D module not installed');
   }
   try {
-    handle = await mod.mountScene3D(host, { manifest, quality, split, labels, assetBase: '/static/assets/' });
+    handle = await mod.mountScene3D(host, { manifest, quality, split, labels: displayLabels(labels), assetBase: '/static/assets/' });
     mode = '3d';
     for (const [k, v] of Object.entries(overlays)) safe(() => handle.setOverlay(k, v));
     if (store.replay) safe(() => handle.setReplay(store.replay));
